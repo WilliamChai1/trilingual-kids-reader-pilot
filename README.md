@@ -45,19 +45,24 @@ You can switch media hosting to Cloudflare R2 or an authenticated proxy by updat
 2. **Add Optimised `.webp` Illustrations:**
    - Generate your consistent character-sheet-anchored cover + 12 scenes (`4:3`, `1024×768`, `.webp` quality `82`) and save them under `assets/images/` (or a book subfolder such as `assets/book-02/images/`).
 
-3. **Pre-Generate Neural `.mp3` Narration (One-Time, RM 0):**
+3. **Validate Trilingual Grammar & Sight-Word Repetitions:**
+   ```bash
+   python3 scripts/validate_story.py data/book-02.json
+   ```
+
+4. **Pre-Generate Neural `.mp3` Narration (One-Time, RM 0):**
    ```bash
    pip install edge-tts mutagen
    python3 scripts/generate_audio.py --story data/book-02.json --out assets/book-02/audio
    ```
 
-4. **Build Your Private Archival EPUB3 with Media Overlays (Optional Backup):**
+5. **Build Your Private Archival EPUB3 with Media Overlays (Optional Backup):**
    ```bash
    python3 scripts/build_epub.py --story data/book-02.json --out archive/book-02-trilingual.epub
    ```
    > `/archive/` is strictly excluded from GitHub Pages deployment by `.github/workflows/deploy-pages.yml` and is never linked anywhere in the PWA.
 
-5. **Point `config.js` (or add a bookshelf picker) to `data/book-02.json`**, commit, and push to `main`.
+6. **Point `config.js` (or add a bookshelf picker) to `data/book-02.json`**, bump `CACHE_NAME` in `sw.js`, commit, and push to `main`.
 
 ---
 

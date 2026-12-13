@@ -6,6 +6,8 @@
  * - Instant trilingual switcher (en-GB | ms-MY | zh-CN) without losing page number
  * - Bahasa Malaysia Suku Kata colour-coding toggle & Mandarin Pinyin Ruby toggle
  * - Three Reading Modes: Read to Me (Auto-Flip 1.5s), With Audio (Manual Flip), Read Myself (Silent)
+ * - Dual-layer Screen Wake Lock (navigator.wakeLock + silent micro-video fallback) so screen never sleeps while reading
+ * - Auto Fullscreen on "Start Reading" (Fullscreen API + immersive full-viewport fallback + toggle button)
  * - Mobile iOS Safari & Xiaomi Android Chrome audio unlock on first user tap
  * - Anti-download / anti-leak guards (context menu, drag, save shortcut, pointer-events shield)
  */
@@ -18,7 +20,7 @@
     return;
   }
 
-  // Localized UI micro-copy so buttons feel natural in every language
+  // Localized UI micro-copy (verified for natural UK English, standard KSSR BM, and idiomatic Mandarin)
   const UI_STRINGS = {
     'en-GB': {
       startReading: 'Start Reading',
@@ -42,7 +44,7 @@
       playPage: 'Mainkan Suara',
       playing: 'Sedang Dibaca…',
       tapToHear: 'Ketik untuk Dengar',
-      tapWordHint: 'Ketik perkataan berwarna untuk dengar sebutannya',
+      tapWordHint: 'Ketik perkataan yang diserlahkan untuk mendengar sebutannya',
       prev: 'Sebelum',
       next: 'Seterusnya',
       finish: 'Ulang Kaji',
@@ -58,10 +60,10 @@
       playPage: '朗读本页',
       playing: '正在朗读…',
       tapToHear: '点击收听',
-      tapWordHint: '点击高亮词语可以单独听发音',
+      tapWordHint: '点击高亮词语，听一听发音',
       prev: '上一页',
       next: '下一页',
-      finish: '生词复习',
+      finish: '词语复习',
       readAgain: '再读一遍',
       coverLabel: '封面',
       reviewLabel: '复习',
@@ -69,6 +71,10 @@
       tapToHearShort: '听发音',
     },
   };
+
+  // Tiny silent 1x1 WebM/MP4 fallback loop used ONLY when navigator.wakeLock is unavailable (older iPadOS Safari)
+  const SILENT_KEEPALIVE_MP4 =
+    'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAAIZnJlZQAAAu1tZGF0AAACrgYF//+q3EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE0OCByMjY0MyA1YzY1NzA0IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlyaWdodCAyMDAzLTIwMTUgLSBodHRwOi8vd3d3LnZpZGVvbGFuLm9yZy94MjY0Lmh0bWwgLSBvcmdhbm5vc2xlZXAgLSBjYWJhYz0xIHJlZj0zIGRlYmxvY2s9MTowOjAgYW5hbHlzZT0weDM6MHgxMTMgbWU9aGV4IHN1Ym1lPTcgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MSBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTEgOHg4ZGN0PTEgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9LTIgdGhyZWFkcz0xIGxvb2thaGVhZF90aHJlYWRzPTEgc2xpY2VkX3RocmVhZHM9MCBucj0wIGRlY2ltYXRlPTEgaW50ZXJsYWNlZD0wIGJsdXJheV9jb21wYXQ9MCBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MyBiX3B5cmFtaWQ9MiBiX2FkYXB0PTEgYl9iaWFzPTAgZGlyZWN0PTEgd2VpZ2h0Yj0xIG9wZW5fZ29wPTAgd2VpZ2h0cD0yIGtleWludD0yNTAga2V5aW50X21pbj0yNSBzY2VuZWN1dD00MCBpbnRyYV9yZWZyZXNoPTAgcmNfbG9va2FoZWFkPTQwIHJjPWNyZiBtYnRyZWU9MSBjcmY9MjMuMCBxY29tcD0wLjYwIHFwbWluPTAgcXBtYXg9NjkgcXBzdGVwPTQgaXBfcmF0aW89MS40MCBhcT0xOjEuMDAAgAAAAW5lZ2F0aXZlAAAAAA==';
 
   // Application State
   const state = {
@@ -84,6 +90,10 @@
     autoFlipTimer: null,
     activeWordPlayback: false,
     playbackNonce: 0,
+    wakeLockSentinel: null,
+    wakeLockWanted: false,
+    fallbackVideoEl: null,
+    immersiveMode: false,
   };
 
   // DOM References
@@ -97,6 +107,9 @@
     readerShell: document.getElementById('reader-shell'),
     bookStage: document.getElementById('book-stage'),
     btnHome: document.getElementById('btn-home'),
+    btnFullscreen: document.getElementById('btn-fullscreen'),
+    iconFsEnter: document.getElementById('icon-fs-enter'),
+    iconFsExit: document.getElementById('icon-fs-exit'),
     btnLock: document.getElementById('btn-lock'),
     btnPrev: document.getElementById('btn-prev'),
     btnNext: document.getElementById('btn-next'),
@@ -130,15 +143,168 @@
     });
 
     document.addEventListener('keydown', (e) => {
-      // Block Ctrl/Cmd+S (Save Page) and Ctrl/Cmd+P (Print/PDF Export)
       if ((e.ctrlKey || e.metaKey) && ['s', 'S', 'p', 'P'].includes(e.key)) {
         e.preventDefault();
       }
     });
 
-    // Enforce nodownload on shared audio element
     dom.audio.setAttribute('controlsList', 'nodownload noplaybackrate');
     dom.audio.removeAttribute('controls');
+  }
+
+  // -------------------------------------------------------------------------
+  // Screen Wake Lock (Prevents Screen Auto-Off During Reading)
+  // -------------------------------------------------------------------------
+  function ensureFallbackWakeVideo() {
+    if (state.fallbackVideoEl) return state.fallbackVideoEl;
+    const v = document.createElement('video');
+    v.setAttribute('playsinline', '');
+    v.setAttribute('muted', '');
+    v.setAttribute('loop', '');
+    v.muted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0.001;pointer-events:none;left:-10px;top:-10px;';
+    v.src = SILENT_KEEPALIVE_MP4;
+    document.body.appendChild(v);
+    state.fallbackVideoEl = v;
+    return v;
+  }
+
+  async function requestScreenWakeLock() {
+    state.wakeLockWanted = true;
+
+    // 1. Primary: W3C Screen Wake Lock API (Android Chrome & iPadOS Safari 16.4+)
+    if ('wakeLock' in navigator && navigator.wakeLock && typeof navigator.wakeLock.request === 'function') {
+      try {
+        if (!state.wakeLockSentinel || state.wakeLockSentinel.released) {
+          state.wakeLockSentinel = await navigator.wakeLock.request('screen');
+          state.wakeLockSentinel.addEventListener('release', () => {
+            state.wakeLockSentinel = null;
+          });
+        }
+        return;
+      } catch {
+        // Fall through to silent video fallback if Wake Lock denied or unsupported
+      }
+    }
+
+    // 2. Fallback for older iPadOS Safari < 16.4
+    try {
+      const vid = ensureFallbackWakeVideo();
+      const p = vid.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch {
+      // Non-fatal
+    }
+  }
+
+  function releaseScreenWakeLock() {
+    state.wakeLockWanted = false;
+    if (state.wakeLockSentinel) {
+      state.wakeLockSentinel.release().catch(() => {});
+      state.wakeLockSentinel = null;
+    }
+    if (state.fallbackVideoEl) {
+      try {
+        state.fallbackVideoEl.pause();
+      } catch {
+        // Ignore
+      }
+    }
+  }
+
+  function installWakeLockVisibilityHandler() {
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && state.wakeLockWanted) {
+        requestScreenWakeLock();
+      } else if (document.visibilityState === 'hidden' && state.fallbackVideoEl) {
+        try {
+          state.fallbackVideoEl.pause();
+        } catch {
+          // Ignore
+        }
+      }
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // Auto Fullscreen on Start Reading + Manual Toggle
+  // -------------------------------------------------------------------------
+  let nativeFullscreenActive = false;
+
+  function getNativeFullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function syncFullscreenUI() {
+    const isNativeFs = Boolean(getNativeFullscreenElement());
+    const active = isNativeFs || state.immersiveMode;
+
+    dom.readerShell.classList.toggle('is-reading-fullscreen', active);
+    dom.btnFullscreen.setAttribute('aria-pressed', String(active));
+    dom.iconFsEnter.classList.toggle('hidden', active);
+    dom.iconFsExit.classList.toggle('hidden', !active);
+  }
+
+  function enterReadingFullscreen() {
+    state.immersiveMode = true;
+    const root = document.documentElement;
+    try {
+      if (!getNativeFullscreenElement()) {
+        if (typeof root.requestFullscreen === 'function') {
+          const p = root.requestFullscreen({ navigationUI: 'hide' });
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } else if (typeof root.webkitRequestFullscreen === 'function') {
+          root.webkitRequestFullscreen();
+        }
+      }
+    } catch {
+      // On iOS Safari browser tabs without Fullscreen API, immersiveMode class still maximizes reading view
+    }
+    syncFullscreenUI();
+  }
+
+  function exitReadingFullscreen() {
+    state.immersiveMode = false;
+    nativeFullscreenActive = false;
+    try {
+      if (getNativeFullscreenElement()) {
+        if (typeof document.exitFullscreen === 'function') {
+          const p = document.exitFullscreen();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } else if (typeof document.webkitExitFullscreen === 'function') {
+          document.webkitExitFullscreen();
+        }
+      }
+    } catch {
+      // Ignore
+    }
+    syncFullscreenUI();
+  }
+
+  function toggleReadingFullscreen() {
+    if (getNativeFullscreenElement() || state.immersiveMode) {
+      exitReadingFullscreen();
+    } else {
+      enterReadingFullscreen();
+    }
+  }
+
+  function installFullscreenListeners() {
+    const onFsChange = () => {
+      const isNowFs = Boolean(getNativeFullscreenElement());
+      if (isNowFs) {
+        nativeFullscreenActive = true;
+      } else if (nativeFullscreenActive) {
+        // User explicitly exited real fullscreen (e.g. Esc key or OS back gesture)
+        nativeFullscreenActive = false;
+        state.immersiveMode = false;
+      }
+      syncFullscreenUI();
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    document.addEventListener('webkitfullscreenchange', onFsChange);
   }
 
   // -------------------------------------------------------------------------
@@ -203,10 +369,10 @@
   // Mobile Audio Unlock & Playback Engine (iOS Safari + Android Chrome)
   // -------------------------------------------------------------------------
   function unlockAudioOnGesture() {
+    requestScreenWakeLock();
     if (state.audioUnlocked) return;
     state.audioUnlocked = true;
     try {
-      // Prime the shared audio element silently inside the user's tap gesture
       dom.audio.muted = true;
       dom.audio.src = CONFIG.resolveCoverAudioUrl(state.lang);
       const p = dom.audio.play();
@@ -311,7 +477,6 @@
 
   function scheduleAutoFlip() {
     clearAutoFlipTimer();
-    // Trigger CSS 1.5s progress indicator bar on Next button
     void dom.autoFlipBar.offsetWidth;
     dom.autoFlipBar.classList.add('running');
 
@@ -360,7 +525,6 @@
   // Rendering Helpers (Tokens, Suku Kata, Pinyin, Highlighted Sight Words)
   // -------------------------------------------------------------------------
   function getTotalSlides() {
-    // 0 = cover, 1..N = story pages, N+1 = review page
     return state.story ? state.story.pages.length + 2 : 14;
   }
 
@@ -449,6 +613,14 @@
     return p;
   }
 
+  function startReadingFromCover() {
+    // Synchronous user gesture: unlock audio, keep screen awake, enter fullscreen, and open Page 1
+    unlockAudioOnGesture();
+    requestScreenWakeLock();
+    enterReadingFullscreen();
+    goToPage(1);
+  }
+
   function renderCoverPage() {
     const t = UI_STRINGS[state.lang];
     const cover = state.story.cover;
@@ -498,21 +670,17 @@
     startBtn.className = 'primary-cta';
     startBtn.innerHTML = `
       <span>${t.startReading}</span>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polyline points="9 18 15 12 9 6"></polyline>
       </svg>
     `;
-    startBtn.addEventListener('click', () => {
-      // Crucial for iOS Safari & Xiaomi Chrome: unlock audio inside Start Reading tap!
-      unlockAudioOnGesture();
-      goToPage(1);
-    });
+    startBtn.addEventListener('click', startReadingFromCover);
 
     const listenBtn = document.createElement('button');
     listenBtn.type = 'button';
     listenBtn.className = 'secondary-cta';
     listenBtn.innerHTML = `
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
         <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
       </svg>
@@ -566,7 +734,7 @@
     playBtn.type = 'button';
     playBtn.className = 'play-page-btn';
     playBtn.innerHTML = `
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
         <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
         <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
@@ -645,7 +813,6 @@
         tile.appendChild(py);
       }
 
-      // Show other two languages cleanly underneath for trilingual connection
       const others = ['en-GB', 'ms-MY', 'zh-CN']
         .filter((l) => l !== state.lang)
         .map((l) => word[l])
@@ -658,7 +825,7 @@
       const spk = document.createElement('div');
       spk.className = 'vocab-speaker-icon';
       spk.innerHTML = `
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
           <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
         </svg>
@@ -681,7 +848,7 @@
     againBtn.textContent = t.readAgain;
     againBtn.addEventListener('click', () => {
       unlockAudioOnGesture();
-      goToPage(0);
+      goToPage(1);
     });
 
     card.append(cel, h1, sub, grid, againBtn);
@@ -700,7 +867,6 @@
       btn.setAttribute('aria-pressed', String(btn.dataset.mode === state.readingMode));
     });
 
-    // Show Suku Kata toggle only in Bahasa Malaysia; Pinyin toggle only in Mandarin
     dom.toggleSukuKata.classList.toggle('hidden', state.lang !== 'ms-MY');
     dom.toggleSukuKata.setAttribute('aria-pressed', String(state.showSukuKata));
 
@@ -709,6 +875,7 @@
 
     dom.bookStage.classList.toggle('hide-pinyin', !state.showPinyin);
     document.documentElement.lang = state.lang;
+    syncFullscreenUI();
   }
 
   function syncNavigationBar() {
@@ -772,7 +939,10 @@
     stopAudio();
     state.pageIndex = clamped;
     renderCurrentView({
-      autoPlay: clamped >= 1 && clamped <= state.story.pages.length && (state.readingMode !== 'silent' || triggeredByAutoFlip),
+      autoPlay:
+        clamped >= 1 &&
+        clamped <= state.story.pages.length &&
+        (state.readingMode !== 'silent' || triggeredByAutoFlip),
     });
   }
 
@@ -800,11 +970,14 @@
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
 
-        // Horizontal swipe must be clear (> 52px) and dominate vertical movement
         if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4) {
           unlockAudioOnGesture();
           if (dx < 0 && state.pageIndex < getTotalSlides() - 1) {
-            goToPage(state.pageIndex + 1);
+            if (state.pageIndex === 0) {
+              startReadingFromCover();
+            } else {
+              goToPage(state.pageIndex + 1);
+            }
           } else if (dx > 0 && state.pageIndex > 0) {
             goToPage(state.pageIndex - 1);
           }
@@ -817,7 +990,11 @@
       if (dom.readerShell.classList.contains('hidden')) return;
       if (e.key === 'ArrowRight') {
         unlockAudioOnGesture();
-        goToPage(state.pageIndex + 1);
+        if (state.pageIndex === 0) {
+          startReadingFromCover();
+        } else {
+          goToPage(state.pageIndex + 1);
+        }
       } else if (e.key === 'ArrowLeft') {
         unlockAudioOnGesture();
         goToPage(state.pageIndex - 1);
@@ -854,11 +1031,19 @@
     // Top bar controls
     dom.btnHome.addEventListener('click', () => {
       unlockAudioOnGesture();
+      exitReadingFullscreen();
       goToPage(0);
+    });
+
+    dom.btnFullscreen.addEventListener('click', () => {
+      unlockAudioOnGesture();
+      toggleReadingFullscreen();
     });
 
     dom.btnLock.addEventListener('click', () => {
       stopAudio();
+      exitReadingFullscreen();
+      releaseScreenWakeLock();
       clearSubscriberAuth();
       state.pageIndex = 0;
       dom.gateInput.value = '';
@@ -922,8 +1107,12 @@
     });
 
     dom.btnNext.addEventListener('click', () => {
-      unlockAudioOnGesture();
-      goToPage(state.pageIndex + 1);
+      if (state.pageIndex === 0) {
+        startReadingFromCover();
+      } else {
+        unlockAudioOnGesture();
+        goToPage(state.pageIndex + 1);
+      }
     });
   }
 
@@ -967,6 +1156,8 @@
 
   function init() {
     installAntiLeakGuards();
+    installWakeLockVisibilityHandler();
+    installFullscreenListeners();
     loadPreferences();
     dom.gateCoverImg.src = CONFIG.resolveMediaUrl('assets/images/cover.webp');
     wireEvents();

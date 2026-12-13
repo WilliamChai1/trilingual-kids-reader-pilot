@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trilingual-reader-pilot-v1';
+const CACHE_NAME = 'trilingual-reader-pilot-v2';
 
 const APP_SHELL = [
   './',

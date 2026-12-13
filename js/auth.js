@@ -16,6 +16,10 @@
   const CONFIG = window.READER_CONFIG;
   let supabaseClient = null;
   let lastVerifyMs = 0;
+  let pendingAuthRedirect =
+    window.location.hash.includes('access_token=') ||
+    window.location.search.includes('code=') ||
+    window.location.search.includes('token_hash=');
   const VERIFY_COOLDOWN_MS = 180_000; // Check at most once every 3 min on resume to keep Supabase egress tiny
 
   function isSupabaseMode() {
@@ -40,7 +44,7 @@
         auth: {
           persistSession: true,
           autoRefreshToken: true,
-          detectSessionInUrl: false,
+          detectSessionInUrl: true,
         },
       }
     );
@@ -110,9 +114,13 @@
   async function sendEmailOtp(email) {
     const sb = getClient();
     const cleanEmail = String(email || '').trim().toLowerCase();
+    const redirectUrl = window.location.origin + window.location.pathname;
     const { error } = await sb.auth.signInWithOtp({
       email: cleanEmail,
-      options: { shouldCreateUser: true },
+      options: {
+        shouldCreateUser: true,
+        emailRedirectTo: redirectUrl,
+      },
     });
     if (error) throw error;
     return { email: cleanEmail };
@@ -171,6 +179,37 @@
     }
 
     const email = sessionData.session.user?.email || '';
+
+    // If returning from a Magic Link / Confirm Signup email redirect, register this device directly
+    if (pendingAuthRedirect) {
+      pendingAuthRedirect = false;
+      const reg = await registerCurrentDevice();
+      // Clean sensitive auth tokens out of browser URL bar
+      try {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } catch {
+        // Ignore
+      }
+      if (reg && reg.ok) {
+        return {
+          authorized: true,
+          mode: 'supabase',
+          email,
+          kickedOldest: Boolean(reg.kicked_oldest),
+          planName: reg.plan_name || '7-Day Free Trial',
+          subscriptionStatus: reg.subscription_status || 'trial',
+          expiresAt: reg.expires_at || null,
+          activeDevices: reg.active_devices || 1,
+          maxDevices: reg.max_devices || 2,
+        };
+      }
+      return {
+        authorized: false,
+        mode: 'supabase',
+        reason: (reg && reg.reason) || 'subscription_expired',
+        email,
+      };
+    }
 
     // Throttle background re-checks so Supabase API usage stays minimal
     if (!force && lastVerifyMs > 0 && Date.now() - lastVerifyMs < VERIFY_COOLDOWN_MS) {

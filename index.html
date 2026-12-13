@@ -81,15 +81,15 @@
           <!-- Step 2: Enter 6-Digit Email Code -->
           <form id="otp-verify-form" class="gate-form hidden" autocomplete="one-time-code" novalidate>
             <p id="otp-sent-hint" class="otp-hint"></p>
-            <label for="otp-code-input" class="gate-label">6-Digit Code from Your Email</label>
+            <label for="otp-code-input" class="gate-label">Login Code from Your Email</label>
             <input
               id="otp-code-input"
               class="gate-input"
               type="text"
               inputmode="numeric"
               pattern="[0-9]*"
-              maxlength="6"
-              placeholder="000000"
+              maxlength="8"
+              placeholder="Enter code"
               required
             />
             <button id="btn-verify-otp" class="gate-btn" type="submit">Verify &amp; Open Library</button>

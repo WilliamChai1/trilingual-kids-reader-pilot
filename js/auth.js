@@ -157,8 +157,24 @@
   }
 
   // -------------------------------------------------------------------------
-  // Supabase Email Link / OTP & 2-Device Session Enforcement
+  // Supabase Google OAuth, Email Link / OTP & 2-Device Session Enforcement
   // -------------------------------------------------------------------------
+  async function signInWithGoogle() {
+    const sb = getClient();
+    const redirectUrl = window.location.origin + window.location.pathname;
+    const { data, error } = await sb.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: redirectUrl,
+        queryParams: {
+          prompt: 'select_account',
+        },
+      },
+    });
+    if (error) throw error;
+    return data;
+  }
+
   async function sendEmailOtp(email) {
     const sb = getClient();
     const cleanEmail = String(email || '').trim().toLowerCase();
@@ -459,6 +475,7 @@
     hasPendingRedirect,
     consumeUrlError,
     verifyPilotCode,
+    signInWithGoogle,
     sendEmailOtp,
     verifyEmailOtp,
     checkSession,

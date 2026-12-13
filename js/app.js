@@ -144,6 +144,9 @@
     gateInput: document.getElementById('access-code-input'),
 
     supabaseAuthPanel: document.getElementById('supabase-auth-panel'),
+    btnGoogleSignin: document.getElementById('btn-google-signin'),
+    btnGoogleLabel: document.getElementById('btn-google-label'),
+    emailFallbackDetails: document.getElementById('email-fallback-details'),
     otpEmailForm: document.getElementById('otp-email-form'),
     parentEmailInput: document.getElementById('parent-email-input'),
     btnSendOtp: document.getElementById('btn-send-otp'),
@@ -437,11 +440,20 @@
     } else if (isSb) {
       dom.gateKicker.textContent = '7-Day Free Trial • Ages 3–8';
       dom.gateSubtitle.textContent =
-        'Sign in with your parent email to unlock the trilingual bookshelf (up to 2 family devices).';
+        'Sign in with Google to unlock the trilingual bookshelf (up to 2 family devices).';
       dom.supabaseAuthPanel.classList.remove('hidden');
+      if (dom.btnGoogleSignin) {
+        dom.btnGoogleSignin.disabled = false;
+      }
+      if (dom.btnGoogleLabel) {
+        dom.btnGoogleLabel.textContent = 'Continue with Google';
+      }
+      if (dom.emailFallbackDetails) {
+        dom.emailFallbackDetails.open = false;
+      }
       dom.otpEmailForm.classList.remove('hidden');
       dom.otpVerifyForm.classList.add('hidden');
-      dom.gateFoot.textContent = 'Passwordless 6-digit email code • Max 2 active devices per account';
+      dom.gateFoot.textContent = '1-tap Google Sign-In • Max 2 active devices per account';
     } else {
       dom.gateKicker.textContent = 'Pilot Library • Ages 3–8';
       dom.gateSubtitle.textContent =
@@ -1365,7 +1377,33 @@
       if (dom.gateError.textContent) dom.gateError.textContent = '';
     });
 
-    // Mode B Step 1: Send Magic Link / Login Email
+    // Mode B Primary: Continue with Google OAuth (Unlimited, RM 0, zero email rate limits)
+    if (dom.btnGoogleSignin) {
+      dom.btnGoogleSignin.addEventListener('click', async () => {
+        dom.gateError.textContent = '';
+        dom.btnGoogleSignin.disabled = true;
+        if (dom.btnGoogleLabel) {
+          dom.btnGoogleLabel.textContent = 'Opening Google Sign-In…';
+        }
+        try {
+          await AUTH.signInWithGoogle();
+        } catch (err) {
+          const msg = (err && err.message) || '';
+          if (/provider is not enabled/i.test(msg)) {
+            dom.gateError.textContent =
+              'Google Sign-In is not enabled in Supabase yet. Enable Providers → Google in your Supabase Dashboard.';
+          } else {
+            dom.gateError.textContent = msg || 'Could not start Google Sign-In. Please try again.';
+          }
+          dom.btnGoogleSignin.disabled = false;
+          if (dom.btnGoogleLabel) {
+            dom.btnGoogleLabel.textContent = 'Continue with Google';
+          }
+        }
+      });
+    }
+
+    // Mode B Fallback Step 1: Send Magic Link / Login Email
     dom.otpEmailForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = dom.parentEmailInput.value.trim();
@@ -1558,7 +1596,7 @@
     if (urlErr) {
       configureGateView({
         mode: 'supabase',
-        notice: `Login link issue: ${urlErr}. Please request a fresh login link below.`,
+        notice: `Sign-in issue: ${urlErr}. Please try signing in again below.`,
       });
     } else if (AUTH.hasPendingRedirect()) {
       configureGateView({

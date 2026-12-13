@@ -318,6 +318,90 @@ textarea {
   text-decoration: none;
 }
 
+.gate-btn-google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  background: #ffffff;
+  color: var(--ink-primary);
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 4px 14px rgba(72, 52, 32, 0.08);
+  font-family: var(--font-ui);
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.gate-btn-google:hover {
+  background: var(--surface-soft);
+  border-color: var(--accent-leaf);
+}
+
+.gate-btn-google:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.google-icon {
+  flex-shrink: 0;
+}
+
+.gate-btn-secondary {
+  background: var(--accent-leaf-soft);
+  color: var(--accent-leaf-dark);
+  border: 1.5px solid rgba(46, 125, 91, 0.35);
+  box-shadow: none;
+  font-size: 0.96rem;
+  height: 46px;
+}
+
+.gate-btn-secondary:hover {
+  background: #d8eee2;
+}
+
+.gate-email-details {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.gate-email-summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink-secondary);
+  padding: 6px 8px;
+  border-radius: var(--radius-md);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.gate-email-summary::-webkit-details-marker {
+  display: none;
+}
+
+.gate-email-summary::before,
+.gate-email-summary::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-warm);
+}
+
+.gate-email-summary:hover {
+  color: var(--accent-leaf-dark);
+}
+
+.gate-email-body {
+  margin-top: 10px;
+  padding-top: 4px;
+}
+
 .expired-box {
   background: var(--accent-coral-soft);
   border: 1px solid #f0c2bc;

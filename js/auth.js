@@ -282,6 +282,7 @@
             kickedOldest: Boolean(reg.kicked_oldest),
             planName: reg.plan_name || '7-Day Free Trial',
             subscriptionStatus: reg.subscription_status || 'trial',
+            createdAt: reg.created_at || user?.created_at || null,
             expiresAt: reg.expires_at || null,
             activeDevices: reg.active_devices || 1,
             maxDevices: reg.max_devices || 2,
@@ -292,6 +293,9 @@
           mode: 'supabase',
           reason: (reg && reg.reason) || 'subscription_expired',
           email,
+          planName: (reg && reg.plan_name) || '7-Day Free Trial',
+          createdAt: (reg && reg.created_at) || user?.created_at || null,
+          expiresAt: (reg && reg.expires_at) || null,
         };
       } catch (err) {
         console.error('Device registration RPC error:', err);
@@ -300,6 +304,7 @@
           mode: 'supabase',
           email,
           planName: '7-Day Free Trial',
+          createdAt: user?.created_at || null,
           activeDevices: 1,
           maxDevices: 2,
         };
@@ -328,6 +333,7 @@
         email,
         planName: data.plan_name || '7-Day Free Trial',
         subscriptionStatus: data.subscription_status || 'trial',
+        createdAt: data.created_at || user?.created_at || null,
         expiresAt: data.expires_at || null,
         activeDevices: data.active_devices || 1,
         maxDevices: data.max_devices || 2,
@@ -351,6 +357,8 @@
         mode: 'supabase',
         reason: 'subscription_expired',
         email,
+        planName: data.plan_name || '7-Day Free Trial',
+        createdAt: data.created_at || user?.created_at || null,
         expiresAt: data.expires_at || null,
       };
     }
@@ -384,8 +392,21 @@
   }
 
   // -------------------------------------------------------------------------
-  // Reading Progress Sync (Cloud on Supabase, LocalStorage on Pilot)
+  // Reading Progress Sync (Per-Language Completion Dates + Cloud Sync)
   // -------------------------------------------------------------------------
+  function todayMytIsoDate() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kuala_Lumpur',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format(new Date());
+    } catch {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
   function readLocalProgress() {
     try {
       return JSON.parse(localStorage.getItem(CONFIG.storageKeys.localProgress) || '{}');
@@ -408,16 +429,32 @@
 
     try {
       const sb = getClient();
-      const { data, error } = await sb
+      let { data, error } = await sb
         .from('reading_progress')
-        .select('book_id, last_page, completed');
+        .select('book_id, last_page, completed, completed_langs');
+
+      // Graceful fallback if upgrade_v2.sql hasn't been applied in Supabase yet
+      if (error) {
+        const fallback = await sb
+          .from('reading_progress')
+          .select('book_id, last_page, completed');
+        data = fallback.data;
+        error = fallback.error;
+      }
+
       if (error || !Array.isArray(data)) return localMap;
 
       const merged = { ...localMap };
       data.forEach((row) => {
+        const localRow = localMap[row.book_id] || {};
+        const mergedLangs = {
+          ...(localRow.completedLangs || {}),
+          ...(row.completed_langs && typeof row.completed_langs === 'object' ? row.completed_langs : {}),
+        };
         merged[row.book_id] = {
-          lastPage: row.last_page || 0,
-          completed: Boolean(row.completed),
+          lastPage: Math.max(row.last_page || 0, localRow.lastPage || 0),
+          completed: Boolean(row.completed || localRow.completed || Object.keys(mergedLangs).length > 0),
+          completedLangs: mergedLangs,
         };
       });
       writeLocalProgress(merged);
@@ -427,13 +464,20 @@
     }
   }
 
-  async function saveBookProgress(bookId, lastPage, completed = false) {
+  async function saveBookProgress(bookId, lastPage, completed = false, lang = 'en-GB') {
     if (!bookId) return;
     const localMap = readLocalProgress();
-    const prev = localMap[bookId] || { lastPage: 0, completed: false };
+    const prev = localMap[bookId] || { lastPage: 0, completed: false, completedLangs: {} };
+    const nextLangs = { ...(prev.completedLangs || {}) };
+
+    if (completed && lang) {
+      nextLangs[lang] = todayMytIsoDate();
+    }
+
     const next = {
       lastPage,
-      completed: Boolean(prev.completed || completed),
+      completed: Boolean(prev.completed || completed || Object.keys(nextLangs).length > 0),
+      completedLangs: nextLangs,
     };
     localMap[bookId] = next;
     writeLocalProgress(localMap);
@@ -445,19 +489,130 @@
       const { data: sess } = await sb.auth.getSession();
       const uid = sess?.session?.user?.id;
       if (!uid) return;
-      await sb.from('reading_progress').upsert(
-        {
-          user_id: uid,
-          book_id: bookId,
-          last_page: next.lastPage,
-          completed: next.completed,
-          updated_at: new Date().toISOString(),
-        },
-        { onConflict: 'user_id,book_id' }
-      );
+
+      const payload = {
+        user_id: uid,
+        book_id: bookId,
+        last_page: next.lastPage,
+        completed: next.completed,
+        completed_langs: next.completedLangs,
+        updated_at: new Date().toISOString(),
+      };
+
+      const { error } = await sb
+        .from('reading_progress')
+        .upsert(payload, { onConflict: 'user_id,book_id' });
+
+      if (error) {
+        // Fallback if completed_langs column not yet migrated
+        delete payload.completed_langs;
+        await sb.from('reading_progress').upsert(payload, { onConflict: 'user_id,book_id' });
+      }
     } catch {
       // Non-fatal
     }
+  }
+
+  // -------------------------------------------------------------------------
+  // Post-Payment 24-Hour Approval Claim Tracking
+  // -------------------------------------------------------------------------
+  function readLocalClaim() {
+    try {
+      const raw = localStorage.getItem(CONFIG.storageKeys.paymentClaim);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeLocalClaim(claim) {
+    try {
+      if (claim) localStorage.setItem(CONFIG.storageKeys.paymentClaim, JSON.stringify(claim));
+      else localStorage.removeItem(CONFIG.storageKeys.paymentClaim);
+    } catch {
+      // Ignore
+    }
+  }
+
+  async function loadPaymentClaim() {
+    const localClaim = readLocalClaim();
+    if (!isSupabaseMode()) return localClaim;
+    try {
+      const sb = getClient();
+      const { data, error } = await sb
+        .from('payment_claims')
+        .select('id, plan_id, plan_label, original_amount_rm, voucher_code, discount_rm, final_amount_rm, status, submitted_at, approval_deadline_at')
+        .eq('status', 'pending')
+        .order('submitted_at', { ascending: false })
+        .limit(1);
+      if (!error && Array.isArray(data) && data.length > 0) {
+        const row = data[0];
+        const normalized = {
+          planId: row.plan_id,
+          planLabel: row.plan_label,
+          originalAmountRm: Number(row.original_amount_rm),
+          voucherCode: row.voucher_code || '',
+          discountRm: Number(row.discount_rm || 0),
+          finalAmountRm: Number(row.final_amount_rm),
+          status: row.status,
+          submittedAt: row.submitted_at,
+          approvalDeadlineAt: row.approval_deadline_at,
+        };
+        writeLocalClaim(normalized);
+        return normalized;
+      }
+    } catch {
+      // Table optional until upgrade_v2.sql is run
+    }
+    return localClaim;
+  }
+
+  async function submitPaymentClaim({ planId, planLabel, originalAmountRm, voucherCode = '', discountRm = 0, finalAmountRm, email = '' }) {
+    const now = new Date();
+    const deadline = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+    const claim = {
+      planId,
+      planLabel,
+      originalAmountRm,
+      voucherCode,
+      discountRm,
+      finalAmountRm,
+      status: 'pending',
+      submittedAt: now.toISOString(),
+      approvalDeadlineAt: deadline.toISOString(),
+    };
+    writeLocalClaim(claim);
+
+    if (isSupabaseMode()) {
+      try {
+        const sb = getClient();
+        const { data: sess } = await sb.auth.getSession();
+        const uid = sess?.session?.user?.id;
+        const userEmail = email || sess?.session?.user?.email || '';
+        if (uid) {
+          await sb.from('payment_claims').insert({
+            user_id: uid,
+            email: userEmail,
+            plan_id: planId,
+            plan_label: planLabel,
+            original_amount_rm: originalAmountRm,
+            voucher_code: voucherCode || null,
+            discount_rm: discountRm,
+            final_amount_rm: finalAmountRm,
+            status: 'pending',
+            submitted_at: claim.submittedAt,
+            approval_deadline_at: claim.approvalDeadlineAt,
+          });
+        }
+      } catch {
+        // Non-fatal if payment_claims table not created yet
+      }
+    }
+    return claim;
+  }
+
+  function clearPaymentClaim() {
+    writeLocalClaim(null);
   }
 
   function onSignedIn(callback) {
@@ -483,5 +638,8 @@
     signOut,
     loadAllProgress,
     saveBookProgress,
+    loadPaymentClaim,
+    submitPaymentClaim,
+    clearPaymentClaim,
   });
 })();

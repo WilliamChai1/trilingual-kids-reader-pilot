@@ -25,7 +25,8 @@
   const UI_STRINGS = {
     'en-GB': {
       libraryHeading: 'Choose a Storybook',
-      librarySub: 'Graded trilingual books organised by age for growing readers.',
+      librarySub: 'Graded trilingual books for ages 3–12 covering stories, science, maths, and everyday life.',
+      createdBy: (name) => `Created by ${name}`,
       readNow: 'Read Now',
       continueAt: (p) => `Continue • Page ${p}`,
       completed: 'Completed',
@@ -45,10 +46,12 @@
       reviewLabel: 'Review',
       pageOf: (n, total) => `Page ${n} of ${total}`,
       tapToHearShort: 'Listen',
+      backExitToast: 'Swipe back again to exit TigaTales™',
     },
     'ms-MY': {
       libraryHeading: 'Pilih Buku Cerita',
-      librarySub: 'Buku bacaan tiga bahasa mengikut peringkat umur kanak-kanak.',
+      librarySub: 'Buku bacaan tiga bahasa untuk umur 3–12 tahun merangkumi cerita, sains, matematik, dan kehidupan harian.',
+      createdBy: (name) => `Dihasilkan oleh ${name}`,
       readNow: 'Baca Sekarang',
       continueAt: (p) => `Sambung • Hal. ${p}`,
       completed: 'Selesai Dibaca',
@@ -68,10 +71,12 @@
       reviewLabel: 'Ulang Kaji',
       pageOf: (n, total) => `Halaman ${n} / ${total}`,
       tapToHearShort: 'Dengar',
+      backExitToast: 'Leret kembali sekali lagi untuk keluar dari TigaTales™',
     },
     'zh-CN': {
       libraryHeading: '选择一本绘本',
-      librarySub: '按年龄分级的三语绘本，陪伴孩子快乐阅读。',
+      librarySub: '适合 3–12 岁的三语分级绘本，涵盖故事、科学、数学与生活百科。',
+      createdBy: (name) => `作者：${name}`,
       readNow: '开始阅读',
       continueAt: (p) => `继续阅读 • 第${p}页`,
       completed: '已读完',
@@ -91,6 +96,7 @@
       reviewLabel: '复习',
       pageOf: (n, total) => `第 ${n} / ${total} 页`,
       tapToHearShort: '听发音',
+      backExitToast: '再返回一次即可退出 TigaTales™',
     },
   };
 
@@ -107,6 +113,13 @@
     account: null,
     pendingOtpEmail: '',
 
+    // Account modal, subscription plans, voucher & 24h claim state
+    accountModalOpen: false,
+    selectedPlanId: '12m',
+    appliedVoucher: null,
+    paymentClaim: null,
+    claimTimerInterval: null,
+
     story: null,
     currentBookMeta: null,
     pageIndex: 0, // 0 = Cover, 1..12 = Story pages, 13 = Review page
@@ -114,6 +127,7 @@
     readingMode: CONFIG.defaults.readingMode, // 'auto' | 'manual' | 'silent'
     showPinyin: CONFIG.defaults.showPinyin,
     showSukuKata: CONFIG.defaults.showSukuKata,
+    bedtimeMode: Boolean(CONFIG.defaults.bedtimeMode),
 
     audioUnlocked: false,
     isPlaying: false,
@@ -126,12 +140,19 @@
     wakeLockWanted: false,
     fallbackVideoEl: null,
     immersiveMode: false,
+
+    // Back-swipe history protection & PWA install prompt
+    lastBackAtMs: 0,
+    deferredInstallPrompt: null,
+    isIosSafariInstallable: false,
   };
 
   let nativeFullscreenActive = false;
 
   // DOM References
   const dom = {
+    versionBadges: Array.from(document.querySelectorAll('[data-app-version]')),
+
     gateScreen: document.getElementById('gate-screen'),
     gateCoverImg: document.getElementById('gate-cover-img'),
     gateKicker: document.getElementById('gate-kicker'),
@@ -157,6 +178,8 @@
     btnOtpBack: document.getElementById('btn-otp-back'),
 
     expiredPanel: document.getElementById('expired-panel'),
+    expiredClaimBanner: document.getElementById('expired-claim-banner'),
+    btnExpiredPlans: document.getElementById('btn-expired-plans'),
     btnSubscribeLink: document.getElementById('btn-subscribe-link'),
     btnExpiredSignout: document.getElementById('btn-expired-signout'),
 
@@ -164,9 +187,11 @@
     libraryShell: document.getElementById('library-shell'),
     libraryHeading: document.getElementById('library-heading'),
     librarySub: document.getElementById('library-sub'),
+    libraryCreatorByline: document.getElementById('library-creator-byline'),
     libraryToast: document.getElementById('library-toast'),
     ageFilterBar: document.getElementById('age-filter-bar'),
     bookshelfGrid: document.getElementById('bookshelf-grid'),
+    btnOpenAccount: document.getElementById('btn-open-account'),
     accountStatusPill: document.getElementById('account-status-pill'),
     btnLibrarySignout: document.getElementById('btn-library-signout'),
     libLangButtons: Array.from(document.querySelectorAll('.lib-lang-btn')),
@@ -176,6 +201,7 @@
     bookStage: document.getElementById('book-stage'),
     btnLibrary: document.getElementById('btn-library'),
     btnHome: document.getElementById('btn-home'),
+    btnBedtime: document.getElementById('btn-bedtime'),
     btnFullscreen: document.getElementById('btn-fullscreen'),
     iconFsEnter: document.getElementById('icon-fs-enter'),
     iconFsExit: document.getElementById('icon-fs-exit'),
@@ -194,7 +220,44 @@
     toggleSukuKata: document.getElementById('toggle-sukukata'),
     togglePinyin: document.getElementById('toggle-pinyin'),
 
+    // Account, Plans, Voucher, 24h Countdown & Contact Modal
+    accountModal: document.getElementById('account-modal'),
+    btnCloseAccount: document.getElementById('btn-close-account'),
+    acctEmail: document.getElementById('acct-email'),
+    acctPlan: document.getElementById('acct-plan'),
+    acctStart: document.getElementById('acct-start'),
+    acctEnd: document.getElementById('acct-end'),
+    acctDevices: document.getElementById('acct-devices'),
+    claimCountdownCard: document.getElementById('claim-countdown-card'),
+    claimTimerDisplay: document.getElementById('claim-timer-display'),
+    claimTimerDetail: document.getElementById('claim-timer-detail'),
+    btnClaimWhatsapp: document.getElementById('btn-claim-whatsapp'),
+    btnClaimRecheck: document.getElementById('btn-claim-recheck'),
+    planGrid: document.getElementById('plan-grid'),
+    voucherInput: document.getElementById('voucher-input'),
+    btnApplyVoucher: document.getElementById('btn-apply-voucher'),
+    voucherFeedback: document.getElementById('voucher-feedback'),
+    pricePlanName: document.getElementById('price-plan-name'),
+    priceOriginal: document.getElementById('price-original'),
+    priceDiscountRow: document.getElementById('price-discount-row'),
+    priceDiscountLabel: document.getElementById('price-discount-label'),
+    priceDiscountVal: document.getElementById('price-discount-val'),
+    priceFinal: document.getElementById('price-final'),
+    btnSubscribeWhatsapp: document.getElementById('btn-subscribe-whatsapp'),
+    btnSubmitPaymentClaim: document.getElementById('btn-submit-payment-claim'),
+    btnContactWhatsapp: document.getElementById('btn-contact-whatsapp'),
+    btnContactEmail: document.getElementById('btn-contact-email'),
+
+    // Smart PWA Install Banner
+    installBanner: document.getElementById('install-banner'),
+    installBannerTitle: document.getElementById('install-banner-title'),
+    installBannerDesc: document.getElementById('install-banner-desc'),
+    btnInstallNow: document.getElementById('btn-install-now'),
+    btnInstallDismiss: document.getElementById('btn-install-dismiss'),
+
+    // Audio Players
     audio: document.getElementById('narrator-audio'),
+    bedtimeAudio: document.getElementById('bedtime-audio'),
   };
 
   // -------------------------------------------------------------------------
@@ -278,16 +341,20 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         if (state.wakeLockWanted) requestScreenWakeLock();
+        if (state.view === 'reader' && state.bedtimeMode) syncBedtimeAudio();
         // Lightweight throttled 2-device check when returning to app
         if (state.view !== 'gate' && AUTH.isSupabaseMode()) {
           verifyLiveSession(false);
         }
-      } else if (document.visibilityState === 'hidden' && state.fallbackVideoEl) {
-        try {
-          state.fallbackVideoEl.pause();
-        } catch {
-          // Ignore
+      } else if (document.visibilityState === 'hidden') {
+        if (state.fallbackVideoEl) {
+          try {
+            state.fallbackVideoEl.pause();
+          } catch {
+            // Ignore
+          }
         }
+        pauseBedtimeAudio();
       }
     });
   }
@@ -309,8 +376,20 @@
     dom.iconFsExit.classList.toggle('hidden', !active);
   }
 
-  function enterReadingFullscreen() {
+  function enterReadingFullscreen({ manual = false } = {}) {
     state.immersiveMode = true;
+    const isStandalone =
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true;
+
+    // In installed PWA standalone mode, the browser URL bar is already gone.
+    // Skipping native requestFullscreen() on auto-start prevents Android Chrome's
+    // "to exit full screen, drag from the top..." security toast from popping up!
+    if (isStandalone && !manual) {
+      syncFullscreenUI();
+      return;
+    }
+
     const root = document.documentElement;
     try {
       if (!getNativeFullscreenElement()) {
@@ -349,7 +428,7 @@
     if (getNativeFullscreenElement() || state.immersiveMode) {
       exitReadingFullscreen();
     } else {
-      enterReadingFullscreen();
+      enterReadingFullscreen({ manual: true });
     }
   }
 
@@ -380,6 +459,7 @@
       if (['auto', 'manual', 'silent'].includes(prefs.readingMode)) state.readingMode = prefs.readingMode;
       if (typeof prefs.showPinyin === 'boolean') state.showPinyin = prefs.showPinyin;
       if (typeof prefs.showSukuKata === 'boolean') state.showSukuKata = prefs.showSukuKata;
+      if (typeof prefs.bedtimeMode === 'boolean') state.bedtimeMode = prefs.bedtimeMode;
     } catch {
       // Ignore
     }
@@ -394,6 +474,7 @@
           readingMode: state.readingMode,
           showPinyin: state.showPinyin,
           showSukuKata: state.showSukuKata,
+          bedtimeMode: state.bedtimeMode,
         })
       );
     } catch {
@@ -409,6 +490,12 @@
     dom.gateScreen.classList.toggle('hidden', viewName !== 'gate');
     dom.libraryShell.classList.toggle('hidden', viewName !== 'library');
     dom.readerShell.classList.toggle('hidden', viewName !== 'reader');
+    if (viewName !== 'reader') {
+      document.body.classList.remove('bedtime-mode');
+      pauseBedtimeAudio();
+    } else {
+      syncBedtimeUI();
+    }
   }
 
   function configureGateView({ mode = null, notice = '', expired = false } = {}) {
@@ -429,7 +516,7 @@
 
     if (expired) {
       dom.gateKicker.textContent = 'Subscription Required';
-      dom.gateSubtitle.textContent = 'Your family trial has ended. Renew to unlock all trilingual storybooks.';
+      dom.gateSubtitle.textContent = 'Your family trial has ended. Renew to unlock all trilingual storybooks (Ages 3–12).';
       dom.expiredPanel.classList.remove('hidden');
       if (CONFIG.subscribeUrl) {
         dom.btnSubscribeLink.href = CONFIG.subscribeUrl;
@@ -437,8 +524,9 @@
       } else {
         dom.btnSubscribeLink.classList.add('hidden');
       }
+      refreshPaymentClaimUI();
     } else if (isSb) {
-      dom.gateKicker.textContent = '7-Day Free Trial • Ages 3–8';
+      dom.gateKicker.textContent = '7-Day Free Trial • Ages 3–12';
       dom.gateSubtitle.textContent =
         'Sign in with Google to unlock the trilingual bookshelf (up to 2 family devices).';
       dom.supabaseAuthPanel.classList.remove('hidden');
@@ -453,13 +541,13 @@
       }
       dom.otpEmailForm.classList.remove('hidden');
       dom.otpVerifyForm.classList.add('hidden');
-      dom.gateFoot.textContent = '© TigaTales™ • 1-tap Google Sign-In • Max 2 devices';
+      dom.gateFoot.textContent = `© TigaTales™ • Created by ${CONFIG.creatorName}`;
     } else {
-      dom.gateKicker.textContent = 'Pilot Library • Ages 3–8';
+      dom.gateKicker.textContent = 'Pilot Library • Ages 3–12';
       dom.gateSubtitle.textContent =
         'Graded storybooks in UK English, Bahasa Malaysia, and Mandarin. Parents, enter your access code.';
       dom.pilotGateForm.classList.remove('hidden');
-      dom.gateFoot.textContent = '© TigaTales™ • Smartphone & Tablet Ready';
+      dom.gateFoot.textContent = `© TigaTales™ • Created by ${CONFIG.creatorName}`;
     }
 
     showView('gate');
@@ -470,12 +558,19 @@
     if (res.authorized) {
       if (!res.throttled && !res.offlineFallback) {
         state.account = res;
+        // If user's subscription became active, clear any pending 24h verification claim!
+        if (res.subscriptionStatus === 'active' && state.paymentClaim) {
+          AUTH.clearPaymentClaim();
+          state.paymentClaim = null;
+          stopClaimCountdown();
+        }
         syncAccountPill();
       }
       return true;
     }
 
     stopAudio();
+    pauseBedtimeAudio();
     exitReadingFullscreen();
     releaseScreenWakeLock();
 
@@ -486,6 +581,8 @@
           'You were signed out because your account was opened on a 3rd device (maximum 2 family devices at once). Sign in again anytime.',
       });
     } else if (res.reason === 'subscription_expired') {
+      state.account = res;
+      state.paymentClaim = await AUTH.loadPaymentClaim();
       configureGateView({ mode: 'supabase', expired: true });
     } else {
       configureGateView();
@@ -497,16 +594,33 @@
     if (!state.account) return;
     if (state.account.mode === 'supabase') {
       const label = state.account.planName || 'Trial';
-      const devs = `${state.account.activeDevices || 1}/${state.account.maxDevices || 2} Devices`;
+      const devs = `${state.account.activeDevices || 1}/${state.account.maxDevices || 2}`;
       dom.accountStatusPill.textContent = `${label} • ${devs}`;
     } else {
-      dom.accountStatusPill.textContent = 'Pilot Access';
+      dom.accountStatusPill.textContent = 'Pilot • Account';
     }
   }
 
   // -------------------------------------------------------------------------
-  // Age-Categorised Bookshelf Rendering
+  // Age-Categorised Bookshelf Rendering (Ages 3–12 + Per-Language Dates)
   // -------------------------------------------------------------------------
+  function formatShortCompletionDate(isoDate) {
+    if (!isoDate) return '';
+    try {
+      const parts = String(isoDate).split('-').map(Number);
+      if (parts.length !== 3) return isoDate;
+      const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+      const locale = state.lang === 'zh-CN' ? 'zh-CN' : state.lang === 'ms-MY' ? 'ms-MY' : 'en-GB';
+      return new Intl.DateTimeFormat(locale, {
+        day: 'numeric',
+        month: 'short',
+        timeZone: 'UTC',
+      }).format(d);
+    } catch {
+      return isoDate;
+    }
+  }
+
   async function loadCatalog() {
     if (state.catalog) return state.catalog;
     const res = await fetch(CONFIG.catalogUrl, { cache: 'no-cache' });
@@ -531,6 +645,9 @@
 
     dom.libraryHeading.textContent = t.libraryHeading;
     dom.librarySub.textContent = t.librarySub;
+    if (dom.libraryCreatorByline) {
+      dom.libraryCreatorByline.textContent = t.createdBy(CONFIG.creatorName);
+    }
 
     if (toast) {
       dom.libraryToast.textContent = toast;
@@ -539,7 +656,7 @@
       dom.libraryToast.classList.add('hidden');
     }
 
-    // Age Filter Tabs
+    // Age Filter Tabs (All Ages 3–12, 3–4, 4–6, 7–9, 10–12)
     dom.ageFilterBar.innerHTML = '';
     state.catalog.ageGroups.forEach((group) => {
       const btn = document.createElement('button');
@@ -560,10 +677,17 @@
       (b) => state.selectedAge === 'all' || b.ageGroup === state.selectedAge
     );
 
+    const langBadgeMeta = [
+      { code: 'en-GB', label: 'EN' },
+      { code: 'ms-MY', label: 'BM' },
+      { code: 'zh-CN', label: '中文' },
+    ];
+
     dom.bookshelfGrid.innerHTML = '';
     books.forEach((book) => {
       const isAvail = book.status === 'available';
-      const prog = state.progressMap[book.id] || { lastPage: 0, completed: false };
+      const prog = state.progressMap[book.id] || { lastPage: 0, completed: false, completedLangs: {} };
+      const completedLangs = prog.completedLangs || {};
 
       const card = document.createElement('article');
       card.className = `book-tile ${isAvail ? 'is-available' : 'is-coming-soon'}`;
@@ -605,6 +729,13 @@
       const body = document.createElement('div');
       body.className = 'book-tile-body';
 
+      if (book.subject) {
+        const subj = document.createElement('span');
+        subj.className = 'book-subject-pill';
+        subj.textContent = book.subject[state.lang] || book.subject['en-GB'];
+        body.appendChild(subj);
+      }
+
       const title = document.createElement('h2');
       title.className = 'book-tile-title';
       title.textContent = book.title[state.lang] || book.title['en-GB'];
@@ -613,14 +744,34 @@
       desc.className = 'book-tile-desc';
       desc.textContent = book.description[state.lang] || book.description['en-GB'];
 
+      const creatorEl = document.createElement('p');
+      creatorEl.className = 'book-creator-credit';
+      creatorEl.textContent = t.createdBy(book.creator || CONFIG.creatorName);
+
+      // Per-language completion indicators & completion dates (EN / BM / 中文)
+      const langStrip = document.createElement('div');
+      langStrip.className = 'lang-progress-strip';
+      langStrip.setAttribute('aria-label', 'Language completion status');
+      langBadgeMeta.forEach(({ code, label }) => {
+        const doneDate = completedLangs[code];
+        const chip = document.createElement('span');
+        chip.className = `lang-prog-chip${doneDate ? ' is-done' : ''}`;
+        chip.textContent = doneDate ? `${label} ✓ ${formatShortCompletionDate(doneDate)}` : `${label} —`;
+        chip.title = doneDate ? `Completed in ${label} on ${doneDate}` : `Not yet finished in ${label}`;
+        langStrip.appendChild(chip);
+      });
+
       const footer = document.createElement('div');
       footer.className = 'book-tile-footer';
 
       const progressTag = document.createElement('span');
       progressTag.className = 'book-progress-tag';
+      const doneCount = Object.keys(completedLangs).length;
       if (isAvail) {
-        if (prog.completed) {
-          progressTag.textContent = `✓ ${t.completed}`;
+        if (doneCount === 3) {
+          progressTag.textContent = `★ 3/3 ${t.completed}`;
+        } else if (doneCount > 0) {
+          progressTag.textContent = `✓ ${doneCount}/3 ${t.completed}`;
         } else if (prog.lastPage > 0) {
           progressTag.textContent = t.continueAt(prog.lastPage);
         } else {
@@ -647,21 +798,26 @@
       }
 
       footer.append(progressTag, cta);
-      body.append(title, desc, footer);
+      body.append(title, desc, creatorEl, langStrip, footer);
       card.append(cover, body);
       dom.bookshelfGrid.appendChild(card);
     });
   }
 
-  async function openLibrary({ toast = '' } = {}) {
+  async function openLibrary({ toast = '', fromPopState = false } = {}) {
     stopAudio();
+    pauseBedtimeAudio();
     exitReadingFullscreen();
     releaseScreenWakeLock();
     showView('library');
+    if (!fromPopState) {
+      pushNavState({ view: 'library' }, true);
+    }
 
     try {
       await loadCatalog();
       state.progressMap = await AUTH.loadAllProgress();
+      state.paymentClaim = await AUTH.loadPaymentClaim();
       renderLibrary({ toast });
     } catch (err) {
       dom.bookshelfGrid.innerHTML = `<p class="gate-error">Could not load library. Please refresh.</p>`;
@@ -696,6 +852,65 @@
     }
   }
 
+  // -------------------------------------------------------------------------
+  // Bedtime Story Mode (Soft Original Lullaby Loop — Zero AI Tokens)
+  // Auto-ducks gently under narration so it never masks the reading voice!
+  // -------------------------------------------------------------------------
+  function syncBedtimeUI() {
+    const active = Boolean(state.bedtimeMode && state.view === 'reader');
+    document.body.classList.toggle('bedtime-mode', active);
+    if (dom.btnBedtime) {
+      dom.btnBedtime.setAttribute('aria-pressed', String(state.bedtimeMode));
+    }
+  }
+
+  function duckBedtimeAudio(isSpeaking) {
+    if (!dom.bedtimeAudio || !CONFIG.bedtimeMusic) return;
+    try {
+      dom.bedtimeAudio.volume = isSpeaking
+        ? CONFIG.bedtimeMusic.duckedVolume
+        : CONFIG.bedtimeMusic.idleVolume;
+    } catch {
+      // iOS ignores programmatic volume safely; audio is already mastered softly (-14 dB)
+    }
+  }
+
+  function syncBedtimeAudio() {
+    syncBedtimeUI();
+    if (!dom.bedtimeAudio || !CONFIG.bedtimeMusic) return;
+
+    if (!state.bedtimeMode || state.view !== 'reader') {
+      pauseBedtimeAudio();
+      return;
+    }
+
+    const srcUrl = CONFIG.resolveMediaUrl(CONFIG.bedtimeMusic.path);
+    if (!dom.bedtimeAudio.dataset.loadedSrc) {
+      dom.bedtimeAudio.src = srcUrl;
+      dom.bedtimeAudio.dataset.loadedSrc = srcUrl;
+      dom.bedtimeAudio.loop = true;
+    }
+    duckBedtimeAudio(state.isPlaying);
+    const p = dom.bedtimeAudio.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  }
+
+  function pauseBedtimeAudio() {
+    if (!dom.bedtimeAudio) return;
+    try {
+      dom.bedtimeAudio.pause();
+    } catch {
+      // Ignore
+    }
+  }
+
+  function toggleBedtimeMode() {
+    unlockAudioOnGesture();
+    state.bedtimeMode = !state.bedtimeMode;
+    savePreferences();
+    syncBedtimeAudio();
+  }
+
   function clearAutoFlipTimer() {
     if (state.autoFlipTimer !== null) {
       clearTimeout(state.autoFlipTimer);
@@ -716,6 +931,7 @@
     } catch {
       // Ignore
     }
+    duckBedtimeAudio(false);
     syncPlayButtonUI();
     clearSpeakingHighlights();
   }
@@ -740,12 +956,14 @@
     const playPromise = dom.audio.play();
     state.isPlaying = true;
     state.autoplayBlocked = false;
+    duckBedtimeAudio(true);
     syncPlayButtonUI();
 
     if (playPromise && typeof playPromise.then === 'function') {
       playPromise.catch((err) => {
         if (state.playbackNonce !== myNonce) return;
         state.isPlaying = false;
+        duckBedtimeAudio(false);
         clearSpeakingHighlights();
         if (err && (err.name === 'NotAllowedError' || err.name === 'AbortError')) {
           state.autoplayBlocked = true;
@@ -758,6 +976,7 @@
       if (state.playbackNonce !== myNonce) return;
       state.isPlaying = false;
       state.activeWordPlayback = false;
+      duckBedtimeAudio(false);
       clearSpeakingHighlights();
       syncPlayButtonUI();
 
@@ -773,6 +992,7 @@
       if (state.playbackNonce !== myNonce) return;
       state.isPlaying = false;
       state.activeWordPlayback = false;
+      duckBedtimeAudio(false);
       clearSpeakingHighlights();
       syncPlayButtonUI();
     };
@@ -916,6 +1136,7 @@
     unlockAudioOnGesture();
     requestScreenWakeLock();
     enterReadingFullscreen();
+    if (state.bedtimeMode) syncBedtimeAudio();
     goToPage(1);
   }
 
@@ -959,6 +1180,10 @@
       h1.textContent = cover.title[state.lang];
     }
 
+    const creatorLine = document.createElement('p');
+    creatorLine.className = 'cover-creator-credit';
+    creatorLine.textContent = t.createdBy(state.story.creator || state.story.author || CONFIG.creatorName);
+
     const actions = document.createElement('div');
     actions.className = 'cover-actions';
 
@@ -990,7 +1215,7 @@
     });
 
     actions.append(startBtn, listenBtn);
-    body.append(badge, h1, actions);
+    body.append(badge, h1, creatorLine, actions);
     card.append(artWrap, body);
     return card;
   }
@@ -1148,7 +1373,11 @@
       goToPage(1);
     });
 
-    card.append(cel, h1, sub, grid, againBtn);
+    const creatorFoot = document.createElement('p');
+    creatorFoot.className = 'review-creator-credit';
+    creatorFoot.textContent = t.createdBy(state.story.creator || state.story.author || CONFIG.creatorName);
+
+    card.append(cel, h1, sub, grid, againBtn, creatorFoot);
     return card;
   }
 
@@ -1173,6 +1402,7 @@
     dom.bookStage.classList.toggle('hide-pinyin', !state.showPinyin);
     document.documentElement.lang = state.lang;
     syncFullscreenUI();
+    syncBedtimeUI();
   }
 
   function syncNavigationBar() {
@@ -1230,23 +1460,59 @@
     syncPlayButtonUI();
   }
 
-  function goToPage(targetIndex, { triggeredByAutoFlip = false } = {}) {
+  function todayMytIsoDate() {
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kuala_Lumpur',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format(new Date());
+    } catch {
+      return new Date().toISOString().slice(0, 10);
+    }
+  }
+
+  function recordCurrentProgress(isDone) {
+    if (!state.story || !state.story.bookId) return;
+    const savedPage = Math.min(state.pageIndex, state.story.pages.length);
+    const prev = state.progressMap[state.story.bookId] || { lastPage: 0, completed: false, completedLangs: {} };
+    const nextLangs = { ...(prev.completedLangs || {}) };
+    if (isDone && state.lang) {
+      nextLangs[state.lang] = todayMytIsoDate();
+    }
+    state.progressMap[state.story.bookId] = {
+      lastPage: savedPage,
+      completed: Boolean(prev.completed || isDone || Object.keys(nextLangs).length > 0),
+      completedLangs: nextLangs,
+    };
+    AUTH.saveBookProgress(state.story.bookId, savedPage, isDone, state.lang);
+  }
+
+  function goToPage(targetIndex, { triggeredByAutoFlip = false, fromPopState = false } = {}) {
     if (!state.story) return;
     const lastIndex = getTotalSlides() - 1;
     const clamped = Math.max(0, Math.min(lastIndex, targetIndex));
+    const prevIndex = state.pageIndex;
     stopAudio();
     state.pageIndex = clamped;
 
-    // Persist reading progress (local immediately, cloud on milestone/review to keep Supabase usage tiny)
+    // Push a browser history guard when advancing forward inside reader so OS back-swipe goes back a page
+    if (!fromPopState && clamped > prevIndex) {
+      pushNavState({ view: 'reader', page: clamped });
+    }
+
+    // Persist reading progress + per-language completion date when finishing the book
     if (state.story.bookId && clamped >= 1) {
       const isDone = clamped === lastIndex;
-      const savedPage = Math.min(clamped, state.story.pages.length);
-      state.progressMap[state.story.bookId] = {
-        lastPage: savedPage,
-        completed: Boolean((state.progressMap[state.story.bookId] || {}).completed || isDone),
-      };
       if (isDone || clamped === 1 || clamped % 4 === 0) {
-        AUTH.saveBookProgress(state.story.bookId, savedPage, isDone);
+        recordCurrentProgress(isDone);
+      } else {
+        const prev = state.progressMap[state.story.bookId] || { lastPage: 0, completed: false, completedLangs: {} };
+        state.progressMap[state.story.bookId] = {
+          ...prev,
+          lastPage: Math.min(clamped, state.story.pages.length),
+        };
       }
     }
 
@@ -1267,6 +1533,8 @@
     state.currentBookMeta = bookMeta;
     state.pageIndex = 0;
     showView('reader');
+    pushNavState({ view: 'reader', page: 0 });
+    if (state.bedtimeMode) syncBedtimeAudio();
 
     try {
       const storyUrl = (bookMeta && bookMeta.storyUrl) || CONFIG.storyUrl;
@@ -1286,7 +1554,449 @@
   }
 
   // -------------------------------------------------------------------------
-  // Swipe Gesture & Keyboard Support
+  // Back-Swipe / OS Back Navigation Guard (Prevents Accidental PWA Close!)
+  // -------------------------------------------------------------------------
+  function pushNavState(payload, replaceIfRoot = false) {
+    try {
+      const stateObj = { app: 'tigatales', ...payload };
+      if (replaceIfRoot && (!window.history.state || window.history.state.app !== 'tigatales')) {
+        window.history.replaceState({ app: 'tigatales', view: 'root-guard' }, document.title);
+        window.history.pushState(stateObj, document.title);
+      } else {
+        window.history.pushState(stateObj, document.title);
+      }
+    } catch {
+      // Ignore restricted history contexts
+    }
+  }
+
+  function installBackNavigationGuard() {
+    window.addEventListener('popstate', () => {
+      // 1. If Account modal is open, back-swipe closes the modal cleanly
+      if (state.accountModalOpen) {
+        closeAccountModal({ fromPopState: true });
+        return;
+      }
+
+      // 2. If inside Storybook Reader: step back 1 page, or Cover -> Library (never close app!)
+      if (state.view === 'reader') {
+        if (state.pageIndex > 0) {
+          goToPage(state.pageIndex - 1, { fromPopState: true });
+          // Ensure history still has a buffer so subsequent back-swipes don't exit the app
+          pushNavState({ view: 'reader', page: state.pageIndex });
+        } else {
+          openLibrary({ fromPopState: true });
+          pushNavState({ view: 'library' });
+        }
+        return;
+      }
+
+      // 3. If on Library screen: require a deliberate second back-swipe within 2.5s to exit
+      if (state.view === 'library') {
+        const now = Date.now();
+        if (now - state.lastBackAtMs > 2500) {
+          state.lastBackAtMs = now;
+          pushNavState({ view: 'library' });
+          const t = UI_STRINGS[state.lang] || UI_STRINGS['en-GB'];
+          if (dom.libraryToast) {
+            dom.libraryToast.textContent = t.backExitToast;
+            dom.libraryToast.classList.remove('hidden');
+            setTimeout(() => {
+              if (dom.libraryToast.textContent === t.backExitToast) {
+                dom.libraryToast.classList.add('hidden');
+              }
+            }, 2400);
+          }
+        }
+      }
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // Account, Subscription Dates (12 AM MYT), Plans, Vouchers & 24h Countdown
+  // -------------------------------------------------------------------------
+  function formatMytDate(isoStr) {
+    if (!isoStr) return '—';
+    try {
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return '—';
+      return new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kuala_Lumpur',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      }).format(d);
+    } catch {
+      return '—';
+    }
+  }
+
+  function formatMytEndDateMidnight(isoStr) {
+    if (!isoStr) return '—';
+    try {
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return '—';
+      if (d.getUTCFullYear() >= 2090) {
+        return 'Lifetime (Never Expires)';
+      }
+      // Always display subscription expiry snapped to 12:00 AM MYT of the end day
+      const datePart = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Kuala_Lumpur',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      }).format(d);
+      return `${datePart}, 12:00 AM MYT`;
+    } catch {
+      return '—';
+    }
+  }
+
+  function getSelectedPlan() {
+    const plans = CONFIG.plans || [];
+    return plans.find((p) => p.id === state.selectedPlanId) || plans[plans.length - 1] || {
+      id: '1m',
+      label: '1 Month',
+      priceRm: 30,
+      days: 30,
+    };
+  }
+
+  function computeDiscountedPricing(plan, voucher) {
+    const original = Number(plan.priceRm || 0);
+    let discount = 0;
+    let valid = false;
+    let reason = '';
+
+    if (voucher) {
+      if (original < Number(voucher.minSpendRm || 0)) {
+        reason = `Code ${voucher.code} requires minimum RM ${voucher.minSpendRm}.`;
+      } else {
+        valid = true;
+        if (voucher.type === 'percent') {
+          discount = Math.round(((original * Number(voucher.value || 0)) / 100) * 100) / 100;
+        } else {
+          discount = Number(voucher.value || 0);
+        }
+        if (voucher.maxDiscountRm) {
+          discount = Math.min(discount, Number(voucher.maxDiscountRm));
+        }
+        discount = Math.min(discount, original);
+      }
+    }
+
+    const finalAmount = Math.max(0, Math.round((original - discount) * 100) / 100);
+    return { original, discount, finalAmount, valid, reason };
+  }
+
+  function buildWhatsAppLink(message) {
+    const num = (CONFIG.support && CONFIG.support.whatsappNumber) || '601110990693';
+    return `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
+  }
+
+  function renderPlanSelector() {
+    if (!dom.planGrid || !Array.isArray(CONFIG.plans)) return;
+    dom.planGrid.innerHTML = '';
+
+    CONFIG.plans.forEach((plan) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'plan-option';
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', String(plan.id === state.selectedPlanId));
+
+      const nameEl = document.createElement('span');
+      nameEl.className = 'plan-opt-name';
+      nameEl.textContent = plan.label;
+
+      const priceEl = document.createElement('span');
+      priceEl.className = 'plan-opt-price';
+      priceEl.textContent = `RM ${plan.priceRm}`;
+
+      const subEl = document.createElement('span');
+      subEl.className = 'plan-opt-sub';
+      subEl.textContent = `RM ${Number(plan.perMonthRm).toFixed(2).replace(/\.00$/, '')}/mo`;
+
+      btn.append(nameEl, priceEl, subEl);
+      if (plan.badge) {
+        const badgeEl = document.createElement('span');
+        badgeEl.className = 'plan-opt-badge';
+        badgeEl.textContent = plan.badge;
+        btn.appendChild(badgeEl);
+      }
+
+      btn.addEventListener('click', () => {
+        state.selectedPlanId = plan.id;
+        renderPlanSelector();
+        updatePriceSummary();
+      });
+
+      dom.planGrid.appendChild(btn);
+    });
+  }
+
+  function updatePriceSummary() {
+    const plan = getSelectedPlan();
+    const calc = computeDiscountedPricing(plan, state.appliedVoucher);
+
+    if (dom.pricePlanName) dom.pricePlanName.textContent = `${plan.label} Family Pass`;
+    if (dom.priceOriginal) dom.priceOriginal.textContent = `RM ${calc.original.toFixed(2)}`;
+
+    if (state.appliedVoucher && !calc.valid && calc.reason) {
+      if (dom.voucherFeedback) {
+        dom.voucherFeedback.textContent = calc.reason;
+        dom.voucherFeedback.classList.add('is-error');
+      }
+    } else if (state.appliedVoucher && calc.valid) {
+      if (dom.voucherFeedback) {
+        dom.voucherFeedback.textContent = `✓ ${state.appliedVoucher.label} applied (-RM ${calc.discount.toFixed(2)})`;
+        dom.voucherFeedback.classList.remove('is-error');
+      }
+    }
+
+    if (dom.priceDiscountRow) {
+      dom.priceDiscountRow.classList.toggle('hidden', calc.discount <= 0);
+    }
+    if (dom.priceDiscountLabel && state.appliedVoucher) {
+      dom.priceDiscountLabel.textContent = `Voucher (${state.appliedVoucher.code})`;
+    }
+    if (dom.priceDiscountVal) {
+      dom.priceDiscountVal.textContent = `-RM ${calc.discount.toFixed(2)}`;
+    }
+    if (dom.priceFinal) {
+      dom.priceFinal.textContent = `RM ${calc.finalAmount.toFixed(2)}`;
+    }
+
+    const email = (state.account && state.account.email) || '(my Google email)';
+    const voucherNote =
+      state.appliedVoucher && calc.valid ? `\nVoucher: ${state.appliedVoucher.code} (-RM ${calc.discount.toFixed(2)})` : '';
+    const waText =
+      `Hi TigaTales™! I would like to subscribe:\n` +
+      `• Email: ${email}\n` +
+      `• Plan: ${plan.label} (RM ${calc.original.toFixed(2)})` +
+      `${voucherNote}\n` +
+      `• Total Payable: RM ${calc.finalAmount.toFixed(2)}\n` +
+      `Please share payment details / activate my family account.`;
+
+    if (dom.btnSubscribeWhatsapp) {
+      dom.btnSubscribeWhatsapp.href = buildWhatsAppLink(waText);
+    }
+  }
+
+  function applyVoucherCode() {
+    if (!dom.voucherInput) return;
+    const raw = dom.voucherInput.value.trim().toUpperCase();
+    if (!raw) {
+      state.appliedVoucher = null;
+      if (dom.voucherFeedback) {
+        dom.voucherFeedback.textContent = '';
+        dom.voucherFeedback.classList.remove('is-error');
+      }
+      updatePriceSummary();
+      return;
+    }
+
+    const found = CONFIG.vouchers && CONFIG.vouchers[raw];
+    if (!found) {
+      state.appliedVoucher = null;
+      if (dom.voucherFeedback) {
+        dom.voucherFeedback.textContent = `Voucher "${raw}" is not valid. Please check the spelling.`;
+        dom.voucherFeedback.classList.add('is-error');
+      }
+      updatePriceSummary();
+      return;
+    }
+
+    state.appliedVoucher = found;
+    updatePriceSummary();
+  }
+
+  function formatCountdownHms(ms) {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+    const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+    const secs = String(totalSec % 60).padStart(2, '0');
+    return `${hrs}:${mins}:${secs}`;
+  }
+
+  function stopClaimCountdown() {
+    if (state.claimTimerInterval) {
+      clearInterval(state.claimTimerInterval);
+      state.claimTimerInterval = null;
+    }
+  }
+
+  function refreshPaymentClaimUI() {
+    stopClaimCountdown();
+    const claim = state.paymentClaim;
+
+    if (!claim || claim.status !== 'pending') {
+      if (dom.claimCountdownCard) dom.claimCountdownCard.classList.add('hidden');
+      if (dom.expiredClaimBanner) dom.expiredClaimBanner.classList.add('hidden');
+      return;
+    }
+
+    const tick = () => {
+      const deadlineMs = new Date(claim.approvalDeadlineAt).getTime();
+      const remaining = deadlineMs - Date.now();
+      const hms = formatCountdownHms(remaining);
+
+      if (dom.claimCountdownCard) dom.claimCountdownCard.classList.remove('hidden');
+      if (dom.claimTimerDisplay) {
+        dom.claimTimerDisplay.textContent = remaining > 0 ? hms : 'Review Due — Contact WhatsApp';
+      }
+      if (dom.claimTimerDetail) {
+        dom.claimTimerDetail.textContent =
+          `Plan: ${claim.planLabel} (RM ${Number(claim.finalAmountRm).toFixed(2)}` +
+          `${claim.voucherCode ? ` • Voucher ${claim.voucherCode}` : ''}). ` +
+          `Our team is verifying your payment and will activate your account within 24 hours.`;
+      }
+      if (dom.btnClaimWhatsapp) {
+        const email = (state.account && state.account.email) || '';
+        dom.btnClaimWhatsapp.href = buildWhatsAppLink(
+          `Hi TigaTales™! I have completed payment for ${claim.planLabel} (RM ${Number(claim.finalAmountRm).toFixed(2)}) for account ${email}. Here is my payment receipt:`
+        );
+      }
+
+      if (dom.expiredClaimBanner) {
+        dom.expiredClaimBanner.classList.remove('hidden');
+        dom.expiredClaimBanner.textContent =
+          remaining > 0
+            ? `⏳ Payment submitted (${claim.planLabel} • RM ${Number(claim.finalAmountRm).toFixed(2)}). Approval countdown: ${hms}`
+            : `⏳ Payment verification in progress. Tap WhatsApp if you need urgent activation.`;
+      }
+    };
+
+    tick();
+    state.claimTimerInterval = setInterval(tick, 1000);
+  }
+
+  async function renderAccountModal() {
+    const acct = state.account || {};
+    if (dom.acctEmail) dom.acctEmail.textContent = acct.email || 'Pilot Access Mode';
+    if (dom.acctPlan) dom.acctPlan.textContent = acct.planName || '7-Day Free Trial';
+    if (dom.acctStart) dom.acctStart.textContent = formatMytDate(acct.createdAt);
+    if (dom.acctEnd) dom.acctEnd.textContent = formatMytEndDateMidnight(acct.expiresAt);
+    if (dom.acctDevices) {
+      dom.acctDevices.textContent = `${acct.activeDevices || 1} / ${acct.maxDevices || 2} Devices`;
+    }
+
+    if (dom.btnContactWhatsapp) {
+      dom.btnContactWhatsapp.href = buildWhatsAppLink(
+        `Hi TigaTales™ Support! I have an enquiry about my account (${acct.email || 'parent'}).`
+      );
+    }
+    if (dom.btnContactEmail && CONFIG.support && CONFIG.support.email) {
+      dom.btnContactEmail.href = `mailto:${CONFIG.support.email}?subject=${encodeURIComponent('TigaTales™ Support Enquiry')}`;
+    }
+
+    renderPlanSelector();
+    updatePriceSummary();
+    state.paymentClaim = await AUTH.loadPaymentClaim();
+    refreshPaymentClaimUI();
+  }
+
+  async function openAccountModal() {
+    state.accountModalOpen = true;
+    await renderAccountModal();
+    if (dom.accountModal) dom.accountModal.classList.remove('hidden');
+    pushNavState({ view: 'account' });
+  }
+
+  function closeAccountModal({ fromPopState = false } = {}) {
+    state.accountModalOpen = false;
+    stopClaimCountdown();
+    if (dom.accountModal) dom.accountModal.classList.add('hidden');
+    if (state.view === 'gate' && state.paymentClaim) {
+      refreshPaymentClaimUI();
+    }
+    if (!fromPopState && window.history.state && window.history.state.view === 'account') {
+      try {
+        window.history.back();
+      } catch {
+        // Ignore
+      }
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Smart PWA "Install App" Banner (Never shown if already installed!)
+  // -------------------------------------------------------------------------
+  function isAppAlreadyInstalled() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (window.navigator && window.navigator.standalone === true) return true;
+      if (localStorage.getItem(CONFIG.storageKeys.pwaInstalled) === '1') return true;
+    } catch {
+      // Ignore
+    }
+    return false;
+  }
+
+  function isInstallPromptSnoozed() {
+    try {
+      const ts = Number(localStorage.getItem(CONFIG.storageKeys.pwaInstallDismissed) || '0');
+      return ts > 0 && Date.now() - ts < 7 * 24 * 60 * 60 * 1000;
+    } catch {
+      return false;
+    }
+  }
+
+  function showInstallBannerIfEligible() {
+    if (!dom.installBanner) return;
+    if (isAppAlreadyInstalled() || isInstallPromptSnoozed()) {
+      dom.installBanner.classList.add('hidden');
+      return;
+    }
+
+    if (state.deferredInstallPrompt) {
+      if (dom.installBannerTitle) dom.installBannerTitle.textContent = 'Install TigaTales™ App';
+      if (dom.installBannerDesc) {
+        dom.installBannerDesc.textContent = 'Add to your home screen for full-screen bedtime reading.';
+      }
+      if (dom.btnInstallNow) dom.btnInstallNow.textContent = 'Install';
+      dom.installBanner.classList.remove('hidden');
+    } else if (state.isIosSafariInstallable) {
+      if (dom.installBannerTitle) dom.installBannerTitle.textContent = 'Install TigaTales™ on iPad / iPhone';
+      if (dom.installBannerDesc) {
+        dom.installBannerDesc.textContent = 'Tap the Share button ⬆ then "Add to Home Screen".';
+      }
+      if (dom.btnInstallNow) dom.btnInstallNow.textContent = 'Got it';
+      dom.installBanner.classList.remove('hidden');
+    }
+  }
+
+  function initInstallPrompt() {
+    if (isAppAlreadyInstalled()) return;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredInstallPrompt = e;
+      showInstallBannerIfEligible();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      state.deferredInstallPrompt = null;
+      try {
+        localStorage.setItem(CONFIG.storageKeys.pwaInstalled, '1');
+      } catch {
+        // Ignore
+      }
+      if (dom.installBanner) dom.installBanner.classList.add('hidden');
+    });
+
+    // Detect iOS / iPadOS Safari (which doesn't fire beforeinstallprompt)
+    const ua = navigator.userAgent || '';
+    const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua);
+    if (isIos && isSafari) {
+      state.isIosSafariInstallable = true;
+      setTimeout(() => showInstallBannerIfEligible(), 1800);
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Swipe Gesture & Keyboard Support (Edge-Swipe Safe Zone for Android Back)
   // -------------------------------------------------------------------------
   function installSwipeAndKeyboard() {
     let touchStartX = 0;
@@ -1306,6 +2016,9 @@
       'touchend',
       (e) => {
         if (e.changedTouches.length !== 1) return;
+        // Ignore OS edge-back swipes (< 24px from left/right bezel) so they don't double-fire with popstate
+        if (touchStartX < 24 || touchStartX > window.innerWidth - 24) return;
+
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
 
@@ -1326,7 +2039,11 @@
     );
 
     document.addEventListener('keydown', (e) => {
-      if (state.view !== 'reader') return;
+      if (e.key === 'Escape' && state.accountModalOpen) {
+        closeAccountModal();
+        return;
+      }
+      if (state.view !== 'reader' || state.accountModalOpen) return;
       if (e.key === 'ArrowRight') {
         unlockAudioOnGesture();
         if (state.pageIndex === 0) {
@@ -1346,6 +2063,8 @@
   // -------------------------------------------------------------------------
   async function handleSignOut() {
     stopAudio();
+    pauseBedtimeAudio();
+    closeAccountModal({ fromPopState: true });
     exitReadingFullscreen();
     releaseScreenWakeLock();
     await AUTH.signOut();
@@ -1511,6 +2230,117 @@
       toggleReadingFullscreen();
     });
 
+    // Bedtime Story Mode toggle (soft original lullaby loop — zero AI tokens)
+    if (dom.btnBedtime) {
+      dom.btnBedtime.addEventListener('click', toggleBedtimeMode);
+    }
+
+    // Account, Subscription, Voucher, 24h Countdown & Contact Modal
+    if (dom.btnOpenAccount) {
+      dom.btnOpenAccount.addEventListener('click', openAccountModal);
+    }
+    if (dom.btnExpiredPlans) {
+      dom.btnExpiredPlans.addEventListener('click', openAccountModal);
+    }
+    if (dom.btnCloseAccount) {
+      dom.btnCloseAccount.addEventListener('click', () => closeAccountModal());
+    }
+    if (dom.accountModal) {
+      dom.accountModal.addEventListener('click', (e) => {
+        if (e.target === dom.accountModal) closeAccountModal();
+      });
+    }
+    if (dom.btnApplyVoucher) {
+      dom.btnApplyVoucher.addEventListener('click', applyVoucherCode);
+    }
+    if (dom.voucherInput) {
+      dom.voucherInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          applyVoucherCode();
+        }
+      });
+    }
+    if (dom.btnSubmitPaymentClaim) {
+      dom.btnSubmitPaymentClaim.addEventListener('click', async () => {
+        const plan = getSelectedPlan();
+        const calc = computeDiscountedPricing(plan, state.appliedVoucher);
+        const claim = await AUTH.submitPaymentClaim({
+          planId: plan.id,
+          planLabel: plan.label,
+          originalAmountRm: calc.original,
+          voucherCode: state.appliedVoucher && calc.valid ? state.appliedVoucher.code : '',
+          discountRm: calc.valid ? calc.discount : 0,
+          finalAmountRm: calc.finalAmount,
+          email: (state.account && state.account.email) || '',
+        });
+        state.paymentClaim = claim;
+        refreshPaymentClaimUI();
+        if (dom.claimCountdownCard) {
+          dom.claimCountdownCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    }
+    if (dom.btnClaimRecheck) {
+      dom.btnClaimRecheck.addEventListener('click', async () => {
+        dom.btnClaimRecheck.disabled = true;
+        dom.btnClaimRecheck.textContent = 'Checking…';
+        try {
+          const ok = await verifyLiveSession(true);
+          if (ok && state.account && state.account.subscriptionStatus === 'active') {
+            closeAccountModal({ fromPopState: true });
+            await openLibrary({ toast: 'Your TigaTales™ subscription is active! Happy reading!' });
+          } else {
+            await renderAccountModal();
+          }
+        } finally {
+          dom.btnClaimRecheck.disabled = false;
+          dom.btnClaimRecheck.textContent = 'Check Activation Now';
+        }
+      });
+    }
+
+    // Smart PWA Install App Banner
+    if (dom.btnInstallNow) {
+      dom.btnInstallNow.addEventListener('click', async () => {
+        if (state.deferredInstallPrompt) {
+          try {
+            state.deferredInstallPrompt.prompt();
+            const choice = await state.deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              try {
+                localStorage.setItem(CONFIG.storageKeys.pwaInstalled, '1');
+              } catch {
+                // Ignore
+              }
+            }
+          } catch {
+            // Ignore
+          }
+          state.deferredInstallPrompt = null;
+          if (dom.installBanner) dom.installBanner.classList.add('hidden');
+        } else {
+          // iOS Safari tip acknowledged
+          try {
+            localStorage.setItem(CONFIG.storageKeys.pwaInstallDismissed, String(Date.now()));
+          } catch {
+            // Ignore
+          }
+          if (dom.installBanner) dom.installBanner.classList.add('hidden');
+        }
+      });
+    }
+    if (dom.btnInstallDismiss) {
+      dom.btnInstallDismiss.addEventListener('click', () => {
+        try {
+          localStorage.setItem(CONFIG.storageKeys.pwaInstallDismissed, String(Date.now()));
+        } catch {
+          // Ignore
+        }
+        if (dom.installBanner) dom.installBanner.classList.add('hidden');
+      });
+    }
+
     // Instant language switch without losing current page number
     dom.langButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1520,6 +2350,10 @@
         stopAudio();
         state.lang = nextLang;
         savePreferences();
+        const lastIndex = getTotalSlides() - 1;
+        if (state.story && state.pageIndex === lastIndex) {
+          recordCurrentProgress(true);
+        }
         const isStoryPage = state.story && state.pageIndex >= 1 && state.pageIndex <= state.story.pages.length;
         renderCurrentView({
           autoPlay: isStoryPage && state.readingMode !== 'silent',
@@ -1583,9 +2417,18 @@
   }
 
   async function init() {
+    // Stamp current version badge across Gate, Library, Reader & Account modal
+    if (CONFIG.appVersion) {
+      dom.versionBadges.forEach((el) => {
+        el.textContent = CONFIG.appVersion;
+      });
+    }
+
     installAntiLeakGuards();
     installVisibilityHandlers();
     installFullscreenListeners();
+    installBackNavigationGuard();
+    initInstallPrompt();
     loadPreferences();
     dom.gateCoverImg.src = CONFIG.resolveMediaUrl('assets/images/cover.webp');
     wireEvents();
@@ -1615,6 +2458,8 @@
             : '';
           await openLibrary({ toast });
         } else if (res.reason === 'subscription_expired') {
+          state.account = res;
+          state.paymentClaim = await AUTH.loadPaymentClaim();
           configureGateView({ mode: 'supabase', expired: true });
         }
       }

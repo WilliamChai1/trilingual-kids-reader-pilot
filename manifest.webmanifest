@@ -1,7 +1,7 @@
 {
   "name": "TigaTales™ Trilingual Storybooks",
   "short_name": "TigaTales",
-  "description": "TigaTales™ Trilingual Graded Storybooks (UK English, Bahasa Malaysia, Mandarin) for ages 3–8.",
+  "description": "TigaTales™ Trilingual Graded Storybooks (UK English, Bahasa Malaysia, Mandarin) for ages 3–12.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

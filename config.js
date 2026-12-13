@@ -1,43 +1,123 @@
 /**
- * Trilingual Kids Graded-Reader PWA Configuration
- * ------------------------------------------------
- * Central configuration file for authentication, subscription trial, and media hosting.
+ * TigaTales™ Trilingual Kids Storybooks Configuration
+ * ---------------------------------------------------
+ * Central configuration file for app version, authentication, subscription plans,
+ * margin-safe vouchers, bedtime lullaby audio, contact links, and media hosting.
  *
  * ZERO EXTERNAL DRIVE EXPOSURE:
  * Never place raw cloud-drive share URLs here.
  *
  * SUPABASE ISOLATION & LOW-EGRESS DESIGN:
  * Always use a BRAND-NEW standalone Supabase project (do NOT share with ZentaLog).
- * Leave `supabase.url` and `supabase.anonKey` empty to keep the pilot access code
- * (`READ2026`). Once you paste your new Supabase project's URL and Publishable/Anon key
- * below, the app automatically switches to Parent Email OTP Login + 7-Day Trial +
- * 2-Device Anti-Sharing Enforcement, while keeping heavy WebP/MP3 media off Supabase
- * so your Supabase egress stays near zero!
+ * Heavy WebP/MP3 media stays off Supabase so database egress stays near zero.
  */
 window.READER_CONFIG = Object.freeze({
   appName: 'TigaTales™',
-  appTagline: 'Trilingual Storybooks • Ages 3–8',
+  appVersion: 'v2.0.0',
+  appTagline: 'Trilingual Storybooks • Ages 3–12',
+  creatorName: 'Ph. William Chai Yee Sian',
 
-  // Standalone Supabase Trial Project credentials (safe public anon/publishable key).
-  // Paste your NEW project values from Supabase Dashboard -> Project Settings -> API.
+  // Standalone Supabase Project credentials (safe public publishable key)
   supabase: {
     url: 'https://ygsfhlhsahjfvmmhpxoe.supabase.co',
     anonKey: 'sb_publishable_NYKHg0EYZkeVMZ4jrf4JcA_lmlAlFQ9',
   },
 
-  // Optional renewal / subscription checkout link shown when a 7-day trial expires
-  // (e.g. Stripe Payment Link, Curlec/Billplz link, or WhatsApp parent support link)
+  // Customer support & direct WhatsApp subscription/enquiry contact
+  support: {
+    whatsappNumber: '601110990693',
+    whatsappDisplay: '+6011-1099 0693',
+    email: 'tigatales.support@gmail.com',
+  },
+
+  // Subscription plans (MYR) — all paid periods end at 12:00 AM MYT of the next day
+  plans: [
+    {
+      id: '1m',
+      label: '1 Month',
+      months: 1,
+      days: 30,
+      priceRm: 30,
+      saveRm: 0,
+      badge: '',
+      perMonthRm: 30,
+    },
+    {
+      id: '3m',
+      label: '3 Months',
+      months: 3,
+      days: 90,
+      priceRm: 85,
+      saveRm: 5,
+      badge: 'Save RM 5',
+      perMonthRm: 28.33,
+    },
+    {
+      id: '6m',
+      label: '6 Months',
+      months: 6,
+      days: 180,
+      priceRm: 160,
+      saveRm: 20,
+      badge: 'Save RM 20',
+      perMonthRm: 26.67,
+    },
+    {
+      id: '12m',
+      label: '12 Months',
+      months: 12,
+      days: 365,
+      priceRm: 300,
+      saveRm: 60,
+      badge: 'Best Value • Save RM 60',
+      perMonthRm: 25,
+    },
+  ],
+
+  // Margin-safe promotional voucher codes (easily editable anytime)
+  // type: 'percent' | 'fixed'
+  vouchers: {
+    LAUNCH10: {
+      code: 'LAUNCH10',
+      type: 'percent',
+      value: 10,
+      maxDiscountRm: 30,
+      minSpendRm: 30,
+      label: '10% Launch Discount',
+    },
+    FAMILY15: {
+      code: 'FAMILY15',
+      type: 'fixed',
+      value: 15,
+      maxDiscountRm: 15,
+      minSpendRm: 150,
+      label: 'RM 15 Off 6M / 12M Plans',
+    },
+    TIGA25: {
+      code: 'TIGA25',
+      type: 'fixed',
+      value: 25,
+      maxDiscountRm: 25,
+      minSpendRm: 280,
+      label: 'RM 25 Off Annual Plan',
+    },
+  },
+
+  // Optional external online checkout URL (e.g. Dekaixuan ToyyibPay / Billplz / Stripe link)
   subscribeUrl: '',
 
   // Fallback pilot subscriber access code (used automatically when supabase.url is empty)
   accessCode: 'READ2026',
 
-  // LocalStorage keys for device identity, fallback auth, and reading preferences
+  // LocalStorage keys for device identity, fallback auth, reading preferences & claims
   storageKeys: {
     auth: 'tkr_pilot_subscriber_v1',
     prefs: 'tkr_pilot_prefs_v1',
     deviceId: 'tkr_device_id_v1',
     localProgress: 'tkr_local_progress_v1',
+    paymentClaim: 'tkr_payment_claim_v1',
+    pwaInstallDismissed: 'tkr_pwa_install_dismissed_v1',
+    pwaInstalled: 'tkr_pwa_installed_v1',
   },
 
   // Default reading settings
@@ -46,6 +126,14 @@ window.READER_CONFIG = Object.freeze({
     readingMode: 'auto',   // 'auto' | 'manual' | 'silent'
     showPinyin: true,
     showSukuKata: true,
+    bedtimeMode: false,
+  },
+
+  // Soft bedtime story lullaby loop (zero AI tokens, pre-rendered MP3, auto-ducks under voice)
+  bedtimeMusic: {
+    path: 'assets/audio/bedtime-lullaby.mp3',
+    idleVolume: 0.14,
+    duckedVolume: 0.045,
   },
 
   // Auto-Flip pause duration after page audio completes (ms)

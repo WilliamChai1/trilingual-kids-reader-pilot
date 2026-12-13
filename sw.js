@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trilingual-reader-pilot-v10';
+const CACHE_NAME = 'trilingual-reader-pilot-v11';
 
 const APP_SHELL = [
   './',
@@ -14,6 +14,7 @@ const APP_SHELL = [
   './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
+  './assets/audio/bedtime-lullaby.mp3',
 ];
 
 self.addEventListener('install', (event) => {

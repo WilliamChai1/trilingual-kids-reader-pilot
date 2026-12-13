@@ -3,24 +3,40 @@
  * ----------------------------------------------------------
  * Supports TWO seamless modes controlled automatically by config.js:
  * 1. Supabase Trial Mode (when config.supabase.url + anonKey are set):
- *    - Passwordless 6-digit Email OTP login (stops casual password sharing)
+ *    - Passwordless Email Magic Link (implicit flow so Gmail -> Chrome/Safari always works)
+ *      + optional 6–8 digit OTP verification
  *    - Automatic 7-day Trial / Monthly Subscription verification
  *    - 2-device concurrent session limit via register_device_session / verify_device_session RPCs
  *    - Lightweight cloud reading progress sync (< 2 KB per request; zero media egress on Supabase)
  * 2. Pilot Code Fallback Mode (when Supabase keys are empty):
- *    - Works immediately with READ2026 so the live PWA and Bookshelf can be tested right away
+ *    - Works immediately with READ2026
  */
 (() => {
   'use strict';
 
   const CONFIG = window.READER_CONFIG;
+  const REGISTERED_UID_KEY = 'tkr_registered_uid_v1';
+  const VERIFY_COOLDOWN_MS = 180_000;
+
   let supabaseClient = null;
   let lastVerifyMs = 0;
+  let inflightCheck = null;
+
+  // Capture redirect params BEFORE Supabase SDK consumes/clears the URL hash
+  const initialHashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  const initialQueryParams = new URLSearchParams(window.location.search);
+
   let pendingAuthRedirect =
-    window.location.hash.includes('access_token=') ||
-    window.location.search.includes('code=') ||
-    window.location.search.includes('token_hash=');
-  const VERIFY_COOLDOWN_MS = 180_000; // Check at most once every 3 min on resume to keep Supabase egress tiny
+    initialHashParams.has('access_token') ||
+    initialQueryParams.has('code') ||
+    initialQueryParams.has('token_hash');
+
+  const initialUrlError =
+    initialHashParams.get('error_description') ||
+    initialQueryParams.get('error_description') ||
+    initialHashParams.get('error') ||
+    initialQueryParams.get('error') ||
+    '';
 
   function isSupabaseMode() {
     return Boolean(
@@ -29,6 +45,20 @@
       String(CONFIG.supabase.url || '').trim().startsWith('https://') &&
       String(CONFIG.supabase.anonKey || '').trim().length > 20
     );
+  }
+
+  function hasPendingRedirect() {
+    return pendingAuthRedirect;
+  }
+
+  function consumeUrlError() {
+    if (!initialUrlError) return '';
+    try {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    } catch {
+      // Ignore
+    }
+    return initialUrlError.replace(/\+/g, ' ');
   }
 
   function getClient() {
@@ -42,6 +72,7 @@
       CONFIG.supabase.anonKey.trim(),
       {
         auth: {
+          flowType: 'implicit',
           persistSession: true,
           autoRefreshToken: true,
           detectSessionInUrl: true,
@@ -64,6 +95,23 @@
       return id;
     } catch {
       return 'dev-ephemeral-' + Date.now();
+    }
+  }
+
+  function getRegisteredUid() {
+    try {
+      return localStorage.getItem(REGISTERED_UID_KEY) || '';
+    } catch {
+      return '';
+    }
+  }
+
+  function setRegisteredUid(uid) {
+    try {
+      if (uid) localStorage.setItem(REGISTERED_UID_KEY, uid);
+      else localStorage.removeItem(REGISTERED_UID_KEY);
+    } catch {
+      // Ignore
     }
   }
 
@@ -109,7 +157,7 @@
   }
 
   // -------------------------------------------------------------------------
-  // Supabase Email OTP & 2-Device Session Enforcement
+  // Supabase Email Link / OTP & 2-Device Session Enforcement
   // -------------------------------------------------------------------------
   async function sendEmailOtp(email) {
     const sb = getClient();
@@ -138,14 +186,14 @@
     });
     if (error) throw error;
 
-    const sessionRes = await registerCurrentDevice();
+    const sessionRes = await registerCurrentDevice(data.user?.id || '');
     return {
       user: data.user,
       ...sessionRes,
     };
   }
 
-  async function registerCurrentDevice() {
+  async function registerCurrentDevice(uid) {
     const sb = getClient();
     const { data, error } = await sb.rpc('register_device_session', {
       p_device_id: getOrCreateDeviceId(),
@@ -153,10 +201,13 @@
     });
     if (error) throw error;
     lastVerifyMs = Date.now();
+    if (data && data.ok && uid) {
+      setRegisteredUid(uid);
+    }
     return data || { ok: false, reason: 'unknown' };
   }
 
-  async function checkSession({ force = false } = {}) {
+  async function runCheckSession({ force = false } = {}) {
     if (!isSupabaseMode()) {
       if (isPilotAuthorized()) {
         return {
@@ -173,42 +224,70 @@
     }
 
     const sb = getClient();
-    const { data: sessionData, error: sessionErr } = await sb.auth.getSession();
+
+    // If arriving via an email link (#access_token=...), give Supabase SDK a moment if needed
+    let { data: sessionData, error: sessionErr } = await sb.auth.getSession();
+    if ((!sessionData || !sessionData.session) && pendingAuthRedirect) {
+      await new Promise((r) => setTimeout(r, 450));
+      const retry = await sb.auth.getSession();
+      sessionData = retry.data;
+      sessionErr = retry.error;
+    }
+
     if (sessionErr || !sessionData || !sessionData.session) {
       return { authorized: false, mode: 'supabase', reason: 'unauthenticated' };
     }
 
-    const email = sessionData.session.user?.email || '';
+    const user = sessionData.session.user;
+    const uid = user?.id || '';
+    const email = user?.email || '';
 
-    // If returning from a Magic Link / Confirm Signup email redirect, register this device directly
-    if (pendingAuthRedirect) {
+    // CRITICAL FIX:
+    // If this is a fresh email-link redirect OR this device has never registered this user yet,
+    // ALWAYS call register_device_session first (never treat a fresh login as kicked!).
+    const isFirstRegistrationHere = pendingAuthRedirect || getRegisteredUid() !== uid;
+
+    if (isFirstRegistrationHere) {
       pendingAuthRedirect = false;
-      const reg = await registerCurrentDevice();
-      // Clean sensitive auth tokens out of browser URL bar
       try {
-        window.history.replaceState({}, document.title, window.location.pathname);
-      } catch {
-        // Ignore
-      }
-      if (reg && reg.ok) {
+        const reg = await registerCurrentDevice(uid);
+        if (window.location.hash.includes('access_token=') || window.location.search.includes('code=')) {
+          try {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          } catch {
+            // Ignore
+          }
+        }
+        if (reg && reg.ok) {
+          return {
+            authorized: true,
+            mode: 'supabase',
+            email,
+            kickedOldest: Boolean(reg.kicked_oldest),
+            planName: reg.plan_name || '7-Day Free Trial',
+            subscriptionStatus: reg.subscription_status || 'trial',
+            expiresAt: reg.expires_at || null,
+            activeDevices: reg.active_devices || 1,
+            maxDevices: reg.max_devices || 2,
+          };
+        }
+        return {
+          authorized: false,
+          mode: 'supabase',
+          reason: (reg && reg.reason) || 'subscription_expired',
+          email,
+        };
+      } catch (err) {
+        console.error('Device registration RPC error:', err);
         return {
           authorized: true,
           mode: 'supabase',
           email,
-          kickedOldest: Boolean(reg.kicked_oldest),
-          planName: reg.plan_name || '7-Day Free Trial',
-          subscriptionStatus: reg.subscription_status || 'trial',
-          expiresAt: reg.expires_at || null,
-          activeDevices: reg.active_devices || 1,
-          maxDevices: reg.max_devices || 2,
+          planName: '7-Day Free Trial',
+          activeDevices: 1,
+          maxDevices: 2,
         };
       }
-      return {
-        authorized: false,
-        mode: 'supabase',
-        reason: (reg && reg.reason) || 'subscription_expired',
-        email,
-      };
     }
 
     // Throttle background re-checks so Supabase API usage stays minimal
@@ -221,7 +300,6 @@
     });
 
     if (error) {
-      // If offline temporarily, let active Supabase session keep reading gracefully
       return { authorized: true, mode: 'supabase', offlineFallback: true, email };
     }
 
@@ -241,6 +319,7 @@
     }
 
     if (data && data.reason === 'device_limit_kicked') {
+      setRegisteredUid('');
       await sb.auth.signOut().catch(() => {});
       return {
         authorized: false,
@@ -260,43 +339,31 @@
       };
     }
 
-    // First-time device on an already logged-in session -> register it once
-    const reg = await registerCurrentDevice();
-    if (reg && reg.ok) {
-      return {
-        authorized: true,
-        mode: 'supabase',
-        email,
-        kickedOldest: Boolean(reg.kicked_oldest),
-        planName: reg.plan_name || '7-Day Free Trial',
-        subscriptionStatus: reg.subscription_status || 'trial',
-        expiresAt: reg.expires_at || null,
-        activeDevices: reg.active_devices || 1,
-        maxDevices: reg.max_devices || 2,
-      };
-    }
+    return { authorized: false, mode: 'supabase', reason: 'unauthenticated', email };
+  }
 
-    return {
-      authorized: false,
-      mode: 'supabase',
-      reason: (reg && reg.reason) || 'subscription_expired',
-      email,
-    };
+  function checkSession(opts = {}) {
+    if (inflightCheck) return inflightCheck;
+    inflightCheck = runCheckSession(opts).finally(() => {
+      inflightCheck = null;
+    });
+    return inflightCheck;
   }
 
   async function signOut() {
     lastVerifyMs = 0;
+    pendingAuthRedirect = false;
+    setRegisteredUid('');
     if (!isSupabaseMode()) {
       clearPilotAuth();
       return;
     }
     try {
       const sb = getClient();
-      // Remove this device's slot cleanly before signing out so family keeps full 2 slots
       await sb.from('device_sessions').delete().eq('device_id', getOrCreateDeviceId());
       await sb.auth.signOut();
     } catch {
-      // Ignore network issues on sign-out
+      // Ignore
     }
   }
 
@@ -373,7 +440,7 @@
         { onConflict: 'user_id,book_id' }
       );
     } catch {
-      // Non-fatal; local cache preserved
+      // Non-fatal
     }
   }
 
@@ -381,7 +448,7 @@
     if (!isSupabaseMode() || typeof callback !== 'function') return;
     const sb = getClient();
     sb.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_IN' && session) {
+      if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session) {
         callback(session);
       }
     });
@@ -389,6 +456,8 @@
 
   window.READER_AUTH = Object.freeze({
     isSupabaseMode,
+    hasPendingRedirect,
+    consumeUrlError,
     verifyPilotCode,
     sendEmailOtp,
     verifyEmailOtp,

@@ -1554,6 +1554,19 @@
     installSwipeAndKeyboard();
     registerServiceWorker();
 
+    const urlErr = AUTH.consumeUrlError();
+    if (urlErr) {
+      configureGateView({
+        mode: 'supabase',
+        notice: `Login link issue: ${urlErr}. Please request a fresh login link below.`,
+      });
+    } else if (AUTH.hasPendingRedirect()) {
+      configureGateView({
+        mode: 'supabase',
+        notice: 'Signing you in and unlocking your family library…',
+      });
+    }
+
     AUTH.onSignedIn(async () => {
       if (state.view === 'gate') {
         const res = await AUTH.checkSession({ force: true });
@@ -1569,13 +1582,15 @@
       }
     });
 
-    const ok = await verifyLiveSession(true);
-    if (ok) {
-      const toast =
-        state.account && state.account.kickedOldest
-          ? 'Signed in! Your oldest device was automatically signed out (2-device family limit).'
-          : '';
-      await openLibrary({ toast });
+    if (!urlErr) {
+      const ok = await verifyLiveSession(true);
+      if (ok) {
+        const toast =
+          state.account && state.account.kickedOldest
+            ? 'Signed in! Your oldest device was automatically signed out (2-device family limit).'
+            : '';
+        await openLibrary({ toast });
+      }
     }
   }
 

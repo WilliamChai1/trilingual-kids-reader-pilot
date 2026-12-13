@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trilingual-reader-pilot-v7';
+const CACHE_NAME = 'trilingual-reader-pilot-v8';
 
 const APP_SHELL = [
   './',
@@ -22,9 +22,10 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
@@ -33,29 +34,44 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Only cache same-origin public PWA assets; never cache cross-origin or archive paths
+  // Only cache same-origin public PWA assets; never intercept Supabase or archive paths
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.includes('/archive/')) return;
+  if (url.pathname.includes('/archive/') || url.pathname.includes('/supabase/')) return;
 
-  // For range requests (iOS Safari MP3 audio playback), pass straight to network
+  // Pass Range requests (iOS Safari MP3 playback) straight to network
   if (request.headers.has('range')) {
     event.respondWith(fetch(request));
     return;
   }
 
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const networkFetch = fetch(request)
-        .then((response) => {
+  // Immutable media (WebP, MP3, PNG): Cache-First for instant mobile reading
+  const isMedia = /\.(webp|mp3|png|jpg|jpeg|svg|woff2?)$/i.test(url.pathname);
+  if (isMedia) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request).then((response) => {
           if (response && response.status === 200 && response.type === 'basic') {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
           return response;
-        })
-        .catch(() => cached);
+        });
+      })
+    );
+    return;
+  }
 
-      return cached || networkFetch;
-    })
+  // App shell (HTML, JS, CSS, JSON): Network-First so auth & story updates arrive immediately
+  event.respondWith(
+    fetch(request)
+      .then((response) => {
+        if (response && response.status === 200 && response.type === 'basic') {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(request))
   );
 });

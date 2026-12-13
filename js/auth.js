@@ -377,12 +377,23 @@
     }
   }
 
+  function onSignedIn(callback) {
+    if (!isSupabaseMode() || typeof callback !== 'function') return;
+    const sb = getClient();
+    sb.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_IN' && session) {
+        callback(session);
+      }
+    });
+  }
+
   window.READER_AUTH = Object.freeze({
     isSupabaseMode,
     verifyPilotCode,
     sendEmailOtp,
     verifyEmailOtp,
     checkSession,
+    onSignedIn,
     signOut,
     loadAllProgress,
     saveBookProgress,

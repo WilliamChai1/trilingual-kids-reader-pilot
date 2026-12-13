@@ -61,7 +61,7 @@
           <button id="gate-submit-btn" class="gate-btn" type="submit">Unlock Library</button>
         </form>
 
-        <!-- MODE B: Supabase Parent Account Login (Passwordless 6-Digit Email OTP) -->
+        <!-- MODE B: Supabase Parent Account Login (Passwordless Email Link / Optional Code) -->
         <div id="supabase-auth-panel" class="gate-form hidden">
           <!-- Step 1: Enter Parent Email -->
           <form id="otp-email-form" class="gate-form" novalidate>
@@ -75,13 +75,13 @@
               placeholder="parent@example.com"
               required
             />
-            <button id="btn-send-otp" class="gate-btn" type="submit">Send 6-Digit Login Code</button>
+            <button id="btn-send-otp" class="gate-btn" type="submit">Send Login Link to Email</button>
           </form>
 
-          <!-- Step 2: Enter 6-Digit Email Code -->
+          <!-- Step 2: Check Email Link (with optional OTP fallback) -->
           <form id="otp-verify-form" class="gate-form hidden" autocomplete="one-time-code" novalidate>
             <p id="otp-sent-hint" class="otp-hint"></p>
-            <label for="otp-code-input" class="gate-label">Login Code from Your Email</label>
+            <label for="otp-code-input" class="gate-label">Or enter code (if shown in email)</label>
             <input
               id="otp-code-input"
               class="gate-input"
@@ -89,11 +89,10 @@
               inputmode="numeric"
               pattern="[0-9]*"
               maxlength="8"
-              placeholder="Enter code"
-              required
+              placeholder="Optional code"
             />
-            <button id="btn-verify-otp" class="gate-btn" type="submit">Verify &amp; Open Library</button>
-            <button id="btn-otp-back" class="gate-link-btn" type="button">Use a different email</button>
+            <button id="btn-verify-otp" class="gate-btn" type="submit">Verify Code</button>
+            <button id="btn-otp-back" class="gate-link-btn" type="button">Resend or use a different email</button>
           </form>
         </div>
 

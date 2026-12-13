@@ -1365,7 +1365,7 @@
       if (dom.gateError.textContent) dom.gateError.textContent = '';
     });
 
-    // Mode B Step 1: Send 6-Digit Email OTP
+    // Mode B Step 1: Send Magic Link / Login Email
     dom.otpEmailForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = dom.parentEmailInput.value.trim();
@@ -1376,30 +1376,29 @@
 
       dom.gateError.textContent = '';
       dom.btnSendOtp.disabled = true;
-      dom.btnSendOtp.textContent = 'Sending Code…';
+      dom.btnSendOtp.textContent = 'Sending Email…';
 
       try {
         const res = await AUTH.sendEmailOtp(email);
         state.pendingOtpEmail = res.email;
-        dom.otpSentHint.textContent = `We sent a 6-digit login code to ${res.email}`;
+        dom.otpSentHint.textContent = `Check ${res.email} (and Spam/Promotions) and tap the login link to open Little Sprout Reader!`;
         dom.otpEmailForm.classList.add('hidden');
         dom.otpVerifyForm.classList.remove('hidden');
         dom.otpCodeInput.value = '';
-        dom.otpCodeInput.focus();
       } catch (err) {
-        dom.gateError.textContent = (err && err.message) || 'Could not send login code. Please try again.';
+        dom.gateError.textContent = (err && err.message) || 'Could not send login email. Please try again.';
       } finally {
         dom.btnSendOtp.disabled = false;
-        dom.btnSendOtp.textContent = 'Send 6-Digit Login Code';
+        dom.btnSendOtp.textContent = 'Send Login Link to Email';
       }
     });
 
-    // Mode B Step 2: Verify 6-Digit Email OTP & Enforce 2-Device Limit
+    // Mode B Step 2: Optional OTP Code Verification
     dom.otpVerifyForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const code = dom.otpCodeInput.value.trim();
       if (code.length < 6) {
-        dom.gateError.textContent = 'Please enter the 6-digit code from your email.';
+        dom.gateError.textContent = 'Tap the link in your email, or enter a 6–8 digit code if shown.';
         return;
       }
 
@@ -1432,7 +1431,7 @@
         dom.gateError.textContent = (err && err.message) || 'Invalid or expired code. Please try again.';
       } finally {
         dom.btnVerifyOtp.disabled = false;
-        dom.btnVerifyOtp.textContent = 'Verify & Open Library';
+        dom.btnVerifyOtp.textContent = 'Verify Code';
       }
     });
 
@@ -1555,9 +1554,28 @@
     installSwipeAndKeyboard();
     registerServiceWorker();
 
+    AUTH.onSignedIn(async () => {
+      if (state.view === 'gate') {
+        const res = await AUTH.checkSession({ force: true });
+        if (res.authorized) {
+          state.account = res;
+          const toast = res.kickedOldest
+            ? 'Signed in! Your oldest device was automatically signed out (2-device family limit).'
+            : '';
+          await openLibrary({ toast });
+        } else if (res.reason === 'subscription_expired') {
+          configureGateView({ mode: 'supabase', expired: true });
+        }
+      }
+    });
+
     const ok = await verifyLiveSession(true);
     if (ok) {
-      await openLibrary();
+      const toast =
+        state.account && state.account.kickedOldest
+          ? 'Signed in! Your oldest device was automatically signed out (2-device family limit).'
+          : '';
+      await openLibrary({ toast });
     }
   }
 

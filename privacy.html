@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy • TigaTales™</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/tigatales-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #fbf7f0; --card: #ffffff; --border: #e8dfd1; --ink: #2b221e; --muted: #685b52; --leaf: #2e7d5b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.65; padding: 24px 16px 48px; }
+    main { max-width: 740px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 28px 26px; box-shadow: 0 10px 28px rgba(72, 52, 32, 0.06); }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; margin-bottom: 16px; }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; }
+    .brand span { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--ink); }
+    .brand .tiga { color: var(--leaf); }
+    h1 { font-family: 'Fredoka', sans-serif; margin: 0 0 6px; font-size: 1.75rem; }
+    .updated { margin: 0 0 22px; color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+    h2 { font-family: 'Fredoka', sans-serif; font-size: 1.18rem; margin: 22px 0 8px; color: var(--leaf); }
+    p, li { color: var(--ink); font-size: 0.96rem; }
+    ul { padding-left: 20px; }
+    .back { display: inline-block; margin-top: 24px; color: var(--leaf); font-weight: 800; text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="./">
+      <img src="./assets/icons/tigatales-logo.svg" alt="TigaTales™ Logo" />
+      <span><span class="tiga">Tiga</span>Tales<sup>™</sup></span>
+    </a>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: December 2026</p>
+
+    <p><strong>TigaTales™</strong> is a parent-managed trilingual graded-reader web application designed for children aged 3–8 in UK British English, Bahasa Malaysia, and Mandarin Chinese. We respect family privacy and comply with the Malaysian Personal Data Protection Act 2010 (PDPA).</p>
+
+    <h2>1. Information We Collect</h2>
+    <ul>
+      <li><strong>Parent Account Email:</strong> Collected solely when a parent signs in via Google Sign-In or email login to create an account, manage a 7-day free trial or subscription, and sync reading progress.</li>
+      <li><strong>Anonymous Device Identifier:</strong> A randomly generated browser ID stored locally to enforce our 2-device family limit.</li>
+      <li><strong>Reading Progress &amp; Preferences:</strong> Selected language, reading mode, Pinyin/Suku Kata toggles, and last page read.</li>
+    </ul>
+
+    <h2>2. Children's Privacy</h2>
+    <p>Accounts are created and managed exclusively by parents or guardians. TigaTales™ does <strong>not</strong> display third-party advertisements, does <strong>not</strong> sell personal data, and does <strong>not</strong> collect personal profiles, photos, voice recordings, or location data from children.</p>
+
+    <h2>3. How We Use Information</h2>
+    <p>Your parent email and anonymous device ID are used strictly to authenticate your family account, manage trial/subscription access, enforce the 2-device concurrent login limit, and restore your child's reading progress across your family devices.</p>
+
+    <h2>4. Data Storage &amp; Security</h2>
+    <p>Authentication and reading progress are stored securely using encrypted HTTPS connections via Supabase Authentication and Postgres Row Level Security (RLS), ensuring each parent account can only access its own records.</p>
+
+    <h2>5. Account Deletion &amp; Contact</h2>
+    <p>Parents may request full deletion of their account email and reading progress at any time by contacting the TigaTales™ administrator via the support email listed on the sign-in screen.</p>
+
+    <a class="back" href="./">← Back to TigaTales™</a>
+  </main>
+</body>
+</html>

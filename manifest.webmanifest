@@ -1,7 +1,7 @@
 {
-  "name": "Little Sprout Trilingual Reader",
-  "short_name": "Little Sprout",
-  "description": "Level 1A Trilingual Graded Reader PWA (UK English, Bahasa Malaysia, Mandarin) for ages 4–6.",
+  "name": "TigaTales™ Trilingual Storybooks",
+  "short_name": "TigaTales",
+  "description": "TigaTales™ Trilingual Graded Storybooks (UK English, Bahasa Malaysia, Mandarin) for ages 3–8.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

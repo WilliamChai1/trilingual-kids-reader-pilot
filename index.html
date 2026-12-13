@@ -4,40 +4,44 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#2E7D5B" />
-  <meta name="description" content="Little Sprout Trilingual Graded Reader PWA for ages 3–8 in UK British English, Bahasa Malaysia, and Mandarin Chinese." />
+  <meta name="description" content="TigaTales™ Trilingual Graded Storybooks PWA for ages 3–8 in UK British English, Bahasa Malaysia, and Mandarin Chinese." />
 
   <!-- iPad / iOS Safari & Android PWA Support -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Little Sprout" />
-  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-title" content="TigaTales" />
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/tigatales-logo.svg" />
   <link rel="icon" type="image/png" href="./assets/icons/icon-192.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
 
-  <title>Little Sprout • Trilingual Kids Reader</title>
+  <title>TigaTales™ • Trilingual Kids Storybooks</title>
 
   <!-- Child-friendly readable fonts (Fredoka + Nunito + Noto Sans SC) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Noto+Sans+SC:wght@500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
   <!-- =====================================================================
-       SUBSCRIBER / PARENT AUTH GATE (Auto-switches: Supabase Email OTP or Pilot Code)
+       SUBSCRIBER / PARENT AUTH GATE (Auto-switches: Supabase Google/Email or Pilot Code)
        ===================================================================== -->
   <main id="gate-screen" class="gate-screen" aria-label="Parent Login Gate">
     <section class="gate-card">
       <div class="gate-hero protected-media">
-        <img id="gate-cover-img" src="./assets/images/cover.webp" alt="Little Sprout Trilingual Storybook Preview" draggable="false" />
+        <img id="gate-cover-img" src="./assets/images/cover.webp" alt="TigaTales™ Trilingual Storybook Preview" draggable="false" />
         <div class="media-shield" aria-hidden="true"></div>
       </div>
 
       <div class="gate-content">
         <span id="gate-kicker" class="gate-kicker">Trilingual Library • Ages 3–8</span>
-        <h1 class="gate-title">Little Sprout Reader</h1>
+        <div class="gate-brand-lockup">
+          <img class="gate-brand-logo" src="./assets/icons/tigatales-logo.svg" alt="" width="40" height="40" draggable="false" />
+          <h1 class="gate-title"><span class="brand-tiga">Tiga</span><span class="brand-tales">Tales</span><sup class="brand-tm">™</sup></h1>
+        </div>
         <p id="gate-subtitle" class="gate-subtitle">
           Graded storybooks in UK English, Bahasa Malaysia, and Mandarin.
         </p>
@@ -135,8 +139,8 @@
       <div class="top-bar-inner">
         <div class="brand-group">
           <div class="library-brand">
-            <span class="library-brand-dot" aria-hidden="true"></span>
-            <span class="library-brand-name">Little Sprout</span>
+            <img class="library-brand-logo" src="./assets/icons/tigatales-logo.svg" alt="" width="30" height="30" draggable="false" />
+            <span class="library-brand-name"><span class="brand-tiga">Tiga</span><span class="brand-tales">Tales</span><sup class="brand-tm">™</sup></span>
           </div>
 
           <div class="segmented" role="group" aria-label="Library Language">

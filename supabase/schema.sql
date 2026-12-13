@@ -1,5 +1,5 @@
 -- ============================================================================
--- Little Sprout Trilingual Kids Reader — Isolated Supabase Trial Schema
+-- TigaTales™ Trilingual Kids Storybooks — Isolated Supabase Trial Schema
 -- ============================================================================
 -- IMPORTANT: Run this inside a BRAND-NEW, standalone Supabase project
 -- (e.g. "trilingual-kids-reader") — NEVER inside your ZentaLog project!

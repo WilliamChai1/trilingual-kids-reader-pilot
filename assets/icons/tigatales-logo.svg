@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="TigaTales Logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="16" y1="12" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#358E68"/>
+      <stop offset="100%" stop-color="#1E5D43"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="64" cy="54" r="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF4C8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFF4C8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pageCoral" x1="28" y1="30" x2="62" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F16A5C"/>
+      <stop offset="100%" stop-color="#D7463A"/>
+    </linearGradient>
+    <linearGradient id="pageGold" x1="64" y1="22" x2="64" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD45A"/>
+      <stop offset="100%" stop-color="#F0AA24"/>
+    </linearGradient>
+    <linearGradient id="pageTeal" x1="100" y1="30" x2="66" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#36AED0"/>
+      <stop offset="100%" stop-color="#1C7C99"/>
+    </linearGradient>
+    <filter id="softShadow" x="14" y="18" width="100" height="96" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#103626" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Rounded emblem badge -->
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bgGrad)"/>
+  <circle cx="64" cy="56" r="44" fill="url(#sunGlow)"/>
+
+  <!-- 3-Page Colourful Storybook Emblem -->
+  <g filter="url(#softShadow)">
+    <!-- Back Book Cover Cradle -->
+    <path d="M22 65C22 62.5 24 60.5 26.5 60.5H58C61.5 60.5 64 62.5 64 66C64 62.5 66.5 60.5 70 60.5H101.5C104 60.5 106 62.5 106 65V92C106 94.5 104 96.5 101.5 96.5H71C67.6 96.5 65.2 98 64 99.6C62.8 98 60.4 96.5 57 96.5H26.5C24 96.5 22 94.5 22 92V65Z" fill="#174934"/>
+
+    <!-- Page 2 (Centre Tallest — Golden Sun for Mandarin/Light) -->
+    <path d="M64 88L49.5 34.5C48.6 31.2 51 28 54.4 28H73.6C77 28 79.4 31.2 78.5 34.5L64 88Z" fill="url(#pageGold)"/>
+    <path d="M56.8 41H71.2" stroke="#FFF8DC" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+    <path d="M58.6 48.5H69.4" stroke="#FFF8DC" stroke-width="2.6" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Page 1 (Left Fanning — Warm Coral for UK English) -->
+    <path d="M63.2 88.5L29.6 54.5C27.2 52.1 27.6 48 30.4 46.2L44.8 36.8C47.4 35.1 50.8 36.4 51.8 39.4L63.2 88.5Z" fill="url(#pageCoral)"/>
+    <path d="M38.2 51.5L47.5 45.4" stroke="#FFEAE7" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+    <path d="M42.8 57.5L50.4 52.5" stroke="#FFEAE7" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Page 3 (Right Fanning — Sky Teal for Bahasa Malaysia) -->
+    <path d="M64.8 88.5L98.4 54.5C100.8 52.1 100.4 48 97.6 46.2L83.2 36.8C80.6 35.1 77.2 36.4 76.2 39.4L64.8 88.5Z" fill="url(#pageTeal)"/>
+    <path d="M89.8 51.5L80.5 45.4" stroke="#E4F7FD" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+    <path d="M85.2 57.5L77.6 52.5" stroke="#E4F7FD" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Front Open Cream Pages (Left & Right Spread) -->
+    <path d="M27.5 64.5C27.5 62.6 29.1 61.1 31 61.3C43.5 62.5 55.2 66.8 64 74.2V93.5C55.4 89.3 43.2 87.8 30.5 89.2C28.8 89.4 27.5 88.1 27.5 86.4V64.5Z" fill="#FFFDF7"/>
+    <path d="M100.5 64.5C100.5 62.6 98.9 61.1 97 61.3C84.5 62.5 72.8 66.8 64 74.2V93.5C72.6 89.3 84.8 87.8 97.5 89.2C99.2 89.4 100.5 88.1 100.5 86.4V64.5Z" fill="#F6EFE2"/>
+
+    <!-- Subtle Open-Book Spine & Bookmark Ribbon -->
+    <path d="M64 74.2V93.5" stroke="#DFD2BE" stroke-width="2"/>
+    <path d="M59.2 91.2H68.8V105.5L64 101.6L59.2 105.5V91.2Z" fill="#F4BD41"/>
+  </g>
+
+  <!-- Cheerful Storybook Sparkle Star above Centre Page -->
+  <path d="M64 14.5L65.9 19.6L71 21.5L65.9 23.4L64 28.5L62.1 23.4L57 21.5L62.1 19.6L64 14.5Z" fill="#FFF4B8"/>
+</svg>

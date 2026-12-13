@@ -1,5 +1,5 @@
 /**
- * Little Sprout Auth, 2-Device Session Guard & Progress Sync
+ * TigaTales™ Auth, 2-Device Session Guard & Progress Sync
  * ----------------------------------------------------------
  * Supports TWO seamless modes controlled automatically by config.js:
  * 1. Supabase Trial Mode (when config.supabase.url + anonKey are set):

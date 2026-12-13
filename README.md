@@ -1,4 +1,4 @@
-# Little Sprout — Trilingual Kids Graded-Reader PWA
+# TigaTales™ — Trilingual Kids Graded-Reader PWA
 
 A standalone, subscription-ready **Trilingual Graded-Reader Progressive Web App (PWA)** for ages **3–8**, optimised for **Xiaomi Android (Chrome)** and **iPad (Safari)** in both portrait and landscape modes.
 

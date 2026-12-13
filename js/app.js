@@ -1,5 +1,5 @@
 /**
- * Little Sprout Trilingual Graded-Reader PWA
+ * TigaTales™ Trilingual Graded-Reader PWA
  * Core application controller:
  * - Dual-mode Auth Gate (Supabase Passwordless Email OTP + 2-Device Session Guard,
  *   with automatic READ2026 pilot fallback when Supabase keys are not yet configured)
@@ -453,13 +453,13 @@
       }
       dom.otpEmailForm.classList.remove('hidden');
       dom.otpVerifyForm.classList.add('hidden');
-      dom.gateFoot.textContent = '1-tap Google Sign-In • Max 2 active devices per account';
+      dom.gateFoot.textContent = '© TigaTales™ • 1-tap Google Sign-In • Max 2 devices';
     } else {
       dom.gateKicker.textContent = 'Pilot Library • Ages 3–8';
       dom.gateSubtitle.textContent =
         'Graded storybooks in UK English, Bahasa Malaysia, and Mandarin. Parents, enter your access code.';
       dom.pilotGateForm.classList.remove('hidden');
-      dom.gateFoot.textContent = 'Pilot streaming edition • Smartphone & Tablet Ready';
+      dom.gateFoot.textContent = '© TigaTales™ • Smartphone & Tablet Ready';
     }
 
     showView('gate');
@@ -1419,7 +1419,7 @@
       try {
         const res = await AUTH.sendEmailOtp(email);
         state.pendingOtpEmail = res.email;
-        dom.otpSentHint.textContent = `Check ${res.email} (and Spam/Promotions) and tap the login link to open Little Sprout Reader!`;
+        dom.otpSentHint.textContent = `Check ${res.email} (and Spam/Promotions) and tap the login link to open TigaTales™!`;
         dom.otpEmailForm.classList.add('hidden');
         dom.otpVerifyForm.classList.remove('hidden');
         dom.otpCodeInput.value = '';

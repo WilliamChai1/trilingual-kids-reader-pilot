@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Automated Storyline, Pedagogy & Trilingual Language-Rules Validator for Little Sprout Graded Readers.
+Automated Storyline, Pedagogy & Trilingual Language-Rules Validator for TigaTales™ Graded Readers.
 Run before generating audio or publishing any new book (Book #1, Book #2, ...).
 
 Usage:

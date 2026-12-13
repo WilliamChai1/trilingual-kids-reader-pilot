@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Little Sprout Trilingual Kids Reader — Warm Picture-Book Design System
+   TigaTales™ Trilingual Kids Storybooks — Warm Picture-Book Design System
    Optimised for Smartphone (Portrait) AND Tablet (Landscape & Portrait)
    ========================================================================== */
 
@@ -178,13 +178,57 @@ textarea {
   margin-bottom: 10px;
 }
 
+.gate-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+
+.gate-brand-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  pointer-events: none;
+  box-shadow: 0 3px 10px rgba(30, 93, 67, 0.22);
+}
+
 .gate-title {
-  margin: 0 0 6px;
+  margin: 0;
   font-family: var(--font-reading);
-  font-size: 1.6rem;
-  font-weight: 600;
+  font-size: 1.82rem;
+  font-weight: 700;
   color: var(--ink-primary);
-  line-height: 1.2;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.brand-tiga {
+  color: var(--accent-leaf);
+}
+
+.brand-tales {
+  color: var(--ink-primary);
+}
+
+.brand-tm {
+  font-family: var(--font-ui);
+  font-size: 0.44em;
+  font-weight: 800;
+  color: var(--ink-secondary);
+  vertical-align: super;
+  margin-left: 1px;
+}
+
+.library-brand-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(30, 93, 67, 0.2);
 }
 
 .gate-subtitle {

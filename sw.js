@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trilingual-reader-pilot-v9';
+const CACHE_NAME = 'trilingual-reader-pilot-v10';
 
 const APP_SHELL = [
   './',
@@ -10,6 +10,8 @@ const APP_SHELL = [
   './js/app.js',
   './data/catalog.json',
   './data/story.json',
+  './assets/icons/tigatales-logo.svg',
+  './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
 ];

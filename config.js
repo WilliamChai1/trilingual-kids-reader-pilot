@@ -15,8 +15,8 @@
  * so your Supabase egress stays near zero!
  */
 window.READER_CONFIG = Object.freeze({
-  appName: 'Little Sprout Reader',
-  appTagline: 'Trilingual Graded Reader • Ages 3–8',
+  appName: 'TigaTales™',
+  appTagline: 'Trilingual Storybooks • Ages 3–8',
 
   // Standalone Supabase Trial Project credentials (safe public anon/publishable key).
   // Paste your NEW project values from Supabase Dashboard -> Project Settings -> API.

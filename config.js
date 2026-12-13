@@ -13,7 +13,7 @@
  */
 window.READER_CONFIG = Object.freeze({
   appName: 'TigaTales™',
-  appVersion: 'v2.0.0',
+  appVersion: 'v2.0.1',
   appTagline: 'Trilingual Storybooks • Ages 3–12',
   creatorName: 'Ph. William Chai Yee Sian',
 

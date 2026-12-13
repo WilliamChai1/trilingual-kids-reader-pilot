@@ -1554,16 +1554,32 @@
   }
 
   // -------------------------------------------------------------------------
-  // Back-Swipe / OS Back Navigation Guard (Prevents Accidental PWA Close!)
+  // Back-Swipe / OS Back Navigation Guard (Android Chrome Gesture-Safe!)
+  // Chrome's History Manipulation Intervention skips pushState() entries made
+  // without a real user gesture, so we always arm history synchronously on touch/click!
   // -------------------------------------------------------------------------
+  let historyGuardArmed = false;
+
+  function buildNavHash(payload) {
+    if (payload.view === 'account') return '#account';
+    if (payload.view === 'reader') {
+      return payload.page > 0 ? `#page-${payload.page}` : '#cover';
+    }
+    return '#library';
+  }
+
   function pushNavState(payload, replaceIfRoot = false) {
     try {
       const stateObj = { app: 'tigatales', ...payload };
+      const hash = buildNavHash(payload);
       if (replaceIfRoot && (!window.history.state || window.history.state.app !== 'tigatales')) {
-        window.history.replaceState({ app: 'tigatales', view: 'root-guard' }, document.title);
-        window.history.pushState(stateObj, document.title);
+        window.history.replaceState({ app: 'tigatales', view: 'root-guard' }, document.title, '#home');
+        window.history.pushState(stateObj, document.title, hash);
       } else {
-        window.history.pushState(stateObj, document.title);
+        window.history.pushState(stateObj, document.title, hash);
+      }
+      if (navigator.userActivation && navigator.userActivation.isActive) {
+        historyGuardArmed = true;
       }
     } catch {
       // Ignore restricted history contexts
@@ -1571,7 +1587,20 @@
   }
 
   function installBackNavigationGuard() {
+    // Re-arm a trusted user-activated history entry on any real touch/click whenever needed
+    const armOnGesture = () => {
+      if (state.view === 'gate' || historyGuardArmed) return;
+      if (state.view === 'reader') {
+        pushNavState({ view: 'reader', page: state.pageIndex }, true);
+      } else if (state.view === 'library') {
+        pushNavState({ view: 'library' }, true);
+      }
+    };
+    document.addEventListener('pointerdown', armOnGesture, { passive: true, capture: true });
+
     window.addEventListener('popstate', () => {
+      historyGuardArmed = false;
+
       // 1. If Account modal is open, back-swipe closes the modal cleanly
       if (state.accountModalOpen) {
         closeAccountModal({ fromPopState: true });
@@ -1582,7 +1611,6 @@
       if (state.view === 'reader') {
         if (state.pageIndex > 0) {
           goToPage(state.pageIndex - 1, { fromPopState: true });
-          // Ensure history still has a buffer so subsequent back-swipes don't exit the app
           pushNavState({ view: 'reader', page: state.pageIndex });
         } else {
           openLibrary({ fromPopState: true });

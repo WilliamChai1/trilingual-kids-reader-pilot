@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trilingual-reader-pilot-v3';
+const CACHE_NAME = 'trilingual-reader-pilot-v4';
 
 const APP_SHELL = [
   './',
@@ -6,7 +6,9 @@ const APP_SHELL = [
   './config.js',
   './manifest.webmanifest',
   './css/styles.css',
+  './js/auth.js',
   './js/app.js',
+  './data/catalog.json',
   './data/story.json',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',

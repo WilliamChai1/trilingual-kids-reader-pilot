@@ -1,28 +1,36 @@
 /**
  * Little Sprout Trilingual Graded-Reader PWA
- * Core reader controller:
- * - Subscriber access gate persisted in localStorage
- * - 14-slide book engine (Index 0 = Cover, 1..12 = Story Pages, 13 = Words We Learned)
+ * Core application controller:
+ * - Dual-mode Auth Gate (Supabase Passwordless Email OTP + 2-Device Session Guard,
+ *   with automatic READ2026 pilot fallback when Supabase keys are not yet configured)
+ * - Age-Categorised Bookshelf (Ages 3–4, Ages 4–6, Ages 6–8) with reading progress sync
+ * - 14-slide book engine (Index 0 = Cover, 1..12 = Story Pages, 13 = Words We Learnt)
  * - Instant trilingual switcher (en-GB | ms-MY | zh-CN) without losing page number
- * - Bahasa Malaysia Suku Kata colour-coding toggle & Mandarin Pinyin Ruby toggle
+ * - Bahasa Malaysia Suku Kata toggle & Mandarin Pinyin Ruby toggle
  * - Three Reading Modes: Read to Me (Auto-Flip 1.5s), With Audio (Manual Flip), Read Myself (Silent)
- * - Dual-layer Screen Wake Lock (navigator.wakeLock + silent micro-video fallback) so screen never sleeps while reading
- * - Auto Fullscreen on "Start Reading" (Fullscreen API + immersive full-viewport fallback + toggle button)
- * - Mobile iOS Safari & Xiaomi Android Chrome audio unlock on first user tap
- * - Anti-download / anti-leak guards (context menu, drag, save shortcut, pointer-events shield)
+ * - Dual-layer Screen Wake Lock + Auto Fullscreen on "Start Reading"
+ * - Mobile iOS Safari & Xiaomi Android Chrome audio unlock + anti-download guards
  */
 (() => {
   'use strict';
 
   const CONFIG = window.READER_CONFIG;
-  if (!CONFIG) {
-    console.error('READER_CONFIG missing. Ensure config.js loads before app.js.');
+  const AUTH = window.READER_AUTH;
+  if (!CONFIG || !AUTH) {
+    console.error('READER_CONFIG or READER_AUTH missing.');
     return;
   }
 
-  // Localized UI micro-copy (verified for natural UK English, standard KSSR BM, and idiomatic Mandarin)
+  // Localized UI micro-copy (verified for UK English, standard KSSR BM, and idiomatic Mandarin)
   const UI_STRINGS = {
     'en-GB': {
+      libraryHeading: 'Choose a Storybook',
+      librarySub: 'Graded trilingual books organised by age for growing readers.',
+      readNow: 'Read Now',
+      continueAt: (p) => `Continue • Page ${p}`,
+      completed: 'Completed',
+      comingSoon: 'Coming Soon',
+      pagesCount: (n) => `${n} pages`,
       startReading: 'Start Reading',
       listenTitle: 'Hear Title',
       playPage: 'Play Page',
@@ -39,6 +47,13 @@
       tapToHearShort: 'Listen',
     },
     'ms-MY': {
+      libraryHeading: 'Pilih Buku Cerita',
+      librarySub: 'Buku bacaan tiga bahasa mengikut peringkat umur kanak-kanak.',
+      readNow: 'Baca Sekarang',
+      continueAt: (p) => `Sambung • Hal. ${p}`,
+      completed: 'Selesai Dibaca',
+      comingSoon: 'Akan Datang',
+      pagesCount: (n) => `${n} halaman`,
       startReading: 'Mula Membaca',
       listenTitle: 'Dengar Tajuk',
       playPage: 'Mainkan Suara',
@@ -55,6 +70,13 @@
       tapToHearShort: 'Dengar',
     },
     'zh-CN': {
+      libraryHeading: '选择一本绘本',
+      librarySub: '按年龄分级的三语绘本，陪伴孩子快乐阅读。',
+      readNow: '开始阅读',
+      continueAt: (p) => `继续阅读 • 第${p}页`,
+      completed: '已读完',
+      comingSoon: '敬请期待',
+      pagesCount: (n) => `共 ${n} 页`,
       startReading: '开始阅读',
       listenTitle: '听书名',
       playPage: '朗读本页',
@@ -72,40 +94,84 @@
     },
   };
 
-  // Tiny silent 1x1 WebM/MP4 fallback loop used ONLY when navigator.wakeLock is unavailable (older iPadOS Safari)
+  // Tiny silent inline fallback MP4 used ONLY when navigator.wakeLock is unavailable (older iPadOS Safari)
   const SILENT_KEEPALIVE_MP4 =
     'data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAAIZnJlZQAAAu1tZGF0AAACrgYF//+q3EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE0OCByMjY0MyA1YzY1NzA0IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlyaWdodCAyMDAzLTIwMTUgLSBodHRwOi8vd3d3LnZpZGVvbGFuLm9yZy94MjY0Lmh0bWwgLSBvcmdhbm5vc2xlZXAgLSBjYWJhYz0xIHJlZj0zIGRlYmxvY2s9MTowOjAgYW5hbHlzZT0weDM6MHgxMTMgbWU9aGV4IHN1Ym1lPTcgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MSBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTEgOHg4ZGN0PTEgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9LTIgdGhyZWFkcz0xIGxvb2thaGVhZF90aHJlYWRzPTEgc2xpY2VkX3RocmVhZHM9MCBucj0wIGRlY2ltYXRlPTEgaW50ZXJsYWNlZD0wIGJsdXJheV9jb21wYXQ9MCBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MyBiX3B5cmFtaWQ9MiBiX2FkYXB0PTEgYl9iaWFzPTAgZGlyZWN0PTEgd2VpZ2h0Yj0xIG9wZW5fZ29wPTAgd2VpZ2h0cD0yIGtleWludD0yNTAga2V5aW50X21pbj0yNSBzY2VuZWN1dD00MCBpbnRyYV9yZWZyZXNoPTAgcmNfbG9va2FoZWFkPTQwIHJjPWNyZiBtYnRyZWU9MSBjcmY9MjMuMCBxY29tcD0wLjYwIHFwbWluPTAgcXBtYXg9NjkgcXBzdGVwPTQgaXBfcmF0aW89MS40MCBhcT0xOjEuMDAAgAAAAW5lZ2F0aXZlAAAAAA==';
 
   // Application State
   const state = {
+    view: 'gate', // 'gate' | 'library' | 'reader'
+    catalog: null,
+    selectedAge: 'all',
+    progressMap: {},
+    account: null,
+    pendingOtpEmail: '',
+
     story: null,
+    currentBookMeta: null,
     pageIndex: 0, // 0 = Cover, 1..12 = Story pages, 13 = Review page
     lang: CONFIG.defaults.language,
     readingMode: CONFIG.defaults.readingMode, // 'auto' | 'manual' | 'silent'
     showPinyin: CONFIG.defaults.showPinyin,
     showSukuKata: CONFIG.defaults.showSukuKata,
+
     audioUnlocked: false,
     isPlaying: false,
     autoplayBlocked: false,
     autoFlipTimer: null,
     activeWordPlayback: false,
     playbackNonce: 0,
+
     wakeLockSentinel: null,
     wakeLockWanted: false,
     fallbackVideoEl: null,
     immersiveMode: false,
   };
 
+  let nativeFullscreenActive = false;
+
   // DOM References
   const dom = {
     gateScreen: document.getElementById('gate-screen'),
-    gateForm: document.getElementById('gate-form'),
-    gateInput: document.getElementById('access-code-input'),
-    gateError: document.getElementById('gate-error'),
     gateCoverImg: document.getElementById('gate-cover-img'),
+    gateKicker: document.getElementById('gate-kicker'),
+    gateSubtitle: document.getElementById('gate-subtitle'),
+    gateNotice: document.getElementById('gate-notice'),
+    gateError: document.getElementById('gate-error'),
+    gateFoot: document.getElementById('gate-foot'),
 
+    pilotGateForm: document.getElementById('pilot-gate-form'),
+    gateInput: document.getElementById('access-code-input'),
+
+    supabaseAuthPanel: document.getElementById('supabase-auth-panel'),
+    otpEmailForm: document.getElementById('otp-email-form'),
+    parentEmailInput: document.getElementById('parent-email-input'),
+    btnSendOtp: document.getElementById('btn-send-otp'),
+    otpVerifyForm: document.getElementById('otp-verify-form'),
+    otpSentHint: document.getElementById('otp-sent-hint'),
+    otpCodeInput: document.getElementById('otp-code-input'),
+    btnVerifyOtp: document.getElementById('btn-verify-otp'),
+    btnOtpBack: document.getElementById('btn-otp-back'),
+
+    expiredPanel: document.getElementById('expired-panel'),
+    btnSubscribeLink: document.getElementById('btn-subscribe-link'),
+    btnExpiredSignout: document.getElementById('btn-expired-signout'),
+
+    // Library
+    libraryShell: document.getElementById('library-shell'),
+    libraryHeading: document.getElementById('library-heading'),
+    librarySub: document.getElementById('library-sub'),
+    libraryToast: document.getElementById('library-toast'),
+    ageFilterBar: document.getElementById('age-filter-bar'),
+    bookshelfGrid: document.getElementById('bookshelf-grid'),
+    accountStatusPill: document.getElementById('account-status-pill'),
+    btnLibrarySignout: document.getElementById('btn-library-signout'),
+    libLangButtons: Array.from(document.querySelectorAll('.lib-lang-btn')),
+
+    // Reader
     readerShell: document.getElementById('reader-shell'),
     bookStage: document.getElementById('book-stage'),
+    btnLibrary: document.getElementById('btn-library'),
     btnHome: document.getElementById('btn-home'),
     btnFullscreen: document.getElementById('btn-fullscreen'),
     iconFsEnter: document.getElementById('icon-fs-enter'),
@@ -132,22 +198,17 @@
   // Anti-Leak & Anti-Download Protection
   // -------------------------------------------------------------------------
   function installAntiLeakGuards() {
-    document.addEventListener('contextmenu', (e) => {
-      e.preventDefault();
-    });
-
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
     document.addEventListener('dragstart', (e) => {
       if (e.target && (e.target.tagName === 'IMG' || e.target.closest('.protected-media'))) {
         e.preventDefault();
       }
     });
-
     document.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && ['s', 'S', 'p', 'P'].includes(e.key)) {
         e.preventDefault();
       }
     });
-
     dom.audio.setAttribute('controlsList', 'nodownload noplaybackrate');
     dom.audio.removeAttribute('controls');
   }
@@ -173,8 +234,6 @@
 
   async function requestScreenWakeLock() {
     state.wakeLockWanted = true;
-
-    // 1. Primary: W3C Screen Wake Lock API (Android Chrome & iPadOS Safari 16.4+)
     if ('wakeLock' in navigator && navigator.wakeLock && typeof navigator.wakeLock.request === 'function') {
       try {
         if (!state.wakeLockSentinel || state.wakeLockSentinel.released) {
@@ -185,11 +244,9 @@
         }
         return;
       } catch {
-        // Fall through to silent video fallback if Wake Lock denied or unsupported
+        // Fallback below
       }
     }
-
-    // 2. Fallback for older iPadOS Safari < 16.4
     try {
       const vid = ensureFallbackWakeVideo();
       const p = vid.play();
@@ -214,10 +271,14 @@
     }
   }
 
-  function installWakeLockVisibilityHandler() {
+  function installVisibilityHandlers() {
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible' && state.wakeLockWanted) {
-        requestScreenWakeLock();
+      if (document.visibilityState === 'visible') {
+        if (state.wakeLockWanted) requestScreenWakeLock();
+        // Lightweight throttled 2-device check when returning to app
+        if (state.view !== 'gate' && AUTH.isSupabaseMode()) {
+          verifyLiveSession(false);
+        }
       } else if (document.visibilityState === 'hidden' && state.fallbackVideoEl) {
         try {
           state.fallbackVideoEl.pause();
@@ -231,8 +292,6 @@
   // -------------------------------------------------------------------------
   // Auto Fullscreen on Start Reading + Manual Toggle
   // -------------------------------------------------------------------------
-  let nativeFullscreenActive = false;
-
   function getNativeFullscreenElement() {
     return document.fullscreenElement || document.webkitFullscreenElement || null;
   }
@@ -260,7 +319,7 @@
         }
       }
     } catch {
-      // On iOS Safari browser tabs without Fullscreen API, immersiveMode class still maximizes reading view
+      // Immersive CSS fallback stays active
     }
     syncFullscreenUI();
   }
@@ -297,7 +356,6 @@
       if (isNowFs) {
         nativeFullscreenActive = true;
       } else if (nativeFullscreenActive) {
-        // User explicitly exited real fullscreen (e.g. Esc key or OS back gesture)
         nativeFullscreenActive = false;
         state.immersiveMode = false;
       }
@@ -308,33 +366,8 @@
   }
 
   // -------------------------------------------------------------------------
-  // Persistence Helpers (Auth & Preferences)
+  // Preferences Persistence
   // -------------------------------------------------------------------------
-  function isSubscriberAuthorized() {
-    try {
-      const saved = localStorage.getItem(CONFIG.storageKeys.auth);
-      return saved === CONFIG.accessCode.trim().toUpperCase();
-    } catch {
-      return false;
-    }
-  }
-
-  function saveSubscriberAuth() {
-    try {
-      localStorage.setItem(CONFIG.storageKeys.auth, CONFIG.accessCode.trim().toUpperCase());
-    } catch {
-      // Ignore private-browsing storage quota issues
-    }
-  }
-
-  function clearSubscriberAuth() {
-    try {
-      localStorage.removeItem(CONFIG.storageKeys.auth);
-    } catch {
-      // Ignore
-    }
-  }
-
   function loadPreferences() {
     try {
       const raw = localStorage.getItem(CONFIG.storageKeys.prefs);
@@ -345,7 +378,7 @@
       if (typeof prefs.showPinyin === 'boolean') state.showPinyin = prefs.showPinyin;
       if (typeof prefs.showSukuKata === 'boolean') state.showSukuKata = prefs.showSukuKata;
     } catch {
-      // Ignore malformed stored prefs
+      // Ignore
     }
   }
 
@@ -362,6 +395,265 @@
       );
     } catch {
       // Ignore
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // View Switching (Gate -> Age-Categorised Library -> Reader)
+  // -------------------------------------------------------------------------
+  function showView(viewName) {
+    state.view = viewName;
+    dom.gateScreen.classList.toggle('hidden', viewName !== 'gate');
+    dom.libraryShell.classList.toggle('hidden', viewName !== 'library');
+    dom.readerShell.classList.toggle('hidden', viewName !== 'reader');
+  }
+
+  function configureGateView({ mode = null, notice = '', expired = false } = {}) {
+    const isSb = mode ? mode === 'supabase' : AUTH.isSupabaseMode();
+
+    dom.gateError.textContent = '';
+    if (notice) {
+      dom.gateNotice.textContent = notice;
+      dom.gateNotice.classList.remove('hidden');
+    } else {
+      dom.gateNotice.textContent = '';
+      dom.gateNotice.classList.add('hidden');
+    }
+
+    dom.pilotGateForm.classList.add('hidden');
+    dom.supabaseAuthPanel.classList.add('hidden');
+    dom.expiredPanel.classList.add('hidden');
+
+    if (expired) {
+      dom.gateKicker.textContent = 'Subscription Required';
+      dom.gateSubtitle.textContent = 'Your family trial has ended. Renew to unlock all trilingual storybooks.';
+      dom.expiredPanel.classList.remove('hidden');
+      if (CONFIG.subscribeUrl) {
+        dom.btnSubscribeLink.href = CONFIG.subscribeUrl;
+        dom.btnSubscribeLink.classList.remove('hidden');
+      } else {
+        dom.btnSubscribeLink.classList.add('hidden');
+      }
+    } else if (isSb) {
+      dom.gateKicker.textContent = '7-Day Free Trial • Ages 3–8';
+      dom.gateSubtitle.textContent =
+        'Sign in with your parent email to unlock the trilingual bookshelf (up to 2 family devices).';
+      dom.supabaseAuthPanel.classList.remove('hidden');
+      dom.otpEmailForm.classList.remove('hidden');
+      dom.otpVerifyForm.classList.add('hidden');
+      dom.gateFoot.textContent = 'Passwordless 6-digit email code • Max 2 active devices per account';
+    } else {
+      dom.gateKicker.textContent = 'Pilot Library • Ages 3–8';
+      dom.gateSubtitle.textContent =
+        'Graded storybooks in UK English, Bahasa Malaysia, and Mandarin. Parents, enter your access code.';
+      dom.pilotGateForm.classList.remove('hidden');
+      dom.gateFoot.textContent = 'Pilot streaming edition • Smartphone & Tablet Ready';
+    }
+
+    showView('gate');
+  }
+
+  async function verifyLiveSession(force = false) {
+    const res = await AUTH.checkSession({ force });
+    if (res.authorized) {
+      if (!res.throttled && !res.offlineFallback) {
+        state.account = res;
+        syncAccountPill();
+      }
+      return true;
+    }
+
+    stopAudio();
+    exitReadingFullscreen();
+    releaseScreenWakeLock();
+
+    if (res.reason === 'device_limit_kicked') {
+      configureGateView({
+        mode: 'supabase',
+        notice:
+          'You were signed out because your account was opened on a 3rd device (maximum 2 family devices at once). Sign in again anytime.',
+      });
+    } else if (res.reason === 'subscription_expired') {
+      configureGateView({ mode: 'supabase', expired: true });
+    } else {
+      configureGateView();
+    }
+    return false;
+  }
+
+  function syncAccountPill() {
+    if (!state.account) return;
+    if (state.account.mode === 'supabase') {
+      const label = state.account.planName || 'Trial';
+      const devs = `${state.account.activeDevices || 1}/${state.account.maxDevices || 2} Devices`;
+      dom.accountStatusPill.textContent = `${label} • ${devs}`;
+    } else {
+      dom.accountStatusPill.textContent = 'Pilot Access';
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Age-Categorised Bookshelf Rendering
+  // -------------------------------------------------------------------------
+  async function loadCatalog() {
+    if (state.catalog) return state.catalog;
+    const res = await fetch(CONFIG.catalogUrl, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`Could not load catalog (${res.status})`);
+    state.catalog = await res.json();
+    return state.catalog;
+  }
+
+  function syncLibraryLangButtons() {
+    dom.libLangButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.lang === state.lang));
+    });
+    document.documentElement.lang = state.lang;
+  }
+
+  function renderLibrary({ toast = '' } = {}) {
+    if (!state.catalog) return;
+    const t = UI_STRINGS[state.lang];
+
+    syncLibraryLangButtons();
+    syncAccountPill();
+
+    dom.libraryHeading.textContent = t.libraryHeading;
+    dom.librarySub.textContent = t.librarySub;
+
+    if (toast) {
+      dom.libraryToast.textContent = toast;
+      dom.libraryToast.classList.remove('hidden');
+    } else {
+      dom.libraryToast.classList.add('hidden');
+    }
+
+    // Age Filter Tabs
+    dom.ageFilterBar.innerHTML = '';
+    state.catalog.ageGroups.forEach((group) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'age-tab-btn';
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(group.id === state.selectedAge));
+      btn.textContent = group.label[state.lang] || group.label['en-GB'];
+      btn.addEventListener('click', () => {
+        state.selectedAge = group.id;
+        renderLibrary();
+      });
+      dom.ageFilterBar.appendChild(btn);
+    });
+
+    // Filtered Books Grid
+    const books = state.catalog.books.filter(
+      (b) => state.selectedAge === 'all' || b.ageGroup === state.selectedAge
+    );
+
+    dom.bookshelfGrid.innerHTML = '';
+    books.forEach((book) => {
+      const isAvail = book.status === 'available';
+      const prog = state.progressMap[book.id] || { lastPage: 0, completed: false };
+
+      const card = document.createElement('article');
+      card.className = `book-tile ${isAvail ? 'is-available' : 'is-coming-soon'}`;
+
+      const cover = document.createElement('div');
+      cover.className = 'book-tile-cover protected-media';
+      if (!isAvail && book.coverTint) {
+        cover.style.background = book.coverTint;
+      }
+
+      const badges = document.createElement('div');
+      badges.className = 'book-tile-badges';
+      const ageBadge = document.createElement('span');
+      ageBadge.className = 'tile-badge';
+      const groupObj = state.catalog.ageGroups.find((g) => g.id === book.ageGroup);
+      ageBadge.textContent = (groupObj && groupObj.label && groupObj.label[state.lang]) || book.ageBadge;
+      const rightBadge = document.createElement('span');
+      rightBadge.className = `tile-badge ${isAvail ? 'level-badge' : 'soon-badge'}`;
+      rightBadge.textContent = isAvail ? book.level : t.comingSoon;
+      badges.append(ageBadge, rightBadge);
+      cover.appendChild(badges);
+
+      if (isAvail && book.coverImage) {
+        const img = document.createElement('img');
+        img.src = CONFIG.resolveMediaUrl(book.coverImage);
+        img.alt = book.title[state.lang] || book.title['en-GB'];
+        img.draggable = false;
+        const shield = document.createElement('div');
+        shield.className = 'media-shield';
+        cover.append(img, shield);
+      } else {
+        const ph = document.createElement('div');
+        ph.className = 'book-tile-placeholder';
+        ph.setAttribute('aria-hidden', 'true');
+        ph.textContent = book.emoji || '📚';
+        cover.appendChild(ph);
+      }
+
+      const body = document.createElement('div');
+      body.className = 'book-tile-body';
+
+      const title = document.createElement('h2');
+      title.className = 'book-tile-title';
+      title.textContent = book.title[state.lang] || book.title['en-GB'];
+
+      const desc = document.createElement('p');
+      desc.className = 'book-tile-desc';
+      desc.textContent = book.description[state.lang] || book.description['en-GB'];
+
+      const footer = document.createElement('div');
+      footer.className = 'book-tile-footer';
+
+      const progressTag = document.createElement('span');
+      progressTag.className = 'book-progress-tag';
+      if (isAvail) {
+        if (prog.completed) {
+          progressTag.textContent = `✓ ${t.completed}`;
+        } else if (prog.lastPage > 0) {
+          progressTag.textContent = t.continueAt(prog.lastPage);
+        } else {
+          progressTag.textContent = t.pagesCount(book.pageCount);
+        }
+      } else {
+        progressTag.textContent = `${book.level} • ${t.pagesCount(book.pageCount)}`;
+      }
+
+      const cta = document.createElement('button');
+      cta.type = 'button';
+      cta.className = 'book-open-cta';
+      cta.disabled = !isAvail;
+      cta.textContent = isAvail ? t.readNow : t.comingSoon;
+
+      if (isAvail) {
+        const openHandler = (e) => {
+          e.stopPropagation();
+          unlockAudioOnGesture();
+          openBook(book);
+        };
+        cta.addEventListener('click', openHandler);
+        card.addEventListener('click', openHandler);
+      }
+
+      footer.append(progressTag, cta);
+      body.append(title, desc, footer);
+      card.append(cover, body);
+      dom.bookshelfGrid.appendChild(card);
+    });
+  }
+
+  async function openLibrary({ toast = '' } = {}) {
+    stopAudio();
+    exitReadingFullscreen();
+    releaseScreenWakeLock();
+    showView('library');
+
+    try {
+      await loadCatalog();
+      state.progressMap = await AUTH.loadAllProgress();
+      renderLibrary({ toast });
+    } catch (err) {
+      dom.bookshelfGrid.innerHTML = `<p class="gate-error">Could not load library. Please refresh.</p>`;
+      console.error(err);
     }
   }
 
@@ -457,7 +749,6 @@
       clearSpeakingHighlights();
       syncPlayButtonUI();
 
-      // In Read to Me (Auto-Flip) mode, flip to next page 1.5s after page audio ends
       if (allowAutoFlip && state.readingMode === 'auto' && !isWord) {
         const lastIndex = getTotalSlides() - 1;
         if (state.pageIndex >= 1 && state.pageIndex < lastIndex) {
@@ -522,7 +813,7 @@
   }
 
   // -------------------------------------------------------------------------
-  // Rendering Helpers (Tokens, Suku Kata, Pinyin, Highlighted Sight Words)
+  // Storybook Reader Rendering
   // -------------------------------------------------------------------------
   function getTotalSlides() {
     return state.story ? state.story.pages.length + 2 : 14;
@@ -562,9 +853,7 @@
   function renderStorySentence(pageObj) {
     const p = document.createElement('p');
     p.className = 'sentence-line';
-    if (state.lang === 'zh-CN') {
-      p.classList.add('lang-zh');
-    }
+    if (state.lang === 'zh-CN') p.classList.add('lang-zh');
     p.setAttribute('lang', state.lang);
 
     const tokens = pageObj.tokens[state.lang] || [];
@@ -601,12 +890,10 @@
         });
 
         p.appendChild(span);
+      } else if (state.lang === 'zh-CN') {
+        p.appendChild(createZhRubyNodes(tok.t, tok.py));
       } else {
-        if (state.lang === 'zh-CN') {
-          p.appendChild(createZhRubyNodes(tok.t, tok.py));
-        } else {
-          p.appendChild(document.createTextNode(tok.t));
-        }
+        p.appendChild(document.createTextNode(tok.t));
       }
     });
 
@@ -614,7 +901,6 @@
   }
 
   function startReadingFromCover() {
-    // Synchronous user gesture: unlock audio, keep screen awake, enter fullscreen, and open Page 1
     unlockAudioOnGesture();
     requestScreenWakeLock();
     enterReadingFullscreen();
@@ -759,7 +1045,6 @@
     textPanel.append(sentenceEl, audioRow, hint);
     card.append(artWrap, textPanel);
 
-    // Preload next page illustration subtly for instant page turns
     if (pageNum < state.story.pages.length) {
       const nextImg = new Image();
       nextImg.src = CONFIG.resolveMediaUrl(state.story.pages[pageNum].image);
@@ -856,7 +1141,7 @@
   }
 
   // -------------------------------------------------------------------------
-  // Main UI Synchronisation & Navigation
+  // Reader State Sync & Navigation
   // -------------------------------------------------------------------------
   function syncHeaderControls() {
     dom.langButtons.forEach((btn) => {
@@ -935,15 +1220,57 @@
 
   function goToPage(targetIndex, { triggeredByAutoFlip = false } = {}) {
     if (!state.story) return;
-    const clamped = Math.max(0, Math.min(getTotalSlides() - 1, targetIndex));
+    const lastIndex = getTotalSlides() - 1;
+    const clamped = Math.max(0, Math.min(lastIndex, targetIndex));
     stopAudio();
     state.pageIndex = clamped;
+
+    // Persist reading progress (local immediately, cloud on milestone/review to keep Supabase usage tiny)
+    if (state.story.bookId && clamped >= 1) {
+      const isDone = clamped === lastIndex;
+      const savedPage = Math.min(clamped, state.story.pages.length);
+      state.progressMap[state.story.bookId] = {
+        lastPage: savedPage,
+        completed: Boolean((state.progressMap[state.story.bookId] || {}).completed || isDone),
+      };
+      if (isDone || clamped === 1 || clamped % 4 === 0) {
+        AUTH.saveBookProgress(state.story.bookId, savedPage, isDone);
+      }
+    }
+
     renderCurrentView({
       autoPlay:
         clamped >= 1 &&
         clamped <= state.story.pages.length &&
         (state.readingMode !== 'silent' || triggeredByAutoFlip),
     });
+  }
+
+  async function openBook(bookMeta) {
+    if (AUTH.isSupabaseMode()) {
+      const ok = await verifyLiveSession(false);
+      if (!ok) return;
+    }
+
+    state.currentBookMeta = bookMeta;
+    state.pageIndex = 0;
+    showView('reader');
+
+    try {
+      const storyUrl = (bookMeta && bookMeta.storyUrl) || CONFIG.storyUrl;
+      const res = await fetch(storyUrl, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`Could not load story (${res.status})`);
+      state.story = await res.json();
+      renderCurrentView({ autoPlay: false });
+    } catch (err) {
+      dom.bookStage.innerHTML = `
+        <div class="page-card review-card">
+          <h1 class="review-title">Oops! Book could not load.</h1>
+          <p class="review-subtitle">Please check your internet connection and refresh the page.</p>
+        </div>
+      `;
+      console.error(err);
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -987,7 +1314,7 @@
     );
 
     document.addEventListener('keydown', (e) => {
-      if (dom.readerShell.classList.contains('hidden')) return;
+      if (state.view !== 'reader') return;
       if (e.key === 'ArrowRight') {
         unlockAudioOnGesture();
         if (state.pageIndex === 0) {
@@ -1005,18 +1332,28 @@
   // -------------------------------------------------------------------------
   // Event Wiring & Bootstrap
   // -------------------------------------------------------------------------
-  function wireEvents() {
-    // Subscriber Access Gate form
-    dom.gateForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const entered = dom.gateInput.value.trim().toUpperCase();
-      const expected = CONFIG.accessCode.trim().toUpperCase();
+  async function handleSignOut() {
+    stopAudio();
+    exitReadingFullscreen();
+    releaseScreenWakeLock();
+    await AUTH.signOut();
+    state.account = null;
+    state.pageIndex = 0;
+    dom.gateInput.value = '';
+    dom.parentEmailInput.value = '';
+    dom.otpCodeInput.value = '';
+    configureGateView();
+  }
 
-      if (entered === expected) {
+  function wireEvents() {
+    // Mode A: Pilot Access Code Gate
+    dom.pilotGateForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (AUTH.verifyPilotCode(dom.gateInput.value)) {
         dom.gateError.textContent = '';
-        saveSubscriberAuth();
+        state.account = { mode: 'pilot', planName: 'Pilot Access' };
         unlockAudioOnGesture();
-        openReader();
+        await openLibrary();
       } else {
         dom.gateError.textContent = 'That access code did not match. Please check with your parent or teacher.';
         dom.gateInput.focus();
@@ -1028,7 +1365,104 @@
       if (dom.gateError.textContent) dom.gateError.textContent = '';
     });
 
-    // Top bar controls
+    // Mode B Step 1: Send 6-Digit Email OTP
+    dom.otpEmailForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = dom.parentEmailInput.value.trim();
+      if (!email || !email.includes('@')) {
+        dom.gateError.textContent = 'Please enter a valid parent email address.';
+        return;
+      }
+
+      dom.gateError.textContent = '';
+      dom.btnSendOtp.disabled = true;
+      dom.btnSendOtp.textContent = 'Sending Code…';
+
+      try {
+        const res = await AUTH.sendEmailOtp(email);
+        state.pendingOtpEmail = res.email;
+        dom.otpSentHint.textContent = `We sent a 6-digit login code to ${res.email}`;
+        dom.otpEmailForm.classList.add('hidden');
+        dom.otpVerifyForm.classList.remove('hidden');
+        dom.otpCodeInput.value = '';
+        dom.otpCodeInput.focus();
+      } catch (err) {
+        dom.gateError.textContent = (err && err.message) || 'Could not send login code. Please try again.';
+      } finally {
+        dom.btnSendOtp.disabled = false;
+        dom.btnSendOtp.textContent = 'Send 6-Digit Login Code';
+      }
+    });
+
+    // Mode B Step 2: Verify 6-Digit Email OTP & Enforce 2-Device Limit
+    dom.otpVerifyForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = dom.otpCodeInput.value.trim();
+      if (code.length < 6) {
+        dom.gateError.textContent = 'Please enter the 6-digit code from your email.';
+        return;
+      }
+
+      dom.gateError.textContent = '';
+      dom.btnVerifyOtp.disabled = true;
+      dom.btnVerifyOtp.textContent = 'Verifying…';
+
+      try {
+        const res = await AUTH.verifyEmailOtp(state.pendingOtpEmail, code);
+        if (res.ok) {
+          state.account = {
+            mode: 'supabase',
+            email: state.pendingOtpEmail,
+            planName: res.plan_name || '7-Day Free Trial',
+            subscriptionStatus: res.subscription_status || 'trial',
+            activeDevices: res.active_devices || 1,
+            maxDevices: res.max_devices || 2,
+          };
+          unlockAudioOnGesture();
+          const toast = res.kicked_oldest
+            ? 'Signed in! Your oldest device was automatically signed out (2-device family limit).'
+            : '';
+          await openLibrary({ toast });
+        } else if (res.reason === 'subscription_expired') {
+          configureGateView({ mode: 'supabase', expired: true });
+        } else {
+          dom.gateError.textContent = 'Could not verify your subscription status. Please try again.';
+        }
+      } catch (err) {
+        dom.gateError.textContent = (err && err.message) || 'Invalid or expired code. Please try again.';
+      } finally {
+        dom.btnVerifyOtp.disabled = false;
+        dom.btnVerifyOtp.textContent = 'Verify & Open Library';
+      }
+    });
+
+    dom.btnOtpBack.addEventListener('click', () => {
+      dom.gateError.textContent = '';
+      dom.otpVerifyForm.classList.add('hidden');
+      dom.otpEmailForm.classList.remove('hidden');
+      dom.parentEmailInput.focus();
+    });
+
+    dom.btnExpiredSignout.addEventListener('click', handleSignOut);
+    dom.btnLibrarySignout.addEventListener('click', handleSignOut);
+    dom.btnLock.addEventListener('click', handleSignOut);
+
+    // Library language switch
+    dom.libLangButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextLang = btn.dataset.lang;
+        if (!nextLang || nextLang === state.lang) return;
+        state.lang = nextLang;
+        savePreferences();
+        renderLibrary();
+      });
+    });
+
+    // Reader top bar controls
+    dom.btnLibrary.addEventListener('click', () => {
+      openLibrary();
+    });
+
     dom.btnHome.addEventListener('click', () => {
       unlockAudioOnGesture();
       exitReadingFullscreen();
@@ -1038,18 +1472,6 @@
     dom.btnFullscreen.addEventListener('click', () => {
       unlockAudioOnGesture();
       toggleReadingFullscreen();
-    });
-
-    dom.btnLock.addEventListener('click', () => {
-      stopAudio();
-      exitReadingFullscreen();
-      releaseScreenWakeLock();
-      clearSubscriberAuth();
-      state.pageIndex = 0;
-      dom.gateInput.value = '';
-      dom.gateError.textContent = '';
-      dom.readerShell.classList.add('hidden');
-      dom.gateScreen.classList.remove('hidden');
     });
 
     // Instant language switch without losing current page number
@@ -1086,14 +1508,13 @@
       });
     });
 
-    // Suku Kata toggle (BM)
+    // Suku Kata & Pinyin toggles
     dom.toggleSukuKata.addEventListener('click', () => {
       state.showSukuKata = !state.showSukuKata;
       savePreferences();
       renderCurrentView({ autoPlay: false });
     });
 
-    // Pinyin toggle (Mandarin)
     dom.togglePinyin.addEventListener('click', () => {
       state.showPinyin = !state.showPinyin;
       savePreferences();
@@ -1116,47 +1537,17 @@
     });
   }
 
-  async function loadStoryData() {
-    if (state.story) return state.story;
-    const res = await fetch(CONFIG.storyUrl, { cache: 'no-cache' });
-    if (!res.ok) {
-      throw new Error(`Could not load story data (${res.status})`);
-    }
-    state.story = await res.json();
-    return state.story;
-  }
-
-  async function openReader() {
-    dom.gateScreen.classList.add('hidden');
-    dom.readerShell.classList.remove('hidden');
-
-    try {
-      await loadStoryData();
-      renderCurrentView({ autoPlay: false });
-    } catch (err) {
-      dom.bookStage.innerHTML = `
-        <div class="page-card review-card">
-          <h1 class="review-title">Oops! Book could not load.</h1>
-          <p class="review-subtitle">Please check your internet connection and refresh the page.</p>
-        </div>
-      `;
-      console.error(err);
-    }
-  }
-
   function registerServiceWorker() {
     if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {
-          // Non-fatal in restricted/local preview environments
-        });
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
   }
 
-  function init() {
+  async function init() {
     installAntiLeakGuards();
-    installWakeLockVisibilityHandler();
+    installVisibilityHandlers();
     installFullscreenListeners();
     loadPreferences();
     dom.gateCoverImg.src = CONFIG.resolveMediaUrl('assets/images/cover.webp');
@@ -1164,11 +1555,9 @@
     installSwipeAndKeyboard();
     registerServiceWorker();
 
-    if (isSubscriberAuthorized()) {
-      openReader();
-    } else {
-      dom.gateScreen.classList.remove('hidden');
-      dom.readerShell.classList.add('hidden');
+    const ok = await verifyLiveSession(true);
+    if (ok) {
+      await openLibrary();
     }
   }
 

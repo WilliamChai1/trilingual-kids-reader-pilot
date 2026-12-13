@@ -1,0 +1,133 @@
+{
+  "ageGroups": [
+    {
+      "id": "all",
+      "label": {
+        "en-GB": "All Ages",
+        "ms-MY": "Semua Umur",
+        "zh-CN": "全部年龄"
+      }
+    },
+    {
+      "id": "3-4",
+      "label": {
+        "en-GB": "Ages 3–4",
+        "ms-MY": "Umur 3–4",
+        "zh-CN": "3–4岁"
+      },
+      "stage": {
+        "en-GB": "Pre-Reader • First Words",
+        "ms-MY": "Prabaca • Kata Pertama",
+        "zh-CN": "启蒙预备 • 第一批词"
+      }
+    },
+    {
+      "id": "4-6",
+      "label": {
+        "en-GB": "Ages 4–6",
+        "ms-MY": "Umur 4–6",
+        "zh-CN": "4–6岁"
+      },
+      "stage": {
+        "en-GB": "Level 1A–1C • Key Words",
+        "ms-MY": "Tahap 1A–1C • Kata Kunci",
+        "zh-CN": "第一级 • 高频词绘本"
+      }
+    },
+    {
+      "id": "6-8",
+      "label": {
+        "en-GB": "Ages 6–8",
+        "ms-MY": "Umur 6–8",
+        "zh-CN": "6–8岁"
+      },
+      "stage": {
+        "en-GB": "Level 2 • Early Stories",
+        "ms-MY": "Tahap 2 • Cerita Awal",
+        "zh-CN": "第二级 • 独立小故事"
+      }
+    }
+  ],
+  "books": [
+    {
+      "id": "book-01-park-with-mummy",
+      "ageGroup": "4-6",
+      "ageBadge": "Ages 4–6",
+      "level": "Level 1A",
+      "status": "available",
+      "storyUrl": "./data/story.json",
+      "coverImage": "assets/images/cover.webp",
+      "pageCount": 12,
+      "title": {
+        "en-GB": "At the Park with Mummy",
+        "ms-MY": "Di Taman Bersama Ibu",
+        "zh-CN": "和妈妈去公园"
+      },
+      "description": {
+        "en-GB": "Mei and Mummy pack biscuits, play with a bright red ball, and enjoy a sunny Malaysian park morning.",
+        "ms-MY": "Mei dan ibu menyediakan biskut, bermain bola merah, dan menikmati pagi yang ceria di taman.",
+        "zh-CN": "小美和妈妈准备饼干、在草地上玩红色的球，一起度过开心的公园早晨。"
+      }
+    },
+    {
+      "id": "book-02-colours-around-me",
+      "ageGroup": "3-4",
+      "ageBadge": "Ages 3–4",
+      "level": "Pre-Reader",
+      "status": "coming_soon",
+      "coverTint": "#FFF3D6",
+      "emoji": "🌈",
+      "pageCount": 10,
+      "title": {
+        "en-GB": "Colours Around My Home",
+        "ms-MY": "Warna di Rumah Saya",
+        "zh-CN": "家里的颜色"
+      },
+      "description": {
+        "en-GB": "Simple 3-word sentences introducing everyday colours and objects for little beginners.",
+        "ms-MY": "Ayat pendek untuk mengenali warna dan benda harian bagi pembaca awal.",
+        "zh-CN": "简短的启蒙句子，带小朋友认识身边的颜色和物品。"
+      }
+    },
+    {
+      "id": "book-03-helping-mummy-cook",
+      "ageGroup": "4-6",
+      "ageBadge": "Ages 4–6",
+      "level": "Level 1B",
+      "status": "coming_soon",
+      "coverTint": "#E6F4EC",
+      "emoji": "🥣",
+      "pageCount": 12,
+      "title": {
+        "en-GB": "Helping Mummy in the Kitchen",
+        "ms-MY": "Membantu Ibu di Dapur",
+        "zh-CN": "帮妈妈做早饭"
+      },
+      "description": {
+        "en-GB": "Mei washes fruit, sets the cups, and helps Mummy prepare a warm Malaysian breakfast.",
+        "ms-MY": "Mei membasuh buah, menyusun cawan, dan membantu ibu menyediakan sarapan.",
+        "zh-CN": "小美洗水果、摆杯子，开心地帮妈妈准备早餐。"
+      }
+    },
+    {
+      "id": "book-04-rainy-day-kampung",
+      "ageGroup": "6-8",
+      "ageBadge": "Ages 6–8",
+      "level": "Level 2A",
+      "status": "coming_soon",
+      "coverTint": "#E7F0FA",
+      "emoji": "🌧️",
+      "pageCount": 16,
+      "title": {
+        "en-GB": "A Rainy Afternoon at Atuk's",
+        "ms-MY": "Petang Hujan di Rumah Datuk",
+        "zh-CN": "外公家的下雨天"
+      },
+      "description": {
+        "en-GB": "Two-sentence pages with richer verbs and an optional no-Pinyin / no-Suku-Kata challenge.",
+        "ms-MY": "Cerita dua ayat setiap halaman dengan kosa kata baharu untuk pembaca yang yakin.",
+        "zh-CN": "每页两句小故事，培养独立阅读能力。"
+      }
+    }
+  ]
+}

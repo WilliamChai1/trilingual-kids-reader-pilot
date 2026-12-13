@@ -1,26 +1,43 @@
 /**
  * Trilingual Kids Graded-Reader PWA Configuration
  * ------------------------------------------------
- * Central configuration file for subscriber access control and media hosting.
+ * Central configuration file for authentication, subscription trial, and media hosting.
  *
  * ZERO EXTERNAL DRIVE EXPOSURE:
- * Never place raw cloud-drive share URLs here. To move media off GitHub Pages
- * later (e.g. Cloudflare R2 or an authenticated Google Apps Script proxy),
- * update `mediaBaseUrl`, `storyUrl`, or `resolveMediaUrl()` below without
- * rewriting any reader code.
+ * Never place raw cloud-drive share URLs here.
+ *
+ * SUPABASE ISOLATION & LOW-EGRESS DESIGN:
+ * Always use a BRAND-NEW standalone Supabase project (do NOT share with ZentaLog).
+ * Leave `supabase.url` and `supabase.anonKey` empty to keep the pilot access code
+ * (`READ2026`). Once you paste your new Supabase project's URL and Publishable/Anon key
+ * below, the app automatically switches to Parent Email OTP Login + 7-Day Trial +
+ * 2-Device Anti-Sharing Enforcement, while keeping heavy WebP/MP3 media off Supabase
+ * so your Supabase egress stays near zero!
  */
 window.READER_CONFIG = Object.freeze({
   appName: 'Little Sprout Reader',
-  appTagline: 'Trilingual Graded Reader • Ages 4–6',
+  appTagline: 'Trilingual Graded Reader • Ages 3–8',
 
-  // Pilot subscriber access code (case-insensitive).
-  // Edit this string to rotate the pilot access code at any time.
+  // Standalone Supabase Trial Project credentials (safe public anon/publishable key).
+  // Paste your NEW project values from Supabase Dashboard -> Project Settings -> API.
+  supabase: {
+    url: '',      // e.g. 'https://your-new-project.supabase.co'
+    anonKey: '',  // e.g. 'eyJhbGciOi...' or 'sb_publishable_...'
+  },
+
+  // Optional renewal / subscription checkout link shown when a 7-day trial expires
+  // (e.g. Stripe Payment Link, Curlec/Billplz link, or WhatsApp parent support link)
+  subscribeUrl: '',
+
+  // Fallback pilot subscriber access code (used automatically when supabase.url is empty)
   accessCode: 'READ2026',
 
-  // LocalStorage keys for subscriber session and reading preferences
+  // LocalStorage keys for device identity, fallback auth, and reading preferences
   storageKeys: {
     auth: 'tkr_pilot_subscriber_v1',
     prefs: 'tkr_pilot_prefs_v1',
+    deviceId: 'tkr_device_id_v1',
+    localProgress: 'tkr_local_progress_v1',
   },
 
   // Default reading settings
@@ -34,38 +51,27 @@ window.READER_CONFIG = Object.freeze({
   // Auto-Flip pause duration after page audio completes (ms)
   autoFlipDelayMs: 1500,
 
-  // Media hosting abstraction — swap to Cloudflare R2 / Apps Script proxy later
+  // Media hosting abstraction — keeps heavy images/MP3s off Supabase's 5 GB egress cap!
+  // Swap to Cloudflare R2 / Worker URL later without touching user accounts or reader code.
   mediaBaseUrl: '.',
+  catalogUrl: './data/catalog.json',
   storyUrl: './data/story.json',
 
-  /**
-   * Resolves any relative asset path (image or MP3) against mediaBaseUrl.
-   * Example for Cloudflare R2: mediaBaseUrl = 'https://cdn.yourdomain.com/book-01'
-   */
   resolveMediaUrl(relativePath) {
     const base = String(this.mediaBaseUrl || '.').replace(/\/+$/, '');
     const cleanPath = String(relativePath || '').replace(/^\/+/, '');
     return `${base}/${cleanPath}`;
   },
 
-  /**
-   * Resolves page narration MP3 path: assets/audio/{lang}/page_{01-12}.mp3
-   */
   resolvePageAudioUrl(lang, pageNumber) {
     const padded = String(pageNumber).padStart(2, '0');
     return this.resolveMediaUrl(`assets/audio/${lang}/page_${padded}.mp3`);
   },
 
-  /**
-   * Resolves cover narration MP3 path: assets/audio/{lang}/cover.mp3
-   */
   resolveCoverAudioUrl(lang) {
     return this.resolveMediaUrl(`assets/audio/${lang}/cover.mp3`);
   },
 
-  /**
-   * Resolves sight-word flashcard MP3 path: assets/audio/{lang}/word_{id}.mp3
-   */
   resolveWordAudioUrl(lang, wordId) {
     return this.resolveMediaUrl(`assets/audio/${lang}/word_${wordId}.mp3`);
   },

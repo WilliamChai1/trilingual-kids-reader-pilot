@@ -1,73 +1,83 @@
-# Little Sprout — Trilingual Kids Graded-Reader PWA (Pilot)
+# Little Sprout — Trilingual Kids Graded-Reader PWA
 
-A standalone, subscription-ready **Level 1A Trilingual Graded-Reader Progressive Web App (PWA)** for ages **4–6**, optimised for **Xiaomi Android (Chrome)** and **iPad (Safari)**.
+A standalone, subscription-ready **Trilingual Graded-Reader Progressive Web App (PWA)** for ages **3–8**, optimised for **Xiaomi Android (Chrome)** and **iPad (Safari)** in both portrait and landscape modes.
 
 - **Live PWA URL:** https://williamchai1.github.io/trilingual-kids-reader-pilot/
-- **Pilot Subscriber Access Code:** `READ2026`
-- **Languages:** UK British English (`en-GB`), Bahasa Malaysia (`ms-MY` with toggleable *Suku Kata* syllable colour-coding), and Simplified Mandarin (`zh-CN` with toggleable Pinyin ruby annotations)
+- **Pilot Access Code (before Supabase keys are pasted):** `READ2026`
+- **Languages:** UK British English (`en-GB`), Standard KSSR Bahasa Malaysia (`ms-MY` with toggleable *Suku Kata*), and Simplified Mandarin (`zh-CN` with toggleable Pinyin)
 - **Ongoing AI Cost:** **RM 0** — all 69 neural `.mp3` narration clips (`en-GB-MaisieNeural`, `ms-MY-YasminNeural`, `zh-CN-XiaoxiaoNeural`) are pre-generated once at build time.
 
 ---
 
-## 1. How to Change the Subscriber Access Code
+## 1. Enable Supabase Trial Mode (5-Minute Setup — 100% Isolated from ZentaLog)
 
-Open [`config.js`](config.js) and update `accessCode`:
+> **ISOLATION RULE:** Create a **brand-new, separate 2nd Supabase project** (e.g. `trilingual-kids-reader`) — do **not** reuse your ZentaLog project. Supabase Free gives you **2 isolated projects**, each with its own 50,000 MAU / 500 MB DB / 5 GB egress allowance.
+>
+> **Why your Supabase usage stays near zero:** This PWA uses Supabase **only** for lightweight JSON (Email 6-digit OTP login, 7-day auto-trial / subscription expiry, 2-device anti-sharing checks, and reading progress — `< 2 KB` per session). Heavy `.webp` images and `.mp3` audio stay off Supabase (hosted via `config.js` / future Cloudflare R2).
 
-```js
-window.READER_CONFIG = Object.freeze({
-  accessCode: 'READ2026', // <-- Change to your new subscriber code
-  // ...
-});
+### Steps
+1. Open [Supabase Dashboard](https://supabase.com/dashboard) → **New Project** → name it `trilingual-kids-reader` (Region: **Singapore**).
+2. In your new project, open **SQL Editor** → paste the entire contents of [`supabase/schema.sql`](supabase/schema.sql) → click **Run**.
+   - Creates `profiles` (automatic 7-day Free Trial on signup), `device_sessions` (2-device limit), `reading_progress`, and strict Row Level Security (RLS).
+3. Go to **Authentication → Providers → Email**:
+   - Ensure **Enable Email provider** is ON and **Confirm email** is ON.
+   - Under **Authentication → Email Templates → Magic Link**, ensure `{{ .Token }}` is displayed cleanly so parents see the **6-digit login code** clearly in their inbox.
+4. Go to **Project Settings → API** and copy:
+   - **Project URL** (`https://xxxxx.supabase.co`)
+   - **Publishable / `anon` public key**
+5. Open [`config.js`](config.js) and paste those two values:
+   ```js
+   supabase: {
+     url: 'https://xxxxx.supabase.co',
+     anonKey: 'your-public-anon-or-publishable-key',
+   },
+   ```
+6. Commit and push to `main`. GitHub Pages redeploys automatically in ~20 seconds and switches the login screen to **Parent Email 6-Digit OTP + 7-Day Trial + 2-Device Limit**.
+
+### Manually Activating a Paying Parent for 30 Days (Before Adding Stripe/Curlec)
+Run this in your new Supabase project's **SQL Editor**:
+```sql
+update public.profiles
+set subscription_status = 'active',
+    plan_name = 'Monthly Family Pass',
+    expires_at = greatest(expires_at, now()) + interval '30 days',
+    updated_at = now()
+where email = 'parent@example.com';
 ```
-
-Commit and push to `main`. GitHub Pages redeploys automatically in ~30 seconds. Any device storing an older code in `localStorage` will automatically be prompted for the new code.
-
-### Swapping Media Hosting Later (Cloudflare R2 or Apps Script Proxy)
-
-All image and audio URLs resolve through `config.js`:
-
-```js
-mediaBaseUrl: '.', // Swap to e.g. 'https://cdn.yourdomain.com/book-01'
-storyUrl: './data/story.json',
-```
-
-You can switch media hosting to Cloudflare R2 or an authenticated proxy by updating `mediaBaseUrl` or `resolveMediaUrl()` in [`config.js`](config.js) without rewriting any reader code.
 
 ---
 
-## 2. How to Add Book #2 (Same Template & RM 0 Pipeline)
+## 2. How to Change the Pilot Code or Swap Media Hosting Later
 
-1. **Prepare the new `story.json`:**
-   - Copy `data/story.json` as your template (e.g. `data/book-02.json`).
-   - Keep the exact schema: `cover`, `vocabulary` (10–12 sight words), `pages` (12 pages with `text` + `tokens` for `en-GB`, `ms-MY` with `syl` arrays, and `zh-CN` with `py` arrays), and `reviewPage`.
-   - Follow the Level 1A formula: 4–8 words per sentence, present tense, clear cause-and-effect, and repeat each target sight word at least 5–6 times across the 12 pages.
+Open [`config.js`](config.js):
+- **Pilot code fallback:** Change `accessCode: 'READ2026'` (active whenever `supabase.url` is blank).
+- **Cloudflare R2 / CDN media swap:** Update `mediaBaseUrl` (e.g. `'https://media.yourdomain.com'`) without touching user accounts or reader code.
 
-2. **Add Optimised `.webp` Illustrations:**
-   - Generate your consistent character-sheet-anchored cover + 12 scenes (`4:3`, `1024×768`, `.webp` quality `82`) and save them under `assets/images/` (or a book subfolder such as `assets/book-02/images/`).
+---
 
-3. **Validate Trilingual Grammar & Sight-Word Repetitions:**
+## 3. How to Add Book #2 (Same Template & RM 0 Pipeline)
+
+1. Copy `data/story.json` to `data/book-02.json` and update the 12 pages following Level 1A/1B rules.
+2. Add your optimised `.webp` illustrations (`1024×768`, `4:3`).
+3. **Validate Trilingual Grammar & Storyline Rules:**
    ```bash
    python3 scripts/validate_story.py data/book-02.json
    ```
-
 4. **Pre-Generate Neural `.mp3` Narration (One-Time, RM 0):**
    ```bash
    pip install edge-tts mutagen
    python3 scripts/generate_audio.py --story data/book-02.json --out assets/book-02/audio
    ```
-
-5. **Build Your Private Archival EPUB3 with Media Overlays (Optional Backup):**
+5. **Build Private Archival EPUB3 (Optional Backup):**
    ```bash
    python3 scripts/build_epub.py --story data/book-02.json --out archive/book-02-trilingual.epub
    ```
-   > `/archive/` is strictly excluded from GitHub Pages deployment by `.github/workflows/deploy-pages.yml` and is never linked anywhere in the PWA.
-
-6. **Point `config.js` (or add a bookshelf picker) to `data/book-02.json`**, bump `CACHE_NAME` in `sw.js`, commit, and push to `main`.
+6. Register Book #2 in [`data/catalog.json`](data/catalog.json) with `"status": "available"`, bump `CACHE_NAME` in `sw.js`, commit, and push to `main`.
 
 ---
 
-## 3. Isolation & Anti-Leak Confirmation
+## 4. Isolation & Anti-Leak Confirmation
 
-- **Standalone Repository Only:** Created exclusively as `WilliamChai1/trilingual-kids-reader-pilot`. **Zero** other GitHub repositories or existing web apps were touched, merged, or modified.
-- **Zero Google Drive Exposure:** There are **zero** `drive.google.com` URLs anywhere in the frontend code, `config.js`, `story.json`, service worker, or network requests.
-- **No Raw Downloads / Private Archive Isolation:** The PWA streams pages one-by-one with right-click disabled, image long-press/drag shields (`-webkit-touch-callout: none; user-select: none; pointer-events: none`), `controlsList="nodownload"` on the audio element, and no PDF/EPUB links. The backup EPUB3 inside `/archive/` is explicitly stripped during GitHub Pages builds so it is never served publicly.
+- **Standalone Repository & Backend Only:** Exclusively `WilliamChai1/trilingual-kids-reader-pilot`. Zero other GitHub repositories (including ZentaLog) were touched or modified.
+- **Zero Google Drive Exposure:** Zero `drive.google.com` URLs anywhere in the frontend, `config.js`, `catalog.json`, `story.json`, or service worker.
+- **Private Archive Excluded from Web:** `.github/workflows/deploy-pages.yml` deploys only public PWA files and strictly excludes `/archive/`, `/scripts/`, and `/supabase/`.

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#2E7D5B" />
-  <meta name="description" content="Little Sprout Trilingual Graded Reader PWA for ages 4–6 in UK British English, Bahasa Malaysia, and Mandarin Chinese." />
+  <meta name="description" content="Little Sprout Trilingual Graded Reader PWA for ages 3–8 in UK British English, Bahasa Malaysia, and Mandarin Chinese." />
 
   <!-- iPad / iOS Safari & Android PWA Support -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -26,24 +26,26 @@
 </head>
 <body>
   <!-- =====================================================================
-       SUBSCRIBER ACCESS GATE (Parent Login)
+       SUBSCRIBER / PARENT AUTH GATE (Auto-switches: Supabase Email OTP or Pilot Code)
        ===================================================================== -->
-  <main id="gate-screen" class="gate-screen" aria-label="Subscriber Access Gate">
+  <main id="gate-screen" class="gate-screen" aria-label="Parent Login Gate">
     <section class="gate-card">
       <div class="gate-hero protected-media">
-        <img id="gate-cover-img" src="./assets/images/cover.webp" alt="At the Park with Mummy cover preview" draggable="false" />
+        <img id="gate-cover-img" src="./assets/images/cover.webp" alt="Little Sprout Trilingual Storybook Preview" draggable="false" />
         <div class="media-shield" aria-hidden="true"></div>
       </div>
 
       <div class="gate-content">
-        <span class="gate-kicker">Level 1A • Ages 4–6</span>
+        <span id="gate-kicker" class="gate-kicker">Trilingual Library • Ages 3–8</span>
         <h1 class="gate-title">Little Sprout Reader</h1>
-        <p class="gate-subtitle">
-          A trilingual graded storybook in UK English, Bahasa Malaysia, and Mandarin.
-          Parents, enter your subscriber code to unlock this book.
+        <p id="gate-subtitle" class="gate-subtitle">
+          Graded storybooks in UK English, Bahasa Malaysia, and Mandarin.
         </p>
 
-        <form id="gate-form" class="gate-form" autocomplete="off" novalidate>
+        <div id="gate-notice" class="gate-notice hidden" role="status" aria-live="polite"></div>
+
+        <!-- MODE A: Pilot Access Code Form (default until Supabase keys are added in config.js) -->
+        <form id="pilot-gate-form" class="gate-form hidden" autocomplete="off" novalidate>
           <label for="access-code-input" class="gate-label">Subscriber Access Code</label>
           <input
             id="access-code-input"
@@ -56,25 +58,129 @@
             aria-describedby="gate-error"
             required
           />
-          <button id="gate-submit-btn" class="gate-btn" type="submit">Unlock Storybook</button>
-          <p id="gate-error" class="gate-error" role="alert" aria-live="polite"></p>
+          <button id="gate-submit-btn" class="gate-btn" type="submit">Unlock Library</button>
         </form>
 
-        <p class="gate-foot">Subscriber-only streaming edition • Smartphone &amp; Tablet Ready</p>
+        <!-- MODE B: Supabase Parent Account Login (Passwordless 6-Digit Email OTP) -->
+        <div id="supabase-auth-panel" class="gate-form hidden">
+          <!-- Step 1: Enter Parent Email -->
+          <form id="otp-email-form" class="gate-form" novalidate>
+            <label for="parent-email-input" class="gate-label">Parent Email Address</label>
+            <input
+              id="parent-email-input"
+              class="gate-input gate-input-email"
+              type="email"
+              inputmode="email"
+              autocomplete="email"
+              placeholder="parent@example.com"
+              required
+            />
+            <button id="btn-send-otp" class="gate-btn" type="submit">Send 6-Digit Login Code</button>
+          </form>
+
+          <!-- Step 2: Enter 6-Digit Email Code -->
+          <form id="otp-verify-form" class="gate-form hidden" autocomplete="one-time-code" novalidate>
+            <p id="otp-sent-hint" class="otp-hint"></p>
+            <label for="otp-code-input" class="gate-label">6-Digit Code from Your Email</label>
+            <input
+              id="otp-code-input"
+              class="gate-input"
+              type="text"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              maxlength="6"
+              placeholder="000000"
+              required
+            />
+            <button id="btn-verify-otp" class="gate-btn" type="submit">Verify &amp; Open Library</button>
+            <button id="btn-otp-back" class="gate-link-btn" type="button">Use a different email</button>
+          </form>
+        </div>
+
+        <!-- MODE C: Subscription / Trial Expired Screen -->
+        <div id="expired-panel" class="gate-form hidden">
+          <div class="expired-box">
+            <strong>Your 7-Day Free Trial has ended</strong>
+            <p>Subscribe to continue unlimited trilingual reading across up to 2 family devices.</p>
+          </div>
+          <a id="btn-subscribe-link" class="gate-btn gate-btn-link hidden" href="#" target="_blank" rel="noopener noreferrer">Renew Monthly Subscription</a>
+          <button id="btn-expired-signout" class="gate-link-btn" type="button">Sign in with another account</button>
+        </div>
+
+        <p id="gate-error" class="gate-error" role="alert" aria-live="polite"></p>
+        <p id="gate-foot" class="gate-foot">Up to 2 family devices • Smartphone &amp; Tablet Ready</p>
       </div>
     </section>
   </main>
 
   <!-- =====================================================================
+       AGE-CATEGORISED BOOKSHELF / LIBRARY SCREEN
+       ===================================================================== -->
+  <div id="library-shell" class="library-shell hidden">
+    <header class="top-bar library-top-bar">
+      <div class="top-bar-inner">
+        <div class="brand-group">
+          <div class="library-brand">
+            <span class="library-brand-dot" aria-hidden="true"></span>
+            <span class="library-brand-name">Little Sprout</span>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Library Language">
+            <button class="seg-btn lib-lang-btn" type="button" data-lang="en-GB" aria-pressed="true">UK English</button>
+            <button class="seg-btn lib-lang-btn" type="button" data-lang="ms-MY" aria-pressed="false">Bahasa Malaysia</button>
+            <button class="seg-btn lib-lang-btn" type="button" data-lang="zh-CN" aria-pressed="false">中文</button>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <span id="account-status-pill" class="account-pill">Pilot Access</span>
+          <button id="btn-library-signout" class="icon-pill-btn" type="button" aria-label="Sign Out" title="Sign Out">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span class="btn-text-label">Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="library-main">
+      <div id="library-toast" class="library-toast hidden" role="status" aria-live="polite"></div>
+
+      <section class="library-hero">
+        <h1 id="library-heading" class="library-heading">Choose a Storybook</h1>
+        <p id="library-sub" class="library-sub">Graded books categorised by age for early trilingual readers.</p>
+
+        <!-- Age Category Filter Tabs -->
+        <div id="age-filter-bar" class="age-filter-bar" role="tablist" aria-label="Filter books by age"></div>
+      </section>
+
+      <!-- Age-Categorised Book Grid -->
+      <section id="bookshelf-grid" class="bookshelf-grid" aria-label="Available Books"></section>
+    </main>
+  </div>
+
+  <!-- =====================================================================
        MAIN STORYBOOK PWA READER
        ===================================================================== -->
   <div id="reader-shell" class="reader-shell hidden">
-    <!-- Top Bar: Home, Language Switcher, Reading Modes, Learning Toggles, Fullscreen, Lock -->
+    <!-- Top Bar: Library, Cover, Language Switcher, Reading Modes, Learning Toggles, Fullscreen, Lock -->
     <header class="top-bar">
       <div class="top-bar-inner">
         <div class="brand-group">
+          <button id="btn-library" class="icon-pill-btn" type="button" aria-label="Back to Library" title="Back to Library">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            </svg>
+            <span class="btn-text-label">Library</span>
+          </button>
+
           <button id="btn-home" class="icon-pill-btn" type="button" aria-label="Back to Cover" title="Book Cover">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
             </svg>
@@ -144,8 +250,8 @@
             </svg>
           </button>
 
-          <!-- Lock / Switch Subscriber -->
-          <button id="btn-lock" class="icon-pill-btn icon-only-btn" type="button" aria-label="Lock Book" title="Lock Book">
+          <!-- Lock / Sign Out -->
+          <button id="btn-lock" class="icon-pill-btn icon-only-btn" type="button" aria-label="Sign Out" title="Sign Out">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
@@ -192,7 +298,10 @@
   <!-- Single Shared Audio Player (Hidden UI, Anti-Download Attributes, iOS/Android Unlock Ready) -->
   <audio id="narrator-audio" controlsList="nodownload noplaybackrate" preload="auto" playsinline></audio>
 
-  <script src="./config.js"></script>
-  <script src="./js/app.js"></script>
+  <!-- Official Supabase JS SDK v2 (only instantiated when config.js has Supabase keys) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="./config.js" defer></script>
+  <script src="./js/auth.js" defer></script>
+  <script src="./js/app.js" defer></script>
 </body>
 </html>

@@ -23,24 +23,53 @@ def validate_story(story_path: Path) -> None:
     errors = []
     warnings = []
 
-    if len(pages) != 12:
-        errors.append(f"Expected 12 story pages, found {len(pages)}.")
-    if not (10 <= len(vocab) <= 12):
-        errors.append(f"Expected 10–12 target vocabulary words, found {len(vocab)}.")
+    level_str = str(story.get("level", "")).lower()
+    age_group = str(story.get("ageGroup", "")).strip()
+    if age_group == "3-4" or "pre-reader" in level_str:
+        band = {"pages": 10, "vocab": (8, 8), "en_words": (3, 5), "min_repeat": 2, "min_core_5x": 0}
+    elif age_group == "7-9" or "level 2" in level_str:
+        band = {"pages": 14, "vocab": (12, 14), "en_words": (10, 22), "min_repeat": 1, "min_core_5x": 0}
+    elif age_group == "10-12" or "level 3" in level_str:
+        band = {"pages": 16, "vocab": (14, 16), "en_words": (22, 40), "min_repeat": 1, "min_core_5x": 0}
+    else:
+        band = {"pages": 12, "vocab": (10, 12), "en_words": (4, 8), "min_repeat": 3, "min_core_5x": 5}
+
+    if len(pages) != band["pages"]:
+        errors.append(f"Expected {band['pages']} story pages for {story.get('level', 'Level 1')}, found {len(pages)}.")
+    if not (band["vocab"][0] <= len(vocab) <= band["vocab"][1]):
+        errors.append(
+            f"Expected {band['vocab'][0]}–{band['vocab'][1]} target vocabulary words, found {len(vocab)}."
+        )
+
+    expected_creator = "Ph. William Chai Yee Sian"
+    if story.get("creator") != expected_creator or story.get("author") != expected_creator:
+        errors.append(f"Both 'creator' and 'author' must be set to '{expected_creator}'.")
 
     vocab_ids = [v["id"] for v in vocab]
     counts = {lang: Counter() for lang in ("en-GB", "ms-MY", "zh-CN")}
 
     # Strict educational language-rule checks (UK English, KSSR Bahasa Malaysia, Simplified Mandarin)
-    us_spellings = re.compile(r"\b(color|mom|mommy|favorite|cookie|cookies|neighborhood)\b", re.I)
+    us_spellings = re.compile(r"\b(color|colors|mom|mommy|favorite|cookie|cookies|neighborhood|math)\b", re.I)
     us_verb_drops = re.compile(r"\bgo (play|eat|see|get|find|sit|wash|help|buy|run)\b", re.I)
     us_play_ball = re.compile(r"\bplay ball\b", re.I)
     bm_calques = re.compile(r"\bmain dengan bola\b|\byang kita belajar\b|\bpergi main\b", re.I)
-    id_words = re.compile(r"\b(kue|sepeda|mobil|kamar mandi|taman bermain|melihat)\b", re.I)
+    id_words = re.compile(r"\b(kue|sepeda|mobil|kamar mandi|taman bermain|melihat|segitiga)\b", re.I)
 
     review_ms_title = story.get("reviewPage", {}).get("title", {}).get("ms-MY", "")
     if "yang kita belajar" in review_ms_title.lower():
         errors.append("BM review title must use 'Perkataan yang Kita Pelajari' (standard Tatabahasa Dewan).")
+
+    # Verify cover titlePinyin parity
+    cover_zh = story.get("cover", {}).get("title", {}).get("zh-CN", "")
+    cover_py = story.get("cover", {}).get("titlePinyin", [])
+    if cover_zh and cover_py:
+        if "".join(item.get("char", "") for item in cover_py) != cover_zh:
+            errors.append("Cover titlePinyin characters do not match cover.title['zh-CN'].")
+
+    # Verify vocabulary msSyllables concatenation
+    for v in vocab:
+        if "msSyllables" in v and "".join(v["msSyllables"]) != v["ms-MY"]:
+            errors.append(f"Vocabulary '{v['id']}' msSyllables mismatch: {v['msSyllables']} != {v['ms-MY']!r}")
 
     for idx, p in enumerate(pages, start=1):
         pnum = p["page"]
@@ -57,7 +86,7 @@ def validate_story(story_path: Path) -> None:
 
         # 1. UK British English rules
         if ";" in en:
-            errors.append(f"Page {pnum} EN contains semicolon (avoid in ages 4–6 readers): {en}")
+            errors.append(f"Page {pnum} EN contains semicolon (avoid in children's readers): {en}")
         if ", then " in en:
             errors.append(f"Page {pnum} EN contains comma splice (', then '): {en}")
         if us_spellings.search(en):
@@ -68,8 +97,9 @@ def validate_story(story_path: Path) -> None:
             errors.append(f"Page {pnum} EN contains American 'play ball' (use 'play with the ball'): {en}")
 
         en_words = en.rstrip(".!?").replace(",", "").split()
-        if not (4 <= len(en_words) <= 8):
-            errors.append(f"Page {pnum} EN word count is {len(en_words)} (must be 4–8): {en}")
+        min_w, max_w = band["en_words"]
+        if not (min_w <= len(en_words) <= max_w):
+            errors.append(f"Page {pnum} EN word count is {len(en_words)} (must be {min_w}–{max_w}): {en}")
 
         # 2. Bahasa Malaysia (KSSR / Tatabahasa Dewan) rules
         if ";" in ms:
@@ -103,7 +133,7 @@ def validate_story(story_path: Path) -> None:
                     if "".join(tok["syl"]) != tok["t"]:
                         errors.append(f"Page {pnum} MS suku kata mismatch: {tok}")
 
-        # Tone sandhi sanity check for 一起 (yì qǐ) and 一个 (yí ge)
+        # Tone sandhi sanity check for 一起 (yì qǐ), 一个 (yí ge), 一颗 (yì kē)
         zh_tokens = p["tokens"]["zh-CN"]
         for i in range(len(zh_tokens) - 1):
             if zh_tokens[i]["t"] == "一" and zh_tokens[i + 1]["t"].startswith("起"):
@@ -112,6 +142,9 @@ def validate_story(story_path: Path) -> None:
             if zh_tokens[i]["t"] == "一" and zh_tokens[i + 1]["t"].startswith("个"):
                 if zh_tokens[i]["py"] != ["yí"]:
                     errors.append(f"Page {pnum} ZH '一个' should use tone sandhi yí: {zh_tokens[i]}")
+            if zh_tokens[i]["t"] == "一" and zh_tokens[i + 1]["t"].startswith("颗"):
+                if zh_tokens[i]["py"] != ["yì"]:
+                    errors.append(f"Page {pnum} ZH '一颗' should use tone sandhi yì: {zh_tokens[i]}")
 
     # Sight-word presence check (story logic & grammar always outrank forced stuffing!)
     high_freq_count = 0
@@ -121,11 +154,15 @@ def validate_story(story_path: Path) -> None:
                 errors.append(f"Target vocabulary word '{vid}' never appears in {lang}!")
         if min(counts["en-GB"][vid], counts["ms-MY"][vid], counts["zh-CN"][vid]) >= 5:
             high_freq_count += 1
-        elif min(counts["en-GB"][vid], counts["ms-MY"][vid], counts["zh-CN"][vid]) < 3:
-            warnings.append(f"Vocabulary word '{vid}' appears fewer than 3 times in at least one language.")
+        elif min(counts["en-GB"][vid], counts["ms-MY"][vid], counts["zh-CN"][vid]) < band["min_repeat"]:
+            warnings.append(
+                f"Vocabulary word '{vid}' appears fewer than {band['min_repeat']} times in at least one language."
+            )
 
-    if high_freq_count < 5:
-        errors.append(f"Expected at least 5 core sight words repeating >=5 times naturally across all 3 languages (got {high_freq_count}).")
+    if band["min_core_5x"] and high_freq_count < band["min_core_5x"]:
+        errors.append(
+            f"Expected at least {band['min_core_5x']} core sight words repeating >=5 times naturally across all 3 languages (got {high_freq_count})."
+        )
 
     if errors:
         print("VALIDATION FAILED:")

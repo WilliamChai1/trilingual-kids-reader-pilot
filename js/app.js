@@ -685,7 +685,7 @@
     ];
 
     dom.bookshelfGrid.innerHTML = '';
-    books.forEach((book) => {
+    books.forEach((book, bookIdx) => {
       const isAvail = book.status === 'available';
       const prog = state.progressMap[book.id] || { lastPage: 0, completed: false, completedLangs: {} };
       const completedLangs = prog.completedLangs || {};
@@ -716,6 +716,9 @@
         img.src = CONFIG.resolveMediaUrl(book.coverImage);
         img.alt = book.title[state.lang] || book.title['en-GB'];
         img.draggable = false;
+        if (bookIdx >= 2) {
+          img.loading = 'lazy';
+        }
         const shield = document.createElement('div');
         shield.className = 'media-shield';
         cover.append(img, shield);
@@ -887,7 +890,7 @@
     }
     try {
       dom.audio.muted = true;
-      dom.audio.src = CONFIG.resolveCoverAudioUrl(state.lang);
+      dom.audio.src = CONFIG.resolveCoverAudioUrl(state.lang, state.story || state.currentBookMeta);
       const p = dom.audio.play();
       if (p && typeof p.then === 'function') {
         p.then(() => {
@@ -1224,7 +1227,7 @@
     if (state.pageIndex < 1 || state.pageIndex > state.story.pages.length) return;
     if (!forcePlay && state.readingMode === 'silent') return;
 
-    const url = CONFIG.resolvePageAudioUrl(state.lang, state.pageIndex);
+    const url = CONFIG.resolvePageAudioUrl(state.lang, state.pageIndex, state.story || state.currentBookMeta);
     playAudioUrl(url, {
       isWord: false,
       allowAutoFlip: state.readingMode === 'auto',
@@ -1260,11 +1263,38 @@
 
   function createSukuKataNodes(syllables) {
     const frag = document.createDocumentFragment();
-    syllables.forEach((syl, idx) => {
-      const span = document.createElement('span');
-      span.className = idx % 2 === 0 ? 'syl-0' : 'syl-1';
-      span.textContent = syl;
-      frag.appendChild(span);
+    let colorIdx = 0;
+    syllables.forEach((syl) => {
+      if (/^\s+$/.test(syl)) {
+        const sp = document.createElement('span');
+        sp.className = 'syl-space';
+        sp.textContent = syl;
+        frag.appendChild(sp);
+        return;
+      }
+      const match = String(syl).match(/^(\s*)(.*?)(\s*)$/);
+      const lead = (match && match[1]) || '';
+      const core = (match && match[2]) || '';
+      const trail = (match && match[3]) || '';
+      if (lead) {
+        const sp = document.createElement('span');
+        sp.className = 'syl-space';
+        sp.textContent = lead;
+        frag.appendChild(sp);
+      }
+      if (core) {
+        const span = document.createElement('span');
+        span.className = colorIdx % 2 === 0 ? 'syl-0' : 'syl-1';
+        span.textContent = core;
+        colorIdx += 1;
+        frag.appendChild(span);
+      }
+      if (trail) {
+        const sp = document.createElement('span');
+        sp.className = 'syl-space';
+        sp.textContent = trail;
+        frag.appendChild(sp);
+      }
     });
     return frag;
   }
@@ -1316,7 +1346,7 @@
         const speakWord = (e) => {
           e.stopPropagation();
           unlockAudioOnGesture();
-          const url = CONFIG.resolveWordAudioUrl(state.lang, tok.target);
+          const url = CONFIG.resolveWordAudioUrl(state.lang, tok.target, state.story || state.currentBookMeta);
           playAudioUrl(url, { isWord: true, highlightEl: span, allowAutoFlip: false });
         };
 
@@ -1360,6 +1390,7 @@
     img.src = CONFIG.resolveMediaUrl(cover.image);
     img.alt = cover.title[state.lang];
     img.draggable = false;
+    img.fetchPriority = 'high';
     const shield = document.createElement('div');
     shield.className = 'media-shield';
     artWrap.append(img, shield);
@@ -1418,7 +1449,10 @@
     `;
     listenBtn.addEventListener('click', () => {
       unlockAudioOnGesture();
-      playAudioUrl(CONFIG.resolveCoverAudioUrl(state.lang), { isWord: true, highlightEl: listenBtn });
+      playAudioUrl(CONFIG.resolveCoverAudioUrl(state.lang, state.story || state.currentBookMeta), {
+        isWord: true,
+        highlightEl: listenBtn,
+      });
     });
 
     actions.append(startBtn, listenBtn);
@@ -1445,6 +1479,7 @@
     img.src = CONFIG.resolveMediaUrl(pageObj.image);
     img.alt = pageObj.scene || `Story page ${pageNum}`;
     img.draggable = false;
+    img.fetchPriority = 'high';
 
     const shield = document.createElement('div');
     shield.className = 'media-shield';
@@ -1564,7 +1599,7 @@
 
       tile.addEventListener('click', () => {
         unlockAudioOnGesture();
-        const url = CONFIG.resolveWordAudioUrl(state.lang, word.id);
+        const url = CONFIG.resolveWordAudioUrl(state.lang, word.id, state.story || state.currentBookMeta);
         playAudioUrl(url, { isWord: true, highlightEl: tile, allowAutoFlip: false });
       });
 

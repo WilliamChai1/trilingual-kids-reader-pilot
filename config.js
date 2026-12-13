@@ -13,7 +13,7 @@
  */
 window.READER_CONFIG = Object.freeze({
   appName: 'TigaTales™',
-  appVersion: 'v2.1.1',
+  appVersion: 'v2.2.0',
   appTagline: 'Trilingual Storybooks • Ages 3–12',
   creatorName: 'Ph. William Chai Yee Sian',
 
@@ -158,16 +158,29 @@ window.READER_CONFIG = Object.freeze({
     return `${base}/${cleanPath}`;
   },
 
-  resolvePageAudioUrl(lang, pageNumber) {
+  resolveAudioBasePath(storyOrBook) {
+    const custom =
+      storyOrBook && typeof storyOrBook === 'object'
+        ? storyOrBook.audioBasePath || storyOrBook.audioBase
+        : typeof storyOrBook === 'string'
+        ? storyOrBook
+        : '';
+    return String(custom || 'assets/audio').replace(/^\/+|\/+$/g, '');
+  },
+
+  resolvePageAudioUrl(lang, pageNumber, storyOrBook = null) {
     const padded = String(pageNumber).padStart(2, '0');
-    return this.resolveMediaUrl(`assets/audio/${lang}/page_${padded}.mp3`);
+    const audioBase = this.resolveAudioBasePath(storyOrBook);
+    return this.resolveMediaUrl(`${audioBase}/${lang}/page_${padded}.mp3`);
   },
 
-  resolveCoverAudioUrl(lang) {
-    return this.resolveMediaUrl(`assets/audio/${lang}/cover.mp3`);
+  resolveCoverAudioUrl(lang, storyOrBook = null) {
+    const audioBase = this.resolveAudioBasePath(storyOrBook);
+    return this.resolveMediaUrl(`${audioBase}/${lang}/cover.mp3`);
   },
 
-  resolveWordAudioUrl(lang, wordId) {
-    return this.resolveMediaUrl(`assets/audio/${lang}/word_${wordId}.mp3`);
+  resolveWordAudioUrl(lang, wordId, storyOrBook = null) {
+    const audioBase = this.resolveAudioBasePath(storyOrBook);
+    return this.resolveMediaUrl(`${audioBase}/${lang}/word_${wordId}.mp3`);
   },
 });

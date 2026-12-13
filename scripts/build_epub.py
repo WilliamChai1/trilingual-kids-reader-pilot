@@ -129,6 +129,7 @@ table.vocab th {
             '<item id="cover-img" href="images/cover.webp" media-type="image/webp" properties="cover-image"/>'
         )
 
+        creator_name = story.get("creator") or story.get("author") or "Ph. William Chai Yee Sian"
         cover_xhtml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-GB">
@@ -142,6 +143,7 @@ table.vocab th {
   <h1>{html.escape(title_en)}</h1>
   <p>{html.escape(title_ms)} • {html.escape(title_zh)}</p>
   <p>{html.escape(story['cover']['subtitle']['en-GB'])}</p>
+  <p>Created by {html.escape(creator_name)}</p>
 </body>
 </html>
 """
@@ -150,8 +152,9 @@ table.vocab th {
         spine_items.append('<itemref idref="cover"/>')
         nav_links.append(f'<li><a href="cover.xhtml">Cover: {html.escape(title_en)}</a></li>')
 
-        # 5. Story pages 01..12 with SMIL Media Overlays (EN + MS + ZH audio clips per page)
+        # 5. Story pages with SMIL Media Overlays (EN + MS + ZH audio clips per page)
         langs = [("en-GB", "UK English"), ("ms-MY", "Bahasa Malaysia"), ("zh-CN", "中文")]
+        audio_base = Path(story.get("audioBasePath", "assets/audio"))
 
         for page in story["pages"]:
             pnum = int(page["page"])
@@ -168,7 +171,7 @@ table.vocab th {
             blocks_html = []
 
             for lang_code, lang_label in langs:
-                audio_src = repo_root / "assets" / "audio" / lang_code / f"{pid}.mp3"
+                audio_src = repo_root / audio_base / lang_code / f"{pid}.mp3"
                 audio_href = f"audio/{lang_code}/{pid}.mp3"
                 zf.write(audio_src, f"OEBPS/{audio_href}", compress_type=zipfile.ZIP_DEFLATED)
                 manifest_items.append(
@@ -229,10 +232,11 @@ table.vocab th {
             spine_items.append(f'<itemref idref="{pid}"/>')
             nav_links.append(f'<li><a href="{pid}.xhtml">Page {pnum}: {html.escape(page["text"]["en-GB"])}</a></li>')
 
-        # 6. Review page ("Words We Learned")
+        # 6. Review page ("Words We Learnt")
+        review_title_en = story["reviewPage"]["title"]["en-GB"]
         vocab_rows = []
         for v in story["vocabulary"]:
-            syl_str = "·".join(v["msSyllables"])
+            syl_str = "·".join(v["msSyllables"]).replace(" ·", " ")
             vocab_rows.append(
                 f"<tr><td><strong>{html.escape(v['en-GB'])}</strong></td>"
                 f"<td>{html.escape(v['ms-MY'])} <small>({html.escape(syl_str)})</small></td>"
@@ -244,11 +248,11 @@ table.vocab th {
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-GB">
 <head>
   <meta charset="utf-8"/>
-  <title>Words We Learned</title>
+  <title>{html.escape(review_title_en)}</title>
   <link rel="stylesheet" type="text/css" href="styles/book.css"/>
 </head>
 <body>
-  <h1>{html.escape(story['reviewPage']['title']['en-GB'])}</h1>
+  <h1>{html.escape(review_title_en)}</h1>
   <p>{html.escape(story['reviewPage']['title']['ms-MY'])} • {html.escape(story['reviewPage']['title']['zh-CN'])}</p>
   <table class="vocab">
     <thead>
@@ -264,7 +268,7 @@ table.vocab th {
         zf.writestr("OEBPS/review.xhtml", review_xhtml, compress_type=zipfile.ZIP_DEFLATED)
         manifest_items.append('<item id="review" href="review.xhtml" media-type="application/xhtml+xml"/>')
         spine_items.append('<itemref idref="review"/>')
-        nav_links.append('<li><a href="review.xhtml">Words We Learned</a></li>')
+        nav_links.append(f'<li><a href="review.xhtml">{html.escape(review_title_en)}</a></li>')
 
         # 7. EPUB3 Navigation document
         nav_xhtml = f"""<?xml version="1.0" encoding="UTF-8"?>

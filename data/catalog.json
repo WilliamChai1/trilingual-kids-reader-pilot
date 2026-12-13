@@ -99,19 +99,20 @@
         "zh-CN": "启蒙数学"
       },
       "creator": "Ph. William Chai Yee Sian",
-      "status": "coming_soon",
-      "coverTint": "#FFF3D6",
-      "emoji": "🔷",
+      "status": "available",
+      "storyUrl": "./data/books/book-02-colours-and-shapes/story.json",
+      "coverImage": "assets/books/book-02-colours-and-shapes/images/cover.webp",
+      "audioBasePath": "assets/books/book-02-colours-and-shapes/audio",
       "pageCount": 10,
       "title": {
         "en-GB": "Counting Shapes at Home",
         "ms-MY": "Mengira Bentuk di Rumah",
-        "zh-CN": "家里的形状与数字"
+        "zh-CN": "在家数形状"
       },
       "description": {
-        "en-GB": "Gentle first sentences introducing circles, squares, and counting from 1 to 5 around a cosy home.",
-        "ms-MY": "Ayat ringkas mengenali bulatan, segi empat, dan mengira 1 hingga 5 di rumah.",
-        "zh-CN": "简短有趣的句子，带小朋友在家中认识圆形、方形和数字1到5。"
+        "en-GB": "Gentle first sentences introducing circles, squares, triangles, stars, and counting from 1 to 5 around a cosy home.",
+        "ms-MY": "Ayat ringkas mengenali bulatan, segi empat sama, segi tiga, bintang, dan mengira 1 hingga 5 di rumah.",
+        "zh-CN": "简短有趣的句子，带小朋友在家中认识圆形、正方形、三角形、星星和数字1到5。"
       }
     },
     {

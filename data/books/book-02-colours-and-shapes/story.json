@@ -1,0 +1,487 @@
+{
+  "bookId": "book-02-colours-and-shapes",
+  "ageGroup": "3-4",
+  "level": "Pre-Reader",
+  "ageRange": "3–4",
+  "subject": {
+    "en-GB": "Early Maths",
+    "ms-MY": "Matematik Awal",
+    "zh-CN": "启蒙数学"
+  },
+  "theme": "Counting 1 to 5 and spotting 2D shapes and colours around a cosy Malaysian home",
+  "author": "Ph. William Chai Yee Sian",
+  "creator": "Ph. William Chai Yee Sian",
+  "audioBasePath": "assets/books/book-02-colours-and-shapes/audio",
+  "cover": {
+    "image": "assets/books/book-02-colours-and-shapes/images/cover.webp",
+    "title": {
+      "en-GB": "Counting Shapes at Home",
+      "ms-MY": "Mengira Bentuk di Rumah",
+      "zh-CN": "在家数形状"
+    },
+    "titlePinyin": [
+      { "char": "在", "pinyin": "zài" },
+      { "char": "家", "pinyin": "jiā" },
+      { "char": "数", "pinyin": "shǔ" },
+      { "char": "形", "pinyin": "xíng" },
+      { "char": "状", "pinyin": "zhuàng" }
+    ],
+    "subtitle": {
+      "en-GB": "Pre-Reader • Early Maths",
+      "ms-MY": "Prabaca • Matematik Awal",
+      "zh-CN": "学前预备 • 启蒙数学"
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "shapes",
+      "en-GB": "shapes",
+      "ms-MY": "bentuk",
+      "msSyllables": ["ben", "tuk"],
+      "zh-CN": "形状",
+      "zhPinyin": "xíng zhuàng"
+    },
+    {
+      "id": "circle",
+      "en-GB": "circle",
+      "ms-MY": "bulatan",
+      "msSyllables": ["bu", "la", "tan"],
+      "zh-CN": "圆形",
+      "zhPinyin": "yuán xíng"
+    },
+    {
+      "id": "square",
+      "en-GB": "square",
+      "ms-MY": "segi empat sama",
+      "msSyllables": ["se", "gi ", "em", "pat ", "sa", "ma"],
+      "zh-CN": "正方形",
+      "zhPinyin": "zhèng fāng xíng"
+    },
+    {
+      "id": "triangle",
+      "en-GB": "triangle",
+      "ms-MY": "segi tiga",
+      "msSyllables": ["se", "gi ", "ti", "ga"],
+      "zh-CN": "三角形",
+      "zhPinyin": "sān jiǎo xíng"
+    },
+    {
+      "id": "star",
+      "en-GB": "star",
+      "ms-MY": "bintang",
+      "msSyllables": ["bin", "tang"],
+      "zh-CN": "星星",
+      "zhPinyin": "xīng xing"
+    },
+    {
+      "id": "red",
+      "en-GB": "red",
+      "ms-MY": "merah",
+      "msSyllables": ["me", "rah"],
+      "zh-CN": "红色",
+      "zhPinyin": "hóng sè"
+    },
+    {
+      "id": "blue",
+      "en-GB": "blue",
+      "ms-MY": "biru",
+      "msSyllables": ["bi", "ru"],
+      "zh-CN": "蓝色",
+      "zhPinyin": "lán sè"
+    },
+    {
+      "id": "yellow",
+      "en-GB": "yellow",
+      "ms-MY": "kuning",
+      "msSyllables": ["ku", "ning"],
+      "zh-CN": "黄色",
+      "zhPinyin": "huáng sè"
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "image": "assets/books/book-02-colours-and-shapes/images/page_01.webp",
+      "scene": "In a bright, sunlit Malaysian living room, barefoot toddler Kai stands cheerfully on the woven rug looking around with curious eyes at colourful home shapes ready to count.",
+      "targetIds": ["shapes"],
+      "text": {
+        "en-GB": "I count shapes at home.",
+        "ms-MY": "Saya mengira bentuk di rumah.",
+        "zh-CN": "我在家里数形状。"
+      },
+      "tokens": {
+        "en-GB": [
+          { "t": "I count " },
+          { "t": "shapes", "target": "shapes" },
+          { "t": " at home." }
+        ],
+        "ms-MY": [
+          { "t": "Saya mengira " },
+          { "t": "bentuk", "target": "shapes", "syl": ["ben", "tuk"] },
+          { "t": " di rumah." }
+        ],
+        "zh-CN": [
+          { "t": "我", "py": ["wǒ"] },
+          { "t": "在", "py": ["zài"] },
+          { "t": "家", "py": ["jiā"] },
+          { "t": "里", "py": ["lǐ"] },
+          { "t": "数", "py": ["shǔ"] },
+          { "t": "形状", "py": ["xíng", "zhuàng"], "target": "shapes" },
+          { "t": "。", "py": [""] }
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "image": "assets/books/book-02-colours-and-shapes/images/page_02.webp",
+      "scene": "In the sunlit living room, barefoot Kai looks up happily and points with one finger at exactly one large, bright red circular wall clock hanging alone on the cream wall.",
+      "targetIds": ["red", "circle"],
+      "text": {
+        "en-GB": "I see one red circle.",
+        "ms-MY": "Saya nampak satu bulatan merah.",
+        "zh-CN": "我看见一个红色的圆形。"
+      },
+      "tokens": {
+        "en-GB": [
+          { "t": "I see one " },
+          { "t": "red", "target": "red" },
+          { "t": " " },
+          { "t": "circle", "target": "circle" },
+          { "t": "." }
+        ],
+        "ms-MY": [
+          { "t": "Saya nampak satu " },
+          { "t": "bulatan", "target": "circle", "syl": ["bu", "la", "tan"] },
+          { "t": " " },
+          { "t": "merah", "target": "red", "syl": ["me", "rah"] },
+          { "t": "." }
+        ],
+        "zh-CN": [
+          { "t": "我", "py": ["wǒ"] },
+          { "t": "看", "py": ["kàn"] },
+          { "t": "见", "py": ["jiàn"] },
+          { "t": "一", "py": ["yí"] },
+          { "t": "个", "py": ["ge"] },
+          { "t": "红色", "py": ["hóng", "sè"], "target": "red" },
+          { "t": "的", "py": ["de"] },
+          { "t": "圆形", "py": ["yuán", "xíng"], "target": "circle" },
+          { "t": "。", "py": [""] }
+        ]
+      }
+    },
+    {
+      "page": 3,
+      "image": "assets/books/book-02-colours-and-shapes/images/page_03.webp",
+      "scene": "Beside the cosy cream sofa in the living room, barefoot Kai smiles and gently pats exactly two neat bright-blue equal-sided square cushions resting side by side.",
+      "targetIds": ["blue", "square"],
+      "text": {
+        "en-GB": "I see two blue squares.",
+        "ms-MY": "Saya nampak dua segi empat sama biru.",
+        "zh-CN": "我看见两个蓝色的正方形。"
+      },
+      "tokens": {
+        "en-GB": [
+          { "t": "I see two " },
+          { "t": "blue", "target": "blue" },
+          { "t": " " },
+          { "t": "squares", "target": "square" },
+          { "t": "." }
+        ],
+        "ms-MY": [
+          { "t": "Saya nampak dua " },
+          { "t": "segi empat sama", "target": "square", "syl": ["se", "gi ", "em", "pat ", "sa", "ma"] },
+          { "t": " " },
+          { "t": "biru", "target": "blue", "syl": ["bi", "ru"] },
+          { "t": "." }
+        ],
+        "zh-CN": [
+          { "t": "我", "py": ["wǒ"] },
+          { "t": "看", "py": ["kàn"] },
+          { "t": "见", "py": ["jiàn"] },
+          { "t": "两", "py": ["liǎng"] },
+          { "t": "个", "py": ["ge"] },
+          { "t": "蓝色", "py": ["lán", "sè"], "target": "blue" },
+          { "t": "的", "py": ["de"] },
+          { "t": "正方形", "py": ["zhèng", "fāng", "xíng"], "target": "square" },
+          { "t": "。", "py": [""] }
+        ]
+      }
+    },
+    {
+      "page": 4,
+      "image": "assets/books/book-02-colours-and-shapes/images/page_04.webp",
+      "scene": "At his low wooden play table, barefoot Kai bends forward happily and points to exactly three thin flat bright-yellow wooden triangle tiles laid out neatly in a row.",
+      "targetIds": ["yellow", "triangle"],
+      "text": {
+        "en-GB": "I see three yellow triangles.",
+        "ms-MY": "Saya nampak tiga segi tiga kuning.",
+        "zh-CN": "我看见三个黄色的三角形。"
+      },
+      "tokens": {
+        "en-GB": [
+          { "t": "I see three " },
+          { "t": "yellow", "target": "yellow" },
+          { "t": " " },
+          { "t": "triangles", "target": "triangle" },
+          { "t": "." }
+        ],
+        "ms-MY": [
+          { "t": "Saya nampak tiga " },
+          { "t": "segi tiga", "target": "triangle", "syl": ["se", "gi ", "ti", "ga"] },
+          { "t": " " },
+          { "t": "kuning", "target": "yellow", "syl": ["ku", "ning"] },
+          { "t": "." }
+        ],
+        "zh-CN": [
+          { "t": "我", "py": ["wǒ"] },
+          { "t": "看", "py": ["kàn"] },
+          { "t": "见", "py": ["jiàn"] },
+          { "t": "三", "py": ["sān"] },
+          { "t": "个", "py": ["ge"] },
+          { "t": "黄色", "py": ["huáng", "sè"], "target": "yellow" },
+          { "t": "的", "py": ["de"] },
+          { "t": "三角形", "py": ["sān", "jiǎo", "xíng"], "target": "triangle" },
+          { "t": "。", "py": [""] }
+        ]
+      }
+    },
+    {
+      "page": 5,
+      "image": "assets/books/book-02-colours-and-shapes/images/page_05.webp",
+      "scene": "Standing beside the warm wooden dining table, barefoot Kai smiles and counts with his finger exactly four flat round green woven coasters spaced cleanly across the bare tabletop.",
+      "targetIds": ["circle"],
+      "text": {
+        "en-GB": "I see four green circles.",
+        "ms-MY": "Saya nampak empat bulatan hijau.",
+        "zh-CN": "我看见四个绿色的圆形。"
+      },
+      "tokens": {
+        "en-GB": [
+          { "t": "I see four green " },
+          { "t": "circles", "target": "circle" },
+          { "t": "." }
+        ],
+        "ms-MY": [
+          { "t": "Saya nampak empat " },
+          { "t": "bulatan", "target": "circle", "syl": ["bu", "la", "tan"] },
+          { "t": " hijau." }
+        ],
+        "zh-CN": [
+          { "t": "我", "py": ["wǒ"] },
+          { "t": "看", "py": ["kàn"] },
+          { "t": "见", "py": ["jiàn"] },
+          { "t": "四", "py": ["sì"] },
+          { "t": "个", "py": ["ge"] },
+          { "t": "绿", "py": ["lǜ"] },
+          { "t": "色", "py": ["sè"] },
+          { "t": "的", "py": ["de"] },
+          { "t": "圆形", "py": ["yuán", "xíng"], "target": "circle" },
+          { "t": "。", "py": [""] }
+        ]
+      }
+    },
+    {
+      "page": 6,
+      "image": "assets/books/book-02-colours-and-shapes/images/page_06.webp",
+      "scene": "In the bright hallway outside his bedroom, barefoot Kai looks up with sparkling eyes and points at exactly five bright yellow five-pointed paper stars arranged neatly at eye level on his wooden bedroom door.",
+      "targetIds": ["yellow", "star"],
+      "text": {
+        "en-GB": "I see five yellow stars.",
+        "ms-MY": "Saya nampak lima bintang kuning.",
+        "zh-CN": "我看见五颗黄色的星星。"
+      },
+      "tokens": {
+        "en-GB": [
+          { "t": "I see five " },
+          { "t": "yellow", "target": "yellow" },
+          { "t": " " },
+          { "t": "stars", "target": "star" },
+          { "t": "." }
+        ],
+        "ms-MY": [
+          { "t": "Saya nampak lima " },
+          { "t": "bintang", "target": "star", "syl": ["bin", "tang"] },
+          { "t": " " },
+          { "t": "kuning", "target": "yellow", "syl": ["ku", "ning"] },
+          { "t": "." }
+        ],
+        "zh-CN": [
+          { "t": "我", "py": ["wǒ"] },
+          { "t": "看", "py": ["kàn"] },
+          { "t": "见", "py": ["jiàn"] },
+          { "t": "五", "py": ["wǔ"] },
+          { "t": "颗", "py": ["kē"] },
+          { "t": "黄色", "py": ["huáng", "sè"], "target": "yellow" },
+          { "t": "的", "py": ["de"] },
+          { "t": "星星", "py": ["xīng", "xing"], "target": "star" },
+          { "t": "。", "py": [""] }
+        ]
+      }
+    },
+    {
+      "page": 7,
+      "image": "assets/books/book-02-colours-and-shapes/images/page_07.webp",
+      "scene": "Inside his sunlit bedroom with the star-decorated door softly visible behind, barefoot Kai kneels on the soft cream play mat joining exactly two flat red wooden square tiles neatly side by side to form the base of a flat shape house.",
+      "targetIds": ["red", "square"],
+      "text": {
+        "en-GB": "I join two red squares.",
+        "ms-MY": "Saya menyusun dua segi empat sama merah.",
+        "zh-CN": "我拼好两个红色的正方形。"
+      },
+      "tokens": {
+        "en-GB": [
+          { "t": "I join two " },
+          { "t": "red", "target": "red" },
+          { "t": " " },
+          { "t": "squares", "target": "square" },
+          { "t": "." }
+        ],
+        "ms-MY": [
+          { "t": "Saya menyusun dua " },
+          { "t": "segi empat sama", "target": "square", "syl": ["se", "gi ", "em", "pat ", "sa", "ma"] },
+          { "t": " " },
+          { "t": "merah", "target": "red", "syl": ["me", "rah"] },
+          { "t": "." }
+        ],
+        "zh-CN": [
+          { "t": "我", "py": ["wǒ"] },
+          { "t": "拼", "py": ["pīn"] },
+          { "t": "好", "py": ["hǎo"] },
+          { "t": "两", "py": ["liǎng"] },
+          { "t": "个", "py": ["ge"] },
+          { "t": "红色", "py": ["hóng", "sè"], "target": "red" },
+          { "t": "的", "py": ["de"] },
+          { "t": "正方形", "py": ["zhèng", "fāng", "xíng"], "target": "square" },
+          { "t": "。", "py": [""] }
+        ]
+      }
+    },
+    {
+      "page": 8,
+      "image": "assets/books/book-02-colours-and-shapes/images/page_08.webp",
+      "scene": "Kneeling on his bedroom play mat, Kai carefully lays exactly one flat bright-blue wooden triangle tile flat on the mat directly above the two joined red square tiles to form a pitched roof.",
+      "targetIds": ["blue", "triangle"],
+      "text": {
+        "en-GB": "I add one blue triangle.",
+        "ms-MY": "Saya menambah satu segi tiga biru.",
+        "zh-CN": "我加上一个蓝色的三角形。"
+      },
+      "tokens": {
+        "en-GB": [
+          { "t": "I add one " },
+          { "t": "blue", "target": "blue" },
+          { "t": " " },
+          { "t": "triangle", "target": "triangle" },
+          { "t": "." }
+        ],
+        "ms-MY": [
+          { "t": "Saya menambah satu " },
+          { "t": "segi tiga", "target": "triangle", "syl": ["se", "gi ", "ti", "ga"] },
+          { "t": " " },
+          { "t": "biru", "target": "blue", "syl": ["bi", "ru"] },
+          { "t": "." }
+        ],
+        "zh-CN": [
+          { "t": "我", "py": ["wǒ"] },
+          { "t": "加", "py": ["jiā"] },
+          { "t": "上", "py": ["shàng"] },
+          { "t": "一", "py": ["yí"] },
+          { "t": "个", "py": ["ge"] },
+          { "t": "蓝色", "py": ["lán", "sè"], "target": "blue" },
+          { "t": "的", "py": ["de"] },
+          { "t": "三角形", "py": ["sān", "jiǎo", "xíng"], "target": "triangle" },
+          { "t": "。", "py": [""] }
+        ]
+      }
+    },
+    {
+      "page": 9,
+      "image": "assets/books/book-02-colours-and-shapes/images/page_09.webp",
+      "scene": "Kneeling on his bedroom play mat, Kai smiles warmly as he lays exactly one flat yellow wooden five-pointed star tile flat on the mat beside the top corner of his blue triangle roof.",
+      "targetIds": ["yellow", "star"],
+      "text": {
+        "en-GB": "I add one yellow star.",
+        "ms-MY": "Saya menambah satu bintang kuning.",
+        "zh-CN": "我加上一颗黄色的星星。"
+      },
+      "tokens": {
+        "en-GB": [
+          { "t": "I add one " },
+          { "t": "yellow", "target": "yellow" },
+          { "t": " " },
+          { "t": "star", "target": "star" },
+          { "t": "." }
+        ],
+        "ms-MY": [
+          { "t": "Saya menambah satu " },
+          { "t": "bintang", "target": "star", "syl": ["bin", "tang"] },
+          { "t": " " },
+          { "t": "kuning", "target": "yellow", "syl": ["ku", "ning"] },
+          { "t": "." }
+        ],
+        "zh-CN": [
+          { "t": "我", "py": ["wǒ"] },
+          { "t": "加", "py": ["jiā"] },
+          { "t": "上", "py": ["shàng"] },
+          { "t": "一", "py": ["yì"] },
+          { "t": "颗", "py": ["kē"] },
+          { "t": "黄色", "py": ["huáng", "sè"], "target": "yellow" },
+          { "t": "的", "py": ["de"] },
+          { "t": "星星", "py": ["xīng", "xing"], "target": "star" },
+          { "t": "。", "py": [""] }
+        ]
+      }
+    },
+    {
+      "page": 10,
+      "image": "assets/books/book-02-colours-and-shapes/images/page_10.webp",
+      "scene": "In warm sunlight on his bedroom play mat, Kai beams proudly gesturing at his finished flat shape house made of exactly two red squares, one blue triangle roof, and one yellow star, while Daddy sits beside him clapping warmly.",
+      "targetIds": ["shapes"],
+      "text": {
+        "en-GB": "I love shapes at home.",
+        "ms-MY": "Saya sangat suka akan bentuk di rumah.",
+        "zh-CN": "我很喜欢家里的形状。"
+      },
+      "tokens": {
+        "en-GB": [
+          { "t": "I love " },
+          { "t": "shapes", "target": "shapes" },
+          { "t": " at home." }
+        ],
+        "ms-MY": [
+          { "t": "Saya sangat suka akan " },
+          { "t": "bentuk", "target": "shapes", "syl": ["ben", "tuk"] },
+          { "t": " di rumah." }
+        ],
+        "zh-CN": [
+          { "t": "我", "py": ["wǒ"] },
+          { "t": "很", "py": ["hěn"] },
+          { "t": "喜", "py": ["xǐ"] },
+          { "t": "欢", "py": ["huan"] },
+          { "t": "家", "py": ["jiā"] },
+          { "t": "里", "py": ["lǐ"] },
+          { "t": "的", "py": ["de"] },
+          { "t": "形状", "py": ["xíng", "zhuàng"], "target": "shapes" },
+          { "t": "。", "py": [""] }
+        ]
+      }
+    }
+  ],
+  "reviewPage": {
+    "title": {
+      "en-GB": "Words We Learnt",
+      "ms-MY": "Perkataan yang Kita Pelajari",
+      "zh-CN": "我们学会的词语"
+    },
+    "subtitle": {
+      "en-GB": "Tap any word to hear it aloud!",
+      "ms-MY": "Ketik perkataan untuk mendengar sebutannya!",
+      "zh-CN": "点击任意词语听一听发音！"
+    },
+    "celebration": {
+      "en-GB": "Well done! You counted every shape!",
+      "ms-MY": "Syabas! Adik berjaya mengira semua bentuk!",
+      "zh-CN": "真棒！你数完了所有的形状！"
+    }
+  }
+}

@@ -67,7 +67,7 @@ async def generate_all(story_path: Path, out_dir: Path) -> None:
     async def worker(text: str, voice: str, rate: str, path: Path) -> None:
         async with sem:
             await synthesize(text, voice, rate, path)
-            print(f"  [OK] {path.relative_to(out_dir.parent.parent)} ({path.stat().st_size/1024:.1f} KB)")
+            print(f"  [OK] {os.path.relpath(path)} ({path.stat().st_size/1024:.1f} KB)")
 
     print(f"Generating {len(tasks)} neural MP3 files from {story_path}...")
     await asyncio.gather(*(worker(*t) for t in tasks))

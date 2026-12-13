@@ -1164,6 +1164,7 @@ textarea {
 /* Highlighted Target Sight Words */
 .target-word {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: baseline;
   background: var(--accent-gold-bg);
   border-bottom: 3px solid var(--accent-gold-border);
@@ -1193,6 +1194,10 @@ textarea {
 .syl-1 {
   color: var(--syl-b);
   font-weight: 600;
+}
+
+.syl-space {
+  white-space: pre;
 }
 
 /* Mandarin Ruby Pinyin */
@@ -1361,7 +1366,8 @@ ruby.zh-ruby rt {
 
 .vocab-main.lang-zh {
   font-family: var(--font-zh);
-  font-size: 1.48rem;
+  font-size: clamp(1.2rem, 3.8vw, 1.48rem);
+  white-space: nowrap;
 }
 
 .vocab-pinyin {
@@ -1571,36 +1577,54 @@ ruby.zh-ruby rt {
   }
 }
 
-/* Tablet 1024px Top-Bar Fit: keep every control including Sign Out visible without clipping */
+/* Tablet 1024px Top-Bar Fit: keep every control including Suku Kata/Pinyin and Sign Out visible without clipping */
 @media (min-width: 640px) and (max-width: 1120px) {
   .top-bar {
-    padding: 7px 10px;
+    padding: 6px 8px;
   }
 
   .top-bar-inner,
   .brand-group,
   .controls-row {
-    gap: 5px;
+    gap: 4px;
   }
 
   .top-bar .icon-pill-btn {
-    padding: 0 9px;
-    font-size: 0.78rem;
+    padding: 0 7px;
+    font-size: 0.74rem;
+    gap: 4px;
+    height: 34px;
   }
 
   .top-bar .icon-pill-btn.icon-only-btn {
-    width: 34px;
+    width: 32px;
     padding: 0;
   }
 
+  .top-bar .segmented {
+    padding: 2px;
+  }
+
   .top-bar .seg-btn {
-    padding: 5px 8px;
-    font-size: 0.78rem;
+    padding: 5px 6px;
+    font-size: 0.74rem;
+    gap: 3px;
+  }
+
+  .top-bar .learning-chip {
+    padding: 0 8px;
+    font-size: 0.74rem;
+    gap: 4px;
+    height: 34px;
+  }
+
+  .top-bar .bedtime-btn .btn-text-label {
+    display: none;
   }
 
   .top-bar .reader-version-badge {
-    padding: 0 7px;
-    font-size: 0.66rem;
+    padding: 0 6px;
+    font-size: 0.64rem;
   }
 }
 

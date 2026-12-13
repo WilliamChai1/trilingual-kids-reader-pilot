@@ -1571,6 +1571,39 @@ ruby.zh-ruby rt {
   }
 }
 
+/* Tablet 1024px Top-Bar Fit: keep every control including Sign Out visible without clipping */
+@media (min-width: 640px) and (max-width: 1120px) {
+  .top-bar {
+    padding: 7px 10px;
+  }
+
+  .top-bar-inner,
+  .brand-group,
+  .controls-row {
+    gap: 5px;
+  }
+
+  .top-bar .icon-pill-btn {
+    padding: 0 9px;
+    font-size: 0.78rem;
+  }
+
+  .top-bar .icon-pill-btn.icon-only-btn {
+    width: 34px;
+    padding: 0;
+  }
+
+  .top-bar .seg-btn {
+    padding: 5px 8px;
+    font-size: 0.78rem;
+  }
+
+  .top-bar .reader-version-badge {
+    padding: 0 7px;
+    font-size: 0.66rem;
+  }
+}
+
 /* Compact Landscape Phones (e.g. 844x390 or 800x360) */
 @media (orientation: landscape) and (max-height: 520px) {
   .top-bar {

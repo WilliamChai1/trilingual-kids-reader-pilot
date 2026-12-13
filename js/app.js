@@ -493,7 +493,7 @@
     dom.readerShell.classList.toggle('hidden', viewName !== 'reader');
     if (viewName !== 'reader') {
       document.body.classList.remove('bedtime-mode');
-      pauseBedtimeAudio();
+      pauseBedtimeAudio({ resetPosition: true });
     } else {
       syncBedtimeUI();
     }
@@ -832,12 +832,59 @@
   }
 
   // -------------------------------------------------------------------------
-  // Mobile Audio Unlock & Playback Engine (iOS Safari + Android Chrome)
+  // Mobile Audio Unlock & Continuous Bedtime Web Audio Engine
+  // Uses a single decoded Web Audio API AudioBufferSourceNode + GainNode so
+  // switching pages on Android Chrome / iOS Safari NEVER triggers AudioFocus
+  // interruption or restarts the music, while smoothly ducking under voice.
   // -------------------------------------------------------------------------
+  const bgm = {
+    ctx: null,
+    gainNode: null,
+    buffer: null,
+    loadingPromise: null,
+    source: null,
+    isPlaying: false,
+    isStarting: false,
+    offsetSec: 0,
+    startedAtCtx: 0,
+    useHtmlFallback: false,
+  };
+
+  function ensureBedtimeAudioContext() {
+    if (bgm.useHtmlFallback) return null;
+    if (bgm.ctx && bgm.gainNode) return bgm.ctx;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) {
+      bgm.useHtmlFallback = true;
+      return null;
+    }
+    try {
+      bgm.ctx = new AudioCtx();
+      bgm.gainNode = bgm.ctx.createGain();
+      bgm.gainNode.gain.value = 0.0001;
+      bgm.gainNode.connect(bgm.ctx.destination);
+      return bgm.ctx;
+    } catch {
+      bgm.useHtmlFallback = true;
+      return null;
+    }
+  }
+
   function unlockAudioOnGesture() {
     requestScreenWakeLock();
+    // Always resume Web Audio context on gesture so continuous bedtime music never stalls
+    if (bgm.ctx && bgm.ctx.state === 'suspended') {
+      bgm.ctx.resume().catch(() => {});
+    }
+    if (state.bedtimeMode && state.view === 'reader' && !bgm.isPlaying && !bgm.isStarting) {
+      syncBedtimeAudio();
+    }
     if (state.audioUnlocked) return;
     state.audioUnlocked = true;
+    ensureBedtimeAudioContext();
+    if (bgm.ctx && bgm.ctx.state === 'suspended') {
+      bgm.ctx.resume().catch(() => {});
+    }
     try {
       dom.audio.muted = true;
       dom.audio.src = CONFIG.resolveCoverAudioUrl(state.lang);
@@ -858,10 +905,49 @@
     }
   }
 
-  // -------------------------------------------------------------------------
-  // Bedtime Story Mode (Soft Original Lullaby Loop — Zero AI Tokens)
-  // Auto-ducks gently under narration so it never masks the reading voice!
-  // -------------------------------------------------------------------------
+  function decodeAudioDataCompat(ctx, arrayBuffer) {
+    return new Promise((resolve, reject) => {
+      try {
+        const res = ctx.decodeAudioData(
+          arrayBuffer,
+          (decoded) => resolve(decoded),
+          (err) => reject(err)
+        );
+        if (res && typeof res.then === 'function') {
+          res.then(resolve).catch(reject);
+        }
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  function loadBedtimeBuffer() {
+    if (bgm.buffer) return Promise.resolve(bgm.buffer);
+    if (bgm.loadingPromise) return bgm.loadingPromise;
+    const srcUrl = CONFIG.resolveMediaUrl(CONFIG.bedtimeMusic.path);
+    bgm.loadingPromise = fetch(srcUrl)
+      .then((resp) => {
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        return resp.arrayBuffer();
+      })
+      .then((arrBuf) => {
+        const ctx = ensureBedtimeAudioContext();
+        if (!ctx) return null;
+        return decodeAudioDataCompat(ctx, arrBuf);
+      })
+      .then((decoded) => {
+        bgm.buffer = decoded;
+        return decoded;
+      })
+      .catch(() => {
+        bgm.useHtmlFallback = true;
+        bgm.loadingPromise = null;
+        return null;
+      });
+    return bgm.loadingPromise;
+  }
+
   function syncBedtimeUI() {
     const active = Boolean(state.bedtimeMode && state.view === 'reader');
     document.body.classList.toggle('bedtime-mode', active);
@@ -871,25 +957,101 @@
   }
 
   function duckBedtimeAudio(isSpeaking) {
-    if (!dom.bedtimeAudio || !CONFIG.bedtimeMusic) return;
+    if (!CONFIG.bedtimeMusic) return;
+    const targetVol = isSpeaking
+      ? CONFIG.bedtimeMusic.duckedVolume
+      : CONFIG.bedtimeMusic.idleVolume;
+
+    if (bgm.ctx && bgm.gainNode && !bgm.useHtmlFallback) {
+      try {
+        const now = bgm.ctx.currentTime;
+        bgm.gainNode.gain.cancelScheduledValues(now);
+        // Smooth 250ms volume glide — works identically on Android Chrome AND iOS Safari
+        bgm.gainNode.gain.setTargetAtTime(targetVol, now, 0.25);
+        if (bgm.isPlaying && bgm.ctx.state === 'suspended') {
+          bgm.ctx.resume().catch(() => {});
+        }
+      } catch {
+        // Ignore
+      }
+      return;
+    }
+
+    if (!dom.bedtimeAudio) return;
     try {
-      dom.bedtimeAudio.volume = isSpeaking
-        ? CONFIG.bedtimeMusic.duckedVolume
-        : CONFIG.bedtimeMusic.idleVolume;
+      dom.bedtimeAudio.volume = targetVol;
     } catch {
       // iOS ignores programmatic volume safely; audio is already mastered softly (-14 dB)
     }
   }
 
-  function syncBedtimeAudio() {
+  async function syncBedtimeAudio() {
     syncBedtimeUI();
-    if (!dom.bedtimeAudio || !CONFIG.bedtimeMusic) return;
+    if (!CONFIG.bedtimeMusic) return;
 
     if (!state.bedtimeMode || state.view !== 'reader') {
-      pauseBedtimeAudio();
+      pauseBedtimeAudio({ resetPosition: state.view !== 'reader' });
       return;
     }
 
+    // Primary path: Continuous Web Audio API looping buffer (never restarts on page flip)
+    const ctx = !bgm.useHtmlFallback ? ensureBedtimeAudioContext() : null;
+    if (ctx) {
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+
+      // Already playing continuously — NEVER recreate or restart the source!
+      if (bgm.isPlaying && bgm.source) {
+        duckBedtimeAudio(state.isPlaying);
+        return;
+      }
+
+      if (bgm.isStarting) return;
+      bgm.isStarting = true;
+      try {
+        const buffer = await loadBedtimeBuffer();
+        bgm.isStarting = false;
+        // Re-verify state after async fetch/decode in case user toggled off or exited reader
+        if (!state.bedtimeMode || state.view !== 'reader') return;
+        if (bgm.isPlaying && bgm.source) return;
+
+        if (buffer && bgm.ctx && bgm.gainNode) {
+          if (bgm.ctx.state === 'suspended') {
+            bgm.ctx.resume().catch(() => {});
+          }
+          const src = bgm.ctx.createBufferSource();
+          src.buffer = buffer;
+          src.loop = true;
+          src.loopStart = 0;
+          src.loopEnd = buffer.duration;
+          src.connect(bgm.gainNode);
+
+          const dur = buffer.duration || 32;
+          const safeOffset = (((bgm.offsetSec || 0) % dur) + dur) % dur;
+          const now = bgm.ctx.currentTime;
+          const targetVol = state.isPlaying
+            ? CONFIG.bedtimeMusic.duckedVolume
+            : CONFIG.bedtimeMusic.idleVolume;
+
+          bgm.gainNode.gain.cancelScheduledValues(now);
+          bgm.gainNode.gain.setValueAtTime(0.0001, now);
+          bgm.gainNode.gain.setTargetAtTime(targetVol, now, 0.35);
+
+          src.start(0, safeOffset);
+          bgm.source = src;
+          bgm.startedAtCtx = now;
+          bgm.isPlaying = true;
+          return;
+        }
+      } catch {
+        bgm.isStarting = false;
+        bgm.useHtmlFallback = true;
+      }
+    }
+
+    // Safe HTML <audio> fallback (only if Web Audio API is unsupported)
+    if (!dom.bedtimeAudio) return;
     const srcUrl = CONFIG.resolveMediaUrl(CONFIG.bedtimeMusic.path);
     if (!dom.bedtimeAudio.dataset.loadedSrc) {
       dom.bedtimeAudio.src = srcUrl;
@@ -897,16 +1059,55 @@
       dom.bedtimeAudio.loop = true;
     }
     duckBedtimeAudio(state.isPlaying);
-    const p = dom.bedtimeAudio.play();
-    if (p && typeof p.catch === 'function') p.catch(() => {});
+    if (dom.bedtimeAudio.paused) {
+      const p = dom.bedtimeAudio.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
   }
 
-  function pauseBedtimeAudio() {
-    if (!dom.bedtimeAudio) return;
-    try {
-      dom.bedtimeAudio.pause();
-    } catch {
-      // Ignore
+  function pauseBedtimeAudio({ resetPosition = false } = {}) {
+    if (bgm.isPlaying && bgm.source && bgm.ctx) {
+      const elapsed = Math.max(0, bgm.ctx.currentTime - bgm.startedAtCtx);
+      const dur = (bgm.buffer && bgm.buffer.duration) || 32;
+      bgm.offsetSec = resetPosition ? 0 : (bgm.offsetSec + elapsed) % dur;
+
+      const oldSrc = bgm.source;
+      bgm.source = null;
+      bgm.isPlaying = false;
+
+      try {
+        const now = bgm.ctx.currentTime;
+        if (bgm.gainNode) {
+          bgm.gainNode.gain.cancelScheduledValues(now);
+          bgm.gainNode.gain.setTargetAtTime(0.0001, now, 0.05);
+        }
+        setTimeout(() => {
+          try {
+            oldSrc.stop();
+            oldSrc.disconnect();
+          } catch {
+            // Already stopped
+          }
+        }, 160);
+      } catch {
+        try {
+          oldSrc.stop();
+          oldSrc.disconnect();
+        } catch {
+          // Ignore
+        }
+      }
+    } else if (resetPosition) {
+      bgm.offsetSec = 0;
+    }
+
+    if (dom.bedtimeAudio) {
+      try {
+        dom.bedtimeAudio.pause();
+        if (resetPosition) dom.bedtimeAudio.currentTime = 0;
+      } catch {
+        // Ignore
+      }
     }
   }
 

@@ -13,7 +13,7 @@
  */
 window.READER_CONFIG = Object.freeze({
   appName: 'TigaTales™',
-  appVersion: 'v2.1.0',
+  appVersion: 'v2.1.1',
   appTagline: 'Trilingual Storybooks • Ages 3–12',
   creatorName: 'Ph. William Chai Yee Sian',
 
@@ -140,7 +140,7 @@ window.READER_CONFIG = Object.freeze({
   bedtimeMusic: {
     path: 'assets/audio/bedtime-lullaby.mp3',
     idleVolume: 0.14,
-    duckedVolume: 0.045,
+    duckedVolume: 0.06,
   },
 
   // Auto-Flip pause duration after page audio completes (ms)

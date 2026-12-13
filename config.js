@@ -21,8 +21,8 @@ window.READER_CONFIG = Object.freeze({
   // Standalone Supabase Trial Project credentials (safe public anon/publishable key).
   // Paste your NEW project values from Supabase Dashboard -> Project Settings -> API.
   supabase: {
-    url: '',      // e.g. 'https://your-new-project.supabase.co'
-    anonKey: '',  // e.g. 'eyJhbGciOi...' or 'sb_publishable_...'
+    url: 'https://ygsfhlhsahjfvmmhpxoe.supabase.co',
+    anonKey: 'sb_publishable_NYKHg0EYZkeVMZ4jrf4JcA_lmlAlFQ9',
   },
 
   // Optional renewal / subscription checkout link shown when a 7-day trial expires

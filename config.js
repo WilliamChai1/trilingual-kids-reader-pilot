@@ -13,7 +13,7 @@
  */
 window.READER_CONFIG = Object.freeze({
   appName: 'TigaTales™',
-  appVersion: 'v2.0.1',
+  appVersion: 'v2.1.0',
   appTagline: 'Trilingual Storybooks • Ages 3–12',
   creatorName: 'Ph. William Chai Yee Sian',
 
@@ -74,8 +74,7 @@ window.READER_CONFIG = Object.freeze({
     },
   ],
 
-  // Margin-safe promotional voucher codes (easily editable anytime)
-  // type: 'percent' | 'fixed'
+  // Fallback voucher codes (live vouchers are managed in your Private Admin Console -> Supabase!)
   vouchers: {
     LAUNCH10: {
       code: 'LAUNCH10',
@@ -100,6 +99,14 @@ window.READER_CONFIG = Object.freeze({
       maxDiscountRm: 25,
       minSpendRm: 280,
       label: 'RM 25 Off Annual Plan',
+    },
+    FOUNDER30: {
+      code: 'FOUNDER30',
+      type: 'percent',
+      value: 30,
+      maxDiscountRm: 90,
+      minSpendRm: 280,
+      label: '30% Founding Family Annual',
     },
   },
 

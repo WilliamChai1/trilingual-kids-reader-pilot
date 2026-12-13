@@ -21,15 +21,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Stage public PWA files only (exclude /archive and /scripts)
+      - name: Stage public PWA files only (exclude /archive, /scripts, /supabase)
         run: |
           mkdir -p _site
-          cp index.html config.js manifest.webmanifest sw.js _site/
+          cp index.html admin.html privacy.html terms.html config.js manifest.webmanifest sw.js _site/
           cp -r css js data assets _site/
           touch _site/.nojekyll
-          # Safety assertion: ensure private archive / EPUB files are never deployed
-          if [ -d "_site/archive" ] || find _site -name "*.epub" | grep -q .; then
-            echo "ERROR: Private archive or EPUB detected in Pages artifact!"
+          # Safety assertion: ensure private archive, SQL, scripts, or EPUB files are never deployed
+          if [ -d "_site/archive" ] || [ -d "_site/supabase" ] || [ -d "_site/scripts" ] || find _site -name "*.epub" -o -name "*.sql" | grep -q .; then
+            echo "ERROR: Private archive, SQL, scripts, or EPUB detected in Pages artifact!"
             exit 1
           fi
 

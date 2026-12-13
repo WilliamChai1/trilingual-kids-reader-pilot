@@ -2411,3 +2411,16 @@ body.bedtime-mode .cover-art-wrap img {
     padding: 0;
   }
 }
+
+/* Admin-only header pill (hidden from regular parents by default) */
+.admin-pill-btn {
+  text-decoration: none;
+  background: #2b221e;
+  color: #fff4c8;
+  border-color: #2b221e;
+}
+
+.admin-pill-btn:hover {
+  background: #1a1411;
+  color: #ffffff;
+}

@@ -191,6 +191,7 @@
     libraryToast: document.getElementById('library-toast'),
     ageFilterBar: document.getElementById('age-filter-bar'),
     bookshelfGrid: document.getElementById('bookshelf-grid'),
+    btnAdminConsole: document.getElementById('btn-admin-console'),
     btnOpenAccount: document.getElementById('btn-open-account'),
     accountStatusPill: document.getElementById('account-status-pill'),
     btnLibrarySignout: document.getElementById('btn-library-signout'),
@@ -819,6 +820,11 @@
       state.progressMap = await AUTH.loadAllProgress();
       state.paymentClaim = await AUTH.loadPaymentClaim();
       renderLibrary({ toast });
+      if (dom.btnAdminConsole) {
+        AUTH.checkIsAdmin().then((isAdmin) => {
+          dom.btnAdminConsole.classList.toggle('hidden', !isAdmin);
+        });
+      }
     } catch (err) {
       dom.bookshelfGrid.innerHTML = `<p class="gate-error">Could not load library. Please refresh.</p>`;
       console.error(err);
@@ -1811,7 +1817,7 @@
     }
   }
 
-  function applyVoucherCode() {
+  async function applyVoucherCode() {
     if (!dom.voucherInput) return;
     const raw = dom.voucherInput.value.trim().toUpperCase();
     if (!raw) {
@@ -1824,18 +1830,43 @@
       return;
     }
 
-    const found = CONFIG.vouchers && CONFIG.vouchers[raw];
-    if (!found) {
-      state.appliedVoucher = null;
-      if (dom.voucherFeedback) {
-        dom.voucherFeedback.textContent = `Voucher "${raw}" is not valid. Please check the spelling.`;
-        dom.voucherFeedback.classList.add('is-error');
-      }
-      updatePriceSummary();
-      return;
+    const plan = getSelectedPlan();
+    if (dom.btnApplyVoucher) {
+      dom.btnApplyVoucher.disabled = true;
+      dom.btnApplyVoucher.textContent = 'Checking…';
     }
 
-    state.appliedVoucher = found;
+    try {
+      const res = await AUTH.validateVoucher(raw, plan.priceRm);
+      if (!res || !res.valid) {
+        state.appliedVoucher = null;
+        if (dom.voucherFeedback) {
+          dom.voucherFeedback.textContent = (res && res.reason) || `Voucher "${raw}" is not valid.`;
+          dom.voucherFeedback.classList.add('is-error');
+        }
+      } else {
+        state.appliedVoucher = {
+          code: res.code || raw,
+          label: res.label || `${raw} Discount`,
+          type: res.type || 'percent',
+          value: Number(res.value || 0),
+          maxDiscountRm: res.maxDiscountRm != null ? Number(res.maxDiscountRm) : null,
+          minSpendRm: Number(res.minSpendRm || 0),
+        };
+      }
+    } catch {
+      state.appliedVoucher = null;
+      if (dom.voucherFeedback) {
+        dom.voucherFeedback.textContent = 'Could not verify voucher right now. Please try again.';
+        dom.voucherFeedback.classList.add('is-error');
+      }
+    } finally {
+      if (dom.btnApplyVoucher) {
+        dom.btnApplyVoucher.disabled = false;
+        dom.btnApplyVoucher.textContent = 'Apply';
+      }
+    }
+
     updatePriceSummary();
   }
 

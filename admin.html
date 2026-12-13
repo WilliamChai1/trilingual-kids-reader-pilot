@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>TigaTales™ Founder Admin Console</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/tigatales-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/admin.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       HARD DATABASE-LOCKED ADMIN GATE (Server-verified via is_tigatales_admin)
+       ===================================================================== -->
+  <main id="admin-gate" class="admin-gate">
+    <section class="gate-box">
+      <div class="brand-lockup">
+        <img src="./assets/icons/tigatales-logo.svg" alt="TigaTales™ Logo" width="42" height="42" />
+        <div>
+          <h1><span class="tiga">Tiga</span>Tales<sup>™</sup></h1>
+          <span class="sub">Founder Admin Console • <span data-app-version>v2.1.0</span></span>
+        </div>
+      </div>
+
+      <p id="gate-status-text" class="gate-msg">Verifying administrator credentials…</p>
+
+      <div id="gate-signin-box" class="gate-actions hidden">
+        <button id="btn-admin-google" class="btn btn-primary" type="button">Continue with Founder Google Account</button>
+      </div>
+
+      <div id="gate-denied-box" class="gate-denied hidden">
+        <strong>Access Denied (403)</strong>
+        <p id="gate-denied-detail">This console is restricted exclusively to the registered TigaTales™ founder account in Supabase.</p>
+        <div class="gate-actions">
+          <a href="./" class="btn btn-outline">Back to TigaTales™ Library</a>
+          <button id="btn-denied-signout" class="btn btn-danger-outline" type="button">Sign Out &amp; Switch Account</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       PRIVATE FOUNDER DASHBOARD (Only populated after Postgres confirms admin)
+       ===================================================================== -->
+  <div id="admin-app" class="admin-app hidden">
+    <header class="admin-header no-print">
+      <div class="admin-header-inner">
+        <div class="brand-lockup">
+          <img src="./assets/icons/tigatales-logo.svg" alt="" width="34" height="34" />
+          <div>
+            <strong><span class="tiga">Tiga</span>Tales<sup>™</sup> Admin</strong>
+            <span class="header-meta">
+              <span id="admin-email-badge">—</span> • <span data-app-version>v2.1.0</span>
+            </span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-refresh-admin" class="btn btn-sm btn-outline" type="button">↻ Refresh</button>
+          <a href="./" class="btn btn-sm btn-outline">← App</a>
+          <button id="btn-admin-signout" class="btn btn-sm btn-danger-outline" type="button">Sign Out</button>
+        </div>
+      </div>
+
+      <nav class="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button class="tab-btn" type="button" data-tab="claims" aria-selected="true">
+          ⏳ Pending Approvals <span id="badge-claims-count" class="count-pill">0</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="vouchers" aria-selected="false">
+          🎟️ Vouchers <span id="badge-vouchers-count" class="count-pill">0</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="sales" aria-selected="false">
+          🧾 Sales &amp; Dekaixuan Invoice
+        </button>
+        <button class="tab-btn" type="button" data-tab="users" aria-selected="false">
+          👨‍👩‍👧 Subscribers <span id="badge-users-count" class="count-pill">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="admin-main no-print">
+      <div id="admin-toast" class="admin-toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- TAB 1: PENDING 24-HOUR PAYMENT APPROVALS -->
+      <section id="tab-claims" class="tab-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Pending 24-Hour Payment Approvals</h2>
+            <p class="panel-sub">1-click Approve automatically activates the parent until <strong>12:00 AM MYT</strong>, counts their voucher, and records the sale for your monthly Dekaixuan invoice.</p>
+          </div>
+        </div>
+        <div id="claims-list" class="card-stack"></div>
+      </section>
+
+      <!-- TAB 2: DYNAMIC VOUCHER MANAGER -->
+      <section id="tab-vouchers" class="tab-panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Voucher Strategy Manager</h2>
+            <p class="panel-sub">Create or pause promo codes live—parents can redeem them immediately in the app.</p>
+          </div>
+        </div>
+
+        <form id="voucher-form" class="admin-card form-grid">
+          <h3 class="card-title">Create / Update Voucher</h3>
+          <div class="grid-3">
+            <label class="field">
+              <span>Voucher Code *</span>
+              <input id="vf-code" type="text" placeholder="e.g. FOUNDER30" required />
+            </label>
+            <label class="field">
+              <span>Campaign Label *</span>
+              <input id="vf-label" type="text" placeholder="e.g. 30% Founding Family Annual" required />
+            </label>
+            <label class="field">
+              <span>Discount Type</span>
+              <select id="vf-type">
+                <option value="percent">Percentage (%)</option>
+                <option value="fixed">Fixed Ringgit (RM)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="grid-4">
+            <label class="field">
+              <span>Value (% or RM) *</span>
+              <input id="vf-value" type="number" step="0.01" min="1" value="10" required />
+            </label>
+            <label class="field">
+              <span>Max Discount Cap (RM)</span>
+              <input id="vf-max" type="number" step="0.01" min="0" placeholder="Optional cap" />
+            </label>
+            <label class="field">
+              <span>Min Plan Spend (RM)</span>
+              <input id="vf-min" type="number" step="0.01" min="0" value="30" />
+            </label>
+            <label class="field">
+              <span>Usage Limit (blank = ∞)</span>
+              <input id="vf-limit" type="number" step="1" min="1" placeholder="e.g. 100" />
+            </label>
+          </div>
+
+          <div class="grid-3 align-end">
+            <label class="field">
+              <span>Expiry Date (optional)</span>
+              <input id="vf-expires" type="date" />
+            </label>
+            <label class="field checkbox-field">
+              <input id="vf-active" type="checkbox" checked />
+              <span>Active immediately</span>
+            </label>
+            <div class="form-btn-row">
+              <button id="btn-save-voucher" class="btn btn-primary" type="submit">Save Voucher</button>
+              <button id="btn-reset-voucher" class="btn btn-outline" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div id="voucher-margin-preview" class="margin-preview-bar"></div>
+        </form>
+
+        <div id="vouchers-list" class="card-stack"></div>
+      </section>
+
+      <!-- TAB 3: MONTHLY SALES LEDGER & 1-CLICK DEKAIXUAN INVOICE -->
+      <section id="tab-sales" class="tab-panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Monthly Sales &amp; Dekaixuan Settlement</h2>
+            <p class="panel-sub">Track every subscription, voucher discount, 20% Dekaixuan commission, 24% estimated tax, and generate a 1-click monthly invoice to collect your income.</p>
+          </div>
+          <div class="month-toolbar">
+            <label class="inline-field">
+              <span>Invoice Month:</span>
+              <select id="sales-month-select"></select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Monthly Financial KPI Summary -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Gross List Sales</span>
+            <strong id="kpi-gross" class="kpi-val">RM 0.00</strong>
+            <span id="kpi-discounts" class="kpi-sub">Vouchers: -RM 0.00</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Net Paid by Customers</span>
+            <strong id="kpi-netpaid" class="kpi-val">RM 0.00</strong>
+            <span id="kpi-txcount" class="kpi-sub">0 transactions</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Dekaixuan 20% + Fees</span>
+            <strong id="kpi-deductions" class="kpi-val kpi-coral">-RM 0.00</strong>
+            <span id="kpi-fee-split" class="kpi-sub">Comm: RM 0 • Fees: RM 0</span>
+          </div>
+          <div class="kpi-card kpi-highlight">
+            <span class="kpi-label">Invoice Collectible (Dekaixuan)</span>
+            <strong id="kpi-collectible" class="kpi-val kpi-leaf">RM 0.00</strong>
+            <span id="kpi-direct" class="kpi-sub">Direct sales: RM 0.00</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Est. 24% Tax &amp; Take-Home</span>
+            <strong id="kpi-takehome" class="kpi-val">RM 0.00</strong>
+            <span id="kpi-tax" class="kpi-sub">Est. 24% LHDN: RM 0.00</span>
+          </div>
+        </div>
+
+        <!-- 1-Click Dekaixuan Invoicing & Export Bar -->
+        <div class="admin-card invoice-action-bar">
+          <div class="invoice-meta-inputs">
+            <label class="field">
+              <span>Bill To Company</span>
+              <input id="inv-company" type="text" value="Dekaixuan" />
+            </label>
+            <label class="field">
+              <span>Your Bank Details (Optional — printed on PDF Invoice)</span>
+              <input id="inv-bank" type="text" placeholder="e.g. Maybank / Public Bank • Acc No • William Chai Yee Sian" />
+            </label>
+          </div>
+          <div class="action-buttons-row">
+            <button id="btn-print-invoice" class="btn btn-primary" type="button">🧾 1-Click Print / Save PDF Invoice</button>
+            <button id="btn-export-csv" class="btn btn-outline" type="button">📊 Export Monthly CSV</button>
+            <a id="btn-whatsapp-invoice" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">💬 Send Summary via WhatsApp</a>
+            <button id="btn-mark-invoiced" class="btn btn-outline" type="button">Mark Month Invoiced</button>
+            <button id="btn-mark-paid" class="btn btn-leaf-soft" type="button">💰 Mark Month Paid</button>
+          </div>
+        </div>
+
+        <!-- Quick Record Sale & Auto-Activate Subscriber -->
+        <details class="admin-card collapsible-card">
+          <summary class="collapsible-summary">+ Record Manual / Online Sale &amp; Auto-Activate Parent (1-Click)</summary>
+          <form id="record-sale-form" class="form-grid mt-12">
+            <div class="grid-3">
+              <label class="field">
+                <span>Parent Email *</span>
+                <input id="sf-email" type="email" placeholder="parent@gmail.com" required />
+              </label>
+              <label class="field">
+                <span>Subscription Plan</span>
+                <select id="sf-plan">
+                  <option value="1m">1 Month (RM 30)</option>
+                  <option value="3m">3 Months (RM 85)</option>
+                  <option value="6m">6 Months (RM 160)</option>
+                  <option value="12m" selected>12 Months (RM 300)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Voucher Code (optional)</span>
+                <input id="sf-voucher" type="text" placeholder="e.g. FOUNDER30" />
+              </label>
+            </div>
+            <div class="grid-3 align-end">
+              <label class="field">
+                <span>Payment Channel</span>
+                <select id="sf-channel">
+                  <option value="dekaixuan_fpx">Dekaixuan FPX (RM 1.50 fee + 20% comm)</option>
+                  <option value="dekaixuan_card">Dekaixuan Card/eWallet (2.5% fee + 20% comm)</option>
+                  <option value="direct_duitnow">Direct DuitNow to Me (RM 0 fee + 0% comm)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Notes / Receipt Ref</span>
+                <input id="sf-notes" type="text" placeholder="e.g. FPX Ref #12345" />
+              </label>
+              <button id="btn-record-sale" class="btn btn-primary" type="submit">Record Sale &amp; Activate</button>
+            </div>
+          </form>
+        </details>
+
+        <!-- Sales Transactions Table -->
+        <div class="admin-card table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date (MYT)</th>
+                <th>Parent Email</th>
+                <th>Plan</th>
+                <th>Voucher</th>
+                <th>Net Paid</th>
+                <th>Channel / Fees</th>
+                <th>20% Comm</th>
+                <th>Net to You</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="sales-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 4: SUBSCRIBERS DIRECTORY -->
+      <section id="tab-users" class="tab-panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Family Subscribers</h2>
+            <p class="panel-sub">Quickly grant <strong>Lifetime VIP</strong>, extend plans (snapped to 12:00 AM MYT), or pause access.</p>
+          </div>
+          <input id="users-search" class="search-input" type="search" placeholder="Search parent email…" />
+        </div>
+        <div id="users-list" class="card-stack"></div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         PRINT-ONLY OFFICIAL MONTHLY INVOICE TO DEKAIXUAN (1-Click Save PDF)
+         =================================================================== -->
+    <section id="printable-invoice" class="printable-invoice print-only" aria-label="Printable Monthly Invoice"></section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="./config.js" defer></script>
+  <script src="./js/auth.js" defer></script>
+  <script src="./js/admin.js" defer></script>
+</body>
+</html>

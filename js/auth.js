@@ -615,6 +615,87 @@
     writeLocalClaim(null);
   }
 
+  // -------------------------------------------------------------------------
+  // Live Database Voucher Validation (with graceful config.js fallback)
+  // -------------------------------------------------------------------------
+  async function validateVoucher(code, planAmountRm) {
+    const clean = String(code || '').trim().toUpperCase();
+    if (!clean) return { valid: false, reason: '' };
+
+    if (isSupabaseMode()) {
+      try {
+        const sb = getClient();
+        const { data, error } = await sb.rpc('validate_voucher_code', {
+          p_code: clean,
+          p_plan_amount_rm: Number(planAmountRm || 0),
+        });
+        if (!error && data && typeof data === 'object') {
+          return data;
+        }
+      } catch {
+        // Fall back to static config vouchers if admin_v3.sql hasn't been run yet
+      }
+    }
+
+    const found = CONFIG.vouchers && CONFIG.vouchers[clean];
+    if (!found) {
+      return { valid: false, reason: `Voucher "${clean}" is not valid. Please check the spelling.` };
+    }
+    if (Number(planAmountRm || 0) < Number(found.minSpendRm || 0)) {
+      return {
+        valid: false,
+        reason: `Code ${found.code} requires a minimum plan of RM ${found.minSpendRm}.`,
+      };
+    }
+    return {
+      valid: true,
+      code: found.code,
+      label: found.label,
+      type: found.type,
+      value: found.value,
+      maxDiscountRm: found.maxDiscountRm,
+      minSpendRm: found.minSpendRm,
+    };
+  }
+
+  // -------------------------------------------------------------------------
+  // Private Admin Helpers (Strictly enforced server-side in Postgres!)
+  // -------------------------------------------------------------------------
+  async function getSessionUser() {
+    if (!isSupabaseMode()) return null;
+    try {
+      const sb = getClient();
+      const { data } = await sb.auth.getSession();
+      const u = data?.session?.user;
+      return u ? { id: u.id, email: u.email || '' } : null;
+    } catch {
+      return null;
+    }
+  }
+
+  async function checkIsAdmin() {
+    if (!isSupabaseMode()) return false;
+    try {
+      const sb = getClient();
+      const { data: sess } = await sb.auth.getSession();
+      if (!sess?.session) return false;
+      const { data, error } = await sb.rpc('is_tigatales_admin');
+      return !error && data === true;
+    } catch {
+      return false;
+    }
+  }
+
+  async function callAdminRpc(fnName, params = {}) {
+    if (!isSupabaseMode()) {
+      throw new Error('Supabase mode is required for Admin Console.');
+    }
+    const sb = getClient();
+    const { data, error } = await sb.rpc(fnName, params);
+    if (error) throw error;
+    return data;
+  }
+
   function onSignedIn(callback) {
     if (!isSupabaseMode() || typeof callback !== 'function') return;
     const sb = getClient();
@@ -641,5 +722,9 @@
     loadPaymentClaim,
     submitPaymentClaim,
     clearPaymentClaim,
+    validateVoucher,
+    getSessionUser,
+    checkIsAdmin,
+    callAdminRpc,
   });
 })();

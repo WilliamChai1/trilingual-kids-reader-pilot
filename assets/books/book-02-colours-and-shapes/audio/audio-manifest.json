@@ -1,0 +1,27 @@
+{
+  "en-GB": {
+    "engine": "kokoro-82m-onnx",
+    "model": "hexgrad/Kokoro-82M",
+    "license": "Apache-2.0",
+    "voice": "bf_emma",
+    "speed": 0.88,
+    "quality": "studio-gpu",
+    "updatedAt": "2026-12-14T09:53:52Z"
+  },
+  "zh-CN": {
+    "engine": "qwen3-tts-gpu",
+    "model": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "license": "Apache-2.0",
+    "voice": "Serena",
+    "instruct": "用温柔、温暖、清晰、适合给小朋友讲故事的语气朗读，咬字清楚，语速自然稍慢。",
+    "quality": "studio-gpu",
+    "updatedAt": "2026-12-14T09:53:52Z"
+  },
+  "ms-MY": {
+    "engine": "edge-tts",
+    "voice": "ms-MY-YasminNeural",
+    "rate": "-8%",
+    "quality": "studio-malaysian-native",
+    "updatedAt": "2026-12-14T09:53:52Z"
+  }
+}

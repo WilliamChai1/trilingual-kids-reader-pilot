@@ -361,19 +361,46 @@ def synthesize_zh_cn_gpu(
 
                 print(f"  🎙️  [zh-CN] {bid} ({len(items)} clips via {chosen_model_id} / {speaker})...")
                 for fname, text, is_word in items:
-                    kwargs: dict[str, Any] = {
-                        "text": text,
-                        "language": "Chinese",
-                        "speaker": speaker,
-                    }
-                    if is_17b:
-                        kwargs["instruct"] = word_instruct if is_word else instruct
-                    wavs, sr = model.generate_custom_voice(**kwargs)
-                    wav_arr = wavs[0] if isinstance(wavs, (list, tuple)) else wavs
-                    if hasattr(wav_arr, "detach"):
-                        wav_arr = wav_arr.detach().cpu().numpy()
+                    # Single/two-character flashcards stop much more cleanly when ended with '。'
+                    clean_text = text.strip()
+                    prompt_text = (
+                        clean_text + "。"
+                        if (is_word and clean_text and clean_text[-1] not in "。！？.!?")
+                        else clean_text
+                    )
+                    max_sec = (
+                        max(3.2, len(clean_text) * 0.9 + 1.4)
+                        if is_word
+                        else max(12.0, len(clean_text) * 0.55 + 4.0)
+                    )
+
+                    best_wav = None
+                    best_sr = 24000
+                    best_dur = 999.0
+
+                    for attempt in range(1, 4):
+                        kwargs: dict[str, Any] = {
+                            "text": prompt_text,
+                            "language": "Chinese",
+                            "speaker": speaker,
+                        }
+                        # On retry 2+, omit long style instruct so EOS triggers crisply on short words
+                        if is_17b and attempt == 1:
+                            kwargs["instruct"] = word_instruct if is_word else instruct
+                        wavs, sr = model.generate_custom_voice(**kwargs)
+                        wav_arr = wavs[0] if isinstance(wavs, (list, tuple)) else wavs
+                        if hasattr(wav_arr, "detach"):
+                            wav_arr = wav_arr.detach().cpu().numpy()
+                        wav_np = np.asarray(wav_arr)
+                        dur = len(wav_np) / float(sr)
+                        if dur < best_dur:
+                            best_wav, best_sr, best_dur = wav_np, int(sr), dur
+                        if dur <= max_sec:
+                            break
+                        print(f"    ↻ [RETRY {attempt}/3] {bid}/{fname} was {dur:.1f}s > {max_sec:.1f}s cap, regenerating...")
+
                     wav_path = tmp / f"{bid}_{fname}.wav"
-                    sf.write(str(wav_path), np.asarray(wav_arr), int(sr))
+                    sf.write(str(wav_path), best_wav, best_sr)
                     master_wav_to_mp3(wav_path, out_dir / fname)
 
                 print(f"  ✅ [zh-CN] {bid} upgraded ({len(items)} studio MP3s)")

@@ -170,20 +170,66 @@ def master_wav_to_mp3(wav_path: Path, mp3_path: Path) -> None:
         subprocess.run(fallback_cmd, check=True)
 
 
+KOKORO_ONNX_MODEL_URL = (
+    "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx"
+)
+KOKORO_ONNX_VOICES_URL = (
+    "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"
+)
+
+
+def ensure_kokoro_onnx_files() -> tuple[Path, Path]:
+    """Download & cache official Kokoro-82M ONNX weights + 54-voice pack (Apache-2.0 / MIT)."""
+    import urllib.request
+
+    cache_dir = Path.home() / ".cache" / "kokoro-onnx"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    model_path = cache_dir / "kokoro-v1.0.onnx"
+    voices_path = cache_dir / "voices-v1.0.bin"
+
+    for path, url, label in [
+        (model_path, KOKORO_ONNX_MODEL_URL, "kokoro-v1.0.onnx (~310 MB)"),
+        (voices_path, KOKORO_ONNX_VOICES_URL, "voices-v1.0.bin (~27 MB)"),
+    ]:
+        if not path.exists() or path.stat().st_size < 1_000_000:
+            print(f"  ⬇️  Downloading {label}...")
+            tmp_dl = path.with_suffix(path.suffix + ".part")
+            urllib.request.urlretrieve(url, str(tmp_dl))
+            tmp_dl.replace(path)
+    return model_path, voices_path
+
+
 def synthesize_en_gb_kokoro(
     books: list[dict[str, Any]],
     voice: str,
     speed_override: float | None,
     auto_age_pacing: bool,
 ) -> dict[str, dict[str, Any]]:
-    """Synthesize UK British English (en-GB) using Kokoro-82M (Apache 2.0)."""
+    """
+    Synthesize UK British English (en-GB) using Kokoro-82M (Apache 2.0).
+    Uses `kokoro-onnx` first (native Python 3.10–3.13 support on Colab 2026+),
+    with automatic fallback to PyTorch `kokoro` on Python <= 3.12.
+    """
     import numpy as np
     import soundfile as sf
-    import torch
-    from kokoro import KPipeline
 
-    print(f"\n🇬🇧 Loading Kokoro-82M British English pipeline (voice={voice}, Apache-2.0)...")
-    pipeline = KPipeline(lang_code="b")
+    use_onnx = False
+    kokoro_engine = None
+    pt_pipeline = None
+
+    try:
+        from kokoro_onnx import Kokoro
+
+        model_path, voices_path = ensure_kokoro_onnx_files()
+        print(f"\n🇬🇧 Loading Kokoro-82M ONNX British English engine (voice={voice}, Apache-2.0)...")
+        kokoro_engine = Kokoro(str(model_path), str(voices_path))
+        use_onnx = True
+    except ImportError:
+        from kokoro import KPipeline
+
+        print(f"\n🇬🇧 Loading Kokoro-82M PyTorch British English pipeline (voice={voice}, Apache-2.0)...")
+        pt_pipeline = KPipeline(lang_code="b")
+
     results: dict[str, dict[str, Any]] = {}
 
     with tempfile.TemporaryDirectory() as tmpdir:
@@ -202,20 +248,29 @@ def synthesize_en_gb_kokoro(
             print(f"  🎙️  [en-GB] {bid} ({len(items)} clips, speed={base_speed:.2f})...")
             for fname, text, is_word in items:
                 clip_speed = round(base_speed * (0.94 if is_word else 1.0), 2)
-                chunks = []
-                for _, _, audio in pipeline(text, voice=voice, speed=clip_speed):
-                    arr = audio.detach().cpu().numpy() if hasattr(audio, "detach") else np.asarray(audio)
-                    chunks.append(arr)
-                if not chunks:
-                    raise RuntimeError(f"Kokoro returned empty audio for {bid}/{fname}: {text!r}")
-                full_audio = np.concatenate(chunks, axis=0)
                 wav_path = tmp / f"{bid}_{fname}.wav"
-                sf.write(str(wav_path), full_audio, 24000)
-                mp3_path = out_dir / fname
-                master_wav_to_mp3(wav_path, mp3_path)
+                if use_onnx and kokoro_engine is not None:
+                    samples, sr = kokoro_engine.create(
+                        text,
+                        voice=voice,
+                        speed=clip_speed,
+                        lang="en-gb",
+                    )
+                    sf.write(str(wav_path), np.asarray(samples), int(sr))
+                else:
+                    chunks = []
+                    for _, _, audio in pt_pipeline(text, voice=voice, speed=clip_speed):
+                        arr = audio.detach().cpu().numpy() if hasattr(audio, "detach") else np.asarray(audio)
+                        chunks.append(arr)
+                    if not chunks:
+                        raise RuntimeError(f"Kokoro returned empty audio for {bid}/{fname}: {text!r}")
+                    sf.write(str(wav_path), np.concatenate(chunks, axis=0), 24000)
+
+                master_wav_to_mp3(wav_path, out_dir / fname)
+
             print(f"  ✅ [en-GB] {bid} upgraded ({len(items)} studio MP3s)")
             results[bid] = {
-                "engine": "kokoro-82m-gpu",
+                "engine": "kokoro-82m-onnx" if use_onnx else "kokoro-82m-gpu",
                 "model": "hexgrad/Kokoro-82M",
                 "license": "Apache-2.0",
                 "voice": voice,
@@ -223,10 +278,15 @@ def synthesize_en_gb_kokoro(
                 "quality": "studio-gpu",
             }
 
-    del pipeline
+    del kokoro_engine, pt_pipeline
     gc.collect()
-    if torch.cuda.is_available():
-        torch.cuda.empty_cache()
+    try:
+        import torch
+
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except Exception:
+        pass
     return results
 
 
@@ -239,7 +299,7 @@ def synthesize_zh_cn_gpu(
 ) -> dict[str, dict[str, Any]]:
     """
     Synthesize Simplified Mandarin (zh-CN) using Qwen3-TTS-12Hz-1.7B-CustomVoice (Apache 2.0),
-    with automatic fallback to Qwen3-TTS-0.6B or Kokoro-82M (`zf_xiaoxiao`) if VRAM is limited.
+    with automatic fallback to Qwen3-TTS-0.6B if VRAM is limited.
     """
     import numpy as np
     import soundfile as sf
@@ -255,114 +315,86 @@ def synthesize_zh_cn_gpu(
             if "0.6b" in engine.lower()
             else "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
         )
-        try:
-            from qwen_tts import Qwen3TTSModel
+        from qwen_tts import Qwen3TTSModel
 
-            dtype = (
-                torch.bfloat16
-                if (torch.cuda.is_available() and torch.cuda.is_bf16_supported())
-                else (torch.float16 if torch.cuda.is_available() else torch.float32)
-            )
-            device_map = "cuda:0" if torch.cuda.is_available() else "cpu"
+        dtype = (
+            torch.bfloat16
+            if (torch.cuda.is_available() and torch.cuda.is_bf16_supported())
+            else (torch.float16 if torch.cuda.is_available() else torch.float32)
+        )
+        device_map = "cuda:0" if torch.cuda.is_available() else "cpu"
 
-            for candidate in [chosen_model_id, "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"]:
-                try:
-                    print(f"\n🇨🇳 Loading {candidate} (speaker={speaker}, dtype={dtype}, Apache-2.0)...")
-                    model = Qwen3TTSModel.from_pretrained(
-                        candidate,
-                        device_map=device_map,
-                        dtype=dtype,
-                    )
-                    chosen_model_id = candidate
-                    break
-                except Exception as load_err:
-                    print(f"  [WARN] Could not load {candidate}: {load_err}")
-                    if torch.cuda.is_available():
-                        torch.cuda.empty_cache()
-                    model = None
-
-            if model is not None:
-                is_17b = "1.7B" in chosen_model_id
-                with tempfile.TemporaryDirectory() as tmpdir:
-                    tmp = Path(tmpdir)
-                    for book in books:
-                        bid = book["id"]
-                        items = collect_items(book["story"], "zh-CN")
-                        out_dir = book["audio_dir"] / "zh-CN"
-                        out_dir.mkdir(parents=True, exist_ok=True)
-
-                        print(f"  🎙️  [zh-CN] {bid} ({len(items)} clips via {chosen_model_id} / {speaker})...")
-                        for fname, text, is_word in items:
-                            kwargs: dict[str, Any] = {
-                                "text": text,
-                                "language": "Chinese",
-                                "speaker": speaker,
-                            }
-                            if is_17b:
-                                kwargs["instruct"] = word_instruct if is_word else instruct
-                            wavs, sr = model.generate_custom_voice(**kwargs)
-                            wav_arr = wavs[0] if isinstance(wavs, (list, tuple)) else wavs
-                            if hasattr(wav_arr, "detach"):
-                                wav_arr = wav_arr.detach().cpu().numpy()
-                            wav_path = tmp / f"{bid}_{fname}.wav"
-                            sf.write(str(wav_path), np.asarray(wav_arr), int(sr))
-                            master_wav_to_mp3(wav_path, out_dir / fname)
-
-                        print(f"  ✅ [zh-CN] {bid} upgraded ({len(items)} studio MP3s)")
-                        results[bid] = {
-                            "engine": "qwen3-tts-gpu",
-                            "model": chosen_model_id,
-                            "license": "Apache-2.0",
-                            "voice": speaker,
-                            "instruct": instruct if is_17b else "",
-                            "quality": "studio-gpu",
-                        }
-
-                del model
-                gc.collect()
+        candidates = (
+            [chosen_model_id]
+            if "0.6b" in chosen_model_id.lower()
+            else [chosen_model_id, "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice"]
+        )
+        last_err: Exception | None = None
+        for candidate in candidates:
+            try:
+                print(f"\n🇨🇳 Loading {candidate} (speaker={speaker}, dtype={dtype}, device={device_map}, Apache-2.0)...")
+                model = Qwen3TTSModel.from_pretrained(
+                    candidate,
+                    device_map=device_map,
+                    dtype=dtype,
+                )
+                chosen_model_id = candidate
+                break
+            except Exception as load_err:
+                last_err = load_err
+                print(f"  [WARN] Could not load {candidate}: {load_err}")
                 if torch.cuda.is_available():
                     torch.cuda.empty_cache()
-                return results
-        except Exception as exc:
-            print(f"  [WARN] Qwen3-TTS unavailable ({exc}). Falling back to Kokoro-82M Mandarin (zf_xiaoxiao)...")
+                model = None
 
-    # Fallback: Kokoro-82M Mandarin (Apache 2.0)
-    from kokoro import KPipeline
+        if model is None:
+            raise RuntimeError(f"Failed to load Qwen3-TTS models ({candidates}): {last_err}")
 
-    zh_voice = "zf_xiaoxiao"
-    print(f"\n🇨🇳 Loading Kokoro-82M Mandarin fallback pipeline (voice={zh_voice}, Apache-2.0)...")
-    pipeline = KPipeline(lang_code="z")
-    with tempfile.TemporaryDirectory() as tmpdir:
-        tmp = Path(tmpdir)
-        for book in books:
-            bid = book["id"]
-            items = collect_items(book["story"], "zh-CN")
-            out_dir = book["audio_dir"] / "zh-CN"
-            out_dir.mkdir(parents=True, exist_ok=True)
-            print(f"  🎙️  [zh-CN] {bid} ({len(items)} clips via Kokoro {zh_voice})...")
-            for fname, text, is_word in items:
-                chunks = []
-                for _, _, audio in pipeline(text, voice=zh_voice, speed=0.88 if is_word else 0.92):
-                    arr = audio.detach().cpu().numpy() if hasattr(audio, "detach") else np.asarray(audio)
-                    chunks.append(arr)
-                full_audio = np.concatenate(chunks, axis=0)
-                wav_path = tmp / f"{bid}_{fname}.wav"
-                sf.write(str(wav_path), full_audio, 24000)
-                master_wav_to_mp3(wav_path, out_dir / fname)
-            print(f"  ✅ [zh-CN] {bid} upgraded ({len(items)} studio MP3s)")
-            results[bid] = {
-                "engine": "kokoro-82m-zh-gpu",
-                "model": "hexgrad/Kokoro-82M",
-                "license": "Apache-2.0",
-                "voice": zh_voice,
-                "quality": "studio-gpu",
-            }
+        is_17b = "1.7B" in chosen_model_id
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            for book in books:
+                bid = book["id"]
+                items = collect_items(book["story"], "zh-CN")
+                out_dir = book["audio_dir"] / "zh-CN"
+                out_dir.mkdir(parents=True, exist_ok=True)
 
-    del pipeline
-    gc.collect()
-    if torch.cuda.is_available():
-        torch.cuda.empty_cache()
-    return results
+                print(f"  🎙️  [zh-CN] {bid} ({len(items)} clips via {chosen_model_id} / {speaker})...")
+                for fname, text, is_word in items:
+                    kwargs: dict[str, Any] = {
+                        "text": text,
+                        "language": "Chinese",
+                        "speaker": speaker,
+                    }
+                    if is_17b:
+                        kwargs["instruct"] = word_instruct if is_word else instruct
+                    wavs, sr = model.generate_custom_voice(**kwargs)
+                    wav_arr = wavs[0] if isinstance(wavs, (list, tuple)) else wavs
+                    if hasattr(wav_arr, "detach"):
+                        wav_arr = wav_arr.detach().cpu().numpy()
+                    wav_path = tmp / f"{bid}_{fname}.wav"
+                    sf.write(str(wav_path), np.asarray(wav_arr), int(sr))
+                    master_wav_to_mp3(wav_path, out_dir / fname)
+
+                print(f"  ✅ [zh-CN] {bid} upgraded ({len(items)} studio MP3s)")
+                results[bid] = {
+                    "engine": "qwen3-tts-gpu",
+                    "model": chosen_model_id,
+                    "license": "Apache-2.0",
+                    "voice": speaker,
+                    "instruct": instruct if is_17b else "",
+                    "quality": "studio-gpu",
+                }
+
+        del model
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+        return results
+
+    raise RuntimeError(
+        f"Unsupported zh-CN engine '{engine}' on Python 3.13+. Use 'qwen3-tts-1.7b' or 'qwen3-tts-0.6b'."
+    )
 
 
 def protect_and_verify_ms_my(books: list[dict[str, Any]], ensure_missing: bool) -> None:

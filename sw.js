@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trilingual-reader-pilot-v18';
+const CACHE_NAME = 'trilingual-reader-pilot-v19';
 
 const APP_SHELL = [
   './',
@@ -11,6 +11,7 @@ const APP_SHELL = [
   './data/catalog.json',
   './data/story.json',
   './data/books/book-02-colours-and-shapes/story.json',
+  './data/hanzi-strokes.json',
   './assets/icons/tigatales-logo.svg',
   './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-192.png',
@@ -48,6 +49,9 @@ self.addEventListener('fetch', (event) => {
   ) {
     return;
   }
+
+  // Bypass service worker for downloadable PDF workbooks so native download/print sheets work cleanly
+  if (/\.pdf$/i.test(url.pathname)) return;
 
   // Pass Range requests (iOS Safari MP3 playback) straight to network
   if (request.headers.has('range')) {

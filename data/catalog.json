@@ -86,7 +86,8 @@
         "en-GB": "Mei and Mummy pack biscuits, play with a bright red ball, and enjoy a sunny Malaysian park morning.",
         "ms-MY": "Mei dan ibu menyediakan biskut, bermain bola merah, dan menikmati pagi yang ceria di taman.",
         "zh-CN": "小美和妈妈准备饼干、在草地上玩红色的球，一起度过开心的公园早晨。"
-      }
+      },
+      "workbookBasePath": "assets/books/book-01-park-with-mummy/workbooks"
     },
     {
       "id": "book-02-colours-and-shapes",
@@ -113,7 +114,8 @@
         "en-GB": "Gentle first sentences introducing circles, squares, triangles, stars, and counting from 1 to 5 around a cosy home.",
         "ms-MY": "Ayat ringkas mengenali bulatan, segi empat sama, segi tiga, bintang, dan mengira 1 hingga 5 di rumah.",
         "zh-CN": "简短有趣的句子，带小朋友在家中认识圆形、正方形、三角形、星星和数字1到5。"
-      }
+      },
+      "workbookBasePath": "assets/books/book-02-colours-and-shapes/workbooks"
     },
     {
       "id": "book-03-friendly-pharmacist",

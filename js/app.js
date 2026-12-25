@@ -37,7 +37,7 @@
       playPage: 'Play Page',
       playing: 'Listening…',
       tapToHear: 'Tap to Hear',
-      tapWordHint: 'Tap any highlighted word to hear it',
+      tapWordHint: 'Tap any highlighted word for Dictionary, Phonics & 25× PDF!',
       prev: 'Previous',
       next: 'Next',
       finish: 'Words Review',
@@ -45,8 +45,14 @@
       coverLabel: 'Cover',
       reviewLabel: 'Review',
       pageOf: (n, total) => `Page ${n} of ${total}`,
-      tapToHearShort: 'Listen',
+      tapToHearShort: 'Dict',
+      listenShort: 'Listen',
       backExitToast: 'Swipe back again to exit TigaTales™',
+      wbCardTitle: 'Printable 25× Writing Practice Workbooks (PDF)',
+      wbCardSub: 'Every word includes 10 tracing + 15 independent A4 writing slots with dictionary notes & Chinese 笔画.',
+      wbThisWordPdf: 'This Word 25× PDF',
+      wbBookPdf: 'Book Workbook PDF',
+      wbTriPdf: 'All-in-One 3-Lang PDF',
     },
     'ms-MY': {
       libraryHeading: 'Pilih Buku Cerita',
@@ -62,7 +68,7 @@
       playPage: 'Mainkan Suara',
       playing: 'Sedang Dibaca…',
       tapToHear: 'Ketik untuk Dengar',
-      tapWordHint: 'Ketik perkataan yang diserlahkan untuk mendengar sebutannya',
+      tapWordHint: 'Ketik perkataan diserlahkan untuk Kamus, Suku Kata & PDF 25×!',
       prev: 'Sebelum',
       next: 'Seterusnya',
       finish: 'Ulang Kaji',
@@ -70,8 +76,14 @@
       coverLabel: 'Kulit',
       reviewLabel: 'Ulang Kaji',
       pageOf: (n, total) => `Halaman ${n} / ${total}`,
-      tapToHearShort: 'Dengar',
+      tapToHearShort: 'Kamus',
+      listenShort: 'Dengar',
       backExitToast: 'Leret kembali sekali lagi untuk keluar dari TigaTales™',
+      wbCardTitle: 'Buku Latihan Menulis 25× Boleh Cetak (PDF)',
+      wbCardSub: 'Setiap perkataan dilengkapi 10 surih + 15 menulis sendiri (saiz A4) beserta kamus & 笔画.',
+      wbThisWordPdf: 'PDF 25× Perkataan Ini',
+      wbBookPdf: 'Buku Latihan PDF',
+      wbTriPdf: 'PDF 3 Bahasa Lengkap',
     },
     'zh-CN': {
       libraryHeading: '选择一本绘本',
@@ -87,7 +99,7 @@
       playPage: '朗读本页',
       playing: '正在朗读…',
       tapToHear: '点击收听',
-      tapWordHint: '点击高亮词语，听一听发音',
+      tapWordHint: '点击高亮词语查看三语词典、笔顺笔画与 25 遍练字 PDF！',
       prev: '上一页',
       next: '下一页',
       finish: '词语复习',
@@ -95,8 +107,14 @@
       coverLabel: '封面',
       reviewLabel: '复习',
       pageOf: (n, total) => `第 ${n} / ${total} 页`,
-      tapToHearShort: '听发音',
+      tapToHearShort: '词典',
+      listenShort: '朗读',
       backExitToast: '再返回一次即可退出 TigaTales™',
+      wbCardTitle: '可打印 25 遍练字练习册 (A4 PDF)',
+      wbCardSub: '每个词语包含 10 遍描红 + 15 遍独立书写，附三语词典、部首与米字格笔顺示范。',
+      wbThisWordPdf: '本词 25 遍 PDF',
+      wbBookPdf: '本册练字 PDF',
+      wbTriPdf: '三语合订版 PDF',
     },
   };
 
@@ -145,6 +163,16 @@
     lastBackAtMs: 0,
     deferredInstallPrompt: null,
     isIosSafariInstallable: false,
+
+    // Trilingual Dictionary & Chinese 笔画 Interactive Stroke Studio
+    hanziStrokes: null,
+    hanziStrokesPromise: null,
+    wordModalOpen: false,
+    activeDictWord: null,
+    activeDictLang: 'en-GB',
+    activeHanziIdx: 0,
+    activeHanziStep: 0,
+    strokeAnimToken: 0,
   };
 
   let nativeFullscreenActive = false;
@@ -248,6 +276,18 @@
     btnSubmitPaymentClaim: document.getElementById('btn-submit-payment-claim'),
     btnContactWhatsapp: document.getElementById('btn-contact-whatsapp'),
     btnContactEmail: document.getElementById('btn-contact-email'),
+
+    // Trilingual Dictionary, Suku Kata, Chinese 笔画 & 25× PDF Workbook Modal
+    wordDictModal: document.getElementById('word-dict-modal'),
+    wordDictTitle: document.getElementById('word-dict-title'),
+    wordDictPos: document.getElementById('word-dict-pos'),
+    wordDictPhonetic: document.getElementById('word-dict-phonetic'),
+    btnDictListen: document.getElementById('btn-dict-listen'),
+    dictListenLabel: document.getElementById('dict-listen-label'),
+    btnCloseWordDict: document.getElementById('btn-close-word-dict'),
+    dictTabButtons: Array.from(document.querySelectorAll('.dict-tab-btn')),
+    wordDictBody: document.getElementById('word-dict-body'),
+    wordDictDownloads: document.getElementById('word-dict-downloads'),
 
     // Smart PWA Install Banner
     installBanner: document.getElementById('install-banner'),
@@ -1346,8 +1386,16 @@
         const speakWord = (e) => {
           e.stopPropagation();
           unlockAudioOnGesture();
-          const url = CONFIG.resolveWordAudioUrl(state.lang, tok.target, state.story || state.currentBookMeta);
-          playAudioUrl(url, { isWord: true, highlightEl: span, allowAutoFlip: false });
+          const vocabObj =
+            state.story && Array.isArray(state.story.vocabulary)
+              ? state.story.vocabulary.find((v) => v.id === tok.target)
+              : null;
+          if (vocabObj && vocabObj.dictionary) {
+            openWordModal(vocabObj, state.lang);
+          } else {
+            const url = CONFIG.resolveWordAudioUrl(state.lang, tok.target, state.story || state.currentBookMeta);
+            playAudioUrl(url, { isWord: true, highlightEl: span, allowAutoFlip: false });
+          }
         };
 
         span.addEventListener('click', speakWord);
@@ -1532,9 +1580,604 @@
     return card;
   }
 
+  // -------------------------------------------------------------------------
+  // Malaysian KSSR Trilingual Dictionary, Suku Kata, Chinese 笔画 & 25× PDF Modal
+  // -------------------------------------------------------------------------
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function loadHanziStrokes() {
+    if (state.hanziStrokes) return Promise.resolve(state.hanziStrokes);
+    if (state.hanziStrokesPromise) return state.hanziStrokesPromise;
+    state.hanziStrokesPromise = fetch(CONFIG.hanziStrokesUrl || './data/hanzi-strokes.json')
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        state.hanziStrokes = data;
+        return data;
+      })
+      .catch((err) => {
+        console.warn('Could not load hanzi-strokes.json:', err);
+        state.hanziStrokesPromise = null;
+        return null;
+      });
+    return state.hanziStrokesPromise;
+  }
+
+  function svgEl(tag, attrs = {}) {
+    const el = document.createElementNS(SVG_NS, tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+    return el;
+  }
+
+  function buildMedianPathD(points) {
+    if (!Array.isArray(points) || points.length === 0) return '';
+    return points
+      .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt[0]} ${pt[1]}`)
+      .join(' ');
+  }
+
+  function createMizigeStrokeSvg(strokeObj, upToStep, { highlightLast = true, showGhost = true, animateLast = false, clipPrefix = 'tt-clip' } = {}) {
+    const svg = svgEl('svg', {
+      class: 'hanzi-mizige-svg',
+      viewBox: '0 0 1024 1024',
+      'aria-hidden': 'true',
+    });
+
+    // Authentic Malaysian SJK(C) 米字格 grid
+    svg.appendChild(svgEl('rect', { x: 12, y: 12, width: 1000, height: 1000, fill: '#FFFFFF', stroke: '#C97B7B', 'stroke-width': 24 }));
+    svg.appendChild(svgEl('line', { x1: 512, y1: 12, x2: 512, y2: 1012, stroke: '#E5B0B0', 'stroke-width': 10, 'stroke-dasharray': '28,22' }));
+    svg.appendChild(svgEl('line', { x1: 12, y1: 512, x2: 1012, y2: 512, stroke: '#E5B0B0', 'stroke-width': 10, 'stroke-dasharray': '28,22' }));
+    svg.appendChild(svgEl('line', { x1: 12, y1: 12, x2: 1012, y2: 1012, stroke: '#ECC6C6', 'stroke-width': 8, 'stroke-dasharray': '22,22' }));
+    svg.appendChild(svgEl('line', { x1: 1012, y1: 12, x2: 12, y2: 1012, stroke: '#ECC6C6', 'stroke-width': 8, 'stroke-dasharray': '22,22' }));
+
+    if (!strokeObj || !Array.isArray(strokeObj.strokes)) return svg;
+
+    const strokes = strokeObj.strokes;
+    const medians = strokeObj.medians || [];
+    const total = Math.max(0, Math.min(upToStep, strokes.length));
+    const g = svgEl('g', { transform: 'translate(0, 900) scale(1, -1)' });
+
+    if (showGhost) {
+      strokes.forEach((d) => {
+        g.appendChild(svgEl('path', { d, fill: '#E5EAF0' }));
+      });
+    }
+
+    for (let i = 0; i < total; i += 1) {
+      const isLast = highlightLast && i === total - 1;
+      if (isLast && animateLast && medians[i]) {
+        const clipId = `${clipPrefix}-${i}-${Math.random().toString(36).slice(2, 7)}`;
+        const defs = svgEl('defs');
+        const cp = svgEl('clipPath', { id: clipId });
+        cp.appendChild(svgEl('path', { d: strokes[i] }));
+        defs.appendChild(cp);
+        svg.appendChild(defs);
+
+        const medPath = svgEl('path', {
+          d: buildMedianPathD(medians[i]),
+          fill: 'none',
+          stroke: '#D6453A',
+          'stroke-width': 140,
+          'stroke-linecap': 'round',
+          'stroke-linejoin': 'round',
+          'clip-path': `url(#${clipId})`,
+        });
+        g.appendChild(medPath);
+
+        requestAnimationFrame(() => {
+          try {
+            const len = medPath.getTotalLength();
+            medPath.style.strokeDasharray = String(len);
+            medPath.style.strokeDashoffset = String(len);
+            medPath.getBoundingClientRect();
+            medPath.style.transition = 'stroke-dashoffset 440ms cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+            medPath.style.strokeDashoffset = '0';
+          } catch {
+            // Fallback fill immediately if getTotalLength fails
+            g.appendChild(svgEl('path', { d: strokes[i], fill: '#D6453A' }));
+          }
+        });
+      } else {
+        g.appendChild(svgEl('path', { d: strokes[i], fill: isLast ? '#D6453A' : '#23201E' }));
+      }
+    }
+
+    svg.appendChild(g);
+    return svg;
+  }
+
+  function stopHanziAnimation() {
+    state.strokeAnimToken += 1;
+  }
+
+  function playWordDictAudio() {
+    if (!state.activeDictWord) return;
+    unlockAudioOnGesture();
+    const url = CONFIG.resolveWordAudioUrl(state.activeDictLang, state.activeDictWord.id, state.story || state.currentBookMeta);
+    playAudioUrl(url, { isWord: true, highlightEl: dom.btnDictListen, allowAutoFlip: false });
+  }
+
+  function createDictMetaItem(label, value, fullSpan = false) {
+    const item = document.createElement('div');
+    item.className = 'dict-meta-item' + (fullSpan ? ' full-span' : '');
+    const k = document.createElement('span');
+    k.className = 'dict-meta-k';
+    k.textContent = label;
+    const v = document.createElement('span');
+    v.className = 'dict-meta-v';
+    v.textContent = value;
+    item.append(k, v);
+    return item;
+  }
+
+  function buildDictCrossStrip(wordObj, currentLang) {
+    const strip = document.createElement('div');
+    strip.className = 'dict-cross-strip';
+    const labels = {
+      'en-GB': 'UK English',
+      'ms-MY': 'Bahasa Malaysia',
+      'zh-CN': '中文 · 笔画',
+    };
+    ['en-GB', 'ms-MY', 'zh-CN']
+      .filter((l) => l !== currentLang)
+      .forEach((langCode) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dict-cross-btn';
+        const lSpan = document.createElement('span');
+        lSpan.className = 'dict-cross-lang';
+        lSpan.textContent = `${labels[langCode]} →`;
+        const wSpan = document.createElement('span');
+        wSpan.className = 'dict-cross-word';
+        wSpan.textContent = langCode === 'zh-CN' ? `${wordObj[langCode]} (${wordObj.zhPinyin})` : wordObj[langCode];
+        btn.append(lSpan, wSpan);
+        btn.addEventListener('click', () => switchDictLang(langCode));
+        strip.appendChild(btn);
+      });
+    return strip;
+  }
+
+  function renderHanziStudio(zhDict, strokesDb) {
+    const chars = Array.isArray(zhDict.characters) ? zhDict.characters : [];
+    if (!chars.length) return document.createDocumentFragment();
+
+    const safeIdx = Math.max(0, Math.min(chars.length - 1, state.activeHanziIdx));
+    state.activeHanziIdx = safeIdx;
+    const cm = chars[safeIdx];
+    const strokeObj = strokesDb && strokesDb[cm.char];
+    const totalStrokes = cm.strokeCount || (strokeObj ? strokeObj.strokes.length : 0);
+    if (state.activeHanziStep <= 0 || state.activeHanziStep > totalStrokes) {
+      state.activeHanziStep = totalStrokes;
+    }
+
+    const card = document.createElement('section');
+    card.className = 'hanzi-studio-card';
+
+    const head = document.createElement('div');
+    head.className = 'hanzi-studio-head';
+    const title = document.createElement('span');
+    title.className = 'hanzi-studio-title';
+    title.textContent = '笔顺与米字格练习 (KSSR 华文规范笔顺)';
+    head.appendChild(title);
+
+    if (chars.length > 1) {
+      const charTabs = document.createElement('div');
+      charTabs.className = 'hanzi-char-tabs';
+      chars.forEach((cObj, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'hanzi-char-btn';
+        b.setAttribute('aria-pressed', String(i === safeIdx));
+        b.textContent = cObj.char;
+        b.addEventListener('click', () => {
+          stopHanziAnimation();
+          state.activeHanziIdx = i;
+          state.activeHanziStep = cObj.strokeCount || 1;
+          renderWordDictModal();
+        });
+        charTabs.appendChild(b);
+      });
+      head.appendChild(charTabs);
+    }
+    card.appendChild(head);
+
+    const stageWrap = document.createElement('div');
+    stageWrap.className = 'hanzi-stage-wrap';
+
+    const mizigeWrap = document.createElement('div');
+    mizigeWrap.className = 'hanzi-mizige-wrap';
+    mizigeWrap.id = 'hanzi-live-stage';
+    if (strokeObj) {
+      mizigeWrap.appendChild(createMizigeStrokeSvg(strokeObj, state.activeHanziStep, { highlightLast: true, showGhost: true }));
+    } else {
+      mizigeWrap.innerHTML = `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:4.5rem;background:#fff;border:2px solid #c97b7b;color:#23201e;">${cm.char}</div>`;
+    }
+
+    const stageInfo = document.createElement('div');
+    stageInfo.className = 'hanzi-stage-info';
+
+    const stats = document.createElement('div');
+    stats.className = 'hanzi-char-stats';
+    stats.innerHTML = `
+      <span class="hanzi-stat-pill">拼音：<b>${cm.pinyin}</b></span>
+      <span class="hanzi-stat-pill">部首：<b>${cm.radical}</b></span>
+      <span class="hanzi-stat-pill">总笔画：<b>${cm.strokeCount} 画</b></span>
+      <span class="hanzi-stat-pill">结构：<b>${cm.structure}</b></span>
+    `;
+
+    const curLabel = document.createElement('div');
+    curLabel.className = 'hanzi-current-stroke';
+    curLabel.id = 'hanzi-current-stroke-label';
+    const curName = (cm.strokeNames && cm.strokeNames[state.activeHanziStep - 1]) || '';
+    curLabel.textContent = curName
+      ? `第 ${state.activeHanziStep} / ${totalStrokes} 笔：${curName}`
+      : `共 ${totalStrokes} 笔`;
+
+    const ctrls = document.createElement('div');
+    ctrls.className = 'hanzi-controls';
+
+    const btnPlay = document.createElement('button');
+    btnPlay.type = 'button';
+    btnPlay.className = 'hanzi-ctrl-btn play-primary';
+    btnPlay.textContent = '▶ 播放笔顺';
+    btnPlay.addEventListener('click', () => playHanziAnimation(cm, strokeObj));
+
+    const btnReset = document.createElement('button');
+    btnReset.type = 'button';
+    btnReset.className = 'hanzi-ctrl-btn';
+    btnReset.textContent = '⏮';
+    btnReset.title = 'First stroke';
+    btnReset.addEventListener('click', () => {
+      stopHanziAnimation();
+      updateHanziStepLive(cm, strokeObj, 1, false);
+    });
+
+    const btnStepPrev = document.createElement('button');
+    btnStepPrev.type = 'button';
+    btnStepPrev.className = 'hanzi-ctrl-btn';
+    btnStepPrev.textContent = '◀';
+    btnStepPrev.title = 'Previous stroke';
+    btnStepPrev.addEventListener('click', () => {
+      stopHanziAnimation();
+      updateHanziStepLive(cm, strokeObj, Math.max(1, state.activeHanziStep - 1), false);
+    });
+
+    const btnStepNext = document.createElement('button');
+    btnStepNext.type = 'button';
+    btnStepNext.className = 'hanzi-ctrl-btn';
+    btnStepNext.textContent = '▶|';
+    btnStepNext.title = 'Next stroke';
+    btnStepNext.addEventListener('click', () => {
+      stopHanziAnimation();
+      updateHanziStepLive(cm, strokeObj, Math.min(totalStrokes, state.activeHanziStep + 1), true);
+    });
+
+    ctrls.append(btnPlay, btnReset, btnStepPrev, btnStepNext);
+    stageInfo.append(stats, curLabel, ctrls);
+    stageWrap.append(mizigeWrap, stageInfo);
+    card.appendChild(stageWrap);
+
+    // Progressive step-by-step thumbnails
+    if (strokeObj) {
+      const strip = document.createElement('div');
+      strip.className = 'hanzi-step-strip';
+      for (let s = 1; s <= strokeObj.strokes.length; s += 1) {
+        const th = document.createElement('button');
+        th.type = 'button';
+        th.className = 'hanzi-step-thumb' + (s === state.activeHanziStep ? ' is-active' : '');
+        th.dataset.step = String(s);
+        th.title = `第 ${s} 笔：${(cm.strokeNames && cm.strokeNames[s - 1]) || ''}`;
+        const num = document.createElement('span');
+        num.className = 'hanzi-step-thumb-num';
+        num.textContent = String(s);
+        th.appendChild(num);
+        th.appendChild(createMizigeStrokeSvg(strokeObj, s, { highlightLast: true, showGhost: false }));
+        th.addEventListener('click', () => {
+          stopHanziAnimation();
+          updateHanziStepLive(cm, strokeObj, s, true);
+        });
+        strip.appendChild(th);
+      }
+      card.appendChild(strip);
+    }
+
+    // Numbered stroke names list
+    if (Array.isArray(cm.strokeNames) && cm.strokeNames.length) {
+      const namesDiv = document.createElement('div');
+      namesDiv.className = 'hanzi-names-list';
+      namesDiv.innerHTML =
+        '笔顺名称：' +
+        cm.strokeNames.map((nm, i) => `<span><b>${i + 1}.</b>${nm}</span>`).join(' &nbsp;');
+      card.appendChild(namesDiv);
+    }
+
+    return card;
+  }
+
+  function updateHanziStepLive(cm, strokeObj, stepIdx, animateLast = false) {
+    const total = cm.strokeCount || (strokeObj ? strokeObj.strokes.length : 1);
+    const clamped = Math.max(1, Math.min(total, stepIdx));
+    state.activeHanziStep = clamped;
+    const stage = document.getElementById('hanzi-live-stage');
+    if (stage && strokeObj) {
+      stage.innerHTML = '';
+      stage.appendChild(
+        createMizigeStrokeSvg(strokeObj, clamped, {
+          highlightLast: true,
+          showGhost: true,
+          animateLast,
+        })
+      );
+    }
+    const label = document.getElementById('hanzi-current-stroke-label');
+    if (label) {
+      const nm = (cm.strokeNames && cm.strokeNames[clamped - 1]) || '';
+      label.textContent = `第 ${clamped} / ${total} 笔：${nm}`;
+    }
+    document.querySelectorAll('.hanzi-step-thumb').forEach((el) => {
+      el.classList.toggle('is-active', Number(el.dataset.step) === clamped);
+    });
+  }
+
+  function playHanziAnimation(cm, strokeObj) {
+    if (!strokeObj || !Array.isArray(strokeObj.strokes)) return;
+    stopHanziAnimation();
+    const myToken = state.strokeAnimToken;
+    const total = strokeObj.strokes.length;
+
+    const runStep = (s) => {
+      if (state.strokeAnimToken !== myToken || !state.wordModalOpen) return;
+      updateHanziStepLive(cm, strokeObj, s, true);
+      if (s < total) {
+        setTimeout(() => runStep(s + 1), 620);
+      }
+    };
+    runStep(1);
+  }
+
+  function renderWordDictDownloads(wordObj, lang) {
+    if (!dom.wordDictDownloads) return;
+    dom.wordDictDownloads.innerHTML = '';
+    const t = UI_STRINGS[lang] || UI_STRINGS['en-GB'];
+    const ref = state.story || state.currentBookMeta;
+    const bookId = (state.story && state.story.bookId) || 'tigatales';
+
+    const wordBtn = document.createElement('a');
+    wordBtn.className = 'dict-dl-btn primary';
+    wordBtn.href = CONFIG.resolveWordWorkbookUrl(lang, wordObj.id, ref);
+    wordBtn.download = `TigaTales-${bookId}-${lang}-${wordObj.id}-25x.pdf`;
+    wordBtn.target = '_blank';
+    wordBtn.rel = 'noopener';
+    wordBtn.textContent = `📥 ${t.wbThisWordPdf}`;
+
+    const bookBtn = document.createElement('a');
+    bookBtn.className = 'dict-dl-btn accent';
+    bookBtn.href = CONFIG.resolveBookWorkbookUrl(lang, ref);
+    bookBtn.download = `TigaTales-${bookId}-${lang}-workbook.pdf`;
+    bookBtn.target = '_blank';
+    bookBtn.rel = 'noopener';
+    bookBtn.textContent = `📘 ${t.wbBookPdf}`;
+
+    const triBtn = document.createElement('a');
+    triBtn.className = 'dict-dl-btn';
+    triBtn.href = CONFIG.resolveBookWorkbookUrl('trilingual', ref);
+    triBtn.download = `TigaTales-${bookId}-trilingual-workbook.pdf`;
+    triBtn.target = '_blank';
+    triBtn.rel = 'noopener';
+    triBtn.textContent = `📚 ${t.wbTriPdf}`;
+
+    dom.wordDictDownloads.append(wordBtn, bookBtn, triBtn);
+  }
+
+  async function renderWordDictModal() {
+    const wordObj = state.activeDictWord;
+    if (!wordObj || !dom.wordDictModal || !dom.wordDictBody) return;
+    const lang = state.activeDictLang;
+    const d = (wordObj.dictionary && wordObj.dictionary[lang]) || {};
+    const t = UI_STRINGS[lang] || UI_STRINGS['en-GB'];
+
+    if (dom.dictListenLabel) dom.dictListenLabel.textContent = t.listenShort;
+    dom.dictTabButtons.forEach((btn) => {
+      btn.setAttribute('aria-selected', String(btn.dataset.dictLang === lang));
+    });
+
+    // Header
+    dom.wordDictTitle.innerHTML = '';
+    if (lang === 'ms-MY' && Array.isArray(d.sukuKata || wordObj.msSyllables)) {
+      dom.wordDictTitle.appendChild(createSukuKataNodes(d.sukuKata || wordObj.msSyllables));
+    } else if (lang === 'en-GB' && Array.isArray(d.syllables)) {
+      dom.wordDictTitle.textContent = d.syllables.join(' · ');
+    } else {
+      dom.wordDictTitle.textContent = wordObj[lang];
+    }
+    dom.wordDictPos.textContent = d.pos || '';
+    if (lang === 'en-GB') {
+      dom.wordDictPhonetic.textContent = d.ipa ? `UK RP ${d.ipa}` : '';
+    } else if (lang === 'ms-MY') {
+      dom.wordDictPhonetic.textContent = d.polaSukuKata ? `Pola Suku Kata: ${d.polaSukuKata}` : '';
+    } else {
+      const totalSt = Array.isArray(d.characters)
+        ? d.characters.reduce((acc, c) => acc + (c.strokeCount || 0), 0)
+        : 0;
+      dom.wordDictPhonetic.textContent = `${d.pinyin || wordObj.zhPinyin}${totalSt ? ` • 共 ${totalSt} 画` : ''}`;
+    }
+
+    dom.wordDictBody.innerHTML = '';
+
+    if (lang === 'en-GB') {
+      const card = document.createElement('div');
+      card.className = 'dict-info-card';
+
+      const grid = document.createElement('div');
+      grid.className = 'dict-meta-grid';
+      grid.append(
+        createDictMetaItem('British Pronunciation (IPA)', d.ipa || '—'),
+        createDictMetaItem('Syllables', Array.isArray(d.syllables) ? `${d.syllables.join(' · ')} (${d.syllables.length})` : '—'),
+        createDictMetaItem('Phonics Breakdown', d.phonics || '—', true)
+      );
+      card.appendChild(grid);
+
+      const defBlock = document.createElement('div');
+      defBlock.className = 'dict-section-block';
+      defBlock.innerHTML = `<span class="dict-section-label">Definition (KS1 / KSSR)</span>`;
+      const defP = document.createElement('p');
+      defP.className = 'dict-definition';
+      defP.textContent = d.definition || '';
+      defBlock.appendChild(defP);
+
+      const exBlock = document.createElement('div');
+      exBlock.className = 'dict-section-block';
+      exBlock.innerHTML = `<span class="dict-section-label">Example Sentence</span>`;
+      const exP = document.createElement('p');
+      exP.className = 'dict-example';
+      exP.textContent = d.example || '';
+      exBlock.appendChild(exP);
+
+      card.append(defBlock, exBlock);
+      if (d.grammarNote) {
+        const noteP = document.createElement('p');
+        noteP.className = 'dict-note';
+        noteP.textContent = `Grammar Note: ${d.grammarNote}`;
+        card.appendChild(noteP);
+      }
+      dom.wordDictBody.append(card, buildDictCrossStrip(wordObj, lang));
+    } else if (lang === 'ms-MY') {
+      const card = document.createElement('div');
+      card.className = 'dict-info-card';
+
+      const banner = document.createElement('div');
+      banner.className = 'dict-sukukata-banner';
+      const big = document.createElement('div');
+      big.className = 'dict-sukukata-big';
+      big.appendChild(createSukuKataNodes(d.sukuKata || wordObj.msSyllables || [wordObj['ms-MY']]));
+      const pola = document.createElement('span');
+      pola.className = 'dict-pola-badge';
+      pola.textContent = `Pola: ${d.polaSukuKata || '—'}`;
+      banner.append(big, pola);
+      card.appendChild(banner);
+
+      const grid = document.createElement('div');
+      grid.className = 'dict-meta-grid';
+      grid.append(
+        createDictMetaItem('Golongan Kata', d.pos || '—'),
+        createDictMetaItem('Kata Dasar / Imbuhan', d.kataDasar || '—')
+      );
+      if (d.penjodohBilangan) {
+        grid.appendChild(createDictMetaItem('Penjodoh Bilangan', d.penjodohBilangan, true));
+      }
+      card.appendChild(grid);
+
+      const defBlock = document.createElement('div');
+      defBlock.className = 'dict-section-block';
+      defBlock.innerHTML = `<span class="dict-section-label">Takrifan (Kamus Dewan / KSSR)</span>`;
+      const defP = document.createElement('p');
+      defP.className = 'dict-definition';
+      defP.textContent = d.definition || '';
+      defBlock.appendChild(defP);
+
+      const exBlock = document.createElement('div');
+      exBlock.className = 'dict-section-block';
+      exBlock.innerHTML = `<span class="dict-section-label">Ayat Contoh</span>`;
+      const exP = document.createElement('p');
+      exP.className = 'dict-example';
+      exP.textContent = d.example || '';
+      exBlock.appendChild(exP);
+
+      card.append(defBlock, exBlock);
+      dom.wordDictBody.append(card, buildDictCrossStrip(wordObj, lang));
+    } else {
+      const card = document.createElement('div');
+      card.className = 'dict-info-card';
+
+      const defBlock = document.createElement('div');
+      defBlock.className = 'dict-section-block';
+      defBlock.innerHTML = `<span class="dict-section-label">华文释义 (SJKC KSSR)</span>`;
+      const defP = document.createElement('p');
+      defP.className = 'dict-definition';
+      defP.textContent = d.definition || '';
+      defBlock.appendChild(defP);
+
+      const exBlock = document.createElement('div');
+      exBlock.className = 'dict-section-block';
+      exBlock.innerHTML = `<span class="dict-section-label">例句</span>`;
+      const exP = document.createElement('p');
+      exP.className = 'dict-example';
+      exP.textContent = d.example || '';
+      exBlock.appendChild(exP);
+
+      card.append(defBlock, exBlock);
+
+      if (Array.isArray(d.collocations) && d.collocations.length) {
+        const colBlock = document.createElement('div');
+        colBlock.className = 'dict-section-block';
+        colBlock.innerHTML = `<span class="dict-section-label">常用组词</span>`;
+        const row = document.createElement('div');
+        row.className = 'dict-collocations';
+        d.collocations.forEach((cw) => {
+          const ch = document.createElement('span');
+          ch.className = 'dict-colloc-chip';
+          ch.textContent = cw;
+          row.appendChild(ch);
+        });
+        colBlock.appendChild(row);
+        card.appendChild(colBlock);
+      }
+
+      const strokesDb = await loadHanziStrokes();
+      if (state.activeDictWord !== wordObj || state.activeDictLang !== 'zh-CN') return;
+      const hanziCard = renderHanziStudio(d, strokesDb);
+      dom.wordDictBody.append(card, hanziCard, buildDictCrossStrip(wordObj, lang));
+    }
+
+    renderWordDictDownloads(wordObj, lang);
+  }
+
+  function switchDictLang(nextLang) {
+    if (!nextLang || !state.activeDictWord) return;
+    stopHanziAnimation();
+    state.activeDictLang = nextLang;
+    state.activeHanziIdx = 0;
+    state.activeHanziStep = 0;
+    renderWordDictModal();
+    playWordDictAudio();
+  }
+
+  function openWordModal(wordObj, initialLang = state.lang) {
+    if (!wordObj || !dom.wordDictModal) return;
+    stopHanziAnimation();
+    state.activeDictWord = wordObj;
+    state.activeDictLang = initialLang || state.lang || 'en-GB';
+    state.activeHanziIdx = 0;
+    state.activeHanziStep = 0;
+    state.wordModalOpen = true;
+    dom.wordDictModal.classList.remove('hidden');
+    pushNavState({ view: 'word', wordId: wordObj.id });
+    renderWordDictModal();
+    playWordDictAudio();
+  }
+
+  function closeWordModal({ fromPopState = false } = {}) {
+    stopHanziAnimation();
+    state.wordModalOpen = false;
+    state.activeDictWord = null;
+    if (dom.wordDictModal) dom.wordDictModal.classList.add('hidden');
+    if (!fromPopState && window.history.state && window.history.state.view === 'word') {
+      try {
+        ignoreNextPopState = true;
+        window.history.back();
+      } catch {
+        ignoreNextPopState = false;
+      }
+    }
+  }
+
   function renderReviewPage() {
     const t = UI_STRINGS[state.lang];
     const review = state.story.reviewPage;
+    const ref = state.story || state.currentBookMeta;
+    const bookId = (state.story && state.story.bookId) || 'tigatales';
 
     const card = document.createElement('article');
     card.className = 'page-card review-card';
@@ -1555,6 +2198,7 @@
     grid.className = 'vocab-grid';
 
     state.story.vocabulary.forEach((word) => {
+      const d = (word.dictionary && word.dictionary[state.lang]) || {};
       const tile = document.createElement('button');
       tile.type = 'button';
       tile.className = 'vocab-tile';
@@ -1567,7 +2211,6 @@
       } else {
         main.textContent = word[state.lang];
       }
-
       tile.appendChild(main);
 
       if (state.lang === 'zh-CN' && state.showPinyin) {
@@ -1575,6 +2218,13 @@
         py.className = 'vocab-pinyin';
         py.textContent = word.zhPinyin;
         tile.appendChild(py);
+      }
+
+      if (d.pos) {
+        const posBadge = document.createElement('span');
+        posBadge.className = 'vocab-pos-mini';
+        posBadge.textContent = d.pos;
+        tile.appendChild(posBadge);
       }
 
       const others = ['en-GB', 'ms-MY', 'zh-CN']
@@ -1586,25 +2236,71 @@
       cross.textContent = others;
       tile.appendChild(cross);
 
-      const spk = document.createElement('div');
+      const footRow = document.createElement('div');
+      footRow.className = 'vocab-tile-footer';
+
+      const spk = document.createElement('span');
       spk.className = 'vocab-speaker-icon';
-      spk.innerHTML = `
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        </svg>
-        <span>${t.tapToHearShort}</span>
-      `;
-      tile.appendChild(spk);
+      spk.innerHTML = `<span>📖 ${t.tapToHearShort}</span>`;
+
+      const audioMini = document.createElement('span');
+      audioMini.className = 'vocab-audio-mini';
+      audioMini.setAttribute('role', 'button');
+      audioMini.setAttribute('tabindex', '0');
+      audioMini.setAttribute('aria-label', `${t.listenShort} ${word[state.lang]}`);
+      audioMini.textContent = '🔊';
+      audioMini.addEventListener('click', (e) => {
+        e.stopPropagation();
+        unlockAudioOnGesture();
+        const url = CONFIG.resolveWordAudioUrl(state.lang, word.id, ref);
+        playAudioUrl(url, { isWord: true, highlightEl: tile, allowAutoFlip: false });
+      });
+
+      footRow.append(spk, audioMini);
+      tile.appendChild(footRow);
 
       tile.addEventListener('click', () => {
         unlockAudioOnGesture();
-        const url = CONFIG.resolveWordAudioUrl(state.lang, word.id, state.story || state.currentBookMeta);
-        playAudioUrl(url, { isWord: true, highlightEl: tile, allowAutoFlip: false });
+        if (word.dictionary) {
+          openWordModal(word, state.lang);
+        } else {
+          const url = CONFIG.resolveWordAudioUrl(state.lang, word.id, ref);
+          playAudioUrl(url, { isWord: true, highlightEl: tile, allowAutoFlip: false });
+        }
       });
 
       grid.appendChild(tile);
     });
+
+    // Full-Book Printable 25× Writing Practice Workbooks (PDF)
+    const wbCard = document.createElement('section');
+    wbCard.className = 'review-workbooks-card';
+    const wbTitle = document.createElement('h2');
+    wbTitle.className = 'review-wb-title';
+    wbTitle.textContent = `📥 ${t.wbCardTitle}`;
+    const wbSub = document.createElement('p');
+    wbSub.className = 'review-wb-sub';
+    wbSub.textContent = t.wbCardSub;
+
+    const wbGrid = document.createElement('div');
+    wbGrid.className = 'review-wb-grid';
+    const nWords = state.story.vocabulary.length;
+    [
+      { key: 'en-GB', label: 'UK English PDF', sub: `${nWords + 1} pages • 25×` },
+      { key: 'ms-MY', label: 'Bahasa Malaysia PDF', sub: `${nWords + 1} hal. • 25×` },
+      { key: 'zh-CN', label: '中文笔顺米字格 PDF', sub: `${nWords + 1} 页 • 25×` },
+      { key: 'trilingual', label: 'All-in-One 3-Lang', sub: `${1 + 3 * nWords} pages • PDF`, tri: true },
+    ].forEach((item) => {
+      const a = document.createElement('a');
+      a.className = 'review-wb-btn' + (item.tri ? ' is-trilingual' : '');
+      a.href = CONFIG.resolveBookWorkbookUrl(item.key, ref);
+      a.download = `TigaTales-${bookId}-${item.key}-workbook.pdf`;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.innerHTML = `<span>${item.label}</span><small>${item.sub}</small>`;
+      wbGrid.appendChild(a);
+    });
+    wbCard.append(wbTitle, wbSub, wbGrid);
 
     const againBtn = document.createElement('button');
     againBtn.type = 'button';
@@ -1619,7 +2315,7 @@
     creatorFoot.className = 'review-creator-credit';
     creatorFoot.textContent = t.createdBy(state.story.creator || state.story.author || CONFIG.creatorName);
 
-    card.append(cel, h1, sub, grid, againBtn, creatorFoot);
+    card.append(cel, h1, sub, grid, wbCard, againBtn, creatorFoot);
     return card;
   }
 
@@ -1801,8 +2497,10 @@
   // without a real user gesture, so we always arm history synchronously on touch/click!
   // -------------------------------------------------------------------------
   let historyGuardArmed = false;
+  let ignoreNextPopState = false;
 
   function buildNavHash(payload) {
+    if (payload.view === 'word') return `#word-${payload.wordId || 'info'}`;
     if (payload.view === 'account') return '#account';
     if (payload.view === 'reader') {
       return payload.page > 0 ? `#page-${payload.page}` : '#cover';
@@ -1831,7 +2529,7 @@
   function installBackNavigationGuard() {
     // Re-arm a trusted user-activated history entry on any real touch/click whenever needed
     const armOnGesture = () => {
-      if (state.view === 'gate' || historyGuardArmed) return;
+      if (state.view === 'gate' || historyGuardArmed || state.wordModalOpen) return;
       if (state.view === 'reader') {
         pushNavState({ view: 'reader', page: state.pageIndex }, true);
       } else if (state.view === 'library') {
@@ -1841,7 +2539,17 @@
     document.addEventListener('pointerdown', armOnGesture, { passive: true, capture: true });
 
     window.addEventListener('popstate', () => {
+      if (ignoreNextPopState) {
+        ignoreNextPopState = false;
+        return;
+      }
       historyGuardArmed = false;
+
+      // 0. If Word Dictionary & Hanzi Stroke modal is open, back-swipe closes it cleanly first
+      if (state.wordModalOpen) {
+        closeWordModal({ fromPopState: true });
+        return;
+      }
 
       // 1. If Account modal is open, back-swipe closes the modal cleanly
       if (state.accountModalOpen) {
@@ -2207,9 +2915,10 @@
     }
     if (!fromPopState && window.history.state && window.history.state.view === 'account') {
       try {
+        ignoreNextPopState = true;
         window.history.back();
       } catch {
-        // Ignore
+        ignoreNextPopState = false;
       }
     }
   }
@@ -2311,6 +3020,7 @@
       'touchend',
       (e) => {
         if (e.changedTouches.length !== 1) return;
+        if (state.wordModalOpen || state.accountModalOpen) return;
         // Ignore OS edge-back swipes (< 24px from left/right bezel) so they don't double-fire with popstate
         if (touchStartX < 24 || touchStartX > window.innerWidth - 24) return;
 
@@ -2334,11 +3044,15 @@
     );
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && state.wordModalOpen) {
+        closeWordModal();
+        return;
+      }
       if (e.key === 'Escape' && state.accountModalOpen) {
         closeAccountModal();
         return;
       }
-      if (state.view !== 'reader' || state.accountModalOpen) return;
+      if (state.view !== 'reader' || state.wordModalOpen || state.accountModalOpen) return;
       if (e.key === 'ArrowRight') {
         unlockAudioOnGesture();
         if (state.pageIndex === 0) {
@@ -2359,6 +3073,7 @@
   async function handleSignOut() {
     stopAudio();
     pauseBedtimeAudio();
+    closeWordModal({ fromPopState: true });
     closeAccountModal({ fromPopState: true });
     exitReadingFullscreen();
     releaseScreenWakeLock();
@@ -2543,6 +3258,26 @@
     if (dom.accountModal) {
       dom.accountModal.addEventListener('click', (e) => {
         if (e.target === dom.accountModal) closeAccountModal();
+      });
+    }
+    // Word Dictionary & Interactive Hanzi Stroke Studio Modal
+    if (dom.btnCloseWordDict) {
+      dom.btnCloseWordDict.addEventListener('click', () => closeWordModal());
+    }
+    if (dom.wordDictModal) {
+      dom.wordDictModal.addEventListener('click', (e) => {
+        if (e.target === dom.wordDictModal) closeWordModal();
+      });
+    }
+    if (dom.btnDictListen) {
+      dom.btnDictListen.addEventListener('click', playWordDictAudio);
+    }
+    if (dom.dictTabButtons && dom.dictTabButtons.length) {
+      dom.dictTabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lang = btn.dataset.dictLang;
+          if (lang) switchDictLang(lang);
+        });
       });
     }
     if (dom.btnApplyVoucher) {

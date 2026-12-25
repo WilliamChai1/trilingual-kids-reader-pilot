@@ -39,7 +39,7 @@
       <div class="gate-content">
         <div class="gate-kicker-row">
           <span id="gate-kicker" class="gate-kicker">Trilingual Library • Ages 3–12</span>
-          <span class="app-version-badge" data-app-version>v2.2.0</span>
+          <span class="app-version-badge" data-app-version>v2.3.0</span>
         </div>
         <div class="gate-brand-lockup">
           <img class="gate-brand-logo" src="./assets/icons/tigatales-logo.svg" alt="" width="40" height="40" draggable="false" />
@@ -146,7 +146,7 @@
           <div class="library-brand">
             <img class="library-brand-logo" src="./assets/icons/tigatales-logo.svg" alt="" width="30" height="30" draggable="false" />
             <span class="library-brand-name"><span class="brand-tiga">Tiga</span><span class="brand-tales">Tales</span><sup class="brand-tm">™</sup></span>
-            <span class="app-version-badge" data-app-version>v2.2.0</span>
+            <span class="app-version-badge" data-app-version>v2.3.0</span>
           </div>
 
           <div class="segmented" role="group" aria-label="Library Language">
@@ -295,7 +295,7 @@
             </svg>
           </button>
 
-          <span class="app-version-badge reader-version-badge" data-app-version>v2.2.0</span>
+          <span class="app-version-badge reader-version-badge" data-app-version>v2.3.0</span>
 
           <!-- Lock / Sign Out -->
           <button id="btn-lock" class="icon-pill-btn icon-only-btn" type="button" aria-label="Sign Out" title="Sign Out">
@@ -351,7 +351,7 @@
         <div class="modal-title-group">
           <img src="./assets/icons/tigatales-logo.svg" alt="" width="28" height="28" class="library-brand-logo" draggable="false" />
           <h2 id="account-modal-title" class="modal-title">Account &amp; Subscription</h2>
-          <span class="app-version-badge" data-app-version>v2.2.0</span>
+          <span class="app-version-badge" data-app-version>v2.3.0</span>
         </div>
         <button id="btn-close-account" class="icon-pill-btn icon-only-btn" type="button" aria-label="Close Account">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -458,6 +458,51 @@
           <p class="acct-creator-foot">TigaTales™ • Created by Ph. William Chai Yee Sian</p>
         </section>
       </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       TRILINGUAL DICTIONARY, SUKU KATA, CHINESE 笔画 & 25× PDF WORKBOOK MODAL
+       ===================================================================== -->
+  <div id="word-dict-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="word-dict-title">
+    <div class="modal-sheet dict-modal-sheet">
+      <div class="modal-header dict-modal-header">
+        <div class="dict-header-main">
+          <div class="dict-header-title-row">
+            <h2 id="word-dict-title" class="dict-header-word">—</h2>
+            <span id="word-dict-pos" class="dict-pos-pill">—</span>
+          </div>
+          <span id="word-dict-phonetic" class="dict-header-sub"></span>
+        </div>
+        <div class="dict-header-actions">
+          <button id="btn-dict-listen" class="icon-pill-btn dict-listen-btn" type="button" aria-label="Listen to pronunciation">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <span id="dict-listen-label">Listen</span>
+          </button>
+          <button id="btn-close-word-dict" class="icon-pill-btn icon-only-btn" type="button" aria-label="Close Dictionary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Language Dictionary Tabs -->
+      <div id="dict-lang-tabs" class="dict-lang-tabs" role="tablist" aria-label="Dictionary Language">
+        <button class="dict-tab-btn" type="button" role="tab" data-dict-lang="en-GB" aria-selected="true">UK English</button>
+        <button class="dict-tab-btn" type="button" role="tab" data-dict-lang="ms-MY" aria-selected="false">Bahasa Malaysia</button>
+        <button class="dict-tab-btn" type="button" role="tab" data-dict-lang="zh-CN" aria-selected="false">中文 · 笔画</button>
+      </div>
+
+      <!-- Scrollable Dictionary & Interactive Hanzi Stroke Studio -->
+      <div id="word-dict-body" class="modal-body dict-modal-body"></div>
+
+      <!-- 1-Tap 25× Printable PDF Workbook Download Bar -->
+      <div id="word-dict-downloads" class="dict-download-bar"></div>
     </div>
   </div>
 

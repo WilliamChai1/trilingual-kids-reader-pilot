@@ -13,12 +13,30 @@
       "zh-CN": "和妈妈去公园"
     },
     "titlePinyin": [
-      { "char": "和", "pinyin": "hé" },
-      { "char": "妈", "pinyin": "mā" },
-      { "char": "妈", "pinyin": "ma" },
-      { "char": "去", "pinyin": "qù" },
-      { "char": "公", "pinyin": "gōng" },
-      { "char": "园", "pinyin": "yuán" }
+      {
+        "char": "和",
+        "pinyin": "hé"
+      },
+      {
+        "char": "妈",
+        "pinyin": "mā"
+      },
+      {
+        "char": "妈",
+        "pinyin": "ma"
+      },
+      {
+        "char": "去",
+        "pinyin": "qù"
+      },
+      {
+        "char": "公",
+        "pinyin": "gōng"
+      },
+      {
+        "char": "园",
+        "pinyin": "yuán"
+      }
     ],
     "subtitle": {
       "en-GB": "Level 1A • Key Words Reader",
@@ -31,81 +49,748 @@
       "id": "i",
       "en-GB": "I",
       "ms-MY": "saya",
-      "msSyllables": ["sa", "ya"],
+      "msSyllables": [
+        "sa",
+        "ya"
+      ],
       "zh-CN": "我",
-      "zhPinyin": "wǒ"
+      "zhPinyin": "wǒ",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Pronoun",
+          "ipa": "/aɪ/",
+          "syllables": [
+            "I"
+          ],
+          "phonics": "Long vowel /aɪ/ (single-letter sight word, always written with a capital letter)",
+          "definition": "The word a person uses to speak about himself or herself.",
+          "example": "I pack my water bottle before we go out.",
+          "grammarNote": "First-person singular subject pronoun; always capitalised as 'I'."
+        },
+        "ms-MY": {
+          "pos": "Kata Ganti Nama Diri Pertama",
+          "sukuKata": [
+            "sa",
+            "ya"
+          ],
+          "polaSukuKata": "KV + KV",
+          "kataDasar": "saya",
+          "penjodohBilangan": "",
+          "definition": "Kata ganti nama yang digunakan oleh penutur untuk merujuk kepada diri sendiri secara sopan.",
+          "example": "Saya pergi ke taman bersama ibu pada waktu pagi."
+        },
+        "zh-CN": {
+          "pos": "代词",
+          "pinyin": "wǒ",
+          "definition": "说话人用来称呼自己的词。",
+          "example": "我喜欢和家人一起散步。",
+          "collocations": [
+            "我们",
+            "我的",
+            "我自己"
+          ],
+          "characters": [
+            {
+              "char": "我",
+              "pinyin": "wǒ",
+              "radical": "戈",
+              "strokeCount": 7,
+              "structure": "独体字",
+              "strokeNames": [
+                "撇",
+                "横",
+                "竖钩",
+                "提",
+                "斜钩",
+                "撇",
+                "点"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "mummy",
       "en-GB": "Mummy",
       "ms-MY": "ibu",
-      "msSyllables": ["i", "bu"],
+      "msSyllables": [
+        "i",
+        "bu"
+      ],
       "zh-CN": "妈妈",
-      "zhPinyin": "mā ma"
+      "zhPinyin": "mā ma",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈmʌmi/",
+          "syllables": [
+            "Mum",
+            "my"
+          ],
+          "phonics": "Mum-my: closed syllable 'Mum' (/mʌm/) + ending '-y' making long /i/ sound",
+          "definition": "A warm, affectionate word used by children for their mother (British English spelling).",
+          "example": "Mummy packs sweet biscuits into the picnic basket.",
+          "grammarNote": "British English uses 'Mummy' (plural: 'mummies'); capitalised when used as a name."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "i",
+            "bu"
+          ],
+          "polaSukuKata": "V + KV",
+          "kataDasar": "ibu",
+          "penjodohBilangan": "seorang ibu",
+          "definition": "Wanita yang melahirkan atau membesarkan serta menjaga anak dengan penuh kasih sayang.",
+          "example": "Seorang ibu sedang menyediakan bekalan di dapur."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "mā ma",
+          "definition": "对母亲的亲切称呼；第二个“妈”读轻声。",
+          "example": "妈妈为我准备了香脆的饼干。",
+          "collocations": [
+            "好妈妈",
+            "找妈妈",
+            "帮妈妈"
+          ],
+          "characters": [
+            {
+              "char": "妈",
+              "pinyin": "mā",
+              "radical": "女",
+              "strokeCount": 6,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇点",
+                "撇",
+                "横",
+                "横折",
+                "竖折折钩",
+                "横"
+              ]
+            },
+            {
+              "char": "妈",
+              "pinyin": "ma",
+              "radical": "女",
+              "strokeCount": 6,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇点",
+                "撇",
+                "横",
+                "横折",
+                "竖折折钩",
+                "横"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "park",
       "en-GB": "park",
       "ms-MY": "taman",
-      "msSyllables": ["ta", "man"],
+      "msSyllables": [
+        "ta",
+        "man"
+      ],
       "zh-CN": "公园",
-      "zhPinyin": "gōng yuán"
+      "zhPinyin": "gōng yuán",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/pɑːk/",
+          "syllables": [
+            "park"
+          ],
+          "phonics": "p + ar (/ɑː/ r-controlled vowel, silent 'r' in British RP) + k",
+          "definition": "A public green area with grass, trees, and paths where families relax and children play.",
+          "example": "We walk to the sunny neighbourhood park every Saturday.",
+          "grammarNote": "Countable noun (a park, two parks)."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "ta",
+            "man"
+          ],
+          "polaSukuKata": "KV + KVK",
+          "kataDasar": "taman",
+          "penjodohBilangan": "sebuah taman",
+          "definition": "Kawasan lapang yang ditanami pokok dan rumput untuk beriadah, bersiar-siar, atau berehat.",
+          "example": "Taman di kawasan perumahan itu bersih dan luas."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "gōng yuán",
+          "definition": "有草地、树木和小路，供大家散步、玩耍和休息的公共场所。",
+          "example": "早晨的公园空气非常清新。",
+          "collocations": [
+            "去公园",
+            "大公园",
+            "逛公园"
+          ],
+          "characters": [
+            {
+              "char": "公",
+              "pinyin": "gōng",
+              "radical": "八",
+              "strokeCount": 4,
+              "structure": "上下结构",
+              "strokeNames": [
+                "撇",
+                "捺",
+                "撇折",
+                "点"
+              ]
+            },
+            {
+              "char": "园",
+              "pinyin": "yuán",
+              "radical": "囗",
+              "strokeCount": 7,
+              "structure": "全包围结构",
+              "strokeNames": [
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "撇",
+                "竖弯钩",
+                "横"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "see",
       "en-GB": "see",
       "ms-MY": "nampak",
-      "msSyllables": ["nam", "pak"],
+      "msSyllables": [
+        "nam",
+        "pak"
+      ],
       "zh-CN": "看见",
-      "zhPinyin": "kàn jiàn"
+      "zhPinyin": "kàn jiàn",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Verb",
+          "ipa": "/siː/",
+          "syllables": [
+            "see"
+          ],
+          "phonics": "s + ee (long vowel digraph /iː/, as in 'tree' and 'bee')",
+          "definition": "To notice or look at something using your eyes.",
+          "example": "I see a bright red ball resting on the grass.",
+          "grammarNote": "Irregular verb: see (present) → saw (past) → seen (past participle)."
+        },
+        "ms-MY": {
+          "pos": "Kata Kerja Transitif",
+          "sukuKata": [
+            "nam",
+            "pak"
+          ],
+          "polaSukuKata": "KVK + KVK",
+          "kataDasar": "nampak",
+          "penjodohBilangan": "",
+          "definition": "Dapat memandang atau mengesan sesuatu benda dengan menggunakan mata.",
+          "example": "Saya nampak sebiji bola merah di atas padang."
+        },
+        "zh-CN": {
+          "pos": "动词",
+          "pinyin": "kàn jiàn",
+          "definition": "用眼睛注意到某个人或事物。",
+          "example": "我看见树下有一只小鸟。",
+          "collocations": [
+            "看见你",
+            "看一看",
+            "听见"
+          ],
+          "characters": [
+            {
+              "char": "看",
+              "pinyin": "kàn",
+              "radical": "目",
+              "strokeCount": 9,
+              "structure": "半包围结构",
+              "strokeNames": [
+                "撇",
+                "横",
+                "横",
+                "撇",
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "横"
+              ]
+            },
+            {
+              "char": "见",
+              "pinyin": "jiàn",
+              "radical": "见",
+              "strokeCount": 4,
+              "structure": "独体字",
+              "strokeNames": [
+                "竖",
+                "横折",
+                "撇",
+                "竖弯钩"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "red",
       "en-GB": "red",
       "ms-MY": "merah",
-      "msSyllables": ["me", "rah"],
+      "msSyllables": [
+        "me",
+        "rah"
+      ],
       "zh-CN": "红色",
-      "zhPinyin": "hóng sè"
+      "zhPinyin": "hóng sè",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Adjective",
+          "ipa": "/red/",
+          "syllables": [
+            "red"
+          ],
+          "phonics": "CVC word: r + e (short /e/) + d",
+          "definition": "Having the warm, bright colour of a ripe strawberry, rose, or Malaysian hibiscus.",
+          "example": "Mei picks up the shiny red ball.",
+          "grammarNote": "Colour adjective; placed before the noun (a red ball) or after 'is' (the ball is red)."
+        },
+        "ms-MY": {
+          "pos": "Kata Adjektif Warna",
+          "sukuKata": [
+            "me",
+            "rah"
+          ],
+          "polaSukuKata": "KV + KVK",
+          "kataDasar": "merah",
+          "penjodohBilangan": "",
+          "definition": "Warna cerah seperti warna bunga raya, buah tembikai, atau lada masak.",
+          "example": "Bunga raya kebangsaan Malaysia berwarna merah."
+        },
+        "zh-CN": {
+          "pos": "名词 / 形容词",
+          "pinyin": "hóng sè",
+          "definition": "像苹果、草莓或大红花一样明亮温暖的颜色。",
+          "example": "她手里拿着一个红色的气球。",
+          "collocations": [
+            "大红色",
+            "红花",
+            "色彩"
+          ],
+          "characters": [
+            {
+              "char": "红",
+              "pinyin": "hóng",
+              "radical": "纟",
+              "strokeCount": 6,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇折",
+                "撇折",
+                "提",
+                "横",
+                "竖",
+                "横"
+              ]
+            },
+            {
+              "char": "色",
+              "pinyin": "sè",
+              "radical": "色",
+              "strokeCount": 6,
+              "structure": "上下结构",
+              "strokeNames": [
+                "撇",
+                "横撇",
+                "横折",
+                "竖",
+                "横",
+                "竖弯钩"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "ball",
       "en-GB": "ball",
       "ms-MY": "bola",
-      "msSyllables": ["bo", "la"],
+      "msSyllables": [
+        "bo",
+        "la"
+      ],
       "zh-CN": "球",
-      "zhPinyin": "qiú"
+      "zhPinyin": "qiú",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/bɔːl/",
+          "syllables": [
+            "ball"
+          ],
+          "phonics": "b + all (word family '-all' where 'a' makes the long /ɔː/ sound, as in 'tall' and 'call')",
+          "definition": "A round object used for kicking, rolling, throwing, or catching in games.",
+          "example": "She kicks the red ball across the soft green grass.",
+          "grammarNote": "Countable noun (a ball, two balls). British English says 'play with the ball'."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "bo",
+            "la"
+          ],
+          "polaSukuKata": "KV + KV",
+          "kataDasar": "bola",
+          "penjodohBilangan": "sebiji bola",
+          "definition": "Benda berbentuk bulat yang digunakan dalam permainan atau sukan seperti bola sepak.",
+          "example": "Adik menyepak sebiji bola merah ke arah kawan."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "qiú",
+          "definition": "圆形的体育用品或玩具，可以用来拍、踢、抛或滚。",
+          "example": "小朋友们在草地上开心地玩球。",
+          "collocations": [
+            "足球",
+            "拍球",
+            "气球"
+          ],
+          "characters": [
+            {
+              "char": "球",
+              "pinyin": "qiú",
+              "radical": "王",
+              "strokeCount": 11,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横",
+                "横",
+                "竖",
+                "提",
+                "横",
+                "竖钩",
+                "点",
+                "提",
+                "撇",
+                "捺",
+                "点"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "play",
       "en-GB": "play",
       "ms-MY": "bermain",
-      "msSyllables": ["ber", "ma", "in"],
+      "msSyllables": [
+        "ber",
+        "ma",
+        "in"
+      ],
       "zh-CN": "玩",
-      "zhPinyin": "wán"
+      "zhPinyin": "wán",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Verb",
+          "ipa": "/pleɪ/",
+          "syllables": [
+            "play"
+          ],
+          "phonics": "Consonant blend pl + ay (long vowel digraph /eɪ/, as in 'day' and 'stay')",
+          "definition": "To take part in games or fun activities for enjoyment.",
+          "example": "We go to the park to play with the red ball.",
+          "grammarNote": "Regular verb: play → played → playing. British English always includes 'to' in 'go to play'."
+        },
+        "ms-MY": {
+          "pos": "Kata Kerja Tak Transitif",
+          "sukuKata": [
+            "ber",
+            "ma",
+            "in"
+          ],
+          "polaSukuKata": "KVK + KV + VK",
+          "kataDasar": "main (Imbuhan awalan ber-)",
+          "penjodohBilangan": "",
+          "definition": "Melakukan sesuatu aktiviti atau permainan untuk berseronok bersama rakan atau keluarga.",
+          "example": "Ibu dan saya bermain dengan gembira di taman."
+        },
+        "zh-CN": {
+          "pos": "动词",
+          "pinyin": "wán",
+          "definition": "进行游戏或喜欢的活动，让自己感到开心。",
+          "example": "周末我和妹妹一起在院子里玩。",
+          "collocations": [
+            "玩耍",
+            "玩具",
+            "好玩"
+          ],
+          "characters": [
+            {
+              "char": "玩",
+              "pinyin": "wán",
+              "radical": "王",
+              "strokeCount": 8,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横",
+                "横",
+                "竖",
+                "提",
+                "横",
+                "横",
+                "撇",
+                "竖弯钩"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "biscuits",
       "en-GB": "biscuits",
       "ms-MY": "biskut",
-      "msSyllables": ["bis", "kut"],
+      "msSyllables": [
+        "bis",
+        "kut"
+      ],
       "zh-CN": "饼干",
-      "zhPinyin": "bǐng gān"
+      "zhPinyin": "bǐng gān",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun (Plural)",
+          "ipa": "/ˈbɪskɪts/",
+          "syllables": [
+            "bis",
+            "cuits"
+          ],
+          "phonics": "bis (/bɪs/) + cuits (/kɪts/, silent 'u' after 'c')",
+          "definition": "Small, flat, crisp baked snacks that are usually sweet (British English word).",
+          "example": "Mummy shares crisp butter biscuits after our game.",
+          "grammarNote": "Singular: 'biscuit'; plural: 'biscuits'. Preferred standard British English term for crisp baked snacks."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "bis",
+            "kut"
+          ],
+          "polaSukuKata": "KVK + KVK",
+          "kataDasar": "biskut",
+          "penjodohBilangan": "sekeping biskut",
+          "definition": "Kuih kering dan rangup yang dibakar, biasanya dimakan sebagai kudapan ringan.",
+          "example": "Saya makan dua keping biskut mentega yang enak."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "bǐng gān",
+          "definition": "用面粉烤制成的扁平、松脆的小点心。",
+          "example": "野餐时我们吃了很多香甜的饼干。",
+          "collocations": [
+            "甜饼干",
+            "一块饼干",
+            "吃饼干"
+          ],
+          "characters": [
+            {
+              "char": "饼",
+              "pinyin": "bǐng",
+              "radical": "饣",
+              "strokeCount": 9,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇",
+                "横钩",
+                "竖提",
+                "点",
+                "撇",
+                "横",
+                "横",
+                "撇",
+                "竖"
+              ]
+            },
+            {
+              "char": "干",
+              "pinyin": "gān",
+              "radical": "干",
+              "strokeCount": 3,
+              "structure": "独体字",
+              "strokeNames": [
+                "横",
+                "横",
+                "竖"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "go",
       "en-GB": "go",
       "ms-MY": "pergi",
-      "msSyllables": ["per", "gi"],
+      "msSyllables": [
+        "per",
+        "gi"
+      ],
       "zh-CN": "去",
-      "zhPinyin": "qù"
+      "zhPinyin": "qù",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Verb",
+          "ipa": "/ɡəʊ/",
+          "syllables": [
+            "go"
+          ],
+          "phonics": "Open syllable: g + o (long British RP diphthong /əʊ/, as in 'no' and 'so')",
+          "definition": "To move or travel from one place to another.",
+          "example": "I go to the park with Mummy every morning.",
+          "grammarNote": "Irregular verb: go → went → gone; third-person singular is 'goes'."
+        },
+        "ms-MY": {
+          "pos": "Kata Kerja Tak Transitif",
+          "sukuKata": [
+            "per",
+            "gi"
+          ],
+          "polaSukuKata": "KVK + KV",
+          "kataDasar": "pergi",
+          "penjodohBilangan": "",
+          "definition": "Berjalan atau bergerak menuju ke sesuatu tempat.",
+          "example": "Kami pergi ke perpustakaan sekolah menaiki bas."
+        },
+        "zh-CN": {
+          "pos": "动词",
+          "pinyin": "qù",
+          "definition": "从一个地方往另一个地方走或出发。",
+          "example": "今天天气很好，我们一起去公园。",
+          "collocations": [
+            "出去",
+            "回去",
+            "去学校"
+          ],
+          "characters": [
+            {
+              "char": "去",
+              "pinyin": "qù",
+              "radical": "厶",
+              "strokeCount": 5,
+              "structure": "上下结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "横",
+                "撇折",
+                "点"
+              ]
+            }
+          ]
+        }
+      }
     },
     {
       "id": "like",
       "en-GB": "like",
       "ms-MY": "suka",
-      "msSyllables": ["su", "ka"],
+      "msSyllables": [
+        "su",
+        "ka"
+      ],
       "zh-CN": "喜欢",
-      "zhPinyin": "xǐ huan"
+      "zhPinyin": "xǐ huan",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Verb",
+          "ipa": "/laɪk/",
+          "syllables": [
+            "like"
+          ],
+          "phonics": "Split digraph i-e (magic 'e'): l + i_e (/aɪ/) + k",
+          "definition": "To enjoy something or find it pleasant and nice.",
+          "example": "I like eating biscuits on our picnic mat.",
+          "grammarNote": "Followed by a noun (I like biscuits) or a verb + -ing (I like reading)."
+        },
+        "ms-MY": {
+          "pos": "Kata Adjektif Perasaan",
+          "sukuKata": [
+            "su",
+            "ka"
+          ],
+          "polaSukuKata": "KV + KV",
+          "kataDasar": "suka",
+          "penjodohBilangan": "",
+          "definition": "Berasa senang hati, gemar, atau berasa seronok terhadap sesuatu perkara.",
+          "example": "Adik suka akan rasa biskut yang rangup itu."
+        },
+        "zh-CN": {
+          "pos": "动词",
+          "pinyin": "xǐ huan",
+          "definition": "对某个人或事物感到喜爱、愉快；第二个“欢”读轻声。",
+          "example": "我非常喜欢读三语绘本故事。",
+          "collocations": [
+            "喜爱",
+            "欢喜",
+            "很喜欢"
+          ],
+          "characters": [
+            {
+              "char": "喜",
+              "pinyin": "xǐ",
+              "radical": "口",
+              "strokeCount": 12,
+              "structure": "上下结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "横",
+                "竖",
+                "横折",
+                "横",
+                "点",
+                "撇",
+                "横",
+                "竖",
+                "横折",
+                "横"
+              ]
+            },
+            {
+              "char": "欢",
+              "pinyin": "huan",
+              "radical": "欠",
+              "strokeCount": 6,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横撇",
+                "点",
+                "撇",
+                "横钩",
+                "撇",
+                "捺"
+              ]
+            }
+          ]
+        }
+      }
     }
   ],
   "pages": [
@@ -113,7 +798,14 @@
       "page": 1,
       "image": "assets/images/page_01.webp",
       "scene": "In the bright kitchen doorway, Mei watches happily as Mummy places a golden tin of butter biscuits into a woven picnic basket to get ready for the park.",
-      "targetIds": ["i", "see", "mummy", "biscuits", "park", "go"],
+      "targetIds": [
+        "i",
+        "see",
+        "mummy",
+        "biscuits",
+        "park",
+        "go"
+      ],
       "text": {
         "en-GB": "I see Mummy packing biscuits for the park.",
         "ms-MY": "Saya nampak ibu menyediakan biskut untuk ke taman.",
@@ -121,42 +813,182 @@
       },
       "tokens": {
         "en-GB": [
-          { "t": "I", "target": "i" },
-          { "t": " " },
-          { "t": "see", "target": "see" },
-          { "t": " " },
-          { "t": "Mummy", "target": "mummy" },
-          { "t": " packing " },
-          { "t": "biscuits", "target": "biscuits" },
-          { "t": " for the " },
-          { "t": "park", "target": "park" },
-          { "t": "." }
+          {
+            "t": "I",
+            "target": "i"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "see",
+            "target": "see"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "Mummy",
+            "target": "mummy"
+          },
+          {
+            "t": " packing "
+          },
+          {
+            "t": "biscuits",
+            "target": "biscuits"
+          },
+          {
+            "t": " for the "
+          },
+          {
+            "t": "park",
+            "target": "park"
+          },
+          {
+            "t": "."
+          }
         ],
         "ms-MY": [
-          { "t": "Saya", "target": "i", "syl": ["Sa", "ya"] },
-          { "t": " " },
-          { "t": "nampak", "target": "see", "syl": ["nam", "pak"] },
-          { "t": " " },
-          { "t": "ibu", "target": "mummy", "syl": ["i", "bu"] },
-          { "t": " menyediakan " },
-          { "t": "biskut", "target": "biscuits", "syl": ["bis", "kut"] },
-          { "t": " untuk ke " },
-          { "t": "taman", "target": "park", "syl": ["ta", "man"] },
-          { "t": "." }
+          {
+            "t": "Saya",
+            "target": "i",
+            "syl": [
+              "Sa",
+              "ya"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "nampak",
+            "target": "see",
+            "syl": [
+              "nam",
+              "pak"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "ibu",
+            "target": "mummy",
+            "syl": [
+              "i",
+              "bu"
+            ]
+          },
+          {
+            "t": " menyediakan "
+          },
+          {
+            "t": "biskut",
+            "target": "biscuits",
+            "syl": [
+              "bis",
+              "kut"
+            ]
+          },
+          {
+            "t": " untuk ke "
+          },
+          {
+            "t": "taman",
+            "target": "park",
+            "syl": [
+              "ta",
+              "man"
+            ]
+          },
+          {
+            "t": "."
+          }
         ],
         "zh-CN": [
-          { "t": "我", "py": ["wǒ"], "target": "i" },
-          { "t": "看见", "py": ["kàn", "jiàn"], "target": "see" },
-          { "t": "妈妈", "py": ["mā", "ma"], "target": "mummy" },
-          { "t": "在", "py": ["zài"] },
-          { "t": "准", "py": ["zhǔn"] },
-          { "t": "备", "py": ["bèi"] },
-          { "t": "去", "py": ["qù"], "target": "go" },
-          { "t": "公园", "py": ["gōng", "yuán"], "target": "park" },
-          { "t": "吃", "py": ["chī"] },
-          { "t": "的", "py": ["de"] },
-          { "t": "饼干", "py": ["bǐng", "gān"], "target": "biscuits" },
-          { "t": "。", "py": [""] }
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ],
+            "target": "i"
+          },
+          {
+            "t": "看见",
+            "py": [
+              "kàn",
+              "jiàn"
+            ],
+            "target": "see"
+          },
+          {
+            "t": "妈妈",
+            "py": [
+              "mā",
+              "ma"
+            ],
+            "target": "mummy"
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "准",
+            "py": [
+              "zhǔn"
+            ]
+          },
+          {
+            "t": "备",
+            "py": [
+              "bèi"
+            ]
+          },
+          {
+            "t": "去",
+            "py": [
+              "qù"
+            ],
+            "target": "go"
+          },
+          {
+            "t": "公园",
+            "py": [
+              "gōng",
+              "yuán"
+            ],
+            "target": "park"
+          },
+          {
+            "t": "吃",
+            "py": [
+              "chī"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "饼干",
+            "py": [
+              "bǐng",
+              "gān"
+            ],
+            "target": "biscuits"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
         ]
       }
     },
@@ -164,7 +996,12 @@
       "page": 2,
       "image": "assets/images/page_02.webp",
       "scene": "Holding hands with Mummy who carries the packed woven basket, Mei walks happily out of the sunlit front gate on their way to the park.",
-      "targetIds": ["i", "go", "park", "mummy"],
+      "targetIds": [
+        "i",
+        "go",
+        "park",
+        "mummy"
+      ],
       "text": {
         "en-GB": "I go to the park with Mummy.",
         "ms-MY": "Saya pergi ke taman dengan ibu.",
@@ -172,34 +1009,136 @@
       },
       "tokens": {
         "en-GB": [
-          { "t": "I", "target": "i" },
-          { "t": " " },
-          { "t": "go", "target": "go" },
-          { "t": " to the " },
-          { "t": "park", "target": "park" },
-          { "t": " with " },
-          { "t": "Mummy", "target": "mummy" },
-          { "t": "." }
+          {
+            "t": "I",
+            "target": "i"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "go",
+            "target": "go"
+          },
+          {
+            "t": " to the "
+          },
+          {
+            "t": "park",
+            "target": "park"
+          },
+          {
+            "t": " with "
+          },
+          {
+            "t": "Mummy",
+            "target": "mummy"
+          },
+          {
+            "t": "."
+          }
         ],
         "ms-MY": [
-          { "t": "Saya", "target": "i", "syl": ["Sa", "ya"] },
-          { "t": " " },
-          { "t": "pergi", "target": "go", "syl": ["per", "gi"] },
-          { "t": " ke " },
-          { "t": "taman", "target": "park", "syl": ["ta", "man"] },
-          { "t": " dengan " },
-          { "t": "ibu", "target": "mummy", "syl": ["i", "bu"] },
-          { "t": "." }
+          {
+            "t": "Saya",
+            "target": "i",
+            "syl": [
+              "Sa",
+              "ya"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "pergi",
+            "target": "go",
+            "syl": [
+              "per",
+              "gi"
+            ]
+          },
+          {
+            "t": " ke "
+          },
+          {
+            "t": "taman",
+            "target": "park",
+            "syl": [
+              "ta",
+              "man"
+            ]
+          },
+          {
+            "t": " dengan "
+          },
+          {
+            "t": "ibu",
+            "target": "mummy",
+            "syl": [
+              "i",
+              "bu"
+            ]
+          },
+          {
+            "t": "."
+          }
         ],
         "zh-CN": [
-          { "t": "我", "py": ["wǒ"], "target": "i" },
-          { "t": "和", "py": ["hé"] },
-          { "t": "妈妈", "py": ["mā", "ma"], "target": "mummy" },
-          { "t": "一", "py": ["yì"] },
-          { "t": "起", "py": ["qǐ"] },
-          { "t": "去", "py": ["qù"], "target": "go" },
-          { "t": "公园", "py": ["gōng", "yuán"], "target": "park" },
-          { "t": "。", "py": [""] }
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ],
+            "target": "i"
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "妈妈",
+            "py": [
+              "mā",
+              "ma"
+            ],
+            "target": "mummy"
+          },
+          {
+            "t": "一",
+            "py": [
+              "yì"
+            ]
+          },
+          {
+            "t": "起",
+            "py": [
+              "qǐ"
+            ]
+          },
+          {
+            "t": "去",
+            "py": [
+              "qù"
+            ],
+            "target": "go"
+          },
+          {
+            "t": "公园",
+            "py": [
+              "gōng",
+              "yuán"
+            ],
+            "target": "park"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
         ]
       }
     },
@@ -207,7 +1146,11 @@
       "page": 3,
       "image": "assets/images/page_03.webp",
       "scene": "Mei and Mummy arrive at the sunny green Malaysian neighbourhood park; Mei points ahead at the trees and playground with a joyful smile.",
-      "targetIds": ["i", "see", "park"],
+      "targetIds": [
+        "i",
+        "see",
+        "park"
+      ],
       "text": {
         "en-GB": "I see the green park and smile.",
         "ms-MY": "Saya nampak taman yang hijau lalu tersenyum.",
@@ -215,35 +1158,147 @@
       },
       "tokens": {
         "en-GB": [
-          { "t": "I", "target": "i" },
-          { "t": " " },
-          { "t": "see", "target": "see" },
-          { "t": " the green " },
-          { "t": "park", "target": "park" },
-          { "t": " and smile." }
+          {
+            "t": "I",
+            "target": "i"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "see",
+            "target": "see"
+          },
+          {
+            "t": " the green "
+          },
+          {
+            "t": "park",
+            "target": "park"
+          },
+          {
+            "t": " and smile."
+          }
         ],
         "ms-MY": [
-          { "t": "Saya", "target": "i", "syl": ["Sa", "ya"] },
-          { "t": " " },
-          { "t": "nampak", "target": "see", "syl": ["nam", "pak"] },
-          { "t": " " },
-          { "t": "taman", "target": "park", "syl": ["ta", "man"] },
-          { "t": " yang hijau lalu tersenyum." }
+          {
+            "t": "Saya",
+            "target": "i",
+            "syl": [
+              "Sa",
+              "ya"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "nampak",
+            "target": "see",
+            "syl": [
+              "nam",
+              "pak"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "taman",
+            "target": "park",
+            "syl": [
+              "ta",
+              "man"
+            ]
+          },
+          {
+            "t": " yang hijau lalu tersenyum."
+          }
         ],
         "zh-CN": [
-          { "t": "我", "py": ["wǒ"], "target": "i" },
-          { "t": "看见", "py": ["kàn", "jiàn"], "target": "see" },
-          { "t": "绿", "py": ["lǜ"] },
-          { "t": "色", "py": ["sè"] },
-          { "t": "的", "py": ["de"] },
-          { "t": "公园", "py": ["gōng", "yuán"], "target": "park" },
-          { "t": "，", "py": [""] },
-          { "t": "开", "py": ["kāi"] },
-          { "t": "心", "py": ["xīn"] },
-          { "t": "地", "py": ["de"] },
-          { "t": "笑", "py": ["xiào"] },
-          { "t": "了", "py": ["le"] },
-          { "t": "。", "py": [""] }
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ],
+            "target": "i"
+          },
+          {
+            "t": "看见",
+            "py": [
+              "kàn",
+              "jiàn"
+            ],
+            "target": "see"
+          },
+          {
+            "t": "绿",
+            "py": [
+              "lǜ"
+            ]
+          },
+          {
+            "t": "色",
+            "py": [
+              "sè"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "公园",
+            "py": [
+              "gōng",
+              "yuán"
+            ],
+            "target": "park"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "开",
+            "py": [
+              "kāi"
+            ]
+          },
+          {
+            "t": "心",
+            "py": [
+              "xīn"
+            ]
+          },
+          {
+            "t": "地",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "笑",
+            "py": [
+              "xiào"
+            ]
+          },
+          {
+            "t": "了",
+            "py": [
+              "le"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
         ]
       }
     },
@@ -251,7 +1306,13 @@
       "page": 4,
       "image": "assets/images/page_04.webp",
       "scene": "Mummy kneels beside the open woven basket on the sunny lawn and holds up a glossy bright red ball while Mei looks on with delighted eyes.",
-      "targetIds": ["i", "see", "mummy", "red", "ball"],
+      "targetIds": [
+        "i",
+        "see",
+        "mummy",
+        "red",
+        "ball"
+      ],
       "text": {
         "en-GB": "I see Mummy holding a red ball.",
         "ms-MY": "Saya nampak ibu memegang sebiji bola merah.",
@@ -259,41 +1320,174 @@
       },
       "tokens": {
         "en-GB": [
-          { "t": "I", "target": "i" },
-          { "t": " " },
-          { "t": "see", "target": "see" },
-          { "t": " " },
-          { "t": "Mummy", "target": "mummy" },
-          { "t": " holding a " },
-          { "t": "red", "target": "red" },
-          { "t": " " },
-          { "t": "ball", "target": "ball" },
-          { "t": "." }
+          {
+            "t": "I",
+            "target": "i"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "see",
+            "target": "see"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "Mummy",
+            "target": "mummy"
+          },
+          {
+            "t": " holding a "
+          },
+          {
+            "t": "red",
+            "target": "red"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "ball",
+            "target": "ball"
+          },
+          {
+            "t": "."
+          }
         ],
         "ms-MY": [
-          { "t": "Saya", "target": "i", "syl": ["Sa", "ya"] },
-          { "t": " " },
-          { "t": "nampak", "target": "see", "syl": ["nam", "pak"] },
-          { "t": " " },
-          { "t": "ibu", "target": "mummy", "syl": ["i", "bu"] },
-          { "t": " memegang sebiji " },
-          { "t": "bola", "target": "ball", "syl": ["bo", "la"] },
-          { "t": " " },
-          { "t": "merah", "target": "red", "syl": ["me", "rah"] },
-          { "t": "." }
+          {
+            "t": "Saya",
+            "target": "i",
+            "syl": [
+              "Sa",
+              "ya"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "nampak",
+            "target": "see",
+            "syl": [
+              "nam",
+              "pak"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "ibu",
+            "target": "mummy",
+            "syl": [
+              "i",
+              "bu"
+            ]
+          },
+          {
+            "t": " memegang sebiji "
+          },
+          {
+            "t": "bola",
+            "target": "ball",
+            "syl": [
+              "bo",
+              "la"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "merah",
+            "target": "red",
+            "syl": [
+              "me",
+              "rah"
+            ]
+          },
+          {
+            "t": "."
+          }
         ],
         "zh-CN": [
-          { "t": "我", "py": ["wǒ"], "target": "i" },
-          { "t": "看见", "py": ["kàn", "jiàn"], "target": "see" },
-          { "t": "妈妈", "py": ["mā", "ma"], "target": "mummy" },
-          { "t": "拿", "py": ["ná"] },
-          { "t": "着", "py": ["zhe"] },
-          { "t": "一", "py": ["yí"] },
-          { "t": "个", "py": ["ge"] },
-          { "t": "红色", "py": ["hóng", "sè"], "target": "red" },
-          { "t": "的", "py": ["de"] },
-          { "t": "球", "py": ["qiú"], "target": "ball" },
-          { "t": "。", "py": [""] }
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ],
+            "target": "i"
+          },
+          {
+            "t": "看见",
+            "py": [
+              "kàn",
+              "jiàn"
+            ],
+            "target": "see"
+          },
+          {
+            "t": "妈妈",
+            "py": [
+              "mā",
+              "ma"
+            ],
+            "target": "mummy"
+          },
+          {
+            "t": "拿",
+            "py": [
+              "ná"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yí"
+            ]
+          },
+          {
+            "t": "个",
+            "py": [
+              "ge"
+            ]
+          },
+          {
+            "t": "红色",
+            "py": [
+              "hóng",
+              "sè"
+            ],
+            "target": "red"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "球",
+            "py": [
+              "qiú"
+            ],
+            "target": "ball"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
         ]
       }
     },
@@ -301,7 +1495,12 @@
       "page": 5,
       "image": "assets/images/page_05.webp",
       "scene": "Mei kneels on the grass hugging the shiny red ball close to her chest with a beaming smile under warm morning sunlight.",
-      "targetIds": ["i", "like", "red", "ball"],
+      "targetIds": [
+        "i",
+        "like",
+        "red",
+        "ball"
+      ],
       "text": {
         "en-GB": "I like the red colour of the ball.",
         "ms-MY": "Saya suka akan warna merah pada bola ini.",
@@ -309,37 +1508,154 @@
       },
       "tokens": {
         "en-GB": [
-          { "t": "I", "target": "i" },
-          { "t": " " },
-          { "t": "like", "target": "like" },
-          { "t": " the " },
-          { "t": "red", "target": "red" },
-          { "t": " colour of the " },
-          { "t": "ball", "target": "ball" },
-          { "t": "." }
+          {
+            "t": "I",
+            "target": "i"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "like",
+            "target": "like"
+          },
+          {
+            "t": " the "
+          },
+          {
+            "t": "red",
+            "target": "red"
+          },
+          {
+            "t": " colour of the "
+          },
+          {
+            "t": "ball",
+            "target": "ball"
+          },
+          {
+            "t": "."
+          }
         ],
         "ms-MY": [
-          { "t": "Saya", "target": "i", "syl": ["Sa", "ya"] },
-          { "t": " " },
-          { "t": "suka", "target": "like", "syl": ["su", "ka"] },
-          { "t": " akan warna " },
-          { "t": "merah", "target": "red", "syl": ["me", "rah"] },
-          { "t": " pada " },
-          { "t": "bola", "target": "ball", "syl": ["bo", "la"] },
-          { "t": " ini." }
+          {
+            "t": "Saya",
+            "target": "i",
+            "syl": [
+              "Sa",
+              "ya"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "suka",
+            "target": "like",
+            "syl": [
+              "su",
+              "ka"
+            ]
+          },
+          {
+            "t": " akan warna "
+          },
+          {
+            "t": "merah",
+            "target": "red",
+            "syl": [
+              "me",
+              "rah"
+            ]
+          },
+          {
+            "t": " pada "
+          },
+          {
+            "t": "bola",
+            "target": "ball",
+            "syl": [
+              "bo",
+              "la"
+            ]
+          },
+          {
+            "t": " ini."
+          }
         ],
         "zh-CN": [
-          { "t": "这", "py": ["zhè"] },
-          { "t": "个", "py": ["ge"] },
-          { "t": "球", "py": ["qiú"], "target": "ball" },
-          { "t": "是", "py": ["shì"] },
-          { "t": "红色", "py": ["hóng", "sè"], "target": "red" },
-          { "t": "的", "py": ["de"] },
-          { "t": "，", "py": [""] },
-          { "t": "我", "py": ["wǒ"], "target": "i" },
-          { "t": "很", "py": ["hěn"] },
-          { "t": "喜欢", "py": ["xǐ", "huan"], "target": "like" },
-          { "t": "。", "py": [""] }
+          {
+            "t": "这",
+            "py": [
+              "zhè"
+            ]
+          },
+          {
+            "t": "个",
+            "py": [
+              "ge"
+            ]
+          },
+          {
+            "t": "球",
+            "py": [
+              "qiú"
+            ],
+            "target": "ball"
+          },
+          {
+            "t": "是",
+            "py": [
+              "shì"
+            ]
+          },
+          {
+            "t": "红色",
+            "py": [
+              "hóng",
+              "sè"
+            ],
+            "target": "red"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ],
+            "target": "i"
+          },
+          {
+            "t": "很",
+            "py": [
+              "hěn"
+            ]
+          },
+          {
+            "t": "喜欢",
+            "py": [
+              "xǐ",
+              "huan"
+            ],
+            "target": "like"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
         ]
       }
     },
@@ -347,7 +1663,13 @@
       "page": 6,
       "image": "assets/images/page_06.webp",
       "scene": "Mei runs joyfully across the open green grass kicking the red ball forward as yellow butterflies flutter nearby.",
-      "targetIds": ["i", "go", "play", "red", "ball"],
+      "targetIds": [
+        "i",
+        "go",
+        "play",
+        "red",
+        "ball"
+      ],
       "text": {
         "en-GB": "I go to play with the red ball.",
         "ms-MY": "Saya pergi bermain bola merah itu.",
@@ -355,40 +1677,167 @@
       },
       "tokens": {
         "en-GB": [
-          { "t": "I", "target": "i" },
-          { "t": " " },
-          { "t": "go", "target": "go" },
-          { "t": " to " },
-          { "t": "play", "target": "play" },
-          { "t": " with the " },
-          { "t": "red", "target": "red" },
-          { "t": " " },
-          { "t": "ball", "target": "ball" },
-          { "t": "." }
+          {
+            "t": "I",
+            "target": "i"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "go",
+            "target": "go"
+          },
+          {
+            "t": " to "
+          },
+          {
+            "t": "play",
+            "target": "play"
+          },
+          {
+            "t": " with the "
+          },
+          {
+            "t": "red",
+            "target": "red"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "ball",
+            "target": "ball"
+          },
+          {
+            "t": "."
+          }
         ],
         "ms-MY": [
-          { "t": "Saya", "target": "i", "syl": ["Sa", "ya"] },
-          { "t": " " },
-          { "t": "pergi", "target": "go", "syl": ["per", "gi"] },
-          { "t": " " },
-          { "t": "bermain", "target": "play", "syl": ["ber", "ma", "in"] },
-          { "t": " " },
-          { "t": "bola", "target": "ball", "syl": ["bo", "la"] },
-          { "t": " " },
-          { "t": "merah", "target": "red", "syl": ["me", "rah"] },
-          { "t": " itu." }
+          {
+            "t": "Saya",
+            "target": "i",
+            "syl": [
+              "Sa",
+              "ya"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "pergi",
+            "target": "go",
+            "syl": [
+              "per",
+              "gi"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "bermain",
+            "target": "play",
+            "syl": [
+              "ber",
+              "ma",
+              "in"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "bola",
+            "target": "ball",
+            "syl": [
+              "bo",
+              "la"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "merah",
+            "target": "red",
+            "syl": [
+              "me",
+              "rah"
+            ]
+          },
+          {
+            "t": " itu."
+          }
         ],
         "zh-CN": [
-          { "t": "我", "py": ["wǒ"], "target": "i" },
-          { "t": "去", "py": ["qù"], "target": "go" },
-          { "t": "草", "py": ["cǎo"] },
-          { "t": "地", "py": ["dì"] },
-          { "t": "上", "py": ["shàng"] },
-          { "t": "玩", "py": ["wán"], "target": "play" },
-          { "t": "红色", "py": ["hóng", "sè"], "target": "red" },
-          { "t": "的", "py": ["de"] },
-          { "t": "球", "py": ["qiú"], "target": "ball" },
-          { "t": "。", "py": [""] }
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ],
+            "target": "i"
+          },
+          {
+            "t": "去",
+            "py": [
+              "qù"
+            ],
+            "target": "go"
+          },
+          {
+            "t": "草",
+            "py": [
+              "cǎo"
+            ]
+          },
+          {
+            "t": "地",
+            "py": [
+              "dì"
+            ]
+          },
+          {
+            "t": "上",
+            "py": [
+              "shàng"
+            ]
+          },
+          {
+            "t": "玩",
+            "py": [
+              "wán"
+            ],
+            "target": "play"
+          },
+          {
+            "t": "红色",
+            "py": [
+              "hóng",
+              "sè"
+            ],
+            "target": "red"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "球",
+            "py": [
+              "qiú"
+            ],
+            "target": "ball"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
         ]
       }
     },
@@ -396,7 +1845,13 @@
       "page": 7,
       "image": "assets/images/page_07.webp",
       "scene": "Mummy kneels gently on the green park lawn and rolls the bright red ball back to Mei, who stretches out her hands laughing.",
-      "targetIds": ["mummy", "i", "play", "red", "ball"],
+      "targetIds": [
+        "mummy",
+        "i",
+        "play",
+        "red",
+        "ball"
+      ],
       "text": {
         "en-GB": "Mummy and I play with the red ball.",
         "ms-MY": "Ibu dan saya bermain bola merah bersama-sama.",
@@ -404,40 +1859,168 @@
       },
       "tokens": {
         "en-GB": [
-          { "t": "Mummy", "target": "mummy" },
-          { "t": " and " },
-          { "t": "I", "target": "i" },
-          { "t": " " },
-          { "t": "play", "target": "play" },
-          { "t": " with the " },
-          { "t": "red", "target": "red" },
-          { "t": " " },
-          { "t": "ball", "target": "ball" },
-          { "t": "." }
+          {
+            "t": "Mummy",
+            "target": "mummy"
+          },
+          {
+            "t": " and "
+          },
+          {
+            "t": "I",
+            "target": "i"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "play",
+            "target": "play"
+          },
+          {
+            "t": " with the "
+          },
+          {
+            "t": "red",
+            "target": "red"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "ball",
+            "target": "ball"
+          },
+          {
+            "t": "."
+          }
         ],
         "ms-MY": [
-          { "t": "Ibu", "target": "mummy", "syl": ["I", "bu"] },
-          { "t": " dan " },
-          { "t": "saya", "target": "i", "syl": ["sa", "ya"] },
-          { "t": " " },
-          { "t": "bermain", "target": "play", "syl": ["ber", "ma", "in"] },
-          { "t": " " },
-          { "t": "bola", "target": "ball", "syl": ["bo", "la"] },
-          { "t": " " },
-          { "t": "merah", "target": "red", "syl": ["me", "rah"] },
-          { "t": " bersama-sama." }
+          {
+            "t": "Ibu",
+            "target": "mummy",
+            "syl": [
+              "I",
+              "bu"
+            ]
+          },
+          {
+            "t": " dan "
+          },
+          {
+            "t": "saya",
+            "target": "i",
+            "syl": [
+              "sa",
+              "ya"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "bermain",
+            "target": "play",
+            "syl": [
+              "ber",
+              "ma",
+              "in"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "bola",
+            "target": "ball",
+            "syl": [
+              "bo",
+              "la"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "merah",
+            "target": "red",
+            "syl": [
+              "me",
+              "rah"
+            ]
+          },
+          {
+            "t": " bersama-sama."
+          }
         ],
         "zh-CN": [
-          { "t": "妈妈", "py": ["mā", "ma"], "target": "mummy" },
-          { "t": "和", "py": ["hé"] },
-          { "t": "我", "py": ["wǒ"], "target": "i" },
-          { "t": "一", "py": ["yì"] },
-          { "t": "起", "py": ["qǐ"] },
-          { "t": "玩", "py": ["wán"], "target": "play" },
-          { "t": "红色", "py": ["hóng", "sè"], "target": "red" },
-          { "t": "的", "py": ["de"] },
-          { "t": "球", "py": ["qiú"], "target": "ball" },
-          { "t": "。", "py": [""] }
+          {
+            "t": "妈妈",
+            "py": [
+              "mā",
+              "ma"
+            ],
+            "target": "mummy"
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ],
+            "target": "i"
+          },
+          {
+            "t": "一",
+            "py": [
+              "yì"
+            ]
+          },
+          {
+            "t": "起",
+            "py": [
+              "qǐ"
+            ]
+          },
+          {
+            "t": "玩",
+            "py": [
+              "wán"
+            ],
+            "target": "play"
+          },
+          {
+            "t": "红色",
+            "py": [
+              "hóng",
+              "sè"
+            ],
+            "target": "red"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "球",
+            "py": [
+              "qiú"
+            ],
+            "target": "ball"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
         ]
       }
     },
@@ -445,7 +2028,12 @@
       "page": 8,
       "image": "assets/images/page_08.webp",
       "scene": "The red ball bounces along the grass past a wooden park bench, and Mei watches it bounce away as she jogs cheerfully after it.",
-      "targetIds": ["i", "see", "red", "ball"],
+      "targetIds": [
+        "i",
+        "see",
+        "red",
+        "ball"
+      ],
       "text": {
         "en-GB": "I see the red ball bounce away.",
         "ms-MY": "Saya nampak bola merah itu melantun jauh.",
@@ -453,35 +2041,142 @@
       },
       "tokens": {
         "en-GB": [
-          { "t": "I", "target": "i" },
-          { "t": " " },
-          { "t": "see", "target": "see" },
-          { "t": " the " },
-          { "t": "red", "target": "red" },
-          { "t": " " },
-          { "t": "ball", "target": "ball" },
-          { "t": " bounce away." }
+          {
+            "t": "I",
+            "target": "i"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "see",
+            "target": "see"
+          },
+          {
+            "t": " the "
+          },
+          {
+            "t": "red",
+            "target": "red"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "ball",
+            "target": "ball"
+          },
+          {
+            "t": " bounce away."
+          }
         ],
         "ms-MY": [
-          { "t": "Saya", "target": "i", "syl": ["Sa", "ya"] },
-          { "t": " " },
-          { "t": "nampak", "target": "see", "syl": ["nam", "pak"] },
-          { "t": " " },
-          { "t": "bola", "target": "ball", "syl": ["bo", "la"] },
-          { "t": " " },
-          { "t": "merah", "target": "red", "syl": ["me", "rah"] },
-          { "t": " itu melantun jauh." }
+          {
+            "t": "Saya",
+            "target": "i",
+            "syl": [
+              "Sa",
+              "ya"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "nampak",
+            "target": "see",
+            "syl": [
+              "nam",
+              "pak"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "bola",
+            "target": "ball",
+            "syl": [
+              "bo",
+              "la"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "merah",
+            "target": "red",
+            "syl": [
+              "me",
+              "rah"
+            ]
+          },
+          {
+            "t": " itu melantun jauh."
+          }
         ],
         "zh-CN": [
-          { "t": "我", "py": ["wǒ"], "target": "i" },
-          { "t": "看见", "py": ["kàn", "jiàn"], "target": "see" },
-          { "t": "红色", "py": ["hóng", "sè"], "target": "red" },
-          { "t": "的", "py": ["de"] },
-          { "t": "球", "py": ["qiú"], "target": "ball" },
-          { "t": "弹", "py": ["tán"] },
-          { "t": "远", "py": ["yuǎn"] },
-          { "t": "了", "py": ["le"] },
-          { "t": "。", "py": [""] }
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ],
+            "target": "i"
+          },
+          {
+            "t": "看见",
+            "py": [
+              "kàn",
+              "jiàn"
+            ],
+            "target": "see"
+          },
+          {
+            "t": "红色",
+            "py": [
+              "hóng",
+              "sè"
+            ],
+            "target": "red"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "球",
+            "py": [
+              "qiú"
+            ],
+            "target": "ball"
+          },
+          {
+            "t": "弹",
+            "py": [
+              "tán"
+            ]
+          },
+          {
+            "t": "远",
+            "py": [
+              "yuǎn"
+            ]
+          },
+          {
+            "t": "了",
+            "py": [
+              "le"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
         ]
       }
     },
@@ -489,7 +2184,12 @@
       "page": 9,
       "image": "assets/images/page_09.webp",
       "scene": "Mei walks back holding her red ball and looks happily at Mummy, who is sitting on the chequered picnic mat opening the golden tin of biscuits.",
-      "targetIds": ["i", "see", "mummy", "biscuits"],
+      "targetIds": [
+        "i",
+        "see",
+        "mummy",
+        "biscuits"
+      ],
       "text": {
         "en-GB": "I see Mummy opening the tin of biscuits.",
         "ms-MY": "Saya nampak ibu membuka tin biskut.",
@@ -497,35 +2197,143 @@
       },
       "tokens": {
         "en-GB": [
-          { "t": "I", "target": "i" },
-          { "t": " " },
-          { "t": "see", "target": "see" },
-          { "t": " " },
-          { "t": "Mummy", "target": "mummy" },
-          { "t": " opening the tin of " },
-          { "t": "biscuits", "target": "biscuits" },
-          { "t": "." }
+          {
+            "t": "I",
+            "target": "i"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "see",
+            "target": "see"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "Mummy",
+            "target": "mummy"
+          },
+          {
+            "t": " opening the tin of "
+          },
+          {
+            "t": "biscuits",
+            "target": "biscuits"
+          },
+          {
+            "t": "."
+          }
         ],
         "ms-MY": [
-          { "t": "Saya", "target": "i", "syl": ["Sa", "ya"] },
-          { "t": " " },
-          { "t": "nampak", "target": "see", "syl": ["nam", "pak"] },
-          { "t": " " },
-          { "t": "ibu", "target": "mummy", "syl": ["i", "bu"] },
-          { "t": " membuka tin " },
-          { "t": "biskut", "target": "biscuits", "syl": ["bis", "kut"] },
-          { "t": "." }
+          {
+            "t": "Saya",
+            "target": "i",
+            "syl": [
+              "Sa",
+              "ya"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "nampak",
+            "target": "see",
+            "syl": [
+              "nam",
+              "pak"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "ibu",
+            "target": "mummy",
+            "syl": [
+              "i",
+              "bu"
+            ]
+          },
+          {
+            "t": " membuka tin "
+          },
+          {
+            "t": "biskut",
+            "target": "biscuits",
+            "syl": [
+              "bis",
+              "kut"
+            ]
+          },
+          {
+            "t": "."
+          }
         ],
         "zh-CN": [
-          { "t": "我", "py": ["wǒ"], "target": "i" },
-          { "t": "看见", "py": ["kàn", "jiàn"], "target": "see" },
-          { "t": "妈妈", "py": ["mā", "ma"], "target": "mummy" },
-          { "t": "打", "py": ["dǎ"] },
-          { "t": "开", "py": ["kāi"] },
-          { "t": "了", "py": ["le"] },
-          { "t": "饼干", "py": ["bǐng", "gān"], "target": "biscuits" },
-          { "t": "盒", "py": ["hé"] },
-          { "t": "。", "py": [""] }
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ],
+            "target": "i"
+          },
+          {
+            "t": "看见",
+            "py": [
+              "kàn",
+              "jiàn"
+            ],
+            "target": "see"
+          },
+          {
+            "t": "妈妈",
+            "py": [
+              "mā",
+              "ma"
+            ],
+            "target": "mummy"
+          },
+          {
+            "t": "打",
+            "py": [
+              "dǎ"
+            ]
+          },
+          {
+            "t": "开",
+            "py": [
+              "kāi"
+            ]
+          },
+          {
+            "t": "了",
+            "py": [
+              "le"
+            ]
+          },
+          {
+            "t": "饼干",
+            "py": [
+              "bǐng",
+              "gān"
+            ],
+            "target": "biscuits"
+          },
+          {
+            "t": "盒",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
         ]
       }
     },
@@ -533,7 +2341,11 @@
       "page": 10,
       "image": "assets/images/page_10.webp",
       "scene": "Mei sits cross-legged on the picnic mat under a shady park tree, happily nibbling a golden butter biscuit while Mummy pours water.",
-      "targetIds": ["i", "biscuits", "park"],
+      "targetIds": [
+        "i",
+        "biscuits",
+        "park"
+      ],
       "text": {
         "en-GB": "I sit and eat biscuits in the park.",
         "ms-MY": "Saya duduk dan makan biskut di taman.",
@@ -541,32 +2353,129 @@
       },
       "tokens": {
         "en-GB": [
-          { "t": "I", "target": "i" },
-          { "t": " sit and eat " },
-          { "t": "biscuits", "target": "biscuits" },
-          { "t": " in the " },
-          { "t": "park", "target": "park" },
-          { "t": "." }
+          {
+            "t": "I",
+            "target": "i"
+          },
+          {
+            "t": " sit and eat "
+          },
+          {
+            "t": "biscuits",
+            "target": "biscuits"
+          },
+          {
+            "t": " in the "
+          },
+          {
+            "t": "park",
+            "target": "park"
+          },
+          {
+            "t": "."
+          }
         ],
         "ms-MY": [
-          { "t": "Saya", "target": "i", "syl": ["Sa", "ya"] },
-          { "t": " duduk dan makan " },
-          { "t": "biskut", "target": "biscuits", "syl": ["bis", "kut"] },
-          { "t": " di " },
-          { "t": "taman", "target": "park", "syl": ["ta", "man"] },
-          { "t": "." }
+          {
+            "t": "Saya",
+            "target": "i",
+            "syl": [
+              "Sa",
+              "ya"
+            ]
+          },
+          {
+            "t": " duduk dan makan "
+          },
+          {
+            "t": "biskut",
+            "target": "biscuits",
+            "syl": [
+              "bis",
+              "kut"
+            ]
+          },
+          {
+            "t": " di "
+          },
+          {
+            "t": "taman",
+            "target": "park",
+            "syl": [
+              "ta",
+              "man"
+            ]
+          },
+          {
+            "t": "."
+          }
         ],
         "zh-CN": [
-          { "t": "我", "py": ["wǒ"], "target": "i" },
-          { "t": "坐", "py": ["zuò"] },
-          { "t": "在", "py": ["zài"] },
-          { "t": "公园", "py": ["gōng", "yuán"], "target": "park" },
-          { "t": "的", "py": ["de"] },
-          { "t": "树", "py": ["shù"] },
-          { "t": "下", "py": ["xià"] },
-          { "t": "吃", "py": ["chī"] },
-          { "t": "饼干", "py": ["bǐng", "gān"], "target": "biscuits" },
-          { "t": "。", "py": [""] }
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ],
+            "target": "i"
+          },
+          {
+            "t": "坐",
+            "py": [
+              "zuò"
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "公园",
+            "py": [
+              "gōng",
+              "yuán"
+            ],
+            "target": "park"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "树",
+            "py": [
+              "shù"
+            ]
+          },
+          {
+            "t": "下",
+            "py": [
+              "xià"
+            ]
+          },
+          {
+            "t": "吃",
+            "py": [
+              "chī"
+            ]
+          },
+          {
+            "t": "饼干",
+            "py": [
+              "bǐng",
+              "gān"
+            ],
+            "target": "biscuits"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
         ]
       }
     },
@@ -574,7 +2483,14 @@
       "page": 11,
       "image": "assets/images/page_11.webp",
       "scene": "Holding a sweet golden biscuit with a joyful grin, Mei steps off the picnic mat onto the sunny lawn toward her red ball while Mummy watches warmly.",
-      "targetIds": ["i", "biscuits", "play", "go", "red", "ball"],
+      "targetIds": [
+        "i",
+        "biscuits",
+        "play",
+        "go",
+        "red",
+        "ball"
+      ],
       "text": {
         "en-GB": "I eat my biscuit and walk to play.",
         "ms-MY": "Saya makan biskut sambil berjalan untuk bermain.",
@@ -582,34 +2498,145 @@
       },
       "tokens": {
         "en-GB": [
-          { "t": "I", "target": "i" },
-          { "t": " eat my " },
-          { "t": "biscuit", "target": "biscuits" },
-          { "t": " and walk to " },
-          { "t": "play", "target": "play" },
-          { "t": "." }
+          {
+            "t": "I",
+            "target": "i"
+          },
+          {
+            "t": " eat my "
+          },
+          {
+            "t": "biscuit",
+            "target": "biscuits"
+          },
+          {
+            "t": " and walk to "
+          },
+          {
+            "t": "play",
+            "target": "play"
+          },
+          {
+            "t": "."
+          }
         ],
         "ms-MY": [
-          { "t": "Saya", "target": "i", "syl": ["Sa", "ya"] },
-          { "t": " makan " },
-          { "t": "biskut", "target": "biscuits", "syl": ["bis", "kut"] },
-          { "t": " sambil berjalan untuk " },
-          { "t": "bermain", "target": "play", "syl": ["ber", "ma", "in"] },
-          { "t": "." }
+          {
+            "t": "Saya",
+            "target": "i",
+            "syl": [
+              "Sa",
+              "ya"
+            ]
+          },
+          {
+            "t": " makan "
+          },
+          {
+            "t": "biskut",
+            "target": "biscuits",
+            "syl": [
+              "bis",
+              "kut"
+            ]
+          },
+          {
+            "t": " sambil berjalan untuk "
+          },
+          {
+            "t": "bermain",
+            "target": "play",
+            "syl": [
+              "ber",
+              "ma",
+              "in"
+            ]
+          },
+          {
+            "t": "."
+          }
         ],
         "zh-CN": [
-          { "t": "我", "py": ["wǒ"], "target": "i" },
-          { "t": "吃", "py": ["chī"] },
-          { "t": "着", "py": ["zhe"] },
-          { "t": "饼干", "py": ["bǐng", "gān"], "target": "biscuits" },
-          { "t": "，", "py": [""] },
-          { "t": "走", "py": ["zǒu"] },
-          { "t": "去", "py": ["qù"], "target": "go" },
-          { "t": "玩", "py": ["wán"], "target": "play" },
-          { "t": "红色", "py": ["hóng", "sè"], "target": "red" },
-          { "t": "的", "py": ["de"] },
-          { "t": "球", "py": ["qiú"], "target": "ball" },
-          { "t": "。", "py": [""] }
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ],
+            "target": "i"
+          },
+          {
+            "t": "吃",
+            "py": [
+              "chī"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "饼干",
+            "py": [
+              "bǐng",
+              "gān"
+            ],
+            "target": "biscuits"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "走",
+            "py": [
+              "zǒu"
+            ]
+          },
+          {
+            "t": "去",
+            "py": [
+              "qù"
+            ],
+            "target": "go"
+          },
+          {
+            "t": "玩",
+            "py": [
+              "wán"
+            ],
+            "target": "play"
+          },
+          {
+            "t": "红色",
+            "py": [
+              "hóng",
+              "sè"
+            ],
+            "target": "red"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "球",
+            "py": [
+              "qiú"
+            ],
+            "target": "ball"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
         ]
       }
     },
@@ -617,7 +2644,12 @@
       "page": 12,
       "image": "assets/images/page_12.webp",
       "scene": "Warm golden morning light fills the park as Mei and Mummy laugh together playing catch with the red ball beside their picnic mat and woven basket.",
-      "targetIds": ["mummy", "i", "play", "park"],
+      "targetIds": [
+        "mummy",
+        "i",
+        "play",
+        "park"
+      ],
       "text": {
         "en-GB": "Mummy and I play happily in the park.",
         "ms-MY": "Ibu dan saya bermain dengan gembira di taman.",
@@ -625,37 +2657,155 @@
       },
       "tokens": {
         "en-GB": [
-          { "t": "Mummy", "target": "mummy" },
-          { "t": " and " },
-          { "t": "I", "target": "i" },
-          { "t": " " },
-          { "t": "play", "target": "play" },
-          { "t": " happily in the " },
-          { "t": "park", "target": "park" },
-          { "t": "." }
+          {
+            "t": "Mummy",
+            "target": "mummy"
+          },
+          {
+            "t": " and "
+          },
+          {
+            "t": "I",
+            "target": "i"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "play",
+            "target": "play"
+          },
+          {
+            "t": " happily in the "
+          },
+          {
+            "t": "park",
+            "target": "park"
+          },
+          {
+            "t": "."
+          }
         ],
         "ms-MY": [
-          { "t": "Ibu", "target": "mummy", "syl": ["I", "bu"] },
-          { "t": " dan " },
-          { "t": "saya", "target": "i", "syl": ["sa", "ya"] },
-          { "t": " " },
-          { "t": "bermain", "target": "play", "syl": ["ber", "ma", "in"] },
-          { "t": " dengan gembira di " },
-          { "t": "taman", "target": "park", "syl": ["ta", "man"] },
-          { "t": "." }
+          {
+            "t": "Ibu",
+            "target": "mummy",
+            "syl": [
+              "I",
+              "bu"
+            ]
+          },
+          {
+            "t": " dan "
+          },
+          {
+            "t": "saya",
+            "target": "i",
+            "syl": [
+              "sa",
+              "ya"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "bermain",
+            "target": "play",
+            "syl": [
+              "ber",
+              "ma",
+              "in"
+            ]
+          },
+          {
+            "t": " dengan gembira di "
+          },
+          {
+            "t": "taman",
+            "target": "park",
+            "syl": [
+              "ta",
+              "man"
+            ]
+          },
+          {
+            "t": "."
+          }
         ],
         "zh-CN": [
-          { "t": "妈妈", "py": ["mā", "ma"], "target": "mummy" },
-          { "t": "和", "py": ["hé"] },
-          { "t": "我", "py": ["wǒ"], "target": "i" },
-          { "t": "在", "py": ["zài"] },
-          { "t": "公园", "py": ["gōng", "yuán"], "target": "park" },
-          { "t": "里", "py": ["lǐ"] },
-          { "t": "开", "py": ["kāi"] },
-          { "t": "心", "py": ["xīn"] },
-          { "t": "地", "py": ["de"] },
-          { "t": "玩", "py": ["wán"], "target": "play" },
-          { "t": "。", "py": [""] }
+          {
+            "t": "妈妈",
+            "py": [
+              "mā",
+              "ma"
+            ],
+            "target": "mummy"
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ],
+            "target": "i"
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "公园",
+            "py": [
+              "gōng",
+              "yuán"
+            ],
+            "target": "park"
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "开",
+            "py": [
+              "kāi"
+            ]
+          },
+          {
+            "t": "心",
+            "py": [
+              "xīn"
+            ]
+          },
+          {
+            "t": "地",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "玩",
+            "py": [
+              "wán"
+            ],
+            "target": "play"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
         ]
       }
     }
@@ -667,14 +2817,15 @@
       "zh-CN": "我们学会的词语"
     },
     "subtitle": {
-      "en-GB": "Tap any word to hear it aloud!",
-      "ms-MY": "Ketik perkataan untuk mendengar sebutannya!",
-      "zh-CN": "点击任意词语听一听发音！"
+      "en-GB": "Tap any word for Dictionary, British phonics, stroke order & 25× PDF practice!",
+      "ms-MY": "Ketik perkataan untuk Kamus, Suku Kata, 笔画 & Lembaran PDF 25×!",
+      "zh-CN": "点击任意词语查看三语词典、笔顺动画与 25 遍练字 PDF！"
     },
     "celebration": {
       "en-GB": "Well done! You read the whole book!",
       "ms-MY": "Syabas! Adik berjaya membaca seluruh buku ini!",
       "zh-CN": "真棒！你读完了整本书！"
     }
-  }
+  },
+  "workbookBasePath": "assets/books/book-01-park-with-mummy/workbooks"
 }

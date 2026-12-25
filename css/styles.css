@@ -2481,3 +2481,690 @@ body.bedtime-mode .cover-art-wrap img {
   background: #1a1411;
   color: #ffffff;
 }
+
+/* ==========================================================================
+   TRILINGUAL DICTIONARY, SUKU KATA, CHINESE 笔画 & 25× PDF WORKBOOKS (v2.3.0)
+   ========================================================================== */
+
+.dict-modal-sheet {
+  max-width: 640px;
+  max-height: min(92dvh, 840px);
+}
+
+.dict-modal-header {
+  align-items: flex-start;
+  padding: 13px 16px;
+}
+
+.dict-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.dict-header-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dict-header-word {
+  margin: 0;
+  font-family: var(--font-reading);
+  font-size: clamp(1.3rem, 4.5vw, 1.75rem);
+  font-weight: 800;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+
+.dict-header-word .syl-0 {
+  color: var(--syl-a);
+}
+
+.dict-header-word .syl-1 {
+  color: var(--syl-b);
+}
+
+.dict-header-sub {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.dict-pos-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e6f4ec;
+  border: 1px solid #b8dbc8;
+  color: #165947;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.dict-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.dict-listen-btn {
+  background: var(--accent-leaf);
+  border-color: var(--accent-leaf);
+  color: #ffffff;
+  font-weight: 800;
+  padding: 0 11px;
+  gap: 5px;
+}
+
+.dict-listen-btn:hover {
+  background: var(--accent-leaf-dark);
+}
+
+.dict-lang-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--border-warm);
+}
+
+.dict-tab-btn {
+  appearance: none;
+  border: 1px solid var(--border-warm);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 7px 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.18s ease;
+}
+
+.dict-tab-btn[aria-selected='true'] {
+  background: var(--accent-leaf);
+  border-color: var(--accent-leaf);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(29, 111, 90, 0.22);
+}
+
+.dict-modal-body {
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.dict-info-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.dict-sukukata-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-warm);
+  border-radius: 12px;
+}
+
+.dict-sukukata-big {
+  font-family: var(--font-reading);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.dict-pola-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #fff3d6;
+  border: 1px solid #f0d797;
+  color: #8a4f00;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.dict-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dict-meta-item {
+  background: var(--surface);
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dict-meta-item.full-span {
+  grid-column: 1 / -1;
+}
+
+.dict-meta-k {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+}
+
+.dict-meta-v {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.dict-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dict-section-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-leaf-dark);
+}
+
+.dict-definition {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.dict-example {
+  margin: 0;
+  padding: 8px 11px;
+  border-left: 3px solid var(--accent-gold-border);
+  background: var(--surface);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: var(--ink-primary);
+}
+
+.dict-note {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.dict-collocations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.dict-colloc-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border-warm);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.dict-cross-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dict-cross-btn {
+  appearance: none;
+  border: 1px solid var(--border-warm);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 8px 10px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.dict-cross-btn:hover {
+  border-color: var(--accent-leaf);
+  background: #f1f8f4;
+}
+
+.dict-cross-lang {
+  font-size: 0.67rem;
+  font-weight: 800;
+  color: var(--ink-secondary);
+  text-transform: uppercase;
+}
+
+.dict-cross-word {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+/* Interactive Chinese 笔画 Stroke-Order Studio */
+.hanzi-studio-card {
+  background: #f6f8fb;
+  border: 1px solid #d5dfe9;
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body.bedtime-mode .hanzi-studio-card {
+  background: #efe6d5;
+  border-color: #d6c5a5;
+}
+
+.hanzi-studio-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hanzi-studio-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #21405a;
+}
+
+.hanzi-char-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hanzi-char-btn {
+  appearance: none;
+  border: 1px solid #c5d3e0;
+  background: #ffffff;
+  color: #2b3a4a;
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.hanzi-char-btn[aria-pressed='true'] {
+  background: #21405a;
+  border-color: #21405a;
+  color: #ffffff;
+}
+
+.hanzi-stage-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hanzi-mizige-wrap {
+  width: 148px;
+  height: 148px;
+  flex: 0 0 148px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(33, 64, 90, 0.12);
+}
+
+.hanzi-mizige-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hanzi-stage-info {
+  flex: 1;
+  min-width: 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hanzi-char-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hanzi-stat-pill {
+  background: #ffffff;
+  border: 1px solid #d5dfe9;
+  border-radius: 8px;
+  padding: 3px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #2b3a4a;
+}
+
+.hanzi-stat-pill b {
+  color: #c84b31;
+}
+
+.hanzi-current-stroke {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #c84b31;
+  min-height: 1.3em;
+}
+
+.hanzi-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hanzi-ctrl-btn {
+  appearance: none;
+  border: 1px solid #bfd0e0;
+  background: #ffffff;
+  color: #21405a;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.hanzi-ctrl-btn.play-primary {
+  background: #c84b31;
+  border-color: #c84b31;
+  color: #ffffff;
+}
+
+.hanzi-ctrl-btn:hover {
+  filter: brightness(0.96);
+}
+
+.hanzi-step-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hanzi-step-thumb {
+  appearance: none;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 2px;
+  border-radius: 7px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hanzi-step-thumb.is-active {
+  border-color: #c84b31;
+  box-shadow: 0 0 0 2px rgba(200, 75, 49, 0.18);
+}
+
+.hanzi-step-thumb-num {
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  font-size: 0.56rem;
+  font-weight: 800;
+  color: #64748b;
+  line-height: 1;
+}
+
+.hanzi-names-list {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.hanzi-names-list b {
+  color: #c84b31;
+}
+
+/* Dictionary Download Bar (1-Tap 25× Printable PDF Workbooks) */
+.dict-download-bar {
+  padding: 11px 14px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border-warm);
+  background: var(--surface-soft);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.dict-dl-btn {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+  padding: 9px 8px;
+  border-radius: 12px;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.25;
+  border: 1px solid var(--border-warm);
+  background: var(--surface);
+  color: var(--ink-primary);
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.dict-dl-btn.primary {
+  background: var(--accent-leaf);
+  border-color: var(--accent-leaf);
+  color: #ffffff;
+}
+
+.dict-dl-btn.accent {
+  background: #c84b31;
+  border-color: #c84b31;
+  color: #ffffff;
+}
+
+.dict-dl-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(0.97);
+}
+
+/* Upgraded Review Page Tiles + Full-Book 25× PDF Workbook Card */
+.vocab-tile {
+  position: relative;
+}
+
+.vocab-pos-mini {
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: var(--accent-leaf-dark);
+  background: #e9f5ee;
+  border-radius: 999px;
+  padding: 1px 7px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vocab-tile-footer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+
+.vocab-audio-mini {
+  appearance: none;
+  border: 1px solid var(--border-warm);
+  background: var(--surface-soft);
+  color: var(--accent-leaf-dark);
+  border-radius: 999px;
+  padding: 2px 7px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.vocab-audio-mini:hover {
+  background: #e6f4ec;
+}
+
+.review-workbooks-card {
+  width: 100%;
+  max-width: 780px;
+  margin: 4px auto 8px;
+  padding: 14px 16px;
+  background: var(--surface-soft);
+  border: 1.5px solid #c6ddd0;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+
+.review-wb-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--accent-leaf-dark);
+}
+
+.review-wb-sub {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.review-wb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.review-wb-btn {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border-warm);
+  background: var(--surface);
+  color: var(--ink-primary);
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.25;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.review-wb-btn small {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.review-wb-btn.is-trilingual {
+  background: var(--accent-leaf);
+  border-color: var(--accent-leaf);
+  color: #ffffff;
+}
+
+.review-wb-btn.is-trilingual small {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.review-wb-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent-leaf);
+}
+
+@media (max-width: 640px) {
+  .dict-meta-grid,
+  .dict-cross-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .dict-download-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .review-wb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hanzi-mizige-wrap {
+    width: 126px;
+    height: 126px;
+    flex: 0 0 126px;
+  }
+
+  .hanzi-stage-wrap {
+    justify-content: center;
+  }
+
+  .dict-modal-header {
+    padding: 11px 12px;
+  }
+
+  .dict-listen-btn span {
+    display: none;
+  }
+
+  .dict-listen-btn {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+@keyframes strokeDashDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

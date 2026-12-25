@@ -66,10 +66,85 @@ def validate_story(story_path: Path) -> None:
         if "".join(item.get("char", "") for item in cover_py) != cover_zh:
             errors.append("Cover titlePinyin characters do not match cover.title['zh-CN'].")
 
-    # Verify vocabulary msSyllables concatenation
+    # Verify vocabulary msSyllables concatenation & professional Malaysian-curriculum dictionary
+    hanzi_strokes_path = Path("data/hanzi-strokes.json")
+    hanzi_strokes = None
+    if hanzi_strokes_path.exists():
+        try:
+            hanzi_strokes = json.loads(hanzi_strokes_path.read_text(encoding="utf-8"))
+        except Exception:
+            hanzi_strokes = None
+
     for v in vocab:
+        vid = v["id"]
         if "msSyllables" in v and "".join(v["msSyllables"]) != v["ms-MY"]:
-            errors.append(f"Vocabulary '{v['id']}' msSyllables mismatch: {v['msSyllables']} != {v['ms-MY']!r}")
+            errors.append(f"Vocabulary '{vid}' msSyllables mismatch: {v['msSyllables']} != {v['ms-MY']!r}")
+
+        dct = v.get("dictionary")
+        if not isinstance(dct, dict):
+            errors.append(f"Vocabulary '{vid}' is missing 'dictionary' metadata object (en-GB, ms-MY, zh-CN).")
+            continue
+
+        for req_lang in ("en-GB", "ms-MY", "zh-CN"):
+            if not isinstance(dct.get(req_lang), dict):
+                errors.append(f"Vocabulary '{vid}' dictionary missing '{req_lang}' entry.")
+
+        en_d = dct.get("en-GB", {})
+        if isinstance(en_d, dict):
+            for field in ("pos", "ipa", "phonics", "definition", "example"):
+                if not str(en_d.get(field, "")).strip():
+                    errors.append(f"Vocabulary '{vid}' dictionary.en-GB missing '{field}'.")
+            if not isinstance(en_d.get("syllables"), list) or not en_d.get("syllables"):
+                errors.append(f"Vocabulary '{vid}' dictionary.en-GB.syllables must be a non-empty list.")
+            for check_f in ("definition", "example", "grammarNote"):
+                txt = str(en_d.get(check_f, ""))
+                if us_spellings.search(txt):
+                    errors.append(f"Vocabulary '{vid}' dictionary.en-GB.{check_f} contains US spelling: {txt}")
+                if us_verb_drops.search(txt):
+                    errors.append(f"Vocabulary '{vid}' dictionary.en-GB.{check_f} contains US verb drop: {txt}")
+
+        ms_d = dct.get("ms-MY", {})
+        if isinstance(ms_d, dict):
+            for field in ("pos", "polaSukuKata", "kataDasar", "definition", "example"):
+                if not str(ms_d.get(field, "")).strip():
+                    errors.append(f"Vocabulary '{vid}' dictionary.ms-MY missing '{field}'.")
+            sk = ms_d.get("sukuKata")
+            if not isinstance(sk, list) or "".join(sk) != v["ms-MY"]:
+                errors.append(f"Vocabulary '{vid}' dictionary.ms-MY.sukuKata mismatch: {sk} != {v['ms-MY']!r}")
+            for check_f in ("definition", "example"):
+                txt = str(ms_d.get(check_f, ""))
+                if id_words.search(txt):
+                    errors.append(f"Vocabulary '{vid}' dictionary.ms-MY.{check_f} contains Indonesian word: {txt}")
+
+        zh_d = dct.get("zh-CN", {})
+        if isinstance(zh_d, dict):
+            for field in ("pos", "pinyin", "definition", "example"):
+                if not str(zh_d.get(field, "")).strip():
+                    errors.append(f"Vocabulary '{vid}' dictionary.zh-CN missing '{field}'.")
+            if not isinstance(zh_d.get("collocations"), list) or not zh_d.get("collocations"):
+                errors.append(f"Vocabulary '{vid}' dictionary.zh-CN.collocations must be a non-empty list.")
+            chars = zh_d.get("characters")
+            if not isinstance(chars, list) or "".join(str(c.get("char", "")) for c in chars) != v["zh-CN"]:
+                errors.append(f"Vocabulary '{vid}' dictionary.zh-CN.characters do not match {v['zh-CN']!r}.")
+            else:
+                for cm in chars:
+                    ch = cm.get("char", "")
+                    sc = cm.get("strokeCount")
+                    sn = cm.get("strokeNames")
+                    for cf in ("radical", "structure"):
+                        if not str(cm.get(cf, "")).strip():
+                            errors.append(f"Vocabulary '{vid}' char '{ch}' missing '{cf}'.")
+                    if not isinstance(sc, int) or sc <= 0:
+                        errors.append(f"Vocabulary '{vid}' char '{ch}' invalid strokeCount: {sc}")
+                    if not isinstance(sn, list) or len(sn) != sc:
+                        errors.append(f"Vocabulary '{vid}' char '{ch}' len(strokeNames) != strokeCount ({sc}).")
+                    if hanzi_strokes is not None:
+                        if ch not in hanzi_strokes:
+                            errors.append(f"Vocabulary '{vid}' char '{ch}' missing from data/hanzi-strokes.json.")
+                        elif len(hanzi_strokes[ch].get("strokes", [])) != sc:
+                            errors.append(
+                                f"Vocabulary '{vid}' char '{ch}' strokeCount({sc}) != hanzi-strokes.json({len(hanzi_strokes[ch].get('strokes', []))})."
+                            )
 
     for idx, p in enumerate(pages, start=1):
         pnum = p["page"]

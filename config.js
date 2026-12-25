@@ -13,7 +13,7 @@
  */
 window.READER_CONFIG = Object.freeze({
   appName: 'TigaTales™',
-  appVersion: 'v2.2.0',
+  appVersion: 'v2.3.0',
   appTagline: 'Trilingual Storybooks • Ages 3–12',
   creatorName: 'Ph. William Chai Yee Sian',
 
@@ -146,11 +146,12 @@ window.READER_CONFIG = Object.freeze({
   // Auto-Flip pause duration after page audio completes (ms)
   autoFlipDelayMs: 1500,
 
-  // Media hosting abstraction — keeps heavy images/MP3s off Supabase's 5 GB egress cap!
+  // Media hosting abstraction — keeps heavy images/MP3s/PDFs off Supabase's 5 GB egress cap!
   // Swap to Cloudflare R2 / Worker URL later without touching user accounts or reader code.
   mediaBaseUrl: '.',
   catalogUrl: './data/catalog.json',
   storyUrl: './data/story.json',
+  hanziStrokesUrl: './data/hanzi-strokes.json',
 
   resolveMediaUrl(relativePath) {
     const base = String(this.mediaBaseUrl || '.').replace(/\/+$/, '');
@@ -166,6 +167,30 @@ window.READER_CONFIG = Object.freeze({
         ? storyOrBook
         : '';
     return String(custom || 'assets/audio').replace(/^\/+|\/+$/g, '');
+  },
+
+  resolveWorkbookBasePath(storyOrBook) {
+    if (storyOrBook && typeof storyOrBook === 'object') {
+      if (storyOrBook.workbookBasePath) {
+        return String(storyOrBook.workbookBasePath).replace(/^\/+|\/+$/g, '');
+      }
+      const id = storyOrBook.bookId || storyOrBook.id;
+      if (id) return `assets/books/${id}/workbooks`;
+    } else if (typeof storyOrBook === 'string' && storyOrBook.trim()) {
+      return String(storyOrBook).replace(/^\/+|\/+$/g, '');
+    }
+    return 'assets/books/book-01-park-with-mummy/workbooks';
+  },
+
+  resolveWordWorkbookUrl(lang, wordId, storyOrBook = null) {
+    const wbBase = this.resolveWorkbookBasePath(storyOrBook);
+    return this.resolveMediaUrl(`${wbBase}/${lang}/word_${wordId}.pdf`);
+  },
+
+  resolveBookWorkbookUrl(langOrTrilingual = 'trilingual', storyOrBook = null) {
+    const wbBase = this.resolveWorkbookBasePath(storyOrBook);
+    const key = String(langOrTrilingual || 'trilingual');
+    return this.resolveMediaUrl(`${wbBase}/workbook-${key}.pdf`);
   },
 
   resolvePageAudioUrl(lang, pageNumber, storyOrBook = null) {

@@ -2686,7 +2686,14 @@ body.bedtime-mode .cover-art-wrap img {
 .dict-section-block {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 5px;
+}
+
+.dict-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .dict-section-label {
@@ -2697,12 +2704,59 @@ body.bedtime-mode .cover-art-wrap img {
   color: var(--accent-leaf-dark);
 }
 
+.dict-inline-speak-btn {
+  appearance: none;
+  border: 1px solid #c6ddd0;
+  background: var(--surface);
+  color: var(--accent-leaf-dark);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.25;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+}
+
+.dict-inline-speak-btn:hover {
+  background: #e9f5ee;
+  border-color: var(--accent-leaf);
+}
+
+.dict-inline-speak-btn:active {
+  transform: scale(0.96);
+}
+
+.dict-inline-speak-btn.playing-word {
+  background: var(--accent-leaf);
+  border-color: var(--accent-leaf);
+  color: #ffffff;
+}
+
 .dict-definition {
   margin: 0;
   font-size: 0.96rem;
   line-height: 1.5;
   color: var(--ink-primary);
   font-weight: 600;
+}
+
+.dict-definition.is-playable {
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 4px 6px;
+  margin: 0 -6px;
+  transition: background 0.14s ease;
+}
+
+.dict-definition.is-playable:hover,
+.dict-definition.is-playable:active {
+  background: rgba(29, 111, 90, 0.07);
 }
 
 .dict-example {
@@ -2714,6 +2768,17 @@ body.bedtime-mode .cover-art-wrap img {
   font-size: 0.92rem;
   line-height: 1.48;
   color: var(--ink-primary);
+}
+
+.dict-example.is-playable {
+  cursor: pointer;
+  transition: background 0.14s ease, border-left-color 0.14s ease;
+}
+
+.dict-example.is-playable:hover,
+.dict-example.is-playable:active {
+  background: #fff9ec;
+  border-left-color: var(--accent-leaf);
 }
 
 .dict-note {
@@ -3160,6 +3225,19 @@ body.bedtime-mode .hanzi-studio-card {
     width: 36px;
     padding: 0;
     justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .dict-lang-tabs {
+    gap: 5px;
+    padding: 8px 10px;
+  }
+
+  .dict-tab-btn {
+    padding: 7px 6px;
+    font-size: 0.76rem;
+    white-space: nowrap;
   }
 }
 

@@ -37,7 +37,6 @@
       playPage: 'Play Page',
       playing: 'Listening…',
       tapToHear: 'Tap to Hear',
-      tapWordHint: 'Tap any highlighted word for Dictionary, Phonics & 25× PDF!',
       prev: 'Previous',
       next: 'Next',
       finish: 'Words Review',
@@ -48,11 +47,11 @@
       tapToHearShort: 'Dict',
       listenShort: 'Listen',
       backExitToast: 'Swipe back again to exit TigaTales™',
-      wbCardTitle: 'Printable 25× Writing Practice Workbooks (PDF)',
-      wbCardSub: 'Every word includes 10 tracing + 15 independent A4 writing slots with dictionary notes & Chinese 笔画.',
-      wbThisWordPdf: 'This Word 25× PDF',
-      wbBookPdf: 'Book Workbook PDF',
-      wbTriPdf: 'All-in-One 3-Lang PDF',
+      wbCardTitle: 'Writing Practice Workbooks',
+      wbThisWord: 'Practice This Word',
+      wbBook: 'Full Book Workbook',
+      wbTri: 'All 3 Languages',
+      wbPages: (n) => `${n} pages`,
     },
     'ms-MY': {
       libraryHeading: 'Pilih Buku Cerita',
@@ -68,7 +67,6 @@
       playPage: 'Mainkan Suara',
       playing: 'Sedang Dibaca…',
       tapToHear: 'Ketik untuk Dengar',
-      tapWordHint: 'Ketik perkataan diserlahkan untuk Kamus, Suku Kata & PDF 25×!',
       prev: 'Sebelum',
       next: 'Seterusnya',
       finish: 'Ulang Kaji',
@@ -79,11 +77,11 @@
       tapToHearShort: 'Kamus',
       listenShort: 'Dengar',
       backExitToast: 'Leret kembali sekali lagi untuk keluar dari TigaTales™',
-      wbCardTitle: 'Buku Latihan Menulis 25× Boleh Cetak (PDF)',
-      wbCardSub: 'Setiap perkataan dilengkapi 10 surih + 15 menulis sendiri (saiz A4) beserta kamus & 笔画.',
-      wbThisWordPdf: 'PDF 25× Perkataan Ini',
-      wbBookPdf: 'Buku Latihan PDF',
-      wbTriPdf: 'PDF 3 Bahasa Lengkap',
+      wbCardTitle: 'Buku Latihan Menulis',
+      wbThisWord: 'Latihan Perkataan Ini',
+      wbBook: 'Buku Latihan Penuh',
+      wbTri: 'Semua 3 Bahasa',
+      wbPages: (n) => `${n} halaman`,
     },
     'zh-CN': {
       libraryHeading: '选择一本绘本',
@@ -99,7 +97,6 @@
       playPage: '朗读本页',
       playing: '正在朗读…',
       tapToHear: '点击收听',
-      tapWordHint: '点击高亮词语查看三语词典、笔顺笔画与 25 遍练字 PDF！',
       prev: '上一页',
       next: '下一页',
       finish: '词语复习',
@@ -110,11 +107,11 @@
       tapToHearShort: '词典',
       listenShort: '朗读',
       backExitToast: '再返回一次即可退出 TigaTales™',
-      wbCardTitle: '可打印 25 遍练字练习册 (A4 PDF)',
-      wbCardSub: '每个词语包含 10 遍描红 + 15 遍独立书写，附三语词典、部首与米字格笔顺示范。',
-      wbThisWordPdf: '本词 25 遍 PDF',
-      wbBookPdf: '本册练字 PDF',
-      wbTriPdf: '三语合订版 PDF',
+      wbCardTitle: '练字练习册',
+      wbThisWord: '单字练字本',
+      wbBook: '全册练字本',
+      wbTri: '三语合订本',
+      wbPages: (n) => `${n} 页`,
     },
   };
 
@@ -1386,16 +1383,8 @@
         const speakWord = (e) => {
           e.stopPropagation();
           unlockAudioOnGesture();
-          const vocabObj =
-            state.story && Array.isArray(state.story.vocabulary)
-              ? state.story.vocabulary.find((v) => v.id === tok.target)
-              : null;
-          if (vocabObj && vocabObj.dictionary) {
-            openWordModal(vocabObj, state.lang);
-          } else {
-            const url = CONFIG.resolveWordAudioUrl(state.lang, tok.target, state.story || state.currentBookMeta);
-            playAudioUrl(url, { isWord: true, highlightEl: span, allowAutoFlip: false });
-          }
+          const url = CONFIG.resolveWordAudioUrl(state.lang, tok.target, state.story || state.currentBookMeta);
+          playAudioUrl(url, { isWord: true, highlightEl: span, allowAutoFlip: false });
         };
 
         span.addEventListener('click', speakWord);
@@ -1565,11 +1554,7 @@
 
     audioRow.appendChild(playBtn);
 
-    const hint = document.createElement('div');
-    hint.className = 'audio-hint';
-    hint.textContent = t.tapWordHint;
-
-    textPanel.append(sentenceEl, audioRow, hint);
+    textPanel.append(sentenceEl, audioRow);
     card.append(artWrap, textPanel);
 
     if (pageNum < state.story.pages.length) {
@@ -1937,6 +1922,44 @@
     runStep(1);
   }
 
+  function createDictSpeakSection({ labelText, textContent, textClass, audioUrl, listenLabel, role }) {
+    const block = document.createElement('div');
+    block.className = 'dict-section-block';
+
+    const head = document.createElement('div');
+    head.className = 'dict-section-head';
+
+    const lbl = document.createElement('span');
+    lbl.className = 'dict-section-label';
+    lbl.textContent = labelText;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dict-inline-speak-btn';
+    btn.dataset.dictAudioRole = role;
+    btn.setAttribute('aria-label', `${listenLabel}: ${labelText}`);
+    btn.textContent = `🔊 ${listenLabel}`;
+
+    const bodyEl = document.createElement('p');
+    bodyEl.className = textClass + (audioUrl ? ' is-playable' : '');
+    bodyEl.textContent = textContent || '';
+
+    if (audioUrl) {
+      const triggerPlay = () => {
+        unlockAudioOnGesture();
+        playAudioUrl(audioUrl, { isWord: true, highlightEl: btn, allowAutoFlip: false });
+      };
+      btn.addEventListener('click', triggerPlay);
+      bodyEl.addEventListener('click', triggerPlay);
+      head.append(lbl, btn);
+    } else {
+      head.appendChild(lbl);
+    }
+
+    block.append(head, bodyEl);
+    return block;
+  }
+
   function renderWordDictDownloads(wordObj, lang) {
     if (!dom.wordDictDownloads) return;
     dom.wordDictDownloads.innerHTML = '';
@@ -1950,7 +1973,7 @@
     wordBtn.download = `TigaTales-${bookId}-${lang}-${wordObj.id}-25x.pdf`;
     wordBtn.target = '_blank';
     wordBtn.rel = 'noopener';
-    wordBtn.textContent = `📥 ${t.wbThisWordPdf}`;
+    wordBtn.textContent = `📥 ${t.wbThisWord}`;
 
     const bookBtn = document.createElement('a');
     bookBtn.className = 'dict-dl-btn accent';
@@ -1958,7 +1981,7 @@
     bookBtn.download = `TigaTales-${bookId}-${lang}-workbook.pdf`;
     bookBtn.target = '_blank';
     bookBtn.rel = 'noopener';
-    bookBtn.textContent = `📘 ${t.wbBookPdf}`;
+    bookBtn.textContent = `📘 ${t.wbBook}`;
 
     const triBtn = document.createElement('a');
     triBtn.className = 'dict-dl-btn';
@@ -1966,7 +1989,7 @@
     triBtn.download = `TigaTales-${bookId}-trilingual-workbook.pdf`;
     triBtn.target = '_blank';
     triBtn.rel = 'noopener';
-    triBtn.textContent = `📚 ${t.wbTriPdf}`;
+    triBtn.textContent = `📚 ${t.wbTri}`;
 
     dom.wordDictDownloads.append(wordBtn, bookBtn, triBtn);
   }
@@ -1977,6 +2000,9 @@
     const lang = state.activeDictLang;
     const d = (wordObj.dictionary && wordObj.dictionary[lang]) || {};
     const t = UI_STRINGS[lang] || UI_STRINGS['en-GB'];
+    const ref = state.story || state.currentBookMeta;
+    const defAudioUrl = d.definition ? CONFIG.resolveWordDefAudioUrl(lang, wordObj.id, ref) : '';
+    const exAudioUrl = d.example ? CONFIG.resolveWordExAudioUrl(lang, wordObj.id, ref) : '';
 
     if (dom.dictListenLabel) dom.dictListenLabel.textContent = t.listenShort;
     dom.dictTabButtons.forEach((btn) => {
@@ -2019,21 +2045,22 @@
       );
       card.appendChild(grid);
 
-      const defBlock = document.createElement('div');
-      defBlock.className = 'dict-section-block';
-      defBlock.innerHTML = `<span class="dict-section-label">Definition (KS1 / KSSR)</span>`;
-      const defP = document.createElement('p');
-      defP.className = 'dict-definition';
-      defP.textContent = d.definition || '';
-      defBlock.appendChild(defP);
-
-      const exBlock = document.createElement('div');
-      exBlock.className = 'dict-section-block';
-      exBlock.innerHTML = `<span class="dict-section-label">Example Sentence</span>`;
-      const exP = document.createElement('p');
-      exP.className = 'dict-example';
-      exP.textContent = d.example || '';
-      exBlock.appendChild(exP);
+      const defBlock = createDictSpeakSection({
+        labelText: 'Definition (KS1 / KSSR)',
+        textContent: d.definition || '',
+        textClass: 'dict-definition',
+        audioUrl: defAudioUrl,
+        listenLabel: t.listenShort,
+        role: 'def',
+      });
+      const exBlock = createDictSpeakSection({
+        labelText: 'Example Sentence',
+        textContent: d.example || '',
+        textClass: 'dict-example',
+        audioUrl: exAudioUrl,
+        listenLabel: t.listenShort,
+        role: 'ex',
+      });
 
       card.append(defBlock, exBlock);
       if (d.grammarNote) {
@@ -2069,21 +2096,22 @@
       }
       card.appendChild(grid);
 
-      const defBlock = document.createElement('div');
-      defBlock.className = 'dict-section-block';
-      defBlock.innerHTML = `<span class="dict-section-label">Takrifan (Kamus Dewan / KSSR)</span>`;
-      const defP = document.createElement('p');
-      defP.className = 'dict-definition';
-      defP.textContent = d.definition || '';
-      defBlock.appendChild(defP);
-
-      const exBlock = document.createElement('div');
-      exBlock.className = 'dict-section-block';
-      exBlock.innerHTML = `<span class="dict-section-label">Ayat Contoh</span>`;
-      const exP = document.createElement('p');
-      exP.className = 'dict-example';
-      exP.textContent = d.example || '';
-      exBlock.appendChild(exP);
+      const defBlock = createDictSpeakSection({
+        labelText: 'Takrifan (Kamus Dewan / KSSR)',
+        textContent: d.definition || '',
+        textClass: 'dict-definition',
+        audioUrl: defAudioUrl,
+        listenLabel: t.listenShort,
+        role: 'def',
+      });
+      const exBlock = createDictSpeakSection({
+        labelText: 'Ayat Contoh',
+        textContent: d.example || '',
+        textClass: 'dict-example',
+        audioUrl: exAudioUrl,
+        listenLabel: t.listenShort,
+        role: 'ex',
+      });
 
       card.append(defBlock, exBlock);
       dom.wordDictBody.append(card, buildDictCrossStrip(wordObj, lang));
@@ -2091,21 +2119,22 @@
       const card = document.createElement('div');
       card.className = 'dict-info-card';
 
-      const defBlock = document.createElement('div');
-      defBlock.className = 'dict-section-block';
-      defBlock.innerHTML = `<span class="dict-section-label">华文释义 (SJKC KSSR)</span>`;
-      const defP = document.createElement('p');
-      defP.className = 'dict-definition';
-      defP.textContent = d.definition || '';
-      defBlock.appendChild(defP);
-
-      const exBlock = document.createElement('div');
-      exBlock.className = 'dict-section-block';
-      exBlock.innerHTML = `<span class="dict-section-label">例句</span>`;
-      const exP = document.createElement('p');
-      exP.className = 'dict-example';
-      exP.textContent = d.example || '';
-      exBlock.appendChild(exP);
+      const defBlock = createDictSpeakSection({
+        labelText: '华文释义 (SJKC KSSR)',
+        textContent: d.definition || '',
+        textClass: 'dict-definition',
+        audioUrl: defAudioUrl,
+        listenLabel: t.listenShort,
+        role: 'def',
+      });
+      const exBlock = createDictSpeakSection({
+        labelText: '例句',
+        textContent: d.example || '',
+        textClass: 'dict-example',
+        audioUrl: exAudioUrl,
+        listenLabel: t.listenShort,
+        role: 'ex',
+      });
 
       card.append(defBlock, exBlock);
 
@@ -2159,6 +2188,7 @@
   }
 
   function closeWordModal({ fromPopState = false } = {}) {
+    stopAudio();
     stopHanziAnimation();
     state.wordModalOpen = false;
     state.activeDictWord = null;
@@ -2272,24 +2302,21 @@
       grid.appendChild(tile);
     });
 
-    // Full-Book Printable 25× Writing Practice Workbooks (PDF)
+    // Full-Book Writing Practice Workbooks
     const wbCard = document.createElement('section');
     wbCard.className = 'review-workbooks-card';
     const wbTitle = document.createElement('h2');
     wbTitle.className = 'review-wb-title';
     wbTitle.textContent = `📥 ${t.wbCardTitle}`;
-    const wbSub = document.createElement('p');
-    wbSub.className = 'review-wb-sub';
-    wbSub.textContent = t.wbCardSub;
 
     const wbGrid = document.createElement('div');
     wbGrid.className = 'review-wb-grid';
     const nWords = state.story.vocabulary.length;
     [
-      { key: 'en-GB', label: 'UK English PDF', sub: `${nWords + 1} pages • 25×` },
-      { key: 'ms-MY', label: 'Bahasa Malaysia PDF', sub: `${nWords + 1} hal. • 25×` },
-      { key: 'zh-CN', label: '中文笔顺米字格 PDF', sub: `${nWords + 1} 页 • 25×` },
-      { key: 'trilingual', label: 'All-in-One 3-Lang', sub: `${1 + 3 * nWords} pages • PDF`, tri: true },
+      { key: 'en-GB', label: 'UK English', sub: `${nWords + 1} pages` },
+      { key: 'ms-MY', label: 'Bahasa Malaysia', sub: `${nWords + 1} halaman` },
+      { key: 'zh-CN', label: '中文米字格笔顺', sub: `${nWords + 1} 页` },
+      { key: 'trilingual', label: t.wbTri, sub: t.wbPages(1 + 3 * nWords), tri: true },
     ].forEach((item) => {
       const a = document.createElement('a');
       a.className = 'review-wb-btn' + (item.tri ? ' is-trilingual' : '');
@@ -2300,7 +2327,7 @@
       a.innerHTML = `<span>${item.label}</span><small>${item.sub}</small>`;
       wbGrid.appendChild(a);
     });
-    wbCard.append(wbTitle, wbSub, wbGrid);
+    wbCard.append(wbTitle, wbGrid);
 
     const againBtn = document.createElement('button');
     againBtn.type = 'button';

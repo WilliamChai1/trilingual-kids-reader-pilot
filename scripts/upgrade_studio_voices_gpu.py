@@ -24,6 +24,7 @@ import argparse
 import asyncio
 import gc
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -45,6 +46,45 @@ DEFAULT_ZH_INSTRUCT = (
 DEFAULT_ZH_WORD_INSTRUCT = (
     "用清晰、标准、温柔的普通话慢速朗读这个词语，方便小朋友跟读。"
 )
+
+BALL_WORD_RE = re.compile(r"\bballs?\b", re.IGNORECASE)
+
+
+def synthesize_edge_tts_mastered(text: str, voice: str, rate: str, mp3_path: Path) -> None:
+    """Synthesize a clip via edge-tts and master it to -16 LUFS mono 44.1 kHz 96 kbps."""
+    import edge_tts
+
+    mp3_path.parent.mkdir(parents=True, exist_ok=True)
+
+    async def _run() -> None:
+        comm = edge_tts.Communicate(text=text, voice=voice, rate=rate)
+        await comm.save(str(mp3_path))
+
+    asyncio.run(_run())
+    if shutil.which("ffmpeg") and mp3_path.exists() and mp3_path.stat().st_size > 500:
+        tmp_path = mp3_path.with_suffix(".master.mp3")
+        cmd = [
+            "ffmpeg",
+            "-y",
+            "-loglevel",
+            "error",
+            "-i",
+            str(mp3_path),
+            "-af",
+            "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11",
+            "-ac",
+            "1",
+            "-ar",
+            "44100",
+            "-b:a",
+            "96k",
+            str(tmp_path),
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        if res.returncode == 0 and tmp_path.exists() and tmp_path.stat().st_size > 500:
+            tmp_path.replace(mp3_path)
+        elif tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
 
 
 def discover_books(repo_root: Path, target_book: str) -> list[dict[str, Any]]:
@@ -97,19 +137,26 @@ def discover_books(repo_root: Path, target_book: str) -> list[dict[str, Any]]:
     return books
 
 
-def collect_items(story: dict[str, Any], lang: str) -> list[tuple[str, str, bool]]:
-    """Return list of (filename, text, is_word) for a language."""
-    items: list[tuple[str, str, bool]] = []
+def collect_items(story: dict[str, Any], lang: str) -> list[tuple[str, str, str]]:
+    """Return list of (filename, text, kind) where kind is 'story' | 'word' | 'dict'."""
+    items: list[tuple[str, str, str]] = []
     cover_title = story["cover"]["title"][lang]
-    items.append(("cover.mp3", cover_title, False))
+    items.append(("cover.mp3", cover_title, "story"))
 
     for page in story["pages"]:
         num = int(page["page"])
-        items.append((f"page_{num:02d}.mp3", page["text"][lang], False))
+        items.append((f"page_{num:02d}.mp3", page["text"][lang], "story"))
 
     for vocab in story.get("vocabulary", []):
         vid = vocab["id"]
-        items.append((f"word_{vid}.mp3", vocab[lang], True))
+        items.append((f"word_{vid}.mp3", vocab[lang], "word"))
+        d_entry = (vocab.get("dictionary") or {}).get(lang) or {}
+        def_text = str(d_entry.get("definition") or "").strip()
+        ex_text = str(d_entry.get("example") or "").strip()
+        if def_text:
+            items.append((f"def_{vid}.mp3", def_text, "dict"))
+        if ex_text:
+            items.append((f"ex_{vid}.mp3", ex_text, "dict"))
 
     return items
 
@@ -246,7 +293,16 @@ def synthesize_en_gb_kokoro(
             out_dir.mkdir(parents=True, exist_ok=True)
 
             print(f"  🎙️  [en-GB] {bid} ({len(items)} clips, speed={base_speed:.2f})...")
-            for fname, text, is_word in items:
+            for fname, text, kind in items:
+                is_word = kind == "word"
+                if is_word or BALL_WORD_RE.search(text):
+                    synthesize_edge_tts_mastered(
+                        text,
+                        voice="en-GB-HollieNeural",
+                        rate="-8%",
+                        mp3_path=out_dir / fname,
+                    )
+                    continue
                 clip_speed = round(base_speed * (0.94 if is_word else 1.0), 2)
                 wav_path = tmp / f"{bid}_{fname}.wav"
                 if use_onnx and kokoro_engine is not None:
@@ -360,9 +416,18 @@ def synthesize_zh_cn_gpu(
                 out_dir.mkdir(parents=True, exist_ok=True)
 
                 print(f"  🎙️  [zh-CN] {bid} ({len(items)} clips via {chosen_model_id} / {speaker})...")
-                for fname, text, is_word in items:
+                for fname, text, kind in items:
+                    is_word = kind == "word"
                     # Single/two-character flashcards stop much more cleanly when ended with '。'
                     clean_text = text.strip()
+                    if is_word and len(clean_text) == 1:
+                        synthesize_edge_tts_mastered(
+                            clean_text,
+                            voice="zh-CN-XiaoxiaoNeural",
+                            rate="-10%",
+                            mp3_path=out_dir / fname,
+                        )
+                        continue
                     prompt_text = (
                         clean_text + "。"
                         if (is_word and clean_text and clean_text[-1] not in "。！？.!?")

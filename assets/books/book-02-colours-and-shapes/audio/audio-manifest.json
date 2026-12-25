@@ -1,12 +1,10 @@
 {
   "en-GB": {
-    "engine": "kokoro-82m-onnx",
-    "model": "hexgrad/Kokoro-82M",
-    "license": "Apache-2.0",
-    "voice": "bf_emma",
-    "speed": 0.88,
-    "quality": "studio-gpu",
-    "updatedAt": "2026-12-14T09:53:52Z"
+    "engine": "edge-tts",
+    "voice": "en-GB-HollieNeural",
+    "rate": "-8%",
+    "quality": "studio-british-rp-mastered",
+    "updatedAt": "2026-12-25T15:20:40Z"
   },
   "zh-CN": {
     "engine": "qwen3-tts-gpu",

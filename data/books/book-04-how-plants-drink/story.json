@@ -1,0 +1,5704 @@
+{
+  "bookId": "book-04-how-plants-drink",
+  "ageGroup": "7-9",
+  "level": "Level 2A",
+  "ageRange": "7–9",
+  "subject": {
+    "en-GB": "Biology & Science",
+    "ms-MY": "Biologi & Sains",
+    "zh-CN": "生物与科学"
+  },
+  "theme": "Following a raindrop from soil and roots up through the stem and leaves to discover photosynthesis and flowering in a Malaysian hibiscus garden",
+  "author": "Ph. William Chai Yee Sian",
+  "creator": "Ph. William Chai Yee Sian",
+  "audioBasePath": "assets/books/book-04-how-plants-drink/audio",
+  "workbookBasePath": "assets/books/book-04-how-plants-drink/workbooks",
+  "cover": {
+    "image": "assets/books/book-04-how-plants-drink/images/cover.webp",
+    "title": {
+      "en-GB": "How Roots Drink Rainwater",
+      "ms-MY": "Cara Akar Menyerap Air Hujan",
+      "zh-CN": "植物树根怎样喝水"
+    },
+    "titlePinyin": [
+      {
+        "char": "植",
+        "pinyin": "zhí"
+      },
+      {
+        "char": "物",
+        "pinyin": "wù"
+      },
+      {
+        "char": "树",
+        "pinyin": "shù"
+      },
+      {
+        "char": "根",
+        "pinyin": "gēn"
+      },
+      {
+        "char": "怎",
+        "pinyin": "zěn"
+      },
+      {
+        "char": "样",
+        "pinyin": "yàng"
+      },
+      {
+        "char": "喝",
+        "pinyin": "hē"
+      },
+      {
+        "char": "水",
+        "pinyin": "shuǐ"
+      }
+    ],
+    "subtitle": {
+      "en-GB": "Level 2A • Biology & Science",
+      "ms-MY": "Tahap 2A • Biologi & Sains",
+      "zh-CN": "第二级A • 生物与科学"
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "plant",
+      "en-GB": "plant",
+      "ms-MY": "tumbuhan",
+      "msSyllables": [
+        "tum",
+        "bu",
+        "han"
+      ],
+      "zh-CN": "植物",
+      "zhPinyin": "zhí wù",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/plɑːnt/",
+          "syllables": [
+            "plant"
+          ],
+          "phonics": "Blend pl + a (/ɑː/ in British RP) + n + t",
+          "definition": "A living thing such as a tree, bush or hibiscus that grows in soil and makes its own food using sunlight.",
+          "example": "The green hibiscus plant grows beside Grandpa’s garden path.",
+          "grammarNote": "Countable noun (a plant, two plants). Can also be used as a verb (to plant a seed)."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "tum",
+            "bu",
+            "han"
+          ],
+          "polaSukuKata": "KVK + KV + KVK",
+          "kataDasar": "tumbuh (Imbuhan akhiran -an)",
+          "penjodohBilangan": "sepokok / sebatang tumbuhan",
+          "definition": "Benda hidup seperti pokok bunga raya, rumput, dan pokok besar yang tumbuh di tanah serta membuat makanan sendiri.",
+          "example": "Tumbuhan hijau itu hidup subur di kebun Datuk."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "zhí wù",
+          "definition": "扎根在泥土或水里、能够利用阳光自己制造食物的生物，如花草和树木。",
+          "example": "爷爷的花园里种着许多绿色的植物。",
+          "collocations": [
+            "绿色植物",
+            "植物园",
+            "爱护植物"
+          ],
+          "characters": [
+            {
+              "char": "植",
+              "pinyin": "zhí",
+              "radical": "木",
+              "strokeCount": 12,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "撇",
+                "点",
+                "横",
+                "竖",
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "横",
+                "横"
+              ]
+            },
+            {
+              "char": "物",
+              "pinyin": "wù",
+              "radical": "牜",
+              "strokeCount": 8,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇",
+                "横",
+                "竖",
+                "提",
+                "撇",
+                "横折钩",
+                "撇",
+                "撇"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rainwater",
+      "en-GB": "rainwater",
+      "ms-MY": "air hujan",
+      "msSyllables": [
+        "a",
+        "ir ",
+        "hu",
+        "jan"
+      ],
+      "zh-CN": "雨水",
+      "zhPinyin": "yǔ shuǐ",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun (Uncountable)",
+          "ipa": "/ˈreɪnwɔːtə/",
+          "syllables": [
+            "rain",
+            "wa",
+            "ter"
+          ],
+          "phonics": "r + vowel team ai (/eɪ/) + n + w + a (/ɔː/) + t + er (/ə/ in British RP)",
+          "definition": "Fresh water that falls from clouds as rain and collects on the ground or soaks into soil.",
+          "example": "Warm afternoon rainwater soaks into the garden soil.",
+          "grammarNote": "Compound uncountable noun formed from 'rain' + 'water'."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "a",
+            "ir ",
+            "hu",
+            "jan"
+          ],
+          "polaSukuKata": "V+VK • KV+KVK",
+          "kataDasar": "air + hujan (Kata Majmuk)",
+          "penjodohBilangan": "",
+          "definition": "Air tawar yang turun dari awan ketika hujan dan meresap ke dalam tanah.",
+          "example": "Air hujan yang turun pada waktu petang menyegarkan kebun Datuk."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "yǔ shuǐ",
+          "definition": "从天空的云层中落下来的雨滴汇聚成的水。",
+          "example": "新鲜的雨水渗进了花园的泥土里。",
+          "collocations": [
+            "收集雨水",
+            "雨水充足",
+            "淋雨水"
+          ],
+          "characters": [
+            {
+              "char": "雨",
+              "pinyin": "yǔ",
+              "radical": "雨",
+              "strokeCount": 8,
+              "structure": "独体字",
+              "strokeNames": [
+                "横",
+                "竖",
+                "横折钩",
+                "竖",
+                "点",
+                "点",
+                "点",
+                "点"
+              ]
+            },
+            {
+              "char": "水",
+              "pinyin": "shuǐ",
+              "radical": "水",
+              "strokeCount": 4,
+              "structure": "独体字",
+              "strokeNames": [
+                "竖钩",
+                "横撇",
+                "撇",
+                "捺"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "soil",
+      "en-GB": "soil",
+      "ms-MY": "tanah",
+      "msSyllables": [
+        "ta",
+        "nah"
+      ],
+      "zh-CN": "泥土",
+      "zhPinyin": "ní tǔ",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun (Uncountable)",
+          "ipa": "/sɔɪl/",
+          "syllables": [
+            "soil"
+          ],
+          "phonics": "s + diphthong oi (/ɔɪ/) + l",
+          "definition": "The top layer of earth where plants grow, made of tiny rocks, water, air and decayed leaves.",
+          "example": "Damp brown soil holds water and nutrients around the roots.",
+          "grammarNote": "Uncountable noun in Science (some soil, damp soil, rich soil)."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "ta",
+            "nah"
+          ],
+          "polaSukuKata": "KV + KVK",
+          "kataDasar": "tanah",
+          "penjodohBilangan": "",
+          "definition": "Lapisan atas bumi tempat tumbuhan hidup yang mengandungi air, udara, mineral, dan bahan organik.",
+          "example": "Tanah yang lembap dan subur sesuai untuk menanam pokok bunga raya."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "ní tǔ",
+          "definition": "地球表面松软的土层，含有水分、空气和养分，适合植物生长。",
+          "example": "湿润的泥土能保护植物的根。",
+          "collocations": [
+            "湿润泥土",
+            "翻泥土",
+            "松软的泥土"
+          ],
+          "characters": [
+            {
+              "char": "泥",
+              "pinyin": "ní",
+              "radical": "氵",
+              "strokeCount": 8,
+              "structure": "左右结构",
+              "strokeNames": [
+                "点",
+                "点",
+                "提",
+                "横折",
+                "横",
+                "撇",
+                "撇",
+                "竖弯钩"
+              ]
+            },
+            {
+              "char": "土",
+              "pinyin": "tǔ",
+              "radical": "土",
+              "strokeCount": 3,
+              "structure": "独体字",
+              "strokeNames": [
+                "横",
+                "竖",
+                "横"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "roots",
+      "en-GB": "roots",
+      "ms-MY": "akar",
+      "msSyllables": [
+        "a",
+        "kar"
+      ],
+      "zh-CN": "根",
+      "zhPinyin": "gēn",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun (Plural)",
+          "ipa": "/ruːts/",
+          "syllables": [
+            "roots"
+          ],
+          "phonics": "r + long vowel team oo (/uː/) + t + s",
+          "definition": "The underground parts of a plant that hold it firmly in soil and absorb water and nutrients.",
+          "example": "Strong branching roots hold the hibiscus bush firmly underground.",
+          "grammarNote": "Singular: 'root'. Plural: 'roots'. Most plants have many roots underground."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "a",
+            "kar"
+          ],
+          "polaSukuKata": "V + KVK",
+          "kataDasar": "akar",
+          "penjodohBilangan": "sebatang / seutas akar",
+          "definition": "Bahagian tumbuhan di dalam tanah yang mencengkam pokok serta menyerap air dan nutrien.",
+          "example": "Akar pokok bunga raya menjalar luas di dalam tanah."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "gēn",
+          "definition": "植物长在泥土下面的部分，能固定植物并吸收水分和养分。",
+          "example": "强壮的根牢牢抓住下面的泥土。",
+          "collocations": [
+            "树根",
+            "根毛",
+            "扎根"
+          ],
+          "characters": [
+            {
+              "char": "根",
+              "pinyin": "gēn",
+              "radical": "木",
+              "strokeCount": 10,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "撇",
+                "点",
+                "横折",
+                "横",
+                "横",
+                "竖提",
+                "撇",
+                "捺"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "absorb",
+      "en-GB": "absorb",
+      "ms-MY": "menyerap",
+      "msSyllables": [
+        "me",
+        "nye",
+        "rap"
+      ],
+      "zh-CN": "吸收",
+      "zhPinyin": "xī shōu",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Verb",
+          "ipa": "/əbˈzɔːb/",
+          "syllables": [
+            "ab",
+            "sorb"
+          ],
+          "phonics": "Unstressed ab (/əb/) + stressed sorb (/ˈzɔːb/ in British RP)",
+          "definition": "To soak up or take in liquid slowly, just like a dry sponge soaking up water.",
+          "example": "Tiny root hairs absorb rainwater from the damp garden soil.",
+          "grammarNote": "Verb forms: absorb, absorbs, absorbing, absorbed. Past tense is regular."
+        },
+        "ms-MY": {
+          "pos": "Kata Kerja Transitif",
+          "sukuKata": [
+            "me",
+            "nye",
+            "rap"
+          ],
+          "polaSukuKata": "KV + KV + KVK",
+          "kataDasar": "serap (Imbuhan awalan meN-)",
+          "penjodohBilangan": "",
+          "definition": "Menyedut atau meresap masuk cecair seperti span yang menyedut air.",
+          "example": "Rerambut akar menyerap air hujan dari dalam tanah yang lembap."
+        },
+        "zh-CN": {
+          "pos": "动词",
+          "pinyin": "xī shōu",
+          "definition": "像海绵一样把水分等吸进里面，也指植物吸收阳光的能量。",
+          "example": "细小的根毛从泥土中吸收水分。",
+          "collocations": [
+            "吸收水分",
+            "吸收阳光",
+            "吸收养分"
+          ],
+          "characters": [
+            {
+              "char": "吸",
+              "pinyin": "xī",
+              "radical": "口",
+              "strokeCount": 6,
+              "structure": "左右结构",
+              "strokeNames": [
+                "竖",
+                "横折",
+                "横",
+                "撇",
+                "横折折撇",
+                "捺"
+              ]
+            },
+            {
+              "char": "收",
+              "pinyin": "shōu",
+              "radical": "攵",
+              "strokeCount": 6,
+              "structure": "左右结构",
+              "strokeNames": [
+                "竖提",
+                "竖",
+                "撇",
+                "横",
+                "撇",
+                "捺"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nutrients",
+      "en-GB": "nutrients",
+      "ms-MY": "nutrien",
+      "msSyllables": [
+        "nu",
+        "tri",
+        "en"
+      ],
+      "zh-CN": "养分",
+      "zhPinyin": "yǎng fèn",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun (Plural)",
+          "ipa": "/ˈnjuːtriənts/",
+          "syllables": [
+            "nu",
+            "tri",
+            "ents"
+          ],
+          "phonics": "British RP nu (/njuː/) + tri (/tri/) + ents (/ənts/)",
+          "definition": "Important natural minerals and substances that living things need to grow strong and stay healthy.",
+          "example": "Dissolved nutrients in the soil help the green plant stay healthy.",
+          "grammarNote": "Singular: 'nutrient'. Plural: 'nutrients'. Pronounced with /njuː/ at the start in British English."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "nu",
+            "tri",
+            "en"
+          ],
+          "polaSukuKata": "KV + KKV + VK",
+          "kataDasar": "nutrien",
+          "penjodohBilangan": "",
+          "definition": "Zat mineral dan bahan semula jadi penting yang diperlukan oleh tumbuhan untuk membesar dengan sihat.",
+          "example": "Akar menyerap nutrien terlarut bersama air dari dalam tanah."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "yǎng fèn",
+          "definition": "能帮助植物或其他生物健康生长的营养物质。",
+          "example": "肥沃的泥土里有丰富的养分。",
+          "collocations": [
+            "吸收养分",
+            "充足养分",
+            "植物养分"
+          ],
+          "characters": [
+            {
+              "char": "养",
+              "pinyin": "yǎng",
+              "radical": "八",
+              "strokeCount": 9,
+              "structure": "上下结构",
+              "strokeNames": [
+                "点",
+                "撇",
+                "横",
+                "横",
+                "横",
+                "撇",
+                "捺",
+                "撇",
+                "竖"
+              ]
+            },
+            {
+              "char": "分",
+              "pinyin": "fèn",
+              "radical": "刀",
+              "strokeCount": 4,
+              "structure": "上下结构",
+              "strokeNames": [
+                "撇",
+                "捺",
+                "横折钩",
+                "撇"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stem",
+      "en-GB": "stem",
+      "ms-MY": "batang",
+      "msSyllables": [
+        "ba",
+        "tang"
+      ],
+      "zh-CN": "茎",
+      "zhPinyin": "jīng",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/stem/",
+          "syllables": [
+            "stem"
+          ],
+          "phonics": "Blend st + short vowel e (/e/) + m",
+          "definition": "The main upright stalk of a plant that supports leaves and flowers and carries water upwards.",
+          "example": "Water travels up tiny tubes inside the green stem.",
+          "grammarNote": "Countable noun (a stem, two stems). Trees have thick woody stems called trunks."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "ba",
+            "tang"
+          ],
+          "polaSukuKata": "KV + KVK",
+          "kataDasar": "batang",
+          "penjodohBilangan": "sebatang",
+          "definition": "Bahagian utama tumbuhan yang menyokong daun serta bunga dan membawa air dari akar ke atas.",
+          "example": "Air dan nutrien mengalir naik melalui batang ke setiap daun."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "jīng",
+          "definition": "植物支撑叶子和花朵、并把水分和养分从根往上输送的部分。",
+          "example": "茎里面的细管把水分送到每一片叶子。",
+          "collocations": [
+            "植物茎部",
+            "细茎",
+            "根茎叶"
+          ],
+          "characters": [
+            {
+              "char": "茎",
+              "pinyin": "jīng",
+              "radical": "艹",
+              "strokeCount": 8,
+              "structure": "上下结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "竖",
+                "横撇",
+                "点",
+                "横",
+                "竖",
+                "横"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaf",
+      "en-GB": "leaf",
+      "ms-MY": "daun",
+      "msSyllables": [
+        "da",
+        "un"
+      ],
+      "zh-CN": "叶子",
+      "zhPinyin": "yè zi",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/liːf/",
+          "syllables": [
+            "leaf"
+          ],
+          "phonics": "l + vowel team ea (/iː/) + f",
+          "definition": "A flat, usually green part of a plant that catches sunlight and makes food for the plant.",
+          "example": "Fine veins carry rainwater across every green leaf.",
+          "grammarNote": "Irregular plural: one leaf, two leaves (change 'f' to 'ves')."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "da",
+            "un"
+          ],
+          "polaSukuKata": "KV + VK",
+          "kataDasar": "daun",
+          "penjodohBilangan": "sehelai daun",
+          "definition": "Bahagian tumbuhan yang nipis dan lazimnya hijau untuk menyerap cahaya matahari dan membuat makanan.",
+          "example": "Sehelai daun hijau menggunakan cahaya matahari untuk berfotosintesis."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "yè zi",
+          "definition": "长在植物茎或枝上的扁平部分，大多是绿色，负责利用阳光制造食物；“子”读轻声。",
+          "example": "阳光照在翠绿的叶子上。",
+          "collocations": [
+            "绿叶子",
+            "一片叶子",
+            "树叶"
+          ],
+          "characters": [
+            {
+              "char": "叶",
+              "pinyin": "yè",
+              "radical": "口",
+              "strokeCount": 5,
+              "structure": "左右结构",
+              "strokeNames": [
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "竖"
+              ]
+            },
+            {
+              "char": "子",
+              "pinyin": "zi",
+              "radical": "子",
+              "strokeCount": 3,
+              "structure": "独体字",
+              "strokeNames": [
+                "横撇",
+                "弯钩",
+                "横"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sunlight",
+      "en-GB": "sunlight",
+      "ms-MY": "cahaya matahari",
+      "msSyllables": [
+        "ca",
+        "ha",
+        "ya ",
+        "ma",
+        "ta",
+        "ha",
+        "ri"
+      ],
+      "zh-CN": "阳光",
+      "zhPinyin": "yáng guāng",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun (Uncountable)",
+          "ipa": "/ˈsʌnlaɪt/",
+          "syllables": [
+            "sun",
+            "light"
+          ],
+          "phonics": "sun (/sʌn/) + light (trigraph igh makes /aɪ/)",
+          "definition": "Warm, bright light energy that shines down from the Sun onto the Earth.",
+          "example": "Green leaves catch warm morning sunlight to power photosynthesis.",
+          "grammarNote": "Compound uncountable noun formed from 'sun' + 'light'."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "ca",
+            "ha",
+            "ya ",
+            "ma",
+            "ta",
+            "ha",
+            "ri"
+          ],
+          "polaSukuKata": "KV+KV+KV • KV+KV+KV+KV",
+          "kataDasar": "cahaya + matahari (Kata Majmuk)",
+          "penjodohBilangan": "",
+          "definition": "Sinar dan tenaga terang yang dipancarkan oleh matahari ke bumi.",
+          "example": "Tumbuhan hijau memerlukan cahaya matahari untuk membuat makanan."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "yáng guāng",
+          "definition": "从太阳照耀到大地上温暖明亮的光线和能量。",
+          "example": "早上温暖的阳光洒满整个花园。",
+          "collocations": [
+            "温暖的阳光",
+            "阳光充足",
+            "晒太阳"
+          ],
+          "characters": [
+            {
+              "char": "阳",
+              "pinyin": "yáng",
+              "radical": "阝",
+              "strokeCount": 6,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横撇弯钩",
+                "竖",
+                "竖",
+                "横折",
+                "横",
+                "横"
+              ]
+            },
+            {
+              "char": "光",
+              "pinyin": "guāng",
+              "radical": "儿",
+              "strokeCount": 6,
+              "structure": "上下结构",
+              "strokeNames": [
+                "竖",
+                "点",
+                "撇",
+                "横",
+                "撇",
+                "竖弯钩"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "air",
+      "en-GB": "air",
+      "ms-MY": "udara",
+      "msSyllables": [
+        "u",
+        "da",
+        "ra"
+      ],
+      "zh-CN": "空气",
+      "zhPinyin": "kōng qì",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun (Uncountable)",
+          "ipa": "/eə/",
+          "syllables": [
+            "air"
+          ],
+          "phonics": "Trigraph air (/eə/ in British RP, smooth vowel glide)",
+          "definition": "The invisible mixture of gases around us that people breathe and plants use to make food.",
+          "example": "Tiny openings underneath each leaf take in air gently.",
+          "grammarNote": "Uncountable noun. Notice that 'fresh air' takes a singular verb ('Air is clean')."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "u",
+            "da",
+            "ra"
+          ],
+          "polaSukuKata": "V + KV + KV",
+          "kataDasar": "udara",
+          "penjodohBilangan": "",
+          "definition": "Campuran gas di sekeliling kita yang kita sedut semasa bernafas dan diperlukan oleh tumbuhan.",
+          "example": "Liang seni pada daun menyerap udara bersih untuk fotosintesis."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "kōng qì",
+          "definition": "包围着地球、看不见也摸不着的气体，人和动物需要呼吸它，植物也需要它制造食物。",
+          "example": "花园里的空气非常清新。",
+          "collocations": [
+            "新鲜空气",
+            "呼吸空气",
+            "空气清新"
+          ],
+          "characters": [
+            {
+              "char": "空",
+              "pinyin": "kōng",
+              "radical": "穴",
+              "strokeCount": 8,
+              "structure": "上下结构",
+              "strokeNames": [
+                "点",
+                "点",
+                "横钩",
+                "撇",
+                "点",
+                "横",
+                "竖",
+                "横"
+              ]
+            },
+            {
+              "char": "气",
+              "pinyin": "qì",
+              "radical": "气",
+              "strokeCount": 4,
+              "structure": "独体字",
+              "strokeNames": [
+                "撇",
+                "横",
+                "横",
+                "横斜钩"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "photosynthesis",
+      "en-GB": "photosynthesis",
+      "ms-MY": "fotosintesis",
+      "msSyllables": [
+        "fo",
+        "to",
+        "sin",
+        "te",
+        "sis"
+      ],
+      "zh-CN": "光合作用",
+      "zhPinyin": "guāng hé zuò yòng",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun (Uncountable)",
+          "ipa": "/ˌfəʊtəʊˈsɪnθəsɪs/",
+          "syllables": [
+            "pho",
+            "to",
+            "syn",
+            "the",
+            "sis"
+          ],
+          "phonics": "ph (/f/) in photo- ('light', /ˌfəʊtəʊ/) + syn- (/sɪn/) + the (/θə/) + sis (/sɪs/)",
+          "definition": "The amazing process by which green plants use sunlight, water and carbon dioxide gas from air to make food and release oxygen.",
+          "example": "During photosynthesis, green leaves turn sunlight, water and air into plant food.",
+          "grammarNote": "Key Science noun from Greek: 'photo' means light, and 'synthesis' means putting together."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am (Sains)",
+          "sukuKata": [
+            "fo",
+            "to",
+            "sin",
+            "te",
+            "sis"
+          ],
+          "polaSukuKata": "KV + KV + KVK + KV + KVK",
+          "kataDasar": "fotosintesis",
+          "penjodohBilangan": "",
+          "definition": "Proses tumbuhan hijau menghasilkan makanan sendiri menggunakan cahaya matahari, air, dan gas karbon dioksida daripada udara serta membebaskan oksigen.",
+          "example": "Proses fotosintesis berlaku di dalam daun pada waktu siang."
+        },
+        "zh-CN": {
+          "pos": "名词（科学）",
+          "pinyin": "guāng hé zuò yòng",
+          "definition": "绿色植物在阳光照射下，利用水分和空气中的二氧化碳制造食物并释放氧气的过程。",
+          "example": "植物通过光合作用为自己制造食物。",
+          "collocations": [
+            "进行光合作用",
+            "光合过程",
+            "绿色植物"
+          ],
+          "characters": [
+            {
+              "char": "光",
+              "pinyin": "guāng",
+              "radical": "儿",
+              "strokeCount": 6,
+              "structure": "上下结构",
+              "strokeNames": [
+                "竖",
+                "点",
+                "撇",
+                "横",
+                "撇",
+                "竖弯钩"
+              ]
+            },
+            {
+              "char": "合",
+              "pinyin": "hé",
+              "radical": "口",
+              "strokeCount": 6,
+              "structure": "上下结构",
+              "strokeNames": [
+                "撇",
+                "捺",
+                "横",
+                "竖",
+                "横折",
+                "横"
+              ]
+            },
+            {
+              "char": "作",
+              "pinyin": "zuò",
+              "radical": "亻",
+              "strokeCount": 7,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇",
+                "竖",
+                "撇",
+                "横",
+                "竖",
+                "横",
+                "横"
+              ]
+            },
+            {
+              "char": "用",
+              "pinyin": "yòng",
+              "radical": "用",
+              "strokeCount": 5,
+              "structure": "独体字",
+              "strokeNames": [
+                "撇",
+                "横折钩",
+                "横",
+                "横",
+                "竖"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "oxygen",
+      "en-GB": "oxygen",
+      "ms-MY": "oksigen",
+      "msSyllables": [
+        "ok",
+        "si",
+        "gen"
+      ],
+      "zh-CN": "氧气",
+      "zhPinyin": "yǎng qì",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun (Uncountable)",
+          "ipa": "/ˈɒksɪdʒən/",
+          "syllables": [
+            "ox",
+            "y",
+            "gen"
+          ],
+          "phonics": "British RP ox (/ɒks/) + y (/ɪ/) + soft 'g' gen (/dʒən/)",
+          "definition": "An invisible gas in the air that plants release during photosynthesis and that people and animals must breathe to live.",
+          "example": "Healthy garden plants release fresh oxygen into the air.",
+          "grammarNote": "Uncountable Science noun. Always spelt with 'y' and soft 'g' sounding like /dʒ/."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am (Sains)",
+          "sukuKata": [
+            "ok",
+            "si",
+            "gen"
+          ],
+          "polaSukuKata": "VK + KV + KVK",
+          "kataDasar": "oksigen",
+          "penjodohBilangan": "",
+          "definition": "Gas dalam udara yang dibebaskan oleh tumbuhan semasa fotosintesis dan diperlukan untuk bernafas.",
+          "example": "Manusia dan haiwan menyedut oksigen bersih setiap hari."
+        },
+        "zh-CN": {
+          "pos": "名词（科学）",
+          "pinyin": "yǎng qì",
+          "definition": "空气中一种看不见的气体，由绿色植物通过光合作用释放，是人类和动物呼吸不可缺少的。",
+          "example": "植物释放出新鲜的氧气，让我们自由呼吸。",
+          "collocations": [
+            "新鲜氧气",
+            "释放氧气",
+            "呼吸氧气"
+          ],
+          "characters": [
+            {
+              "char": "氧",
+              "pinyin": "yǎng",
+              "radical": "气",
+              "strokeCount": 10,
+              "structure": "半包围结构",
+              "strokeNames": [
+                "撇",
+                "横",
+                "横",
+                "横斜钩",
+                "点",
+                "撇",
+                "横",
+                "横",
+                "横",
+                "竖"
+              ]
+            },
+            {
+              "char": "气",
+              "pinyin": "qì",
+              "radical": "气",
+              "strokeCount": 4,
+              "structure": "独体字",
+              "strokeNames": [
+                "撇",
+                "横",
+                "横",
+                "横斜钩"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "grow",
+      "en-GB": "grow",
+      "ms-MY": "membesar",
+      "msSyllables": [
+        "mem",
+        "be",
+        "sar"
+      ],
+      "zh-CN": "生长",
+      "zhPinyin": "shēng zhǎng",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Verb",
+          "ipa": "/ɡrəʊ/",
+          "syllables": [
+            "grow"
+          ],
+          "phonics": "Blend gr + vowel digraph ow (/əʊ/ in British RP)",
+          "definition": "To become taller, bigger and stronger over time as a living thing develops.",
+          "example": "With sunlight and rainwater, young plants grow strong and tall.",
+          "grammarNote": "Irregular verb: grow, grew, grown (e.g. 'The hibiscus grew taller')."
+        },
+        "ms-MY": {
+          "pos": "Kata Kerja Tak Transitif",
+          "sukuKata": [
+            "mem",
+            "be",
+            "sar"
+          ],
+          "polaSukuKata": "KVK + KV + KVK",
+          "kataDasar": "besar (Imbuhan awalan meN-)",
+          "penjodohBilangan": "",
+          "definition": "Menjadi semakin tinggi, besar, dan matang seiring dengan masa.",
+          "example": "Pokok bunga raya itu membesar dengan subur selepas menerima cahaya matahari."
+        },
+        "zh-CN": {
+          "pos": "动词",
+          "pinyin": "shēng zhǎng",
+          "definition": "生物由小变大、由矮变高，一天天茁壮发育；在这里“长”读 zhǎng。",
+          "example": "有了充足的水分和阳光，小植物慢慢生长。",
+          "collocations": [
+            "健康生长",
+            "茁壮生长",
+            "生长过程"
+          ],
+          "characters": [
+            {
+              "char": "生",
+              "pinyin": "shēng",
+              "radical": "生",
+              "strokeCount": 5,
+              "structure": "独体字",
+              "strokeNames": [
+                "撇",
+                "横",
+                "横",
+                "竖",
+                "横"
+              ]
+            },
+            {
+              "char": "长",
+              "pinyin": "zhǎng",
+              "radical": "长",
+              "strokeCount": 4,
+              "structure": "独体字",
+              "strokeNames": [
+                "撇",
+                "横",
+                "竖提",
+                "捺"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "flower",
+      "en-GB": "flower",
+      "ms-MY": "bunga",
+      "msSyllables": [
+        "bu",
+        "nga"
+      ],
+      "zh-CN": "花朵",
+      "zhPinyin": "huā duǒ",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈflaʊə/",
+          "syllables": [
+            "flow",
+            "er"
+          ],
+          "phonics": "Blend fl + ow (/aʊ/) + ending er (/ə/ in British RP)",
+          "definition": "The colourful, often scented part of a plant where seeds develop to make new plants.",
+          "example": "A bright red hibiscus flower opened on the sunny bush.",
+          "grammarNote": "Countable noun (a flower, bright flowers). The red hibiscus is Malaysia’s national flower."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "bu",
+            "nga"
+          ],
+          "polaSukuKata": "KV + KV",
+          "kataDasar": "bunga",
+          "penjodohBilangan": "sekuntum bunga",
+          "definition": "Bahagian tumbuhan yang berwarna-warni dan menghasilkan biji benih untuk pembiakan.",
+          "example": "Sekuntum bunga raya merah berkembang mekar di kebun Datuk."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "huā duǒ",
+          "definition": "植物开花的部分，通常有鲜艳的花瓣，能够结出种子。",
+          "example": "大红花枝头开出一朵鲜红的花朵。",
+          "collocations": [
+            "美丽的花朵",
+            "一朵花",
+            "花朵绽放"
+          ],
+          "characters": [
+            {
+              "char": "花",
+              "pinyin": "huā",
+              "radical": "艹",
+              "strokeCount": 7,
+              "structure": "上下结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "竖",
+                "撇",
+                "竖",
+                "撇",
+                "竖弯钩"
+              ]
+            },
+            {
+              "char": "朵",
+              "pinyin": "duǒ",
+              "radical": "木",
+              "strokeCount": 6,
+              "structure": "上下结构",
+              "strokeNames": [
+                "撇",
+                "横折弯",
+                "横",
+                "竖",
+                "撇",
+                "捺"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "image": "assets/books/book-04-how-plants-drink/images/page_01.webp",
+      "scene": "From the dry wooden verandah of a cosy Malaysian house, eight-year-old Hana and smiling Grandpa watch warm afternoon rain falling gently onto a leafy green hibiscus plant with closed buds in the lush backyard garden.",
+      "targetIds": [
+        "rainwater",
+        "plant"
+      ],
+      "text": {
+        "en-GB": "Warm afternoon rainwater falls gently onto Grandpa’s garden. Hana watches the green plant from the verandah.",
+        "ms-MY": "Air hujan petang turun dengan lembut ke kebun Datuk. Hana memerhatikan tumbuhan hijau itu dari anjung.",
+        "zh-CN": "午后的雨水轻轻洒在爷爷的花园里。哈娜站在走廊上，静静地看着那株绿色的植物。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Warm afternoon "
+          },
+          {
+            "t": "rainwater",
+            "target": "rainwater"
+          },
+          {
+            "t": " falls gently onto Grandpa’s garden. Hana watches the green "
+          },
+          {
+            "t": "plant",
+            "target": "plant"
+          },
+          {
+            "t": " from the verandah."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Air hujan",
+            "target": "rainwater",
+            "syl": [
+              "A",
+              "ir ",
+              "hu",
+              "jan"
+            ]
+          },
+          {
+            "t": " petang turun dengan lembut ke kebun Datuk. Hana memerhatikan "
+          },
+          {
+            "t": "tumbuhan",
+            "target": "plant",
+            "syl": [
+              "tum",
+              "bu",
+              "han"
+            ]
+          },
+          {
+            "t": " hijau itu dari anjung."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "午",
+            "py": [
+              "wǔ"
+            ]
+          },
+          {
+            "t": "后",
+            "py": [
+              "hòu"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "雨水",
+            "py": [
+              "yǔ",
+              "shuǐ"
+            ],
+            "target": "rainwater"
+          },
+          {
+            "t": "轻",
+            "py": [
+              "qīng"
+            ]
+          },
+          {
+            "t": "轻",
+            "py": [
+              "qīng"
+            ]
+          },
+          {
+            "t": "洒",
+            "py": [
+              "sǎ"
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "爷",
+            "py": [
+              "yé"
+            ]
+          },
+          {
+            "t": "爷",
+            "py": [
+              "ye"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "花",
+            "py": [
+              "huā"
+            ]
+          },
+          {
+            "t": "园",
+            "py": [
+              "yuán"
+            ]
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "哈",
+            "py": [
+              "hā"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "站",
+            "py": [
+              "zhàn"
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "走",
+            "py": [
+              "zǒu"
+            ]
+          },
+          {
+            "t": "廊",
+            "py": [
+              "láng"
+            ]
+          },
+          {
+            "t": "上",
+            "py": [
+              "shàng"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "静",
+            "py": [
+              "jìng"
+            ]
+          },
+          {
+            "t": "静",
+            "py": [
+              "jìng"
+            ]
+          },
+          {
+            "t": "地",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "看",
+            "py": [
+              "kàn"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "那",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "株",
+            "py": [
+              "zhū"
+            ]
+          },
+          {
+            "t": "绿",
+            "py": [
+              "lǜ"
+            ]
+          },
+          {
+            "t": "色",
+            "py": [
+              "sè"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "植物",
+            "py": [
+              "zhí",
+              "wù"
+            ],
+            "target": "plant"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "image": "assets/books/book-04-how-plants-drink/images/page_02.webp",
+      "scene": "After the rain stops, soft sunbeams brighten the garden. Hana kneels on the stepping-stone path holding her small magnifying glass beside the wet green hibiscus plant, looking up curiously at smiling Grandpa crouching next to her.",
+      "targetIds": [
+        "plant",
+        "rainwater"
+      ],
+      "text": {
+        "en-GB": "When the rain stops, Hana kneels beside the plant. How does it drink rainwater without a mouth?",
+        "ms-MY": "Selepas hujan berhenti, Hana melutut di tepi tumbuhan itu. Bagaimanakah pokok itu minum air hujan tanpa mulut?",
+        "zh-CN": "雨停后，哈娜蹲在这株植物旁边，好奇地问爷爷：“它没有嘴巴，怎样喝雨水呢？”"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "When the rain stops, Hana kneels beside the "
+          },
+          {
+            "t": "plant",
+            "target": "plant"
+          },
+          {
+            "t": ". How does it drink "
+          },
+          {
+            "t": "rainwater",
+            "target": "rainwater"
+          },
+          {
+            "t": " without a mouth?"
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Selepas hujan berhenti, Hana melutut di tepi "
+          },
+          {
+            "t": "tumbuhan",
+            "target": "plant",
+            "syl": [
+              "tum",
+              "bu",
+              "han"
+            ]
+          },
+          {
+            "t": " itu. Bagaimanakah pokok itu minum "
+          },
+          {
+            "t": "air hujan",
+            "target": "rainwater",
+            "syl": [
+              "a",
+              "ir ",
+              "hu",
+              "jan"
+            ]
+          },
+          {
+            "t": " tanpa mulut?"
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "雨",
+            "py": [
+              "yǔ"
+            ]
+          },
+          {
+            "t": "停",
+            "py": [
+              "tíng"
+            ]
+          },
+          {
+            "t": "后",
+            "py": [
+              "hòu"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "哈",
+            "py": [
+              "hā"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "蹲",
+            "py": [
+              "dūn"
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "这",
+            "py": [
+              "zhè"
+            ]
+          },
+          {
+            "t": "株",
+            "py": [
+              "zhū"
+            ]
+          },
+          {
+            "t": "植物",
+            "py": [
+              "zhí",
+              "wù"
+            ],
+            "target": "plant"
+          },
+          {
+            "t": "旁",
+            "py": [
+              "páng"
+            ]
+          },
+          {
+            "t": "边",
+            "py": [
+              "biān"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "好",
+            "py": [
+              "hào"
+            ]
+          },
+          {
+            "t": "奇",
+            "py": [
+              "qí"
+            ]
+          },
+          {
+            "t": "地",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "问",
+            "py": [
+              "wèn"
+            ]
+          },
+          {
+            "t": "爷",
+            "py": [
+              "yé"
+            ]
+          },
+          {
+            "t": "爷",
+            "py": [
+              "ye"
+            ]
+          },
+          {
+            "t": "：",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "“",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "它",
+            "py": [
+              "tā"
+            ]
+          },
+          {
+            "t": "没",
+            "py": [
+              "méi"
+            ]
+          },
+          {
+            "t": "有",
+            "py": [
+              "yǒu"
+            ]
+          },
+          {
+            "t": "嘴",
+            "py": [
+              "zuǐ"
+            ]
+          },
+          {
+            "t": "巴",
+            "py": [
+              "ba"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "怎",
+            "py": [
+              "zěn"
+            ]
+          },
+          {
+            "t": "样",
+            "py": [
+              "yàng"
+            ]
+          },
+          {
+            "t": "喝",
+            "py": [
+              "hē"
+            ]
+          },
+          {
+            "t": "雨水",
+            "py": [
+              "yǔ",
+              "shuǐ"
+            ],
+            "target": "rainwater"
+          },
+          {
+            "t": "呢",
+            "py": [
+              "ne"
+            ]
+          },
+          {
+            "t": "？",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "”",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 3,
+      "image": "assets/books/book-04-how-plants-drink/images/page_03.webp",
+      "scene": "Warm close-up watercolour view of Grandpa pointing gently at the dark, damp, crumbly brown soil around the woody base of the hibiscus stem while sparkling rainwater droplets soak downward into the earth and Hana watches intently.",
+      "targetIds": [
+        "soil",
+        "rainwater",
+        "plant"
+      ],
+      "text": {
+        "en-GB": "Grandpa points to the damp brown soil. Rainwater sinks deep underground where hidden plant helpers wait.",
+        "ms-MY": "Datuk menunjuk ke arah tanah coklat yang lembap. Air hujan meresap jauh ke dalam tanah, tempat pembantu kecil tumbuhan menunggu.",
+        "zh-CN": "爷爷指着湿润的棕色泥土说，雨水渗进深深的泥土里，那里藏着植物的小帮手。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Grandpa points to the damp brown "
+          },
+          {
+            "t": "soil",
+            "target": "soil"
+          },
+          {
+            "t": ". "
+          },
+          {
+            "t": "Rainwater",
+            "target": "rainwater"
+          },
+          {
+            "t": " sinks deep underground where hidden "
+          },
+          {
+            "t": "plant",
+            "target": "plant"
+          },
+          {
+            "t": " helpers wait."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Datuk menunjuk ke arah "
+          },
+          {
+            "t": "tanah",
+            "target": "soil",
+            "syl": [
+              "ta",
+              "nah"
+            ]
+          },
+          {
+            "t": " coklat yang lembap. "
+          },
+          {
+            "t": "Air hujan",
+            "target": "rainwater",
+            "syl": [
+              "A",
+              "ir ",
+              "hu",
+              "jan"
+            ]
+          },
+          {
+            "t": " meresap jauh ke dalam "
+          },
+          {
+            "t": "tanah",
+            "target": "soil",
+            "syl": [
+              "ta",
+              "nah"
+            ]
+          },
+          {
+            "t": ", tempat pembantu kecil "
+          },
+          {
+            "t": "tumbuhan",
+            "target": "plant",
+            "syl": [
+              "tum",
+              "bu",
+              "han"
+            ]
+          },
+          {
+            "t": " menunggu."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "爷",
+            "py": [
+              "yé"
+            ]
+          },
+          {
+            "t": "爷",
+            "py": [
+              "ye"
+            ]
+          },
+          {
+            "t": "指",
+            "py": [
+              "zhǐ"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "湿",
+            "py": [
+              "shī"
+            ]
+          },
+          {
+            "t": "润",
+            "py": [
+              "rùn"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "棕",
+            "py": [
+              "zōng"
+            ]
+          },
+          {
+            "t": "色",
+            "py": [
+              "sè"
+            ]
+          },
+          {
+            "t": "泥土",
+            "py": [
+              "ní",
+              "tǔ"
+            ],
+            "target": "soil"
+          },
+          {
+            "t": "说",
+            "py": [
+              "shuō"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "雨水",
+            "py": [
+              "yǔ",
+              "shuǐ"
+            ],
+            "target": "rainwater"
+          },
+          {
+            "t": "渗",
+            "py": [
+              "shèn"
+            ]
+          },
+          {
+            "t": "进",
+            "py": [
+              "jìn"
+            ]
+          },
+          {
+            "t": "深",
+            "py": [
+              "shēn"
+            ]
+          },
+          {
+            "t": "深",
+            "py": [
+              "shēn"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "泥土",
+            "py": [
+              "ní",
+              "tǔ"
+            ],
+            "target": "soil"
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "那",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "藏",
+            "py": [
+              "cáng"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "植物",
+            "py": [
+              "zhí",
+              "wù"
+            ],
+            "target": "plant"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "小",
+            "py": [
+              "xiǎo"
+            ]
+          },
+          {
+            "t": "帮",
+            "py": [
+              "bāng"
+            ]
+          },
+          {
+            "t": "手",
+            "py": [
+              "shǒu"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 4,
+      "image": "assets/books/book-04-how-plants-drink/images/page_04.webp",
+      "scene": "Clear children's science cutaway watercolour illustration showing the sunny garden surface and lower green hibiscus stem at top, and a rich dark-brown underground cross-section below where strong cream-brown branching roots spread wide and deep through moist soil and tiny pebbles. Zero text labels.",
+      "targetIds": [
+        "soil",
+        "roots",
+        "plant"
+      ],
+      "text": {
+        "en-GB": "Beneath the soil, strong branching roots spread wide. These roots anchor the plant firmly in the ground.",
+        "ms-MY": "Di bawah tanah, akar yang kuat bercabang luas. Akar ini mencengkam tumbuhan dengan kukuh di dalam tanah.",
+        "zh-CN": "在泥土下面，强壮的根向四周伸展。这些根紧紧抓住泥土，让植物稳稳地站立。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Beneath the "
+          },
+          {
+            "t": "soil",
+            "target": "soil"
+          },
+          {
+            "t": ", strong branching "
+          },
+          {
+            "t": "roots",
+            "target": "roots"
+          },
+          {
+            "t": " spread wide. These "
+          },
+          {
+            "t": "roots",
+            "target": "roots"
+          },
+          {
+            "t": " anchor the "
+          },
+          {
+            "t": "plant",
+            "target": "plant"
+          },
+          {
+            "t": " firmly in the ground."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Di bawah "
+          },
+          {
+            "t": "tanah",
+            "target": "soil",
+            "syl": [
+              "ta",
+              "nah"
+            ]
+          },
+          {
+            "t": ", "
+          },
+          {
+            "t": "akar",
+            "target": "roots",
+            "syl": [
+              "a",
+              "kar"
+            ]
+          },
+          {
+            "t": " yang kuat bercabang luas. "
+          },
+          {
+            "t": "Akar",
+            "target": "roots",
+            "syl": [
+              "A",
+              "kar"
+            ]
+          },
+          {
+            "t": " ini mencengkam "
+          },
+          {
+            "t": "tumbuhan",
+            "target": "plant",
+            "syl": [
+              "tum",
+              "bu",
+              "han"
+            ]
+          },
+          {
+            "t": " dengan kukuh di dalam "
+          },
+          {
+            "t": "tanah",
+            "target": "soil",
+            "syl": [
+              "ta",
+              "nah"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "泥土",
+            "py": [
+              "ní",
+              "tǔ"
+            ],
+            "target": "soil"
+          },
+          {
+            "t": "下",
+            "py": [
+              "xià"
+            ]
+          },
+          {
+            "t": "面",
+            "py": [
+              "miàn"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "强",
+            "py": [
+              "qiáng"
+            ]
+          },
+          {
+            "t": "壮",
+            "py": [
+              "zhuàng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "根",
+            "py": [
+              "gēn"
+            ],
+            "target": "roots"
+          },
+          {
+            "t": "向",
+            "py": [
+              "xiàng"
+            ]
+          },
+          {
+            "t": "四",
+            "py": [
+              "sì"
+            ]
+          },
+          {
+            "t": "周",
+            "py": [
+              "zhōu"
+            ]
+          },
+          {
+            "t": "伸",
+            "py": [
+              "shēn"
+            ]
+          },
+          {
+            "t": "展",
+            "py": [
+              "zhǎn"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "这",
+            "py": [
+              "zhè"
+            ]
+          },
+          {
+            "t": "些",
+            "py": [
+              "xiē"
+            ]
+          },
+          {
+            "t": "根",
+            "py": [
+              "gēn"
+            ],
+            "target": "roots"
+          },
+          {
+            "t": "紧",
+            "py": [
+              "jǐn"
+            ]
+          },
+          {
+            "t": "紧",
+            "py": [
+              "jǐn"
+            ]
+          },
+          {
+            "t": "抓",
+            "py": [
+              "zhuā"
+            ]
+          },
+          {
+            "t": "住",
+            "py": [
+              "zhù"
+            ]
+          },
+          {
+            "t": "泥土",
+            "py": [
+              "ní",
+              "tǔ"
+            ],
+            "target": "soil"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "让",
+            "py": [
+              "ràng"
+            ]
+          },
+          {
+            "t": "植物",
+            "py": [
+              "zhí",
+              "wù"
+            ],
+            "target": "plant"
+          },
+          {
+            "t": "稳",
+            "py": [
+              "wěn"
+            ]
+          },
+          {
+            "t": "稳",
+            "py": [
+              "wěn"
+            ]
+          },
+          {
+            "t": "地",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "站",
+            "py": [
+              "zhàn"
+            ]
+          },
+          {
+            "t": "立",
+            "py": [
+              "lì"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 5,
+      "image": "assets/books/book-04-how-plants-drink/images/page_05.webp",
+      "scene": "Close-up underground watercolour science cutaway showing a pale-brown root tip covered in delicate feathery translucent root hairs reaching between moist dark soil crumbs, soaking up sparkling clear-blue rainwater droplets. Zero text labels.",
+      "targetIds": [
+        "roots",
+        "absorb",
+        "rainwater",
+        "soil"
+      ],
+      "text": {
+        "en-GB": "Millions of tiny root hairs cover the roots. Like soft sponges, they absorb fresh rainwater from the soil.",
+        "ms-MY": "Rerambut akar yang sangat halus meliputi akar. Seperti span lembut, akar menyerap air hujan dari celah tanah.",
+        "zh-CN": "根的表面长满细小的根毛。它们像柔软的小海绵，从泥土缝隙中吸收新鲜的雨水。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Millions of tiny root hairs cover the "
+          },
+          {
+            "t": "roots",
+            "target": "roots"
+          },
+          {
+            "t": ". Like soft sponges, they "
+          },
+          {
+            "t": "absorb",
+            "target": "absorb"
+          },
+          {
+            "t": " fresh "
+          },
+          {
+            "t": "rainwater",
+            "target": "rainwater"
+          },
+          {
+            "t": " from the "
+          },
+          {
+            "t": "soil",
+            "target": "soil"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Rerambut "
+          },
+          {
+            "t": "akar",
+            "target": "roots",
+            "syl": [
+              "a",
+              "kar"
+            ]
+          },
+          {
+            "t": " yang sangat halus meliputi "
+          },
+          {
+            "t": "akar",
+            "target": "roots",
+            "syl": [
+              "a",
+              "kar"
+            ]
+          },
+          {
+            "t": ". Seperti span lembut, "
+          },
+          {
+            "t": "akar",
+            "target": "roots",
+            "syl": [
+              "a",
+              "kar"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "menyerap",
+            "target": "absorb",
+            "syl": [
+              "me",
+              "nye",
+              "rap"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "air hujan",
+            "target": "rainwater",
+            "syl": [
+              "a",
+              "ir ",
+              "hu",
+              "jan"
+            ]
+          },
+          {
+            "t": " dari celah "
+          },
+          {
+            "t": "tanah",
+            "target": "soil",
+            "syl": [
+              "ta",
+              "nah"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "根",
+            "py": [
+              "gēn"
+            ],
+            "target": "roots"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "表",
+            "py": [
+              "biǎo"
+            ]
+          },
+          {
+            "t": "面",
+            "py": [
+              "miàn"
+            ]
+          },
+          {
+            "t": "长",
+            "py": [
+              "zhǎng"
+            ]
+          },
+          {
+            "t": "满",
+            "py": [
+              "mǎn"
+            ]
+          },
+          {
+            "t": "细",
+            "py": [
+              "xì"
+            ]
+          },
+          {
+            "t": "小",
+            "py": [
+              "xiǎo"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "根",
+            "py": [
+              "gēn"
+            ],
+            "target": "roots"
+          },
+          {
+            "t": "毛",
+            "py": [
+              "máo"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "它",
+            "py": [
+              "tā"
+            ]
+          },
+          {
+            "t": "们",
+            "py": [
+              "men"
+            ]
+          },
+          {
+            "t": "像",
+            "py": [
+              "xiàng"
+            ]
+          },
+          {
+            "t": "柔",
+            "py": [
+              "róu"
+            ]
+          },
+          {
+            "t": "软",
+            "py": [
+              "ruǎn"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "小",
+            "py": [
+              "xiǎo"
+            ]
+          },
+          {
+            "t": "海",
+            "py": [
+              "hǎi"
+            ]
+          },
+          {
+            "t": "绵",
+            "py": [
+              "mián"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "从",
+            "py": [
+              "cóng"
+            ]
+          },
+          {
+            "t": "泥土",
+            "py": [
+              "ní",
+              "tǔ"
+            ],
+            "target": "soil"
+          },
+          {
+            "t": "缝",
+            "py": [
+              "fèng"
+            ]
+          },
+          {
+            "t": "隙",
+            "py": [
+              "xì"
+            ]
+          },
+          {
+            "t": "中",
+            "py": [
+              "zhōng"
+            ]
+          },
+          {
+            "t": "吸收",
+            "py": [
+              "xī",
+              "shōu"
+            ],
+            "target": "absorb"
+          },
+          {
+            "t": "新",
+            "py": [
+              "xīn"
+            ]
+          },
+          {
+            "t": "鲜",
+            "py": [
+              "xiān"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "雨水",
+            "py": [
+              "yǔ",
+              "shuǐ"
+            ],
+            "target": "rainwater"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 6,
+      "image": "assets/books/book-04-how-plants-drink/images/page_06.webp",
+      "scene": "Detailed underground cutaway watercolour close-up of feathery root hairs absorbing clear-blue rainwater droplets together with tiny shimmering warm-golden dissolved mineral nutrient specks drifting from rich dark soil into the pale-brown roots. Zero text labels.",
+      "targetIds": [
+        "roots",
+        "absorb",
+        "nutrients",
+        "soil",
+        "plant"
+      ],
+      "text": {
+        "en-GB": "The roots also absorb dissolved nutrients hidden in the soil. These natural nutrients keep the plant healthy.",
+        "ms-MY": "Akar juga menyerap nutrien terlarut dari dalam tanah yang subur. Nutrien semula jadi membantu tumbuhan kekal sihat.",
+        "zh-CN": "根还会顺着雨水，从肥沃的泥土里吸收溶解的养分。这些天然养分能让植物健康生长。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "The "
+          },
+          {
+            "t": "roots",
+            "target": "roots"
+          },
+          {
+            "t": " also "
+          },
+          {
+            "t": "absorb",
+            "target": "absorb"
+          },
+          {
+            "t": " dissolved "
+          },
+          {
+            "t": "nutrients",
+            "target": "nutrients"
+          },
+          {
+            "t": " hidden in the "
+          },
+          {
+            "t": "soil",
+            "target": "soil"
+          },
+          {
+            "t": ". These natural "
+          },
+          {
+            "t": "nutrients",
+            "target": "nutrients"
+          },
+          {
+            "t": " keep the "
+          },
+          {
+            "t": "plant",
+            "target": "plant"
+          },
+          {
+            "t": " healthy."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Akar",
+            "target": "roots",
+            "syl": [
+              "A",
+              "kar"
+            ]
+          },
+          {
+            "t": " juga "
+          },
+          {
+            "t": "menyerap",
+            "target": "absorb",
+            "syl": [
+              "me",
+              "nye",
+              "rap"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "nutrien",
+            "target": "nutrients",
+            "syl": [
+              "nu",
+              "tri",
+              "en"
+            ]
+          },
+          {
+            "t": " terlarut dari dalam "
+          },
+          {
+            "t": "tanah",
+            "target": "soil",
+            "syl": [
+              "ta",
+              "nah"
+            ]
+          },
+          {
+            "t": " yang subur. "
+          },
+          {
+            "t": "Nutrien",
+            "target": "nutrients",
+            "syl": [
+              "Nu",
+              "tri",
+              "en"
+            ]
+          },
+          {
+            "t": " semula jadi membantu "
+          },
+          {
+            "t": "tumbuhan",
+            "target": "plant",
+            "syl": [
+              "tum",
+              "bu",
+              "han"
+            ]
+          },
+          {
+            "t": " kekal sihat."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "根",
+            "py": [
+              "gēn"
+            ],
+            "target": "roots"
+          },
+          {
+            "t": "还",
+            "py": [
+              "hái"
+            ]
+          },
+          {
+            "t": "会",
+            "py": [
+              "huì"
+            ]
+          },
+          {
+            "t": "顺",
+            "py": [
+              "shùn"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "雨",
+            "py": [
+              "yǔ"
+            ]
+          },
+          {
+            "t": "水",
+            "py": [
+              "shuǐ"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "从",
+            "py": [
+              "cóng"
+            ]
+          },
+          {
+            "t": "肥",
+            "py": [
+              "féi"
+            ]
+          },
+          {
+            "t": "沃",
+            "py": [
+              "wò"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "泥土",
+            "py": [
+              "ní",
+              "tǔ"
+            ],
+            "target": "soil"
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "吸收",
+            "py": [
+              "xī",
+              "shōu"
+            ],
+            "target": "absorb"
+          },
+          {
+            "t": "溶",
+            "py": [
+              "róng"
+            ]
+          },
+          {
+            "t": "解",
+            "py": [
+              "jiě"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "养分",
+            "py": [
+              "yǎng",
+              "fèn"
+            ],
+            "target": "nutrients"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "这",
+            "py": [
+              "zhè"
+            ]
+          },
+          {
+            "t": "些",
+            "py": [
+              "xiē"
+            ]
+          },
+          {
+            "t": "天",
+            "py": [
+              "tiān"
+            ]
+          },
+          {
+            "t": "然",
+            "py": [
+              "rán"
+            ]
+          },
+          {
+            "t": "养分",
+            "py": [
+              "yǎng",
+              "fèn"
+            ],
+            "target": "nutrients"
+          },
+          {
+            "t": "能",
+            "py": [
+              "néng"
+            ]
+          },
+          {
+            "t": "让",
+            "py": [
+              "ràng"
+            ]
+          },
+          {
+            "t": "植物",
+            "py": [
+              "zhí",
+              "wù"
+            ],
+            "target": "plant"
+          },
+          {
+            "t": "健",
+            "py": [
+              "jiàn"
+            ]
+          },
+          {
+            "t": "康",
+            "py": [
+              "kāng"
+            ]
+          },
+          {
+            "t": "生",
+            "py": [
+              "shēng"
+            ]
+          },
+          {
+            "t": "长",
+            "py": [
+              "zhǎng"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 7,
+      "image": "assets/books/book-04-how-plants-drink/images/page_07.webp",
+      "scene": "Bright children's science cutaway watercolour illustration of an upright green hibiscus stem rising from damp garden soil into warm daylight, with a neat open vertical cross-section revealing fine hollow tube channels carrying streams of clear-blue water droplets and golden nutrient specks steadily upwards. Zero text labels or arrows.",
+      "targetIds": [
+        "nutrients",
+        "stem"
+      ],
+      "text": {
+        "en-GB": "Next, water and nutrients travel up the stem. Tiny hollow tubes inside the stem act like drinking straws.",
+        "ms-MY": "Seterusnya, air dan nutrien bergerak naik melalui batang. Salur halus di dalam batang berfungsi seperti penyedut minuman.",
+        "zh-CN": "接着，水分和养分沿着茎往上升。茎里面有许多细小的管道，就像一束神奇的吸管。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Next, water and "
+          },
+          {
+            "t": "nutrients",
+            "target": "nutrients"
+          },
+          {
+            "t": " travel up the "
+          },
+          {
+            "t": "stem",
+            "target": "stem"
+          },
+          {
+            "t": ". Tiny hollow tubes inside the "
+          },
+          {
+            "t": "stem",
+            "target": "stem"
+          },
+          {
+            "t": " act like drinking straws."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Seterusnya, air dan "
+          },
+          {
+            "t": "nutrien",
+            "target": "nutrients",
+            "syl": [
+              "nu",
+              "tri",
+              "en"
+            ]
+          },
+          {
+            "t": " bergerak naik melalui "
+          },
+          {
+            "t": "batang",
+            "target": "stem",
+            "syl": [
+              "ba",
+              "tang"
+            ]
+          },
+          {
+            "t": ". Salur halus di dalam "
+          },
+          {
+            "t": "batang",
+            "target": "stem",
+            "syl": [
+              "ba",
+              "tang"
+            ]
+          },
+          {
+            "t": " berfungsi seperti penyedut minuman."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "接",
+            "py": [
+              "jiē"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "水",
+            "py": [
+              "shuǐ"
+            ]
+          },
+          {
+            "t": "分",
+            "py": [
+              "fèn"
+            ]
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "养分",
+            "py": [
+              "yǎng",
+              "fèn"
+            ],
+            "target": "nutrients"
+          },
+          {
+            "t": "沿",
+            "py": [
+              "yán"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "茎",
+            "py": [
+              "jīng"
+            ],
+            "target": "stem"
+          },
+          {
+            "t": "往",
+            "py": [
+              "wǎng"
+            ]
+          },
+          {
+            "t": "上",
+            "py": [
+              "shàng"
+            ]
+          },
+          {
+            "t": "升",
+            "py": [
+              "shēng"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "茎",
+            "py": [
+              "jīng"
+            ],
+            "target": "stem"
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "面",
+            "py": [
+              "miàn"
+            ]
+          },
+          {
+            "t": "有",
+            "py": [
+              "yǒu"
+            ]
+          },
+          {
+            "t": "许",
+            "py": [
+              "xǔ"
+            ]
+          },
+          {
+            "t": "多",
+            "py": [
+              "duō"
+            ]
+          },
+          {
+            "t": "细",
+            "py": [
+              "xì"
+            ]
+          },
+          {
+            "t": "小",
+            "py": [
+              "xiǎo"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "管",
+            "py": [
+              "guǎn"
+            ]
+          },
+          {
+            "t": "道",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "就",
+            "py": [
+              "jiù"
+            ]
+          },
+          {
+            "t": "像",
+            "py": [
+              "xiàng"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yí"
+            ]
+          },
+          {
+            "t": "束",
+            "py": [
+              "shù"
+            ]
+          },
+          {
+            "t": "神",
+            "py": [
+              "shén"
+            ]
+          },
+          {
+            "t": "奇",
+            "py": [
+              "qí"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "吸",
+            "py": [
+              "xī"
+            ]
+          },
+          {
+            "t": "管",
+            "py": [
+              "guǎn"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 8,
+      "image": "assets/books/book-04-how-plants-drink/images/page_08.webp",
+      "scene": "Crisp close-up watercolour illustration of a vibrant emerald-green serrated hibiscus leaf attached to a slender green stem twig, with delicate branching leaf veins glowing softly pale sky-blue as fresh water spreads evenly across the whole leaf surface. Zero text labels.",
+      "targetIds": [
+        "stem",
+        "leaf"
+      ],
+      "text": {
+        "en-GB": "From the stem, water flows into every green leaf. Fine veins spread water evenly across the whole leaf.",
+        "ms-MY": "Dari batang, air mengalir masuk ke setiap daun hijau. Urat daun yang halus mengagihkan air ke seluruh daun.",
+        "zh-CN": "水分从茎流进每一片翠绿的叶子。细密的叶脉把水分均匀地送到叶子的每个角落。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "From the "
+          },
+          {
+            "t": "stem",
+            "target": "stem"
+          },
+          {
+            "t": ", water flows into every green "
+          },
+          {
+            "t": "leaf",
+            "target": "leaf"
+          },
+          {
+            "t": ". Fine veins spread water evenly across the whole "
+          },
+          {
+            "t": "leaf",
+            "target": "leaf"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Dari "
+          },
+          {
+            "t": "batang",
+            "target": "stem",
+            "syl": [
+              "ba",
+              "tang"
+            ]
+          },
+          {
+            "t": ", air mengalir masuk ke setiap "
+          },
+          {
+            "t": "daun",
+            "target": "leaf",
+            "syl": [
+              "da",
+              "un"
+            ]
+          },
+          {
+            "t": " hijau. Urat "
+          },
+          {
+            "t": "daun",
+            "target": "leaf",
+            "syl": [
+              "da",
+              "un"
+            ]
+          },
+          {
+            "t": " yang halus mengagihkan air ke seluruh "
+          },
+          {
+            "t": "daun",
+            "target": "leaf",
+            "syl": [
+              "da",
+              "un"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "水",
+            "py": [
+              "shuǐ"
+            ]
+          },
+          {
+            "t": "分",
+            "py": [
+              "fèn"
+            ]
+          },
+          {
+            "t": "从",
+            "py": [
+              "cóng"
+            ]
+          },
+          {
+            "t": "茎",
+            "py": [
+              "jīng"
+            ],
+            "target": "stem"
+          },
+          {
+            "t": "流",
+            "py": [
+              "liú"
+            ]
+          },
+          {
+            "t": "进",
+            "py": [
+              "jìn"
+            ]
+          },
+          {
+            "t": "每",
+            "py": [
+              "měi"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yí"
+            ]
+          },
+          {
+            "t": "片",
+            "py": [
+              "piàn"
+            ]
+          },
+          {
+            "t": "翠",
+            "py": [
+              "cuì"
+            ]
+          },
+          {
+            "t": "绿",
+            "py": [
+              "lǜ"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "叶子",
+            "py": [
+              "yè",
+              "zi"
+            ],
+            "target": "leaf"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "细",
+            "py": [
+              "xì"
+            ]
+          },
+          {
+            "t": "密",
+            "py": [
+              "mì"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "叶",
+            "py": [
+              "yè"
+            ]
+          },
+          {
+            "t": "脉",
+            "py": [
+              "mài"
+            ]
+          },
+          {
+            "t": "把",
+            "py": [
+              "bǎ"
+            ]
+          },
+          {
+            "t": "水",
+            "py": [
+              "shuǐ"
+            ]
+          },
+          {
+            "t": "分",
+            "py": [
+              "fèn"
+            ]
+          },
+          {
+            "t": "均",
+            "py": [
+              "jūn"
+            ]
+          },
+          {
+            "t": "匀",
+            "py": [
+              "yún"
+            ]
+          },
+          {
+            "t": "地",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "送",
+            "py": [
+              "sòng"
+            ]
+          },
+          {
+            "t": "到",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "叶子",
+            "py": [
+              "yè",
+              "zi"
+            ],
+            "target": "leaf"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "每",
+            "py": [
+              "měi"
+            ]
+          },
+          {
+            "t": "个",
+            "py": [
+              "ge"
+            ]
+          },
+          {
+            "t": "角",
+            "py": [
+              "jiǎo"
+            ]
+          },
+          {
+            "t": "落",
+            "py": [
+              "luò"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 9,
+      "image": "assets/books/book-04-how-plants-drink/images/page_09.webp",
+      "scene": "Sunlit Malaysian backyard garden where warm golden sunbeams stream down diagonally onto the lush green hibiscus plant. Hana stands smiling beside it looking up at the golden sunlight bathing the green leaves, while Grandpa gently gestures toward the bright sunlit leaves.",
+      "targetIds": [
+        "sunlight",
+        "leaf"
+      ],
+      "text": {
+        "en-GB": "Soon, warm golden sunlight shines down onto the leaves. Every green leaf traps energy from the sunlight.",
+        "ms-MY": "Tidak lama kemudian, cahaya matahari menyinari kebun. Setiap daun hijau memerangkap tenaga daripada cahaya matahari yang hangat.",
+        "zh-CN": "不久后，温暖的阳光洒满整个花园。每一片绿色的叶子都在努力吸收阳光的能量。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Soon, warm golden "
+          },
+          {
+            "t": "sunlight",
+            "target": "sunlight"
+          },
+          {
+            "t": " shines down onto the "
+          },
+          {
+            "t": "leaves",
+            "target": "leaf"
+          },
+          {
+            "t": ". Every green "
+          },
+          {
+            "t": "leaf",
+            "target": "leaf"
+          },
+          {
+            "t": " traps energy from the "
+          },
+          {
+            "t": "sunlight",
+            "target": "sunlight"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Tidak lama kemudian, "
+          },
+          {
+            "t": "cahaya matahari",
+            "target": "sunlight",
+            "syl": [
+              "ca",
+              "ha",
+              "ya ",
+              "ma",
+              "ta",
+              "ha",
+              "ri"
+            ]
+          },
+          {
+            "t": " menyinari kebun. Setiap "
+          },
+          {
+            "t": "daun",
+            "target": "leaf",
+            "syl": [
+              "da",
+              "un"
+            ]
+          },
+          {
+            "t": " hijau memerangkap tenaga daripada "
+          },
+          {
+            "t": "cahaya matahari",
+            "target": "sunlight",
+            "syl": [
+              "ca",
+              "ha",
+              "ya ",
+              "ma",
+              "ta",
+              "ha",
+              "ri"
+            ]
+          },
+          {
+            "t": " yang hangat."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "不",
+            "py": [
+              "bù"
+            ]
+          },
+          {
+            "t": "久",
+            "py": [
+              "jiǔ"
+            ]
+          },
+          {
+            "t": "后",
+            "py": [
+              "hòu"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "温",
+            "py": [
+              "wēn"
+            ]
+          },
+          {
+            "t": "暖",
+            "py": [
+              "nuǎn"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "阳光",
+            "py": [
+              "yáng",
+              "guāng"
+            ],
+            "target": "sunlight"
+          },
+          {
+            "t": "洒",
+            "py": [
+              "sǎ"
+            ]
+          },
+          {
+            "t": "满",
+            "py": [
+              "mǎn"
+            ]
+          },
+          {
+            "t": "整",
+            "py": [
+              "zhěng"
+            ]
+          },
+          {
+            "t": "个",
+            "py": [
+              "ge"
+            ]
+          },
+          {
+            "t": "花",
+            "py": [
+              "huā"
+            ]
+          },
+          {
+            "t": "园",
+            "py": [
+              "yuán"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "每",
+            "py": [
+              "měi"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yí"
+            ]
+          },
+          {
+            "t": "片",
+            "py": [
+              "piàn"
+            ]
+          },
+          {
+            "t": "绿",
+            "py": [
+              "lǜ"
+            ]
+          },
+          {
+            "t": "色",
+            "py": [
+              "sè"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "叶子",
+            "py": [
+              "yè",
+              "zi"
+            ],
+            "target": "leaf"
+          },
+          {
+            "t": "都",
+            "py": [
+              "dōu"
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "努",
+            "py": [
+              "nǔ"
+            ]
+          },
+          {
+            "t": "力",
+            "py": [
+              "lì"
+            ]
+          },
+          {
+            "t": "吸",
+            "py": [
+              "xī"
+            ]
+          },
+          {
+            "t": "收",
+            "py": [
+              "shōu"
+            ]
+          },
+          {
+            "t": "阳光",
+            "py": [
+              "yáng",
+              "guāng"
+            ],
+            "target": "sunlight"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "能",
+            "py": [
+              "néng"
+            ]
+          },
+          {
+            "t": "量",
+            "py": [
+              "liàng"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 10,
+      "image": "assets/books/book-04-how-plants-drink/images/page_10.webp",
+      "scene": "Charming macro children's science watercolour illustration of the sunlit underside of a green hibiscus leaf showing tiny microscopic oval pore openings as soft translucent pastel sky-blue and white air swirls drift gently into the pores. Zero text labels or arrows.",
+      "targetIds": [
+        "leaf",
+        "air",
+        "plant"
+      ],
+      "text": {
+        "en-GB": "Meanwhile, tiny openings underneath each leaf take in air. The plant uses a gas in air to make food.",
+        "ms-MY": "Sementara itu, liang seni di bahagian bawah daun menyerap udara. Tumbuhan menggunakan gas daripada udara untuk membuat makanannya.",
+        "zh-CN": "同时，叶子背面的微小气孔从周围吸入空气。植物需要空气中的气体来制造自己的食物。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Meanwhile, tiny openings underneath each "
+          },
+          {
+            "t": "leaf",
+            "target": "leaf"
+          },
+          {
+            "t": " take in "
+          },
+          {
+            "t": "air",
+            "target": "air"
+          },
+          {
+            "t": ". The "
+          },
+          {
+            "t": "plant",
+            "target": "plant"
+          },
+          {
+            "t": " uses a gas in "
+          },
+          {
+            "t": "air",
+            "target": "air"
+          },
+          {
+            "t": " to make food."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Sementara itu, liang seni di bahagian bawah "
+          },
+          {
+            "t": "daun",
+            "target": "leaf",
+            "syl": [
+              "da",
+              "un"
+            ]
+          },
+          {
+            "t": " menyerap "
+          },
+          {
+            "t": "udara",
+            "target": "air",
+            "syl": [
+              "u",
+              "da",
+              "ra"
+            ]
+          },
+          {
+            "t": ". "
+          },
+          {
+            "t": "Tumbuhan",
+            "target": "plant",
+            "syl": [
+              "Tum",
+              "bu",
+              "han"
+            ]
+          },
+          {
+            "t": " menggunakan gas daripada "
+          },
+          {
+            "t": "udara",
+            "target": "air",
+            "syl": [
+              "u",
+              "da",
+              "ra"
+            ]
+          },
+          {
+            "t": " untuk membuat makanannya."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "同",
+            "py": [
+              "tóng"
+            ]
+          },
+          {
+            "t": "时",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "叶子",
+            "py": [
+              "yè",
+              "zi"
+            ],
+            "target": "leaf"
+          },
+          {
+            "t": "背",
+            "py": [
+              "bèi"
+            ]
+          },
+          {
+            "t": "面",
+            "py": [
+              "miàn"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "微",
+            "py": [
+              "wēi"
+            ]
+          },
+          {
+            "t": "小",
+            "py": [
+              "xiǎo"
+            ]
+          },
+          {
+            "t": "气",
+            "py": [
+              "qì"
+            ]
+          },
+          {
+            "t": "孔",
+            "py": [
+              "kǒng"
+            ]
+          },
+          {
+            "t": "从",
+            "py": [
+              "cóng"
+            ]
+          },
+          {
+            "t": "周",
+            "py": [
+              "zhōu"
+            ]
+          },
+          {
+            "t": "围",
+            "py": [
+              "wéi"
+            ]
+          },
+          {
+            "t": "吸",
+            "py": [
+              "xī"
+            ]
+          },
+          {
+            "t": "入",
+            "py": [
+              "rù"
+            ]
+          },
+          {
+            "t": "空气",
+            "py": [
+              "kōng",
+              "qì"
+            ],
+            "target": "air"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "植物",
+            "py": [
+              "zhí",
+              "wù"
+            ],
+            "target": "plant"
+          },
+          {
+            "t": "需",
+            "py": [
+              "xū"
+            ]
+          },
+          {
+            "t": "要",
+            "py": [
+              "yào"
+            ]
+          },
+          {
+            "t": "空气",
+            "py": [
+              "kōng",
+              "qì"
+            ],
+            "target": "air"
+          },
+          {
+            "t": "中",
+            "py": [
+              "zhōng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "气",
+            "py": [
+              "qì"
+            ]
+          },
+          {
+            "t": "体",
+            "py": [
+              "tǐ"
+            ]
+          },
+          {
+            "t": "来",
+            "py": [
+              "lái"
+            ]
+          },
+          {
+            "t": "制",
+            "py": [
+              "zhì"
+            ]
+          },
+          {
+            "t": "造",
+            "py": [
+              "zào"
+            ]
+          },
+          {
+            "t": "自",
+            "py": [
+              "zì"
+            ]
+          },
+          {
+            "t": "己",
+            "py": [
+              "jǐ"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "食",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "物",
+            "py": [
+              "wù"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 11,
+      "image": "assets/books/book-04-how-plants-drink/images/page_11.webp",
+      "scene": "Radiant picture-book science watercolour illustration of a vibrant emerald-green hibiscus leaf glowing gently in sunlight: warm golden sunbeams arrive from above, clear-blue water droplets travel along the stem veins, and soft white-blue air wisps drift around the leaf, combining inside into warm glowing golden sparkles of plant food. Zero text labels or arrows.",
+      "targetIds": [
+        "air",
+        "sunlight",
+        "leaf",
+        "photosynthesis",
+        "plant"
+      ],
+      "text": {
+        "en-GB": "Water, air and sunlight meet inside the green leaf. Through photosynthesis, the leaf makes food for the plant.",
+        "ms-MY": "Air, udara, dan cahaya matahari bergabung di dalam daun hijau. Melalui fotosintesis, daun menghasilkan makanan untuk tumbuhan.",
+        "zh-CN": "水分、空气和阳光在绿色的叶子里汇合。通过光合作用，叶子为整株植物制造出食物。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Water, "
+          },
+          {
+            "t": "air",
+            "target": "air"
+          },
+          {
+            "t": " and "
+          },
+          {
+            "t": "sunlight",
+            "target": "sunlight"
+          },
+          {
+            "t": " meet inside the green "
+          },
+          {
+            "t": "leaf",
+            "target": "leaf"
+          },
+          {
+            "t": ". Through "
+          },
+          {
+            "t": "photosynthesis",
+            "target": "photosynthesis"
+          },
+          {
+            "t": ", the "
+          },
+          {
+            "t": "leaf",
+            "target": "leaf"
+          },
+          {
+            "t": " makes food for the "
+          },
+          {
+            "t": "plant",
+            "target": "plant"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Air, "
+          },
+          {
+            "t": "udara",
+            "target": "air",
+            "syl": [
+              "u",
+              "da",
+              "ra"
+            ]
+          },
+          {
+            "t": ", dan "
+          },
+          {
+            "t": "cahaya matahari",
+            "target": "sunlight",
+            "syl": [
+              "ca",
+              "ha",
+              "ya ",
+              "ma",
+              "ta",
+              "ha",
+              "ri"
+            ]
+          },
+          {
+            "t": " bergabung di dalam "
+          },
+          {
+            "t": "daun",
+            "target": "leaf",
+            "syl": [
+              "da",
+              "un"
+            ]
+          },
+          {
+            "t": " hijau. Melalui "
+          },
+          {
+            "t": "fotosintesis",
+            "target": "photosynthesis",
+            "syl": [
+              "fo",
+              "to",
+              "sin",
+              "te",
+              "sis"
+            ]
+          },
+          {
+            "t": ", "
+          },
+          {
+            "t": "daun",
+            "target": "leaf",
+            "syl": [
+              "da",
+              "un"
+            ]
+          },
+          {
+            "t": " menghasilkan makanan untuk "
+          },
+          {
+            "t": "tumbuhan",
+            "target": "plant",
+            "syl": [
+              "tum",
+              "bu",
+              "han"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "水",
+            "py": [
+              "shuǐ"
+            ]
+          },
+          {
+            "t": "分",
+            "py": [
+              "fèn"
+            ]
+          },
+          {
+            "t": "、",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "空气",
+            "py": [
+              "kōng",
+              "qì"
+            ],
+            "target": "air"
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "阳光",
+            "py": [
+              "yáng",
+              "guāng"
+            ],
+            "target": "sunlight"
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "绿",
+            "py": [
+              "lǜ"
+            ]
+          },
+          {
+            "t": "色",
+            "py": [
+              "sè"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "叶子",
+            "py": [
+              "yè",
+              "zi"
+            ],
+            "target": "leaf"
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "汇",
+            "py": [
+              "huì"
+            ]
+          },
+          {
+            "t": "合",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "通",
+            "py": [
+              "tōng"
+            ]
+          },
+          {
+            "t": "过",
+            "py": [
+              "guò"
+            ]
+          },
+          {
+            "t": "光合作用",
+            "py": [
+              "guāng",
+              "hé",
+              "zuò",
+              "yòng"
+            ],
+            "target": "photosynthesis"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "叶子",
+            "py": [
+              "yè",
+              "zi"
+            ],
+            "target": "leaf"
+          },
+          {
+            "t": "为",
+            "py": [
+              "wèi"
+            ]
+          },
+          {
+            "t": "整",
+            "py": [
+              "zhěng"
+            ]
+          },
+          {
+            "t": "株",
+            "py": [
+              "zhū"
+            ]
+          },
+          {
+            "t": "植物",
+            "py": [
+              "zhí",
+              "wù"
+            ],
+            "target": "plant"
+          },
+          {
+            "t": "制",
+            "py": [
+              "zhì"
+            ]
+          },
+          {
+            "t": "造",
+            "py": [
+              "zào"
+            ]
+          },
+          {
+            "t": "出",
+            "py": [
+              "chū"
+            ]
+          },
+          {
+            "t": "食",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "物",
+            "py": [
+              "wù"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 12,
+      "image": "assets/books/book-04-how-plants-drink/images/page_12.webp",
+      "scene": "Fresh, airy sunlit Malaysian garden watercolour illustration showing soft, faint translucent swirling silver-blue wisps and delicate sparkles suggesting invisible fresh oxygen gas drifting upward from the lush green hibiscus leaves (NOT underwater bubbles) into the bright sunlit afternoon sky as a colourful butterfly flutters past and Hana stands beside the bush with eyes gently closed, smiling as she breathes in the fresh air.",
+      "targetIds": [
+        "photosynthesis",
+        "leaf",
+        "oxygen",
+        "air"
+      ],
+      "text": {
+        "en-GB": "During photosynthesis, the leaf releases fresh oxygen into the air. People and animals breathe this clean oxygen every day.",
+        "ms-MY": "Semasa fotosintesis, daun membebaskan oksigen segar ke udara. Manusia dan haiwan menyedut oksigen bersih ini setiap hari.",
+        "zh-CN": "在光合作用中，叶子会把清新的氧气释放到空气里。人类和动物每天都需要呼吸这些氧气。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "During "
+          },
+          {
+            "t": "photosynthesis",
+            "target": "photosynthesis"
+          },
+          {
+            "t": ", the "
+          },
+          {
+            "t": "leaf",
+            "target": "leaf"
+          },
+          {
+            "t": " releases fresh "
+          },
+          {
+            "t": "oxygen",
+            "target": "oxygen"
+          },
+          {
+            "t": " into the "
+          },
+          {
+            "t": "air",
+            "target": "air"
+          },
+          {
+            "t": ". People and animals breathe this clean "
+          },
+          {
+            "t": "oxygen",
+            "target": "oxygen"
+          },
+          {
+            "t": " every day."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Semasa "
+          },
+          {
+            "t": "fotosintesis",
+            "target": "photosynthesis",
+            "syl": [
+              "fo",
+              "to",
+              "sin",
+              "te",
+              "sis"
+            ]
+          },
+          {
+            "t": ", "
+          },
+          {
+            "t": "daun",
+            "target": "leaf",
+            "syl": [
+              "da",
+              "un"
+            ]
+          },
+          {
+            "t": " membebaskan "
+          },
+          {
+            "t": "oksigen",
+            "target": "oxygen",
+            "syl": [
+              "ok",
+              "si",
+              "gen"
+            ]
+          },
+          {
+            "t": " segar ke "
+          },
+          {
+            "t": "udara",
+            "target": "air",
+            "syl": [
+              "u",
+              "da",
+              "ra"
+            ]
+          },
+          {
+            "t": ". Manusia dan haiwan menyedut "
+          },
+          {
+            "t": "oksigen",
+            "target": "oxygen",
+            "syl": [
+              "ok",
+              "si",
+              "gen"
+            ]
+          },
+          {
+            "t": " bersih ini setiap hari."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "光合作用",
+            "py": [
+              "guāng",
+              "hé",
+              "zuò",
+              "yòng"
+            ],
+            "target": "photosynthesis"
+          },
+          {
+            "t": "中",
+            "py": [
+              "zhōng"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "叶子",
+            "py": [
+              "yè",
+              "zi"
+            ],
+            "target": "leaf"
+          },
+          {
+            "t": "会",
+            "py": [
+              "huì"
+            ]
+          },
+          {
+            "t": "把",
+            "py": [
+              "bǎ"
+            ]
+          },
+          {
+            "t": "清",
+            "py": [
+              "qīng"
+            ]
+          },
+          {
+            "t": "新",
+            "py": [
+              "xīn"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "氧气",
+            "py": [
+              "yǎng",
+              "qì"
+            ],
+            "target": "oxygen"
+          },
+          {
+            "t": "释",
+            "py": [
+              "shì"
+            ]
+          },
+          {
+            "t": "放",
+            "py": [
+              "fàng"
+            ]
+          },
+          {
+            "t": "到",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "空气",
+            "py": [
+              "kōng",
+              "qì"
+            ],
+            "target": "air"
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "人",
+            "py": [
+              "rén"
+            ]
+          },
+          {
+            "t": "类",
+            "py": [
+              "lèi"
+            ]
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "动",
+            "py": [
+              "dòng"
+            ]
+          },
+          {
+            "t": "物",
+            "py": [
+              "wù"
+            ]
+          },
+          {
+            "t": "每",
+            "py": [
+              "měi"
+            ]
+          },
+          {
+            "t": "天",
+            "py": [
+              "tiān"
+            ]
+          },
+          {
+            "t": "都",
+            "py": [
+              "dōu"
+            ]
+          },
+          {
+            "t": "需",
+            "py": [
+              "xū"
+            ]
+          },
+          {
+            "t": "要",
+            "py": [
+              "yào"
+            ]
+          },
+          {
+            "t": "呼",
+            "py": [
+              "hū"
+            ]
+          },
+          {
+            "t": "吸",
+            "py": [
+              "xī"
+            ]
+          },
+          {
+            "t": "这",
+            "py": [
+              "zhè"
+            ]
+          },
+          {
+            "t": "些",
+            "py": [
+              "xiē"
+            ]
+          },
+          {
+            "t": "氧气",
+            "py": [
+              "yǎng",
+              "qì"
+            ],
+            "target": "oxygen"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 13,
+      "image": "assets/books/book-04-how-plants-drink/images/page_13.webp",
+      "scene": "Sunlit Malaysian garden watercolour illustration showing the taller, fuller green hibiscus bush with a stunning newly opened five-petalled crimson-red Malaysian hibiscus (bunga raya) flower with a prominent staminal column, golden stamens and a five-tipped red stigma in full bloom, while Hana leans forward joyfully smiling with her hands behind her back admiring the bright red flower.",
+      "targetIds": [
+        "plant",
+        "grow",
+        "flower"
+      ],
+      "text": {
+        "en-GB": "Day by day, the plant grows strong and tall. At last, a bright red hibiscus flower blooms!",
+        "ms-MY": "Hari demi hari, tumbuhan itu membesar dengan subur. Akhirnya, sekuntum bunga raya merah pun mekar!",
+        "zh-CN": "一天天过去，植物健康地生长，变得更高大。终于，大红花枝头绽放出鲜红美丽的花朵！"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Day by day, the "
+          },
+          {
+            "t": "plant",
+            "target": "plant"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "grows",
+            "target": "grow"
+          },
+          {
+            "t": " strong and tall. At last, a bright red hibiscus "
+          },
+          {
+            "t": "flower",
+            "target": "flower"
+          },
+          {
+            "t": " blooms!"
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Hari demi hari, "
+          },
+          {
+            "t": "tumbuhan",
+            "target": "plant",
+            "syl": [
+              "tum",
+              "bu",
+              "han"
+            ]
+          },
+          {
+            "t": " itu "
+          },
+          {
+            "t": "membesar",
+            "target": "grow",
+            "syl": [
+              "mem",
+              "be",
+              "sar"
+            ]
+          },
+          {
+            "t": " dengan subur. Akhirnya, sekuntum "
+          },
+          {
+            "t": "bunga",
+            "target": "flower",
+            "syl": [
+              "bu",
+              "nga"
+            ]
+          },
+          {
+            "t": " raya merah pun mekar!"
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "一",
+            "py": [
+              "yì"
+            ]
+          },
+          {
+            "t": "天",
+            "py": [
+              "tiān"
+            ]
+          },
+          {
+            "t": "天",
+            "py": [
+              "tiān"
+            ]
+          },
+          {
+            "t": "过",
+            "py": [
+              "guò"
+            ]
+          },
+          {
+            "t": "去",
+            "py": [
+              "qù"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "植物",
+            "py": [
+              "zhí",
+              "wù"
+            ],
+            "target": "plant"
+          },
+          {
+            "t": "健",
+            "py": [
+              "jiàn"
+            ]
+          },
+          {
+            "t": "康",
+            "py": [
+              "kāng"
+            ]
+          },
+          {
+            "t": "地",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "生长",
+            "py": [
+              "shēng",
+              "zhǎng"
+            ],
+            "target": "grow"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "变",
+            "py": [
+              "biàn"
+            ]
+          },
+          {
+            "t": "得",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "更",
+            "py": [
+              "gèng"
+            ]
+          },
+          {
+            "t": "高",
+            "py": [
+              "gāo"
+            ]
+          },
+          {
+            "t": "大",
+            "py": [
+              "dà"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "终",
+            "py": [
+              "zhōng"
+            ]
+          },
+          {
+            "t": "于",
+            "py": [
+              "yú"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "大",
+            "py": [
+              "dà"
+            ]
+          },
+          {
+            "t": "红",
+            "py": [
+              "hóng"
+            ]
+          },
+          {
+            "t": "花",
+            "py": [
+              "huā"
+            ]
+          },
+          {
+            "t": "枝",
+            "py": [
+              "zhī"
+            ]
+          },
+          {
+            "t": "头",
+            "py": [
+              "tóu"
+            ]
+          },
+          {
+            "t": "绽",
+            "py": [
+              "zhàn"
+            ]
+          },
+          {
+            "t": "放",
+            "py": [
+              "fàng"
+            ]
+          },
+          {
+            "t": "出",
+            "py": [
+              "chū"
+            ]
+          },
+          {
+            "t": "鲜",
+            "py": [
+              "xiān"
+            ]
+          },
+          {
+            "t": "红",
+            "py": [
+              "hóng"
+            ]
+          },
+          {
+            "t": "美",
+            "py": [
+              "měi"
+            ]
+          },
+          {
+            "t": "丽",
+            "py": [
+              "lì"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "花朵",
+            "py": [
+              "huā",
+              "duǒ"
+            ],
+            "target": "flower"
+          },
+          {
+            "t": "！",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 14,
+      "image": "assets/books/book-04-how-plants-drink/images/page_14.webp",
+      "scene": "Warm closing watercolour scene in Grandpa's sunlit tropical Malaysian garden: Hana holds a small green watering can and pours a gentle stream of water directly onto the dark brown soil at the base of the blooming red hibiscus bush (NOT onto the flower petals), while smiling Grandpa stands beside her holding a small garden trowel.",
+      "targetIds": [
+        "soil",
+        "roots",
+        "plant",
+        "grow",
+        "flower",
+        "air",
+        "oxygen"
+      ],
+      "text": {
+        "en-GB": "Now Hana gently waters the soil near the roots. Healthy plants grow bright flowers and fill our air with oxygen.",
+        "ms-MY": "Kini, Hana menyiram tanah di sekitar akar dengan lembut. Tumbuhan sihat membesar, menghasilkan bunga yang cantik dan membekalkan oksigen ke udara.",
+        "zh-CN": "现在，哈娜轻轻给根旁的泥土浇水。健康的植物茁壮生长，开出美丽的花朵，还为空气带来氧气。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Now Hana gently waters the "
+          },
+          {
+            "t": "soil",
+            "target": "soil"
+          },
+          {
+            "t": " near the "
+          },
+          {
+            "t": "roots",
+            "target": "roots"
+          },
+          {
+            "t": ". Healthy "
+          },
+          {
+            "t": "plants",
+            "target": "plant"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "grow",
+            "target": "grow"
+          },
+          {
+            "t": " bright "
+          },
+          {
+            "t": "flowers",
+            "target": "flower"
+          },
+          {
+            "t": " and fill our "
+          },
+          {
+            "t": "air",
+            "target": "air"
+          },
+          {
+            "t": " with "
+          },
+          {
+            "t": "oxygen",
+            "target": "oxygen"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Kini, Hana menyiram "
+          },
+          {
+            "t": "tanah",
+            "target": "soil",
+            "syl": [
+              "ta",
+              "nah"
+            ]
+          },
+          {
+            "t": " di sekitar "
+          },
+          {
+            "t": "akar",
+            "target": "roots",
+            "syl": [
+              "a",
+              "kar"
+            ]
+          },
+          {
+            "t": " dengan lembut. "
+          },
+          {
+            "t": "Tumbuhan",
+            "target": "plant",
+            "syl": [
+              "Tum",
+              "bu",
+              "han"
+            ]
+          },
+          {
+            "t": " sihat "
+          },
+          {
+            "t": "membesar",
+            "target": "grow",
+            "syl": [
+              "mem",
+              "be",
+              "sar"
+            ]
+          },
+          {
+            "t": ", menghasilkan "
+          },
+          {
+            "t": "bunga",
+            "target": "flower",
+            "syl": [
+              "bu",
+              "nga"
+            ]
+          },
+          {
+            "t": " yang cantik dan membekalkan "
+          },
+          {
+            "t": "oksigen",
+            "target": "oxygen",
+            "syl": [
+              "ok",
+              "si",
+              "gen"
+            ]
+          },
+          {
+            "t": " ke "
+          },
+          {
+            "t": "udara",
+            "target": "air",
+            "syl": [
+              "u",
+              "da",
+              "ra"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "现",
+            "py": [
+              "xiàn"
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "哈",
+            "py": [
+              "hā"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "轻",
+            "py": [
+              "qīng"
+            ]
+          },
+          {
+            "t": "轻",
+            "py": [
+              "qīng"
+            ]
+          },
+          {
+            "t": "给",
+            "py": [
+              "gěi"
+            ]
+          },
+          {
+            "t": "根",
+            "py": [
+              "gēn"
+            ],
+            "target": "roots"
+          },
+          {
+            "t": "旁",
+            "py": [
+              "páng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "泥土",
+            "py": [
+              "ní",
+              "tǔ"
+            ],
+            "target": "soil"
+          },
+          {
+            "t": "浇",
+            "py": [
+              "jiāo"
+            ]
+          },
+          {
+            "t": "水",
+            "py": [
+              "shuǐ"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "健",
+            "py": [
+              "jiàn"
+            ]
+          },
+          {
+            "t": "康",
+            "py": [
+              "kāng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "植物",
+            "py": [
+              "zhí",
+              "wù"
+            ],
+            "target": "plant"
+          },
+          {
+            "t": "茁",
+            "py": [
+              "zhuó"
+            ]
+          },
+          {
+            "t": "壮",
+            "py": [
+              "zhuàng"
+            ]
+          },
+          {
+            "t": "生长",
+            "py": [
+              "shēng",
+              "zhǎng"
+            ],
+            "target": "grow"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "开",
+            "py": [
+              "kāi"
+            ]
+          },
+          {
+            "t": "出",
+            "py": [
+              "chū"
+            ]
+          },
+          {
+            "t": "美",
+            "py": [
+              "měi"
+            ]
+          },
+          {
+            "t": "丽",
+            "py": [
+              "lì"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "花朵",
+            "py": [
+              "huā",
+              "duǒ"
+            ],
+            "target": "flower"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "还",
+            "py": [
+              "hái"
+            ]
+          },
+          {
+            "t": "为",
+            "py": [
+              "wèi"
+            ]
+          },
+          {
+            "t": "空气",
+            "py": [
+              "kōng",
+              "qì"
+            ],
+            "target": "air"
+          },
+          {
+            "t": "带",
+            "py": [
+              "dài"
+            ]
+          },
+          {
+            "t": "来",
+            "py": [
+              "lái"
+            ]
+          },
+          {
+            "t": "氧气",
+            "py": [
+              "yǎng",
+              "qì"
+            ],
+            "target": "oxygen"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reviewPage": {
+    "title": {
+      "en-GB": "Words We Learnt",
+      "ms-MY": "Perkataan yang Kita Pelajari",
+      "zh-CN": "我们学会的词语"
+    },
+    "subtitle": {
+      "en-GB": "Tap any word to explore meanings, pronunciation, stroke order & writing practice.",
+      "ms-MY": "Ketik perkataan untuk lihat maksud, suku kata, sebutan & latihan menulis.",
+      "zh-CN": "点击任意词语查看释义、发音、笔顺动画与练字本。"
+    },
+    "celebration": {
+      "en-GB": "Well done! You discovered how plants drink rainwater and make food!",
+      "ms-MY": "Syabas! Adik telah memahami cara tumbuhan menyerap air hujan!",
+      "zh-CN": "真棒！你学会了植物喝水和光合作用的奥秘！"
+    }
+  }
+}

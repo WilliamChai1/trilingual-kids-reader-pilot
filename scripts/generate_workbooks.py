@@ -434,10 +434,36 @@ html, body {
 }
 .stroke-names b { color: #D6453A; }
 
+.stroke-panel-compact {
+  padding: 1.4mm 2.5mm;
+  margin-bottom: 2.0mm;
+}
+.stroke-panel-compact .stroke-char-row {
+  padding: 0.7mm 0;
+}
+.stroke-panel-compact .stroke-char-info {
+  width: 22mm;
+  flex: 0 0 22mm;
+  font-size: 6.0pt;
+  line-height: 1.2;
+}
+.stroke-panel-compact .stroke-char-head .big {
+  font-size: 12.5pt;
+}
+.stroke-panel-compact .stroke-thumbs {
+  gap: 0.8mm;
+  margin-bottom: 0.45mm;
+}
+.stroke-panel-compact .stroke-names {
+  font-size: 5.7pt;
+  line-height: 1.15;
+}
+
 /* Chinese 米字格 Practice Grids */
 .zh-grid-1 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3mm 4mm; margin-bottom: 3.5mm; }
 .zh-grid-2 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.2mm 2.2mm; margin-bottom: 3mm; }
 .zh-grid-3 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.9mm 2.2mm; margin-bottom: 2.2mm; }
+.zh-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4mm 1.8mm; margin-bottom: 1.8mm; }
 .zh-unit {
   display: flex;
   flex-direction: column;
@@ -620,9 +646,11 @@ def build_en_sheet(story: dict, vocab: dict, page_label: str) -> str:
     word_text = vocab["en-GB"]
     syl_disp = " · ".join(d["syllables"])
     is_long = len(word_text) > 10
-    font_pt = 16.5 if len(word_text) <= 8 else (14.5 if len(word_text) <= 12 else 12)
-    trace_h = 16.0 if not is_long else 14.5
-    blank_h = 16.0 if not is_long else 13.0
+    font_pt = 16.5 if len(word_text) <= 8 else (14.5 if len(word_text) <= 12 else 11.8)
+    trace_h = 16.0 if not is_long else 12.2
+    blank_h = 16.0 if not is_long else 11.2
+    dict_style = ' style="padding:2.2mm 3.4mm;margin-bottom:2.2mm;"' if is_long else ""
+    grid_style = ' style="gap:1.7mm 4mm;margin-bottom:2.0mm;"' if is_long else ""
 
     trace_slots = "".join(four_line_slot_html(i, word_text, True, font_pt, trace_h) for i in range(1, 11))
     blank_slots = "".join(four_line_slot_html(i, word_text, False, font_pt, blank_h) for i in range(11, 26))
@@ -637,7 +665,7 @@ def build_en_sheet(story: dict, vocab: dict, page_label: str) -> str:
     return f"""
     <section class="sheet">
       {build_header_html(story["cover"]["title"]["en-GB"], f'{story.get("level","")} • Ages {story.get("ageRange","")}', "en-GB")}
-      <div class="dict-box">
+      <div class="dict-box"{dict_style}>
         <div class="dict-top">
           <div>
             <span class="dict-word">{esc(syl_disp)}</span>
@@ -662,13 +690,13 @@ def build_en_sheet(story: dict, vocab: dict, page_label: str) -> str:
         <span>Part 1 — Trace the Word (10 Times)</span>
         <span class="sec-sub">Start at the green dot and rest each letter on the coral line</span>
       </div>
-      <div class="fl-grid-2">{trace_slots}</div>
+      <div class="fl-grid-2"{grid_style}>{trace_slots}</div>
 
       <div class="sec-bar">
         <span>Part 2 — Write Independently (15 Times)</span>
         <span class="sec-sub">Write neatly without tracing (#11–#25)</span>
       </div>
-      <div class="{blank_grid_cls}">{blank_slots}</div>
+      <div class="{blank_grid_cls}"{grid_style}>{blank_slots}</div>
 
       {build_footer_html(page_label)}
     </section>
@@ -680,8 +708,10 @@ def build_ms_sheet(story: dict, vocab: dict, page_label: str) -> str:
     word_text = vocab["ms-MY"]
     is_long = len(word_text) > 10
     font_pt = 16.5 if len(word_text) <= 8 else (13.8 if len(word_text) <= 12 else 11.2)
-    trace_h = 15.8 if not is_long else 14.0
-    blank_h = 15.8 if not is_long else 12.6
+    trace_h = 15.8 if not is_long else 12.6
+    blank_h = 15.8 if not is_long else 11.4
+    dict_style = ' style="padding:2.2mm 3.4mm;margin-bottom:2.2mm;"' if is_long else ""
+    grid_style = ' style="gap:1.7mm 4mm;margin-bottom:2.0mm;"' if is_long else ""
 
     trace_slots = "".join(four_line_slot_html(i, word_text, True, font_pt, trace_h) for i in range(1, 11))
     blank_slots = "".join(four_line_slot_html(i, word_text, False, font_pt, blank_h) for i in range(11, 26))
@@ -700,7 +730,7 @@ def build_ms_sheet(story: dict, vocab: dict, page_label: str) -> str:
     return f"""
     <section class="sheet">
       {build_header_html(story["cover"]["title"]["ms-MY"], f'{story.get("level","")} • Umur {story.get("ageRange","")}', "ms-MY")}
-      <div class="dict-box">
+      <div class="dict-box"{dict_style}>
         <div class="dict-top">
           <div>
             <span class="dict-word">{render_sukukata_html(d["sukuKata"])}</span>
@@ -724,13 +754,13 @@ def build_ms_sheet(story: dict, vocab: dict, page_label: str) -> str:
         <span>Bahagian 1 — Latihan Surih / Menekap (10 Kali)</span>
         <span class="sec-sub">Mula dari titik hijau dan ikut garisan asas</span>
       </div>
-      <div class="fl-grid-2">{trace_slots}</div>
+      <div class="fl-grid-2"{grid_style}>{trace_slots}</div>
 
       <div class="sec-bar">
         <span>Bahagian 2 — Latihan Menulis Sendiri (15 Kali)</span>
         <span class="sec-sub">Tulis dengan kemas tanpa garisan surih (#11–#25)</span>
       </div>
-      <div class="{blank_grid_cls}">{blank_slots}</div>
+      <div class="{blank_grid_cls}"{grid_style}>{blank_slots}</div>
 
       {build_footer_html(page_label)}
     </section>
@@ -752,13 +782,16 @@ def build_zh_sheet(story: dict, vocab: dict, strokes_db: dict, page_label: str) 
         if seen_counts[ch] == 1:
             unique_chars.append(cm)
 
-    # Adaptive thumbnail sizing so even 13-stroke characters fit cleanly on 1 line
+    # Adaptive thumbnail sizing so even 13-stroke characters & 4-char words fit cleanly on 1 A4 page
+    is_four_plus = len(unique_chars) >= 4 or word_len >= 4
     if len(unique_chars) == 1:
         thumb_mm = 11.2
     elif len(unique_chars) == 2:
         thumb_mm = 10.2
-    else:
+    elif len(unique_chars) == 3:
         thumb_mm = 9.4
+    else:
+        thumb_mm = 7.4
 
     stroke_rows = []
     for cm in unique_chars:
@@ -870,13 +903,20 @@ def build_zh_sheet(story: dict, vocab: dict, strokes_db: dict, page_label: str) 
         <div class="zh-grid-2">{"".join(blank_units)}</div>
         """
     else:
-        # 3+ characters (e.g. 正方形, 三角形): 4 word-units/row across 7 rows (28 slots: 10 trace + 15 blank + 3-col reward badge)
-        box_mm = 13.0
+        # 3 chars: box_mm=13.0 in .zh-grid-3; 4+ chars (e.g. 光合作用): box_mm=10.0 in .zh-grid-4
+        if word_len >= 4:
+            box_mm = 10.0
+            grid_cls = "zh-grid-4"
+            py_fs = "5.0pt"
+        else:
+            box_mm = 13.0
+            grid_cls = "zh-grid-3"
+            py_fs = "5.7pt"
         all_units = []
         for i in range(1, 26):
             is_trace = i <= 10
             py_cells = "".join(
-                f'<div class="zh-py-cell" style="width:{box_mm}mm;font-size:5.7pt;">{esc(c["pinyin"]) if is_trace else "&nbsp;"}</div>'
+                f'<div class="zh-py-cell" style="width:{box_mm}mm;font-size:{py_fs};">{esc(c["pinyin"]) if is_trace else "&nbsp;"}</div>'
                 for c in chars_list
             )
             boxes = "".join(
@@ -896,13 +936,17 @@ def build_zh_sheet(story: dict, vocab: dict, strokes_db: dict, page_label: str) 
           <span>描红练习 #1–#10（浅红标号）&nbsp;•&nbsp;独立书写 #11–#25（绿色标号）</span>
           <span class="sec-sub">共 25 遍米字格书写练习</span>
         </div>
-        <div class="zh-grid-3">{"".join(all_units)}</div>
+        <div class="{grid_cls}">{"".join(all_units)}</div>
         """
+
+    dict_box_style = "padding:2.0mm 3.2mm;margin-bottom:2.0mm;" if is_four_plus else "padding:2.6mm 3.5mm;margin-bottom:2.8mm;"
+    stroke_bar_style = "margin-bottom:1.3mm;" if is_four_plus else "margin-bottom:1.8mm;"
+    stroke_panel_cls = "stroke-panel stroke-panel-compact" if is_four_plus else "stroke-panel"
 
     return f"""
     <section class="sheet">
       {build_header_html(story["cover"]["title"]["zh-CN"], f'{story.get("level","")} • {story.get("ageRange","")}岁', "zh-CN")}
-      <div class="dict-box" style="padding:2.6mm 3.5mm;margin-bottom:2.8mm;">
+      <div class="dict-box" style="{dict_box_style}">
         <div class="dict-top" style="margin-bottom:1.1mm;">
           <div>
             <span class="dict-word">{esc(vocab["zh-CN"])}</span>
@@ -919,11 +963,11 @@ def build_zh_sheet(story: dict, vocab: dict, strokes_db: dict, page_label: str) 
         </div>
       </div>
 
-      <div class="sec-bar stroke-bar" style="margin-bottom:1.8mm;">
+      <div class="sec-bar stroke-bar" style="{stroke_bar_style}">
         <span>笔顺示范（KSSR 华文规范笔顺 • 红色为当前笔画）</span>
         <span class="sec-sub">Stroke Order Demonstration</span>
       </div>
-      <div class="stroke-panel">{"".join(stroke_rows)}</div>
+      <div class="{stroke_panel_cls}">{"".join(stroke_rows)}</div>
 
       {practice_html}
 

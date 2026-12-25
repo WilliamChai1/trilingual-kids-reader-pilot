@@ -154,9 +154,11 @@
         "zh-CN": "生物与科学"
       },
       "creator": "Ph. William Chai Yee Sian",
-      "status": "coming_soon",
-      "coverTint": "#E7F6EC",
-      "emoji": "🌱",
+      "status": "available",
+      "storyUrl": "./data/books/book-04-how-plants-drink/story.json",
+      "coverImage": "assets/books/book-04-how-plants-drink/images/cover.webp",
+      "audioBasePath": "assets/books/book-04-how-plants-drink/audio",
+      "workbookBasePath": "assets/books/book-04-how-plants-drink/workbooks",
       "pageCount": 14,
       "title": {
         "en-GB": "How Roots Drink Rainwater",

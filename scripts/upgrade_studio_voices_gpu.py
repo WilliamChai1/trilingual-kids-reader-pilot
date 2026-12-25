@@ -50,8 +50,72 @@ DEFAULT_ZH_WORD_INSTRUCT = (
 BALL_WORD_RE = re.compile(r"\bballs?\b", re.IGNORECASE)
 
 
+def _safe_master_mp3_in_place(mp3_path: Path) -> None:
+    """Avoid single-pass dynamic loudnorm on clips shorter than 3.0s to prevent onset distortion."""
+    if not shutil.which("ffmpeg") or not mp3_path.exists() or mp3_path.stat().st_size <= 500:
+        return
+    dur = 0.0
+    if shutil.which("ffprobe"):
+        try:
+            dur = float(
+                subprocess.check_output(
+                    [
+                        "ffprobe",
+                        "-v",
+                        "error",
+                        "-show_entries",
+                        "format=duration",
+                        "-of",
+                        "default=nw=1:nk=1",
+                        str(mp3_path),
+                    ],
+                    text=True,
+                ).strip()
+            )
+        except Exception:
+            dur = 0.0
+    af_chain = (
+        "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11"
+        if dur >= 3.0
+        else "highpass=f=70,adelay=50|50,apad=pad_dur=0.10,alimiter=limit=0.95"
+    )
+    tmp_path = mp3_path.with_suffix(".master.mp3")
+    cmd = [
+        "ffmpeg",
+        "-y",
+        "-loglevel",
+        "error",
+        "-i",
+        str(mp3_path),
+        "-af",
+        af_chain,
+        "-ac",
+        "1",
+        "-ar",
+        "44100",
+        "-b:a",
+        "96k",
+        str(tmp_path),
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode == 0 and tmp_path.exists() and tmp_path.stat().st_size > 500:
+        tmp_path.replace(mp3_path)
+    elif tmp_path.exists():
+        tmp_path.unlink(missing_ok=True)
+
+
+def synthesize_gtts_uk_mastered(text: str, mp3_path: Path) -> None:
+    """Synthesize clean UK British RP audio via gTTS (tld='co.uk') with short-clip-safe mastering."""
+    from gtts import gTTS
+
+    mp3_path.parent.mkdir(parents=True, exist_ok=True)
+    tts = gTTS(text=text, lang="en", tld="co.uk", slow=False)
+    tts.save(str(mp3_path))
+    _safe_master_mp3_in_place(mp3_path)
+
+
 def synthesize_edge_tts_mastered(text: str, voice: str, rate: str, mp3_path: Path) -> None:
-    """Synthesize a clip via edge-tts and master it to -16 LUFS mono 44.1 kHz 96 kbps."""
+    """Synthesize a clip via edge-tts with short-clip-safe mastering."""
     import edge_tts
 
     mp3_path.parent.mkdir(parents=True, exist_ok=True)
@@ -61,30 +125,7 @@ def synthesize_edge_tts_mastered(text: str, voice: str, rate: str, mp3_path: Pat
         await comm.save(str(mp3_path))
 
     asyncio.run(_run())
-    if shutil.which("ffmpeg") and mp3_path.exists() and mp3_path.stat().st_size > 500:
-        tmp_path = mp3_path.with_suffix(".master.mp3")
-        cmd = [
-            "ffmpeg",
-            "-y",
-            "-loglevel",
-            "error",
-            "-i",
-            str(mp3_path),
-            "-af",
-            "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11",
-            "-ac",
-            "1",
-            "-ar",
-            "44100",
-            "-b:a",
-            "96k",
-            str(tmp_path),
-        ]
-        res = subprocess.run(cmd, capture_output=True, text=True)
-        if res.returncode == 0 and tmp_path.exists() and tmp_path.stat().st_size > 500:
-            tmp_path.replace(mp3_path)
-        elif tmp_path.exists():
-            tmp_path.unlink(missing_ok=True)
+    _safe_master_mp3_in_place(mp3_path)
 
 
 def discover_books(repo_root: Path, target_book: str) -> list[dict[str, Any]]:
@@ -296,10 +337,8 @@ def synthesize_en_gb_kokoro(
             for fname, text, kind in items:
                 is_word = kind == "word"
                 if is_word or BALL_WORD_RE.search(text):
-                    synthesize_edge_tts_mastered(
+                    synthesize_gtts_uk_mastered(
                         text,
-                        voice="en-GB-HollieNeural",
-                        rate="-8%",
                         mp3_path=out_dir / fname,
                     )
                     continue

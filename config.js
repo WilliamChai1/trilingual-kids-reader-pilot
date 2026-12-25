@@ -13,7 +13,7 @@
  */
 window.READER_CONFIG = Object.freeze({
   appName: 'TigaTales™',
-  appVersion: 'v2.4.0',
+  appVersion: 'v2.4.1',
   appTagline: 'Trilingual Storybooks • Ages 3–12',
   creatorName: 'Ph. William Chai Yee Sian',
 
@@ -196,26 +196,31 @@ window.READER_CONFIG = Object.freeze({
   resolvePageAudioUrl(lang, pageNumber, storyOrBook = null) {
     const padded = String(pageNumber).padStart(2, '0');
     const audioBase = this.resolveAudioBasePath(storyOrBook);
-    return this.resolveMediaUrl(`${audioBase}/${lang}/page_${padded}.mp3`);
+    const v = encodeURIComponent(this.appVersion || 'v1');
+    return `${this.resolveMediaUrl(`${audioBase}/${lang}/page_${padded}.mp3`)}?v=${v}`;
   },
 
   resolveCoverAudioUrl(lang, storyOrBook = null) {
     const audioBase = this.resolveAudioBasePath(storyOrBook);
-    return this.resolveMediaUrl(`${audioBase}/${lang}/cover.mp3`);
+    const v = encodeURIComponent(this.appVersion || 'v1');
+    return `${this.resolveMediaUrl(`${audioBase}/${lang}/cover.mp3`)}?v=${v}`;
   },
 
   resolveWordAudioUrl(lang, wordId, storyOrBook = null) {
     const audioBase = this.resolveAudioBasePath(storyOrBook);
-    return this.resolveMediaUrl(`${audioBase}/${lang}/word_${wordId}.mp3`);
+    const v = encodeURIComponent(this.appVersion || 'v1');
+    return `${this.resolveMediaUrl(`${audioBase}/${lang}/word_${wordId}.mp3`)}?v=${v}`;
   },
 
   resolveWordDefAudioUrl(lang, wordId, storyOrBook = null) {
     const audioBase = this.resolveAudioBasePath(storyOrBook);
-    return this.resolveMediaUrl(`${audioBase}/${lang}/def_${wordId}.mp3`);
+    const v = encodeURIComponent(this.appVersion || 'v1');
+    return `${this.resolveMediaUrl(`${audioBase}/${lang}/def_${wordId}.mp3`)}?v=${v}`;
   },
 
   resolveWordExAudioUrl(lang, wordId, storyOrBook = null) {
     const audioBase = this.resolveAudioBasePath(storyOrBook);
-    return this.resolveMediaUrl(`${audioBase}/${lang}/ex_${wordId}.mp3`);
+    const v = encodeURIComponent(this.appVersion || 'v1');
+    return `${this.resolveMediaUrl(`${audioBase}/${lang}/ex_${wordId}.mp3`)}?v=${v}`;
   },
 });

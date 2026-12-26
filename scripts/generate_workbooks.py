@@ -180,7 +180,7 @@ html, body {
   padding: 0;
   background: #FFFFFF;
   color: #23201E;
-  font-family: "Noto Sans CJK SC", "DejaVu Sans", "Liberation Sans", sans-serif;
+  font-family: "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "DejaVu Sans", "Liberation Sans", sans-serif;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }

@@ -1025,6 +1025,7 @@ textarea {
   font-weight: 600;
   color: var(--ink-primary);
   line-height: 1.25;
+  text-wrap: balance;
 }
 
 .cover-title.lang-zh {
@@ -1382,6 +1383,8 @@ ruby.zh-ruby rt {
   font-weight: 700;
   color: var(--ink-muted);
   margin-top: 1px;
+  word-break: keep-all;
+  text-wrap: balance;
 }
 
 .vocab-speaker-icon {
@@ -1801,6 +1804,94 @@ ruby.zh-ruby rt {
   .review-card .primary-cta {
     width: 100%;
     min-width: 0;
+  }
+}
+
+/* ==========================================================================
+   Upper-Grade Story Layout (Ages 7–9 & 10–12, 2–3 structured sentences/page)
+   Scoped so Ages 3–6 books (Books #1 & #2) remain pixel-identical.
+   ========================================================================== */
+
+.story-card-layout.is-upper-grade .story-art-wrap {
+  flex: 0 0 46%;
+  min-height: 0;
+}
+
+.story-card-layout.is-upper-grade .story-text-panel {
+  flex: 1 1 54%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  justify-content: flex-start;
+  align-items: stretch;
+  text-align: start;
+  padding: 12px 16px 14px;
+  gap: 10px;
+}
+
+.story-card-layout.is-upper-grade .story-text-panel > :first-child {
+  margin-top: auto;
+}
+
+.story-card-layout.is-upper-grade .story-text-panel > :last-child {
+  margin-bottom: auto;
+}
+
+.story-card-layout.is-upper-grade .sentence-line {
+  font-size: clamp(0.98rem, 0.82rem + 1.1vw, 1.18rem);
+  line-height: 1.62;
+  max-width: 100%;
+  text-wrap: pretty;
+}
+
+.story-card-layout.is-upper-grade .sentence-line.lang-zh {
+  font-size: clamp(1.02rem, 0.86rem + 1.1vw, 1.24rem);
+  line-height: 2.08;
+  letter-spacing: 0.03em;
+}
+
+.story-card-layout.is-upper-grade .target-word {
+  padding: 0 5px 1px;
+  border-bottom-width: 2px;
+  border-radius: 7px;
+}
+
+.story-card-layout.is-upper-grade .sentence-line.lang-zh .target-word {
+  padding: 2px 5px 2px;
+  margin: 1px 1px;
+  line-height: 1.38;
+}
+
+.story-card-layout.is-upper-grade .audio-controls-row {
+  justify-content: flex-start;
+}
+
+@media (orientation: landscape) and (min-width: 640px), (min-width: 900px) {
+  .story-card-layout.is-upper-grade {
+    grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  }
+
+  .story-card-layout.is-upper-grade .story-art-wrap {
+    flex: none;
+    height: 100%;
+  }
+
+  .story-card-layout.is-upper-grade .story-text-panel {
+    flex: none;
+    height: 100%;
+    padding: 18px 22px;
+  }
+
+  .story-card-layout.is-upper-grade .sentence-line {
+    font-size: clamp(1.04rem, 0.84rem + 0.45vw, 1.26rem);
+    line-height: 1.68;
+    max-width: 44ch;
+  }
+
+  .story-card-layout.is-upper-grade .sentence-line.lang-zh {
+    font-size: clamp(1.1rem, 0.9rem + 0.5vw, 1.32rem);
+    line-height: 2.18;
   }
 }
 

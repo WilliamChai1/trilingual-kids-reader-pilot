@@ -209,13 +209,14 @@ html, body {
 .wb-brand { display: flex; align-items: center; gap: 2.5mm; }
 .wb-brand-text strong { display: block; font-size: 11pt; color: #1D6F5A; line-height: 1.1; }
 .wb-brand-text strong .coral { color: #C84B31; }
-.wb-brand-text span { font-size: 7.2pt; color: #64748B; }
+.wb-brand-text span { font-size: 6.7pt; color: #64748B; white-space: nowrap; }
 .wb-student {
   display: flex;
   align-items: flex-end;
-  gap: 5mm;
-  font-size: 7.8pt;
+  gap: 4mm;
+  font-size: 7.5pt;
   color: #334155;
+  flex-shrink: 0;
 }
 .wb-field { display: flex; align-items: flex-end; gap: 1.2mm; }
 .wb-blank {
@@ -707,7 +708,7 @@ def build_ms_sheet(story: dict, vocab: dict, page_label: str) -> str:
     d = vocab["dictionary"]["ms-MY"]
     word_text = vocab["ms-MY"]
     is_long = len(word_text) > 10
-    font_pt = 16.5 if len(word_text) <= 8 else (13.8 if len(word_text) <= 12 else 11.2)
+    font_pt = 16.5 if len(word_text) <= 8 else (13.8 if len(word_text) <= 12 else (11.2 if len(word_text) <= 14 else 10.2))
     trace_h = 15.8 if not is_long else 12.6
     blank_h = 15.8 if not is_long else 11.4
     dict_style = ' style="padding:2.2mm 3.4mm;margin-bottom:2.2mm;"' if is_long else ""
@@ -782,16 +783,21 @@ def build_zh_sheet(story: dict, vocab: dict, strokes_db: dict, page_label: str) 
         if seen_counts[ch] == 1:
             unique_chars.append(cm)
 
-    # Adaptive thumbnail sizing so even 13-stroke characters & 4-char words fit cleanly on 1 A4 page
+    # Adaptive thumbnail sizing so even 14-17-stroke characters & 4-char words fit cleanly on 1 A4 page
     is_four_plus = len(unique_chars) >= 4 or word_len >= 4
-    if len(unique_chars) == 1:
+    max_st = max((len(strokes_db[c["char"]]["strokes"]) for c in unique_chars), default=0)
+    if is_four_plus:
+        thumb_mm = 7.4
+    elif max_st >= 17:
+        thumb_mm = 7.7
+    elif max_st >= 14:
+        thumb_mm = 8.4
+    elif len(unique_chars) == 1:
         thumb_mm = 11.2
     elif len(unique_chars) == 2:
         thumb_mm = 10.2
-    elif len(unique_chars) == 3:
-        thumb_mm = 9.4
     else:
-        thumb_mm = 7.4
+        thumb_mm = 9.4
 
     stroke_rows = []
     for cm in unique_chars:

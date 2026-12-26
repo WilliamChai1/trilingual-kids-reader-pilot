@@ -208,13 +208,15 @@
         "zh-CN": "物理探索"
       },
       "creator": "Ph. William Chai Yee Sian",
-      "status": "coming_soon",
-      "coverTint": "#E7F0FA",
-      "emoji": "🌈",
+      "status": "available",
+      "storyUrl": "./data/books/book-06-light-and-rainbows/story.json",
+      "coverImage": "assets/books/book-06-light-and-rainbows/images/cover.webp",
+      "audioBasePath": "assets/books/book-06-light-and-rainbows/audio",
+      "workbookBasePath": "assets/books/book-06-light-and-rainbows/workbooks",
       "pageCount": 16,
       "title": {
-        "en-GB": "Why Sky Turns Orange and Rainbows Bend",
-        "ms-MY": "Mengapa Langit Jingga dan Pelangi Terbentuk",
+        "en-GB": "Why the Sky Turns Orange and Rainbows Bend",
+        "ms-MY": "Mengapa Langit Menjadi Jingga dan Pelangi Terbentuk",
         "zh-CN": "光线的秘密：彩虹与晚霞"
       },
       "description": {

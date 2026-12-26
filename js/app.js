@@ -1504,6 +1504,9 @@
 
     const card = document.createElement('article');
     card.className = 'page-card story-card-layout';
+    if (state.story && (state.story.ageGroup === '10-12' || state.story.ageGroup === '7-9')) {
+      card.classList.add('is-upper-grade');
+    }
 
     const artWrap = document.createElement('div');
     artWrap.className = 'story-art-wrap protected-media';
@@ -2045,8 +2048,11 @@
       );
       card.appendChild(grid);
 
+      const enStage = state.story && (state.story.ageGroup === '10-12' || state.story.ageGroup === '7-9')
+        ? 'KS2 / KSSR'
+        : 'KS1 / KSSR';
       const defBlock = createDictSpeakSection({
-        labelText: 'Definition (KS1 / KSSR)',
+        labelText: `Definition (${enStage})`,
         textContent: d.definition || '',
         textClass: 'dict-definition',
         audioUrl: defAudioUrl,

@@ -1,0 +1,8127 @@
+{
+  "bookId": "book-06-light-and-rainbows",
+  "ageGroup": "10-12",
+  "level": "Level 3A",
+  "ageRange": "10–12",
+  "subject": {
+    "en-GB": "Physics",
+    "ms-MY": "Fizik",
+    "zh-CN": "物理探索"
+  },
+  "theme": "Exploring sunlight, refraction, reflection, rainbows, and Rayleigh scattering during a Malaysian tropical afternoon and sunset",
+  "author": "Ph. William Chai Yee Sian",
+  "creator": "Ph. William Chai Yee Sian",
+  "audioBasePath": "assets/books/book-06-light-and-rainbows/audio",
+  "workbookBasePath": "assets/books/book-06-light-and-rainbows/workbooks",
+  "cover": {
+    "image": "assets/books/book-06-light-and-rainbows/images/cover.webp",
+    "title": {
+      "en-GB": "Why the Sky Turns Orange and Rainbows Bend",
+      "ms-MY": "Mengapa Langit Menjadi Jingga dan Pelangi Terbentuk",
+      "zh-CN": "光线的秘密：彩虹与晚霞"
+    },
+    "titlePinyin": [
+      {
+        "char": "光",
+        "pinyin": "guāng"
+      },
+      {
+        "char": "线",
+        "pinyin": "xiàn"
+      },
+      {
+        "char": "的",
+        "pinyin": "de"
+      },
+      {
+        "char": "秘",
+        "pinyin": "mì"
+      },
+      {
+        "char": "密",
+        "pinyin": "mì"
+      },
+      {
+        "char": "：",
+        "pinyin": ""
+      },
+      {
+        "char": "彩",
+        "pinyin": "cǎi"
+      },
+      {
+        "char": "虹",
+        "pinyin": "hóng"
+      },
+      {
+        "char": "与",
+        "pinyin": "yǔ"
+      },
+      {
+        "char": "晚",
+        "pinyin": "wǎn"
+      },
+      {
+        "char": "霞",
+        "pinyin": "xiá"
+      }
+    ],
+    "subtitle": {
+      "en-GB": "Level 3A • Physics",
+      "ms-MY": "Tahap 3A • Fizik",
+      "zh-CN": "第三级 A • 物理探索"
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "sunlight",
+      "en-GB": "sunlight",
+      "ms-MY": "cahaya matahari",
+      "msSyllables": [
+        "ca",
+        "ha",
+        "ya ",
+        "ma",
+        "ta",
+        "ha",
+        "ri"
+      ],
+      "zh-CN": "阳光",
+      "zhPinyin": "yáng guāng",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun (Uncountable)",
+          "ipa": "/ˈsʌnlaɪt/",
+          "syllables": [
+            "sun",
+            "light"
+          ],
+          "phonics": "sun (/sʌn/) + light with silent 'gh' (/laɪt/)",
+          "definition": "Natural light that travels from the Sun to Earth in straight lines through a uniform medium and appears white to our eyes.",
+          "example": "Warm sunlight streamed onto the veranda after the tropical shower.",
+          "grammarNote": "Compound uncountable noun formed from 'sun' and 'light'. Use a singular verb with it."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am (Frasa)",
+          "polaSukuKata": "KV + KV + KV · KV + KV + KV + KV",
+          "kataDasar": "cahaya + matahari (Frasa Nama; matahari = kata majmuk mantap)",
+          "penjodohBilangan": "",
+          "definition": "Sinaran cahaya semula jadi daripada matahari yang bergerak lurus ke Bumi.",
+          "example": "Cahaya matahari menyinari beranda selepas hujan lebat berhenti.",
+          "sukuKata": [
+            "ca",
+            "ha",
+            "ya ",
+            "ma",
+            "ta",
+            "ha",
+            "ri"
+          ]
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "definition": "太阳发出的自然光，沿直线传播到地球，肉眼看起来是白色的。",
+          "example": "热带阵雨过后，温暖的阳光洒满阳台。",
+          "collocations": [
+            "阳光明媚",
+            "阳光充足",
+            "自然阳光"
+          ],
+          "pinyin": "yáng guāng",
+          "characters": [
+            {
+              "char": "阳",
+              "pinyin": "yáng",
+              "radical": "阝",
+              "strokeCount": 6,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横撇弯钩",
+                "竖",
+                "竖",
+                "横折",
+                "横",
+                "横"
+              ]
+            },
+            {
+              "char": "光",
+              "pinyin": "guāng",
+              "radical": "儿",
+              "strokeCount": 6,
+              "structure": "上下结构",
+              "strokeNames": [
+                "竖",
+                "点",
+                "撇",
+                "横",
+                "撇",
+                "竖弯钩"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "prism",
+      "en-GB": "prism",
+      "ms-MY": "prisma",
+      "msSyllables": [
+        "pris",
+        "ma"
+      ],
+      "zh-CN": "棱镜",
+      "zhPinyin": "léng jìng",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈprɪzəm/",
+          "syllables": [
+            "prism"
+          ],
+          "phonics": "Blend pr (/pr/) + short 'i' (/ɪ/) + 's' sounding /z/ + schwa + m (/əm/)",
+          "definition": "A transparent triangular prism-shaped block of glass or plastic that bends and separates white light into colours.",
+          "example": "Wei Ming rotated the glass prism until a rainbow band appeared on the paper.",
+          "grammarNote": "Countable noun (a prism, two prisms). Common optical apparatus in Physics."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "polaSukuKata": "KKVK + KV",
+          "kataDasar": "prisma (Tiada Imbuhan)",
+          "penjodohBilangan": "sebuah prisma",
+          "definition": "Blok kaca jernih berbentuk segi tiga yang membiaskan dan menyebarkan cahaya putih kepada pelbagai warna.",
+          "example": "Wei Ming memegang sebuah prisma kaca di hadapan cahaya matahari.",
+          "sukuKata": [
+            "pris",
+            "ma"
+          ]
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "definition": "用玻璃等透明材料制成的三棱柱体，能把白光折射并分解成七色光谱。",
+          "example": "伟明把玻璃棱镜举在阳光下，纸上立刻出现了彩色光带。",
+          "collocations": [
+            "三棱镜",
+            "玻璃棱镜",
+            "棱镜分光"
+          ],
+          "pinyin": "léng jìng",
+          "characters": [
+            {
+              "char": "棱",
+              "pinyin": "léng",
+              "radical": "木",
+              "strokeCount": 12,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "撇",
+                "点",
+                "横",
+                "竖",
+                "横",
+                "撇",
+                "点",
+                "撇",
+                "横撇",
+                "捺"
+              ]
+            },
+            {
+              "char": "镜",
+              "pinyin": "jìng",
+              "radical": "钅",
+              "strokeCount": 16,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇",
+                "横",
+                "横",
+                "横",
+                "竖提",
+                "点",
+                "横",
+                "点",
+                "撇",
+                "横",
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "撇",
+                "竖弯钩"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "spectrum",
+      "en-GB": "spectrum",
+      "ms-MY": "spektrum",
+      "msSyllables": [
+        "spek",
+        "trum"
+      ],
+      "zh-CN": "光谱",
+      "zhPinyin": "guāng pǔ",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈspektrəm/",
+          "syllables": [
+            "spec",
+            "trum"
+          ],
+          "phonics": "sp + short 'e' (/spek/) + tr + schwa + m (/trəm/)",
+          "definition": "The ordered band of seven colours seen when white light separates into red, orange, yellow, green, blue, indigo, and violet.",
+          "example": "Aina copied the visible spectrum neatly into her science notebook.",
+          "grammarNote": "Countable noun. Plural in Physics is 'spectra' or 'spectrums'."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "polaSukuKata": "KKVK + KKVK",
+          "kataDasar": "spektrum (Tiada Imbuhan)",
+          "penjodohBilangan": "",
+          "definition": "Jalur tujuh warna yang terhasil apabila cahaya putih disebarkan mengikut susunan merah hingga ungu.",
+          "example": "Aina mencatat tujuh warna dalam spektrum cahaya di dalam buku notanya.",
+          "sukuKata": [
+            "spek",
+            "trum"
+          ]
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "definition": "白光被分解后，按照红、橙、黄、绿、蓝、靛、紫顺序排列而成的彩色光带。",
+          "example": "爱娜在科学笔记本上按顺序记下了可见光谱的七种颜色。",
+          "collocations": [
+            "可见光谱",
+            "太阳光谱",
+            "七色光谱"
+          ],
+          "pinyin": "guāng pǔ",
+          "characters": [
+            {
+              "char": "光",
+              "pinyin": "guāng",
+              "radical": "儿",
+              "strokeCount": 6,
+              "structure": "上下结构",
+              "strokeNames": [
+                "竖",
+                "点",
+                "撇",
+                "横",
+                "撇",
+                "竖弯钩"
+              ]
+            },
+            {
+              "char": "谱",
+              "pinyin": "pǔ",
+              "radical": "讠",
+              "strokeCount": 14,
+              "structure": "左右结构",
+              "strokeNames": [
+                "点",
+                "横折提",
+                "点",
+                "撇",
+                "横",
+                "竖",
+                "竖",
+                "点",
+                "撇",
+                "横",
+                "竖",
+                "横折",
+                "横",
+                "横"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wavelength",
+      "en-GB": "wavelength",
+      "ms-MY": "panjang gelombang",
+      "msSyllables": [
+        "pan",
+        "jang ",
+        "ge",
+        "lom",
+        "bang"
+      ],
+      "zh-CN": "波长",
+      "zhPinyin": "bō cháng",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈweɪvleŋθ/",
+          "syllables": [
+            "wave",
+            "length"
+          ],
+          "phonics": "Split digraph a-e (/weɪv/) + short 'e' (/e/) + 'ng' (/ŋ/) + 'th' (/θ/)",
+          "definition": "The distance from one peak of a wave to the very next peak, which determines each colour of light.",
+          "example": "Orange light has a longer wavelength than violet light.",
+          "grammarNote": "Compound countable noun (wavelength, wavelengths). Measured in metres or nanometres."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am (Frasa)",
+          "polaSukuKata": "KVK + KVK · KV + KVK + KVK",
+          "kataDasar": "panjang + gelombang (Kata Majmuk)",
+          "penjodohBilangan": "",
+          "definition": "Jarak antara dua puncak gelombang berturutan yang menentukan perbezaan warna cahaya.",
+          "example": "Cahaya jingga mempunyai panjang gelombang yang lebih panjang daripada cahaya ungu.",
+          "sukuKata": [
+            "pan",
+            "jang ",
+            "ge",
+            "lom",
+            "bang"
+          ]
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "definition": "波的相邻两个波峰之间的距离；光的不同颜色对应着不同的波长。",
+          "example": "橙色光的波长比紫色光更长。",
+          "collocations": [
+            "波长较长",
+            "波长较短",
+            "测量波长"
+          ],
+          "pinyin": "bō cháng",
+          "characters": [
+            {
+              "char": "波",
+              "pinyin": "bō",
+              "radical": "氵",
+              "strokeCount": 8,
+              "structure": "左右结构",
+              "strokeNames": [
+                "点",
+                "点",
+                "提",
+                "横钩",
+                "撇",
+                "竖",
+                "横撇",
+                "捺"
+              ]
+            },
+            {
+              "char": "长",
+              "pinyin": "cháng",
+              "radical": "长",
+              "strokeCount": 4,
+              "structure": "独体字",
+              "strokeNames": [
+                "撇",
+                "横",
+                "竖提",
+                "捺"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "refraction",
+      "en-GB": "refraction",
+      "ms-MY": "pembiasan",
+      "msSyllables": [
+        "pem",
+        "bi",
+        "a",
+        "san"
+      ],
+      "zh-CN": "折射",
+      "zhPinyin": "zhé shè",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun (Uncountable)",
+          "ipa": "/rɪˈfrækʃən/",
+          "syllables": [
+            "re",
+            "frac",
+            "tion"
+          ],
+          "phonics": "re (/rɪ/) + frac (/fræk/) + suffix '-tion' (/ʃən/)",
+          "definition": "The bending of a light ray when it changes speed as it enters a different transparent medium at an angle.",
+          "example": "A pencil in a glass of water appears bent because of refraction.",
+          "grammarNote": "Formed from the verb 'refract' plus the noun suffix '-tion'."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Terbitan",
+          "polaSukuKata": "KVK + KV + V + KVK",
+          "kataDasar": "bias (Imbuhan apitan peN-...-an)",
+          "penjodohBilangan": "",
+          "definition": "Perubahan arah perambatan cahaya apabila cahaya bergerak secara serong merentas dua medium lut sinar yang berbeza ketumpatan.",
+          "example": "Pensel di dalam segelas air kelihatan bengkok akibat pembiasan cahaya.",
+          "sukuKata": [
+            "pem",
+            "bi",
+            "a",
+            "san"
+          ]
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "definition": "光从一种透明介质斜射入另一种介质时，因速度变化而发生的偏折现象。",
+          "example": "插在水杯里的铅笔看起来像是弯的，这就是光的折射现象。",
+          "collocations": [
+            "光的折射",
+            "发生折射",
+            "折射现象"
+          ],
+          "pinyin": "zhé shè",
+          "characters": [
+            {
+              "char": "折",
+              "pinyin": "zhé",
+              "radical": "扌",
+              "strokeCount": 7,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横",
+                "竖钩",
+                "提",
+                "撇",
+                "撇",
+                "横",
+                "竖"
+              ]
+            },
+            {
+              "char": "射",
+              "pinyin": "shè",
+              "radical": "寸",
+              "strokeCount": 10,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇",
+                "竖",
+                "横折钩",
+                "横",
+                "横",
+                "横",
+                "撇",
+                "横",
+                "竖钩",
+                "点"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "reflection",
+      "en-GB": "reflection",
+      "ms-MY": "pantulan",
+      "msSyllables": [
+        "pan",
+        "tu",
+        "lan"
+      ],
+      "zh-CN": "反射",
+      "zhPinyin": "fǎn shè",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/rɪˈflekʃən/",
+          "syllables": [
+            "re",
+            "flec",
+            "tion"
+          ],
+          "phonics": "re (/rɪ/) + flec (/flek/) + suffix '-tion' (/ʃən/)",
+          "definition": "The bouncing back of light from a smooth surface (giving a clear image), such as calm water, glass, or a mirror.",
+          "example": "The calm sea showed a clear reflection of the glowing orange sky.",
+          "grammarNote": "Formed from the verb 'reflect' plus the noun suffix '-tion'."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Terbitan",
+          "polaSukuKata": "KVK + KV + KVK",
+          "kataDasar": "pantul (Imbuhan akhiran -an)",
+          "penjodohBilangan": "",
+          "definition": "Keadaan cahaya yang melantun semula apabila mengenai permukaan yang rata atau berkilat seperti cermin dan air tenang.",
+          "example": "Permukaan laut yang tenang memaparkan pantulan cahaya langit senja dengan jelas.",
+          "sukuKata": [
+            "pan",
+            "tu",
+            "lan"
+          ]
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "definition": "光线射到光滑物体表面后被弹回原介质的现象，如镜面或平静水面的倒影。",
+          "example": "平静的海面像镜子一样，通过反射映出橙红色的晚霞。",
+          "collocations": [
+            "光的反射",
+            "镜面反射",
+            "反射光线"
+          ],
+          "pinyin": "fǎn shè",
+          "characters": [
+            {
+              "char": "反",
+              "pinyin": "fǎn",
+              "radical": "又",
+              "strokeCount": 4,
+              "structure": "半包围结构",
+              "strokeNames": [
+                "撇",
+                "撇",
+                "横撇",
+                "捺"
+              ]
+            },
+            {
+              "char": "射",
+              "pinyin": "shè",
+              "radical": "寸",
+              "strokeCount": 10,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇",
+                "竖",
+                "横折钩",
+                "横",
+                "横",
+                "横",
+                "撇",
+                "横",
+                "竖钩",
+                "点"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "raindrop",
+      "en-GB": "raindrop",
+      "ms-MY": "titisan hujan",
+      "msSyllables": [
+        "ti",
+        "ti",
+        "san ",
+        "hu",
+        "jan"
+      ],
+      "zh-CN": "雨滴",
+      "zhPinyin": "yǔ dī",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈreɪndrɒp/",
+          "syllables": [
+            "rain",
+            "drop"
+          ],
+          "phonics": "ai (/eɪ/) + n + dr + short 'o' (/ɒ/ in British RP) + p",
+          "definition": "A single small drop of water that falls from a rain cloud and acts like a tiny prism in sunlight.",
+          "example": "Each sunlit raindrop sends bent colours back towards our eyes.",
+          "grammarNote": "Compound countable noun (one raindrop, millions of raindrops)."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am (Frasa)",
+          "polaSukuKata": "KV + KV + KVK · KV + KVK",
+          "kataDasar": "titis (Imbuhan akhiran -an) + hujan",
+          "penjodohBilangan": "setitis hujan",
+          "definition": "Butiran air kecil yang gugur dari awan hujan dan dapat membiaskan serta memantulkan cahaya matahari.",
+          "example": "Setiap titisan hujan di udara bertindak seperti prisma halus.",
+          "sukuKata": [
+            "ti",
+            "ti",
+            "san ",
+            "hu",
+            "jan"
+          ]
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "definition": "从雨云中落下的小水滴，在阳光照射下能像小棱镜一样分解光线。",
+          "example": "空中的每一颗雨滴都能把阳光经过折射和反射，绽放出彩色光芒。",
+          "collocations": [
+            "小雨滴",
+            "一颗雨滴",
+            "无数雨滴"
+          ],
+          "pinyin": "yǔ dī",
+          "characters": [
+            {
+              "char": "雨",
+              "pinyin": "yǔ",
+              "radical": "雨",
+              "strokeCount": 8,
+              "structure": "独体字",
+              "strokeNames": [
+                "横",
+                "竖",
+                "横折钩",
+                "竖",
+                "点",
+                "点",
+                "点",
+                "点"
+              ]
+            },
+            {
+              "char": "滴",
+              "pinyin": "dī",
+              "radical": "氵",
+              "strokeCount": 14,
+              "structure": "左右结构",
+              "strokeNames": [
+                "点",
+                "点",
+                "提",
+                "点",
+                "横",
+                "点",
+                "撇",
+                "竖",
+                "横折钩",
+                "横",
+                "竖",
+                "竖",
+                "横折",
+                "横"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rainbow",
+      "en-GB": "rainbow",
+      "ms-MY": "pelangi",
+      "msSyllables": [
+        "pe",
+        "la",
+        "ngi"
+      ],
+      "zh-CN": "彩虹",
+      "zhPinyin": "cǎi hóng",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈreɪnbəʊ/",
+          "syllables": [
+            "rain",
+            "bow"
+          ],
+          "phonics": "ai (/eɪ/) + n + b + 'ow' digraph (/əʊ/ in British RP)",
+          "definition": "A coloured arch seen in the sky when sunlight shines onto falling raindrops from behind the observer.",
+          "example": "A bright rainbow curved across the sky after the afternoon storm.",
+          "grammarNote": "Compound countable noun. In a primary rainbow, red is always on the outer edge."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "polaSukuKata": "KV + KV + KV",
+          "kataDasar": "pelangi (Tiada Imbuhan)",
+          "penjodohBilangan": "",
+          "definition": "Lengkungan jalur tujuh warna di langit yang terbentuk apabila cahaya matahari mengenai titisan hujan.",
+          "example": "Selepas hujan reda, pelangi yang indah muncul di langit petang.",
+          "sukuKata": [
+            "pe",
+            "la",
+            "ngi"
+          ]
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "definition": "太阳光照射在空中的雨滴上，经过折射和反射后形成的弧形七彩色带。",
+          "example": "下午的阵雨停了，天空中架起了一道美丽的彩虹。",
+          "collocations": [
+            "一道彩虹",
+            "彩色彩虹",
+            "雨后彩虹"
+          ],
+          "pinyin": "cǎi hóng",
+          "characters": [
+            {
+              "char": "彩",
+              "pinyin": "cǎi",
+              "radical": "彡",
+              "strokeCount": 11,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇",
+                "点",
+                "点",
+                "撇",
+                "横",
+                "竖",
+                "撇",
+                "点",
+                "撇",
+                "撇",
+                "撇"
+              ]
+            },
+            {
+              "char": "虹",
+              "pinyin": "hóng",
+              "radical": "虫",
+              "strokeCount": 9,
+              "structure": "左右结构",
+              "strokeNames": [
+                "竖",
+                "横折",
+                "横",
+                "竖",
+                "横",
+                "点",
+                "横",
+                "竖",
+                "横"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "violet",
+      "en-GB": "violet",
+      "ms-MY": "ungu",
+      "msSyllables": [
+        "u",
+        "ngu"
+      ],
+      "zh-CN": "紫色",
+      "zhPinyin": "zǐ sè",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun / Adjective",
+          "ipa": "/ˈvaɪələt/",
+          "syllables": [
+            "vi",
+            "o",
+            "let"
+          ],
+          "phonics": "Long 'i' (/aɪ/) + schwa (/ə/) + let (/lət/)",
+          "definition": "The deep bluish-purple colour with the shortest visible wavelength at the inner edge of a primary rainbow.",
+          "example": "Violet bends more strongly than red inside a glass prism.",
+          "grammarNote": "Can be used as a noun ('violet is my favourite colour') or adjective ('violet light')."
+        },
+        "ms-MY": {
+          "pos": "Kata Adjektif (Warna)",
+          "polaSukuKata": "V + KV",
+          "kataDasar": "ungu (Tiada Imbuhan)",
+          "penjodohBilangan": "",
+          "definition": "Warna biru keunguan yang mempunyai panjang gelombang paling pendek dalam spektrum cahaya nampak.",
+          "example": "Cahaya ungu berada di bahagian dalam lengkungan pelangi.",
+          "sukuKata": [
+            "u",
+            "ngu"
+          ]
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "definition": "可见光谱中波长最短、靠近蓝紫端且在彩虹最内圈的颜色。",
+          "example": "在玻璃棱镜里，紫色光偏折的角度比红色光更大。",
+          "collocations": [
+            "紫光",
+            "紫罗兰",
+            "深紫色"
+          ],
+          "pinyin": "zǐ sè",
+          "characters": [
+            {
+              "char": "紫",
+              "pinyin": "zǐ",
+              "radical": "糸",
+              "strokeCount": 12,
+              "structure": "上下结构",
+              "strokeNames": [
+                "竖",
+                "横",
+                "竖",
+                "提",
+                "撇",
+                "竖弯钩",
+                "撇折",
+                "撇折",
+                "点",
+                "竖钩",
+                "撇",
+                "点"
+              ]
+            },
+            {
+              "char": "色",
+              "pinyin": "sè",
+              "radical": "色",
+              "strokeCount": 6,
+              "structure": "上下结构",
+              "strokeNames": [
+                "撇",
+                "横撇",
+                "横折",
+                "竖",
+                "横",
+                "竖弯钩"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "atmosphere",
+      "en-GB": "atmosphere",
+      "ms-MY": "atmosfera",
+      "msSyllables": [
+        "at",
+        "mos",
+        "fe",
+        "ra"
+      ],
+      "zh-CN": "大气层",
+      "zhPinyin": "dà qì céng",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈætməsfɪə/",
+          "syllables": [
+            "at",
+            "mo",
+            "sphere"
+          ],
+          "phonics": "at (/æt/) + mo (/mə/) + sphere with 'ph' sounding /f/ (/sfɪə/)",
+          "definition": "The thick blanket of air and gases surrounding Earth that scatters sunlight across the sky.",
+          "example": "Earth's atmosphere keeps our planet warm and gives the daytime sky its blue colour.",
+          "grammarNote": "Usually used with 'the' ('the atmosphere'). Originates from Greek words for vapour and sphere."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "polaSukuKata": "VK + KVK + KV + KV",
+          "kataDasar": "atmosfera (Tiada Imbuhan)",
+          "penjodohBilangan": "",
+          "definition": "Lapisan gas dan udara yang menyelubungi Bumi serta menyerakkan cahaya matahari di ruang udara Bumi.",
+          "example": "Cahaya matahari menembusi lapisan atmosfera yang tebal sebelum sampai ke mata kita.",
+          "sukuKata": [
+            "at",
+            "mos",
+            "fe",
+            "ra"
+          ]
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "definition": "包围在地球外围的厚厚空气层，由多种气体分子组成，能散射太阳光。",
+          "example": "阳光必须穿过地球的大气层才能到达地面。",
+          "collocations": [
+            "地球大气层",
+            "穿过大气层",
+            "高层大气"
+          ],
+          "pinyin": "dà qì céng",
+          "characters": [
+            {
+              "char": "大",
+              "pinyin": "dà",
+              "radical": "大",
+              "strokeCount": 3,
+              "structure": "独体字",
+              "strokeNames": [
+                "横",
+                "撇",
+                "捺"
+              ]
+            },
+            {
+              "char": "气",
+              "pinyin": "qì",
+              "radical": "气",
+              "strokeCount": 4,
+              "structure": "独体字",
+              "strokeNames": [
+                "撇",
+                "横",
+                "横",
+                "横斜钩"
+              ]
+            },
+            {
+              "char": "层",
+              "pinyin": "céng",
+              "radical": "尸",
+              "strokeCount": 7,
+              "structure": "半包围结构",
+              "strokeNames": [
+                "横折",
+                "横",
+                "撇",
+                "横",
+                "横",
+                "撇折",
+                "点"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scattering",
+      "en-GB": "scattering",
+      "ms-MY": "penyerakan",
+      "msSyllables": [
+        "pe",
+        "nye",
+        "ra",
+        "kan"
+      ],
+      "zh-CN": "散射",
+      "zhPinyin": "sǎn shè",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun (Uncountable)",
+          "ipa": "/ˈskætərɪŋ/",
+          "syllables": [
+            "scat",
+            "ter",
+            "ing"
+          ],
+          "phonics": "'sc' (/sk/) + short 'a' (/æ/) + 'tt' (/t/) + 'er' (/ə/) + 'ing' (/rɪŋ/)",
+          "definition": "The spreading of light in many directions after it meets tiny gas molecules or particles in the air.",
+          "example": "Rayleigh scattering sends shorter blue light across the daytime sky.",
+          "grammarNote": "Verbal noun formed from 'scatter' plus '-ing'. Note the doubled 't' before '-er'."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Terbitan",
+          "polaSukuKata": "KV + KV + KV + KVK",
+          "kataDasar": "serak (Imbuhan apitan peN-...-an)",
+          "penjodohBilangan": "",
+          "definition": "Proses pemesongan cahaya ke pelbagai arah apabila terkena molekul gas atau zarah halus di udara.",
+          "example": "Penyerakan cahaya biru menyebabkan langit pada waktu tengah hari kelihatan biru.",
+          "sukuKata": [
+            "pe",
+            "nye",
+            "ra",
+            "kan"
+          ]
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "definition": "光线遇到空气中的微小气体分子后，向四面八方分散传播的光学现象。",
+          "example": "蓝光因为波长较短，更容易在大气层中发生散射。",
+          "collocations": [
+            "光的散射",
+            "瑞利散射",
+            "散射作用"
+          ],
+          "pinyin": "sǎn shè",
+          "characters": [
+            {
+              "char": "散",
+              "pinyin": "sǎn",
+              "radical": "攵",
+              "strokeCount": 12,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "竖",
+                "横",
+                "竖",
+                "横折钩",
+                "横",
+                "横",
+                "撇",
+                "横",
+                "撇",
+                "捺"
+              ]
+            },
+            {
+              "char": "射",
+              "pinyin": "shè",
+              "radical": "寸",
+              "strokeCount": 10,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇",
+                "竖",
+                "横折钩",
+                "横",
+                "横",
+                "横",
+                "撇",
+                "横",
+                "竖钩",
+                "点"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "horizon",
+      "en-GB": "horizon",
+      "ms-MY": "ufuk",
+      "msSyllables": [
+        "u",
+        "fuk"
+      ],
+      "zh-CN": "地平线",
+      "zhPinyin": "dì píng xiàn",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/həˈraɪzən/",
+          "syllables": [
+            "ho",
+            "ri",
+            "zon"
+          ],
+          "phonics": "ho (/hə/) + ri (/raɪ/) + zon (/zən/)",
+          "definition": "The distant line where the sky seems to meet the sea or flat land.",
+          "example": "The glowing Sun dipped slowly towards the calm sea horizon.",
+          "grammarNote": "Usually used with 'the' ('on the horizon', 'below the horizon')."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "polaSukuKata": "V + KVK",
+          "kataDasar": "ufuk (Tiada Imbuhan)",
+          "penjodohBilangan": "",
+          "definition": "Garisan jauh di hujung pandangan yang kelihatan seperti pertemuan antara langit dengan laut atau daratan.",
+          "example": "Matahari semakin rendah mendekati garisan ufuk di tepi laut.",
+          "sukuKata": [
+            "u",
+            "fuk"
+          ]
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "definition": "向远处望去，天空和大海或大地仿佛相接的那一条线。",
+          "example": "傍晚时分，太阳慢慢落向海边的地平线。",
+          "collocations": [
+            "海边地平线",
+            "接近地平线",
+            "远方地平线"
+          ],
+          "pinyin": "dì píng xiàn",
+          "characters": [
+            {
+              "char": "地",
+              "pinyin": "dì",
+              "radical": "土",
+              "strokeCount": 6,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "提",
+                "横折钩",
+                "竖",
+                "竖弯钩"
+              ]
+            },
+            {
+              "char": "平",
+              "pinyin": "píng",
+              "radical": "干",
+              "strokeCount": 5,
+              "structure": "独体字",
+              "strokeNames": [
+                "横",
+                "点",
+                "撇",
+                "横",
+                "竖"
+              ]
+            },
+            {
+              "char": "线",
+              "pinyin": "xiàn",
+              "radical": "纟",
+              "strokeCount": 8,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇折",
+                "撇折",
+                "提",
+                "横",
+                "横",
+                "斜钩",
+                "撇",
+                "点"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sunset",
+      "en-GB": "sunset",
+      "ms-MY": "senja",
+      "msSyllables": [
+        "sen",
+        "ja"
+      ],
+      "zh-CN": "晚霞",
+      "zhPinyin": "wǎn xiá",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈsʌnset/",
+          "syllables": [
+            "sun",
+            "set"
+          ],
+          "phonics": "sun (/sʌn/) + short 'e' (/e/) + t (/set/)",
+          "definition": "The time in the evening when the Sun appears to sink below the horizon and lights up clouds in warm hues.",
+          "example": "The coastal sunset painted the tropical clouds gold and orange.",
+          "grammarNote": "Compound countable noun. Opposite word: 'sunrise'."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "polaSukuKata": "KVK + KV",
+          "kataDasar": "senja (Tiada Imbuhan)",
+          "penjodohBilangan": "",
+          "definition": "Waktu matahari terbenam pada lewat petang ketika langit bertukar warna jingga keemasan.",
+          "example": "Pemandangan langit senja di tepi pantai sungguh memesonakan.",
+          "sukuKata": [
+            "sen",
+            "ja"
+          ]
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "definition": "傍晚太阳落山时，天空和云层被长波长光线染成的橙红或金色光彩。",
+          "example": "海边的晚霞把整片天空映得金黄灿烂。",
+          "collocations": [
+            "美丽晚霞",
+            "金色晚霞",
+            "观赏晚霞"
+          ],
+          "pinyin": "wǎn xiá",
+          "characters": [
+            {
+              "char": "晚",
+              "pinyin": "wǎn",
+              "radical": "日",
+              "strokeCount": 11,
+              "structure": "左右结构",
+              "strokeNames": [
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "撇",
+                "横撇",
+                "竖",
+                "横折",
+                "横",
+                "撇",
+                "竖弯钩"
+              ]
+            },
+            {
+              "char": "霞",
+              "pinyin": "xiá",
+              "radical": "雨",
+              "strokeCount": 17,
+              "structure": "上下结构",
+              "strokeNames": [
+                "横",
+                "点",
+                "横钩",
+                "竖",
+                "点",
+                "点",
+                "点",
+                "点",
+                "横折",
+                "横",
+                "竖",
+                "横",
+                "横",
+                "横折",
+                "横",
+                "横撇",
+                "捺"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "orange",
+      "en-GB": "orange",
+      "ms-MY": "jingga",
+      "msSyllables": [
+        "jing",
+        "ga"
+      ],
+      "zh-CN": "橙色",
+      "zhPinyin": "chéng sè",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Adjective / Noun",
+          "ipa": "/ˈɒrɪndʒ/",
+          "syllables": [
+            "or",
+            "ange"
+          ],
+          "phonics": "Short 'o' (/ɒ/) + r + unstressed '-ange' (/ɪndʒ/)",
+          "definition": "A warm reddish-yellow colour with a longer wavelength than blue, prominent at sunset and in rainbows.",
+          "example": "Longer orange waves travel straight through thick evening air more easily.",
+          "grammarNote": "Same spelling for both the colour and the citrus fruit."
+        },
+        "ms-MY": {
+          "pos": "Kata Adjektif (Warna)",
+          "polaSukuKata": "KVK + KV",
+          "kataDasar": "jingga (Tiada Imbuhan)",
+          "penjodohBilangan": "",
+          "definition": "Warna antara merah dengan kuning yang mempunyai panjang gelombang lebih panjang daripada cahaya biru.",
+          "example": "Langit pada waktu senja bertukar menjadi warna jingga kemerahan.",
+          "sukuKata": [
+            "jing",
+            "ga"
+          ]
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "definition": "介于红色和黄色之间、波长较长的暖色调，常见于彩虹外侧和傍晚天空。",
+          "example": "穿过较厚大气层后，橙色光保留下来，染亮了天空。",
+          "collocations": [
+            "橙红色",
+            "橙黄光",
+            "明亮橙色"
+          ],
+          "pinyin": "chéng sè",
+          "characters": [
+            {
+              "char": "橙",
+              "pinyin": "chéng",
+              "radical": "木",
+              "strokeCount": 16,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "撇",
+                "点",
+                "横撇",
+                "点",
+                "撇",
+                "撇",
+                "捺",
+                "横",
+                "竖",
+                "横折",
+                "横",
+                "点",
+                "撇",
+                "横"
+              ]
+            },
+            {
+              "char": "色",
+              "pinyin": "sè",
+              "radical": "色",
+              "strokeCount": 6,
+              "structure": "上下结构",
+              "strokeNames": [
+                "撇",
+                "横撇",
+                "横折",
+                "竖",
+                "横",
+                "竖弯钩"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "molecule",
+      "en-GB": "molecule",
+      "ms-MY": "molekul",
+      "msSyllables": [
+        "mo",
+        "le",
+        "kul"
+      ],
+      "zh-CN": "分子",
+      "zhPinyin": "fēn zǐ",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈmɒlɪkjuːl/",
+          "syllables": [
+            "mol",
+            "e",
+            "cule"
+          ],
+          "phonics": "mol (/mɒl/) + e (/ɪ/) + cule with /juː/ (/kjuːl/)",
+          "definition": "An extremely tiny group of two or more atoms bonded together, such as nitrogen and oxygen in air.",
+          "example": "Each gas molecule in the sky is far too small for our eyes to notice.",
+          "grammarNote": "Countable noun (a molecule, billions of molecules). Key KS2/KSSR Science term."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "polaSukuKata": "KV + KV + KVK",
+          "kataDasar": "molekul (Tiada Imbuhan)",
+          "penjodohBilangan": "",
+          "definition": "Zarah yang amat halus yang terdiri daripada dua atau lebih atom yang terikat bersama dalam udara dan bahan.",
+          "example": "Setiap molekul gas di udara dapat menyerakkan cahaya yang mempunyai panjang gelombang pendek.",
+          "sukuKata": [
+            "mo",
+            "le",
+            "kul"
+          ]
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "definition": "构成空气和其他物质的极微小粒子，由两个或多个原子结合而成。",
+          "example": "空气里的气体分子肉眼看不见，却能散射短波蓝光。",
+          "collocations": [
+            "气体分子",
+            "水分子",
+            "微小分子"
+          ],
+          "pinyin": "fēn zǐ",
+          "characters": [
+            {
+              "char": "分",
+              "pinyin": "fēn",
+              "radical": "刀",
+              "strokeCount": 4,
+              "structure": "上下结构",
+              "strokeNames": [
+                "撇",
+                "捺",
+                "横折钩",
+                "撇"
+              ]
+            },
+            {
+              "char": "子",
+              "pinyin": "zǐ",
+              "radical": "子",
+              "strokeCount": 3,
+              "structure": "独体字",
+              "strokeNames": [
+                "横撇",
+                "弯钩",
+                "横"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "image": "assets/books/book-06-light-and-rainbows/images/page_01.webp",
+      "scene": "After a Malaysian tropical rain shower, eleven-year-old Aina and ten-year-old Wei Ming stand with Uncle Faris on a shaded wooden veranda looking away from the bright afternoon Sun towards wet green garden leaves glistening in white sunlight.",
+      "targetIds": [
+        "sunlight"
+      ],
+      "text": {
+        "en-GB": "After a warm tropical shower, Aina and Wei Ming step onto Uncle Faris's veranda. Bright sunlight sparkles across the wet garden leaves and looks plain white. Remember, we must never look straight at the Sun.",
+        "ms-MY": "Selepas hujan tropika berhenti, Aina dan Wei Ming melangkah ke beranda Pak Cik Faris. Cahaya matahari yang terang menyinari daun basah dan nampak putih. Ingat, kita tidak boleh memandang terus ke arah matahari.",
+        "zh-CN": "一场热带阵雨过后，爱娜和伟明来到法里斯叔叔家的廊台。明亮的阳光洒在湿润的树叶上，看起来是白色的。记住，千万不能直视太阳。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "After a warm tropical shower, Aina and Wei Ming step onto Uncle Faris's veranda. Bright "
+          },
+          {
+            "t": "sunlight",
+            "target": "sunlight"
+          },
+          {
+            "t": " sparkles across the wet garden leaves and looks plain white. Remember, we must never look straight at the Sun."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Selepas hujan tropika berhenti, Aina dan Wei Ming melangkah ke beranda Pak Cik Faris. "
+          },
+          {
+            "t": "Cahaya matahari",
+            "target": "sunlight",
+            "syl": [
+              "Ca",
+              "ha",
+              "ya ",
+              "ma",
+              "ta",
+              "ha",
+              "ri"
+            ]
+          },
+          {
+            "t": " yang terang menyinari daun basah dan nampak putih. Ingat, kita tidak boleh memandang terus ke arah matahari."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "一",
+            "py": [
+              "yì"
+            ]
+          },
+          {
+            "t": "场",
+            "py": [
+              "chǎng"
+            ]
+          },
+          {
+            "t": "热",
+            "py": [
+              "rè"
+            ]
+          },
+          {
+            "t": "带",
+            "py": [
+              "dài"
+            ]
+          },
+          {
+            "t": "阵",
+            "py": [
+              "zhèn"
+            ]
+          },
+          {
+            "t": "雨",
+            "py": [
+              "yǔ"
+            ]
+          },
+          {
+            "t": "过",
+            "py": [
+              "guò"
+            ]
+          },
+          {
+            "t": "后",
+            "py": [
+              "hòu"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "爱",
+            "py": [
+              "ài"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "伟",
+            "py": [
+              "wěi"
+            ]
+          },
+          {
+            "t": "明",
+            "py": [
+              "míng"
+            ]
+          },
+          {
+            "t": "来",
+            "py": [
+              "lái"
+            ]
+          },
+          {
+            "t": "到",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "法",
+            "py": [
+              "fǎ"
+            ]
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "斯",
+            "py": [
+              "sī"
+            ]
+          },
+          {
+            "t": "叔",
+            "py": [
+              "shū"
+            ]
+          },
+          {
+            "t": "叔",
+            "py": [
+              "shu"
+            ]
+          },
+          {
+            "t": "家",
+            "py": [
+              "jiā"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "廊",
+            "py": [
+              "láng"
+            ]
+          },
+          {
+            "t": "台",
+            "py": [
+              "tái"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "明亮",
+            "py": [
+              "míng",
+              "liàng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "阳光",
+            "py": [
+              "yáng",
+              "guāng"
+            ],
+            "target": "sunlight"
+          },
+          {
+            "t": "洒",
+            "py": [
+              "sǎ"
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "湿",
+            "py": [
+              "shī"
+            ]
+          },
+          {
+            "t": "润",
+            "py": [
+              "rùn"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "树",
+            "py": [
+              "shù"
+            ]
+          },
+          {
+            "t": "叶",
+            "py": [
+              "yè"
+            ]
+          },
+          {
+            "t": "上",
+            "py": [
+              "shàng"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "看",
+            "py": [
+              "kàn"
+            ]
+          },
+          {
+            "t": "起",
+            "py": [
+              "qǐ"
+            ]
+          },
+          {
+            "t": "来",
+            "py": [
+              "lái"
+            ]
+          },
+          {
+            "t": "是",
+            "py": [
+              "shì"
+            ]
+          },
+          {
+            "t": "白",
+            "py": [
+              "bái"
+            ]
+          },
+          {
+            "t": "色",
+            "py": [
+              "sè"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "记",
+            "py": [
+              "jì"
+            ]
+          },
+          {
+            "t": "住",
+            "py": [
+              "zhù"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "千",
+            "py": [
+              "qiān"
+            ]
+          },
+          {
+            "t": "万",
+            "py": [
+              "wàn"
+            ]
+          },
+          {
+            "t": "不",
+            "py": [
+              "bù"
+            ]
+          },
+          {
+            "t": "能",
+            "py": [
+              "néng"
+            ]
+          },
+          {
+            "t": "直",
+            "py": [
+              "zhí"
+            ]
+          },
+          {
+            "t": "视",
+            "py": [
+              "shì"
+            ]
+          },
+          {
+            "t": "太",
+            "py": [
+              "tài"
+            ]
+          },
+          {
+            "t": "阳",
+            "py": [
+              "yáng"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "image": "assets/books/book-06-light-and-rainbows/images/page_02.webp",
+      "scene": "On the shaded veranda table, Uncle Faris shines a silver LED torch through a small pinhole cut in a dark cardboard square, casting a crisp narrow straight beam onto a white card while Aina and Wei Ming watch attentively.",
+      "targetIds": [
+        "sunlight"
+      ],
+      "text": {
+        "en-GB": "Before exploring colours, Uncle Faris shines a torch through a tiny cardboard pinhole. The beam travels straight across the shaded table onto a card. Just like that torch beam, sunlight travels in straight lines through air.",
+        "ms-MY": "Sebelum mengkaji warna, Pak Cik Faris memancarkan lampu suluh melalui lubang kecil pada kadbod. Alur cahaya itu bergerak lurus ke arah kad putih. Sama seperti itu, cahaya matahari bergerak lurus melalui udara.",
+        "zh-CN": "在探索颜色之前，法里斯叔叔用手电筒照过纸板上的小孔。光束沿直线照到白卡上，正像阳光在空气中沿直线传播一样。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Before exploring colours, Uncle Faris shines a torch through a tiny cardboard pinhole. The beam travels straight across the shaded table onto a card. Just like that torch beam, "
+          },
+          {
+            "t": "sunlight",
+            "target": "sunlight"
+          },
+          {
+            "t": " travels in straight lines through air."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Sebelum mengkaji warna, Pak Cik Faris memancarkan lampu suluh melalui lubang kecil pada kadbod. Alur cahaya itu bergerak lurus ke arah kad putih. Sama seperti itu, "
+          },
+          {
+            "t": "cahaya matahari",
+            "target": "sunlight",
+            "syl": [
+              "ca",
+              "ha",
+              "ya ",
+              "ma",
+              "ta",
+              "ha",
+              "ri"
+            ]
+          },
+          {
+            "t": " bergerak lurus melalui udara."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "探",
+            "py": [
+              "tàn"
+            ]
+          },
+          {
+            "t": "索",
+            "py": [
+              "suǒ"
+            ]
+          },
+          {
+            "t": "颜",
+            "py": [
+              "yán"
+            ]
+          },
+          {
+            "t": "色",
+            "py": [
+              "sè"
+            ]
+          },
+          {
+            "t": "之",
+            "py": [
+              "zhī"
+            ]
+          },
+          {
+            "t": "前",
+            "py": [
+              "qián"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "法",
+            "py": [
+              "fǎ"
+            ]
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "斯",
+            "py": [
+              "sī"
+            ]
+          },
+          {
+            "t": "叔",
+            "py": [
+              "shū"
+            ]
+          },
+          {
+            "t": "叔",
+            "py": [
+              "shu"
+            ]
+          },
+          {
+            "t": "用",
+            "py": [
+              "yòng"
+            ]
+          },
+          {
+            "t": "手",
+            "py": [
+              "shǒu"
+            ]
+          },
+          {
+            "t": "电",
+            "py": [
+              "diàn"
+            ]
+          },
+          {
+            "t": "筒",
+            "py": [
+              "tǒng"
+            ]
+          },
+          {
+            "t": "照",
+            "py": [
+              "zhào"
+            ]
+          },
+          {
+            "t": "过",
+            "py": [
+              "guò"
+            ]
+          },
+          {
+            "t": "纸",
+            "py": [
+              "zhǐ"
+            ]
+          },
+          {
+            "t": "板",
+            "py": [
+              "bǎn"
+            ]
+          },
+          {
+            "t": "上",
+            "py": [
+              "shàng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "小",
+            "py": [
+              "xiǎo"
+            ]
+          },
+          {
+            "t": "孔",
+            "py": [
+              "kǒng"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "束",
+            "py": [
+              "shù"
+            ]
+          },
+          {
+            "t": "沿",
+            "py": [
+              "yán"
+            ]
+          },
+          {
+            "t": "直",
+            "py": [
+              "zhí"
+            ]
+          },
+          {
+            "t": "线",
+            "py": [
+              "xiàn"
+            ]
+          },
+          {
+            "t": "照",
+            "py": [
+              "zhào"
+            ]
+          },
+          {
+            "t": "到",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "白",
+            "py": [
+              "bái"
+            ]
+          },
+          {
+            "t": "卡",
+            "py": [
+              "kǎ"
+            ]
+          },
+          {
+            "t": "上",
+            "py": [
+              "shàng"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "正",
+            "py": [
+              "zhèng"
+            ]
+          },
+          {
+            "t": "像",
+            "py": [
+              "xiàng"
+            ]
+          },
+          {
+            "t": "阳光",
+            "py": [
+              "yáng",
+              "guāng"
+            ],
+            "target": "sunlight"
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "空",
+            "py": [
+              "kōng"
+            ]
+          },
+          {
+            "t": "气",
+            "py": [
+              "qì"
+            ]
+          },
+          {
+            "t": "中",
+            "py": [
+              "zhōng"
+            ]
+          },
+          {
+            "t": "沿",
+            "py": [
+              "yán"
+            ]
+          },
+          {
+            "t": "直",
+            "py": [
+              "zhí"
+            ]
+          },
+          {
+            "t": "线",
+            "py": [
+              "xiàn"
+            ]
+          },
+          {
+            "t": "传",
+            "py": [
+              "chuán"
+            ]
+          },
+          {
+            "t": "播",
+            "py": [
+              "bō"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yí"
+            ]
+          },
+          {
+            "t": "样",
+            "py": [
+              "yàng"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 3,
+      "image": "assets/books/book-06-light-and-rainbows/images/page_03.webp",
+      "scene": "Wei Ming holds a clear triangular glass prism in a shaft of white afternoon sunlight near the veranda rail, turning it gently so a crisp seven-colour rainbow spectrum fans onto a large sheet of white drawing paper held flat on the table.",
+      "targetIds": [
+        "prism",
+        "sunlight",
+        "spectrum"
+      ],
+      "text": {
+        "en-GB": "Wei Ming holds a clear triangular glass prism inside a narrow shaft of sunlight. Slowly he tilts the glass until a vivid band of colours appears on white paper. Scientists call this hidden rainbow a spectrum.",
+        "ms-MY": "Wei Ming memegang sebuah prisma kaca segi tiga di bawah alur cahaya matahari. Dia mencondongkannya perlahan-lahan sehingga jalur tujuh warna terpancar pada kertas putih. Ahli sains menamakan jalur warna ini spektrum.",
+        "zh-CN": "伟明把透明的玻璃三棱镜放在阳光下。他轻轻转动玻璃，白纸上便出现了一道彩色光带。科学家称它为光谱。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Wei Ming holds a clear triangular glass "
+          },
+          {
+            "t": "prism",
+            "target": "prism"
+          },
+          {
+            "t": " inside a narrow shaft of "
+          },
+          {
+            "t": "sunlight",
+            "target": "sunlight"
+          },
+          {
+            "t": ". Slowly he tilts the glass until a vivid band of colours appears on white paper. Scientists call this hidden rainbow a "
+          },
+          {
+            "t": "spectrum",
+            "target": "spectrum"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Wei Ming memegang sebuah "
+          },
+          {
+            "t": "prisma",
+            "target": "prism",
+            "syl": [
+              "pris",
+              "ma"
+            ]
+          },
+          {
+            "t": " kaca segi tiga di bawah alur "
+          },
+          {
+            "t": "cahaya matahari",
+            "target": "sunlight",
+            "syl": [
+              "ca",
+              "ha",
+              "ya ",
+              "ma",
+              "ta",
+              "ha",
+              "ri"
+            ]
+          },
+          {
+            "t": ". Dia mencondongkannya perlahan-lahan sehingga jalur tujuh warna terpancar pada kertas putih. Ahli sains menamakan jalur warna ini "
+          },
+          {
+            "t": "spektrum",
+            "target": "spectrum",
+            "syl": [
+              "spek",
+              "trum"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "伟",
+            "py": [
+              "wěi"
+            ]
+          },
+          {
+            "t": "明",
+            "py": [
+              "míng"
+            ]
+          },
+          {
+            "t": "把",
+            "py": [
+              "bǎ"
+            ]
+          },
+          {
+            "t": "透",
+            "py": [
+              "tòu"
+            ]
+          },
+          {
+            "t": "明",
+            "py": [
+              "míng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "玻",
+            "py": [
+              "bō"
+            ]
+          },
+          {
+            "t": "璃",
+            "py": [
+              "li"
+            ]
+          },
+          {
+            "t": "三",
+            "py": [
+              "sān"
+            ]
+          },
+          {
+            "t": "棱镜",
+            "py": [
+              "léng",
+              "jìng"
+            ],
+            "target": "prism"
+          },
+          {
+            "t": "放",
+            "py": [
+              "fàng"
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "阳光",
+            "py": [
+              "yáng",
+              "guāng"
+            ],
+            "target": "sunlight"
+          },
+          {
+            "t": "下",
+            "py": [
+              "xià"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "他",
+            "py": [
+              "tā"
+            ]
+          },
+          {
+            "t": "轻",
+            "py": [
+              "qīng"
+            ]
+          },
+          {
+            "t": "轻",
+            "py": [
+              "qīng"
+            ]
+          },
+          {
+            "t": "转",
+            "py": [
+              "zhuǎn"
+            ]
+          },
+          {
+            "t": "动",
+            "py": [
+              "dòng"
+            ]
+          },
+          {
+            "t": "玻",
+            "py": [
+              "bō"
+            ]
+          },
+          {
+            "t": "璃",
+            "py": [
+              "li"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "白",
+            "py": [
+              "bái"
+            ]
+          },
+          {
+            "t": "纸",
+            "py": [
+              "zhǐ"
+            ]
+          },
+          {
+            "t": "上",
+            "py": [
+              "shàng"
+            ]
+          },
+          {
+            "t": "便",
+            "py": [
+              "biàn"
+            ]
+          },
+          {
+            "t": "出",
+            "py": [
+              "chū"
+            ]
+          },
+          {
+            "t": "现",
+            "py": [
+              "xiàn"
+            ]
+          },
+          {
+            "t": "了",
+            "py": [
+              "le"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yí"
+            ]
+          },
+          {
+            "t": "道",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "彩",
+            "py": [
+              "cǎi"
+            ]
+          },
+          {
+            "t": "色",
+            "py": [
+              "sè"
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "带",
+            "py": [
+              "dài"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "科",
+            "py": [
+              "kē"
+            ]
+          },
+          {
+            "t": "学",
+            "py": [
+              "xué"
+            ]
+          },
+          {
+            "t": "家",
+            "py": [
+              "jiā"
+            ]
+          },
+          {
+            "t": "称",
+            "py": [
+              "chēng"
+            ]
+          },
+          {
+            "t": "它",
+            "py": [
+              "tā"
+            ]
+          },
+          {
+            "t": "为",
+            "py": [
+              "wéi"
+            ]
+          },
+          {
+            "t": "光谱",
+            "py": [
+              "guāng",
+              "pǔ"
+            ],
+            "target": "spectrum"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 4,
+      "image": "assets/books/book-06-light-and-rainbows/images/page_04.webp",
+      "scene": "Aina bends over her open spiral science notebook on the wooden table beside the projected seven-colour light band on the white paper, sketching coloured stripes in exact order from red, orange, yellow, green, blue, indigo, to violet.",
+      "targetIds": [
+        "spectrum",
+        "orange",
+        "violet"
+      ],
+      "text": {
+        "en-GB": "Aina leans closer to study the bright spectrum on the sheet. White light hides seven colours in steady order: red, orange, yellow, green, blue, indigo, and violet. She draws each glowing stripe in her notebook.",
+        "ms-MY": "Aina meneliti susunan spektrum yang terang itu dengan tekun. Cahaya putih mengandungi tujuh warna mengikut urutan, iaitu merah, jingga, kuning, hijau, biru, indigo, dan ungu. Dia melukis setiap jalur warna di dalam bukunya.",
+        "zh-CN": "爱娜凑近仔细观察纸上的光谱。白光其实藏着七种颜色：红、橙色、黄、绿、蓝、靛和紫色。她把这些色带画进笔记本。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Aina leans closer to study the bright "
+          },
+          {
+            "t": "spectrum",
+            "target": "spectrum"
+          },
+          {
+            "t": " on the sheet. White light hides seven colours in steady order: red, "
+          },
+          {
+            "t": "orange",
+            "target": "orange"
+          },
+          {
+            "t": ", yellow, green, blue, indigo, and "
+          },
+          {
+            "t": "violet",
+            "target": "violet"
+          },
+          {
+            "t": ". She draws each glowing stripe in her notebook."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Aina meneliti susunan "
+          },
+          {
+            "t": "spektrum",
+            "target": "spectrum",
+            "syl": [
+              "spek",
+              "trum"
+            ]
+          },
+          {
+            "t": " yang terang itu dengan tekun. Cahaya putih mengandungi tujuh warna mengikut urutan, iaitu merah, "
+          },
+          {
+            "t": "jingga",
+            "target": "orange",
+            "syl": [
+              "jing",
+              "ga"
+            ]
+          },
+          {
+            "t": ", kuning, hijau, biru, indigo, dan "
+          },
+          {
+            "t": "ungu",
+            "target": "violet",
+            "syl": [
+              "u",
+              "ngu"
+            ]
+          },
+          {
+            "t": ". Dia melukis setiap jalur warna di dalam bukunya."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "爱",
+            "py": [
+              "ài"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "凑",
+            "py": [
+              "còu"
+            ]
+          },
+          {
+            "t": "近",
+            "py": [
+              "jìn"
+            ]
+          },
+          {
+            "t": "仔",
+            "py": [
+              "zǐ"
+            ]
+          },
+          {
+            "t": "细",
+            "py": [
+              "xì"
+            ]
+          },
+          {
+            "t": "观",
+            "py": [
+              "guān"
+            ]
+          },
+          {
+            "t": "察",
+            "py": [
+              "chá"
+            ]
+          },
+          {
+            "t": "纸",
+            "py": [
+              "zhǐ"
+            ]
+          },
+          {
+            "t": "上",
+            "py": [
+              "shàng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "光谱",
+            "py": [
+              "guāng",
+              "pǔ"
+            ],
+            "target": "spectrum"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "白",
+            "py": [
+              "bái"
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "其",
+            "py": [
+              "qí"
+            ]
+          },
+          {
+            "t": "实",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "藏",
+            "py": [
+              "cáng"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "七",
+            "py": [
+              "qī"
+            ]
+          },
+          {
+            "t": "种",
+            "py": [
+              "zhǒng"
+            ]
+          },
+          {
+            "t": "颜",
+            "py": [
+              "yán"
+            ]
+          },
+          {
+            "t": "色",
+            "py": [
+              "sè"
+            ]
+          },
+          {
+            "t": "：",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "红",
+            "py": [
+              "hóng"
+            ]
+          },
+          {
+            "t": "、",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "橙色",
+            "py": [
+              "chéng",
+              "sè"
+            ],
+            "target": "orange"
+          },
+          {
+            "t": "、",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "黄",
+            "py": [
+              "huáng"
+            ]
+          },
+          {
+            "t": "、",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "绿",
+            "py": [
+              "lǜ"
+            ]
+          },
+          {
+            "t": "、",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "蓝",
+            "py": [
+              "lán"
+            ]
+          },
+          {
+            "t": "、",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "靛",
+            "py": [
+              "diàn"
+            ]
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "紫色",
+            "py": [
+              "zǐ",
+              "sè"
+            ],
+            "target": "violet"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "她",
+            "py": [
+              "tā"
+            ]
+          },
+          {
+            "t": "把",
+            "py": [
+              "bǎ"
+            ]
+          },
+          {
+            "t": "这",
+            "py": [
+              "zhè"
+            ]
+          },
+          {
+            "t": "些",
+            "py": [
+              "xiē"
+            ]
+          },
+          {
+            "t": "色",
+            "py": [
+              "sè"
+            ]
+          },
+          {
+            "t": "带",
+            "py": [
+              "dài"
+            ]
+          },
+          {
+            "t": "画",
+            "py": [
+              "huà"
+            ]
+          },
+          {
+            "t": "进",
+            "py": [
+              "jìn"
+            ]
+          },
+          {
+            "t": "笔",
+            "py": [
+              "bǐ"
+            ]
+          },
+          {
+            "t": "记",
+            "py": [
+              "jì"
+            ]
+          },
+          {
+            "t": "本",
+            "py": [
+              "běn"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 5,
+      "image": "assets/books/book-06-light-and-rainbows/images/page_05.webp",
+      "scene": "In the sunny garden lawn beside the veranda, Uncle Faris and Wei Ming hold two long coloured fabric ribbons stretched between them: an orange ribbon waved slowly in wide gentle waves and a violet ribbon waved quickly in tight short waves, while Aina smiles and compares them.",
+      "targetIds": [
+        "wavelength",
+        "orange",
+        "violet"
+      ],
+      "text": {
+        "en-GB": "Uncle Faris explains that light travels in waves, each with a different wavelength. Using ribbons, he shows that orange light has long, stretched-out waves. By contrast, violet light carries much shorter, tightly packed waves.",
+        "ms-MY": "Pak Cik Faris menerangkan bahawa setiap warna mempunyai panjang gelombang yang berbeza. Dengan menggunakan reben, beliau menunjukkan bahawa cahaya jingga bergerak dalam gelombang panjang. Sebaliknya, cahaya ungu mempunyai gelombang yang lebih pendek dan rapat.",
+        "zh-CN": "法里斯叔叔解释说，不同颜色的光有不同的波长。他抖动两条彩带：橙色光的波长较长，而紫色光的波长更短、更密。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Uncle Faris explains that light travels in waves, each with a different "
+          },
+          {
+            "t": "wavelength",
+            "target": "wavelength"
+          },
+          {
+            "t": ". Using ribbons, he shows that "
+          },
+          {
+            "t": "orange",
+            "target": "orange"
+          },
+          {
+            "t": " light has long, stretched-out waves. By contrast, "
+          },
+          {
+            "t": "violet",
+            "target": "violet"
+          },
+          {
+            "t": " light carries much shorter, tightly packed waves."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Pak Cik Faris menerangkan bahawa setiap warna mempunyai "
+          },
+          {
+            "t": "panjang gelombang",
+            "target": "wavelength",
+            "syl": [
+              "pan",
+              "jang ",
+              "ge",
+              "lom",
+              "bang"
+            ]
+          },
+          {
+            "t": " yang berbeza. Dengan menggunakan reben, beliau menunjukkan bahawa cahaya "
+          },
+          {
+            "t": "jingga",
+            "target": "orange",
+            "syl": [
+              "jing",
+              "ga"
+            ]
+          },
+          {
+            "t": " bergerak dalam gelombang panjang. Sebaliknya, cahaya "
+          },
+          {
+            "t": "ungu",
+            "target": "violet",
+            "syl": [
+              "u",
+              "ngu"
+            ]
+          },
+          {
+            "t": " mempunyai gelombang yang lebih pendek dan rapat."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "法",
+            "py": [
+              "fǎ"
+            ]
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "斯",
+            "py": [
+              "sī"
+            ]
+          },
+          {
+            "t": "叔",
+            "py": [
+              "shū"
+            ]
+          },
+          {
+            "t": "叔",
+            "py": [
+              "shu"
+            ]
+          },
+          {
+            "t": "解",
+            "py": [
+              "jiě"
+            ]
+          },
+          {
+            "t": "释",
+            "py": [
+              "shì"
+            ]
+          },
+          {
+            "t": "说",
+            "py": [
+              "shuō"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "不",
+            "py": [
+              "bù"
+            ]
+          },
+          {
+            "t": "同",
+            "py": [
+              "tóng"
+            ]
+          },
+          {
+            "t": "颜",
+            "py": [
+              "yán"
+            ]
+          },
+          {
+            "t": "色",
+            "py": [
+              "sè"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "有",
+            "py": [
+              "yǒu"
+            ]
+          },
+          {
+            "t": "不",
+            "py": [
+              "bù"
+            ]
+          },
+          {
+            "t": "同",
+            "py": [
+              "tóng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "波长",
+            "py": [
+              "bō",
+              "cháng"
+            ],
+            "target": "wavelength"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "他",
+            "py": [
+              "tā"
+            ]
+          },
+          {
+            "t": "抖",
+            "py": [
+              "dǒu"
+            ]
+          },
+          {
+            "t": "动",
+            "py": [
+              "dòng"
+            ]
+          },
+          {
+            "t": "两",
+            "py": [
+              "liǎng"
+            ]
+          },
+          {
+            "t": "条",
+            "py": [
+              "tiáo"
+            ]
+          },
+          {
+            "t": "彩",
+            "py": [
+              "cǎi"
+            ]
+          },
+          {
+            "t": "带",
+            "py": [
+              "dài"
+            ]
+          },
+          {
+            "t": "：",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "橙色",
+            "py": [
+              "chéng",
+              "sè"
+            ],
+            "target": "orange"
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "波",
+            "py": [
+              "bō"
+            ]
+          },
+          {
+            "t": "长",
+            "py": [
+              "cháng"
+            ]
+          },
+          {
+            "t": "较",
+            "py": [
+              "jiào"
+            ]
+          },
+          {
+            "t": "长",
+            "py": [
+              "cháng"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "而",
+            "py": [
+              "ér"
+            ]
+          },
+          {
+            "t": "紫色",
+            "py": [
+              "zǐ",
+              "sè"
+            ],
+            "target": "violet"
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "波",
+            "py": [
+              "bō"
+            ]
+          },
+          {
+            "t": "长",
+            "py": [
+              "cháng"
+            ]
+          },
+          {
+            "t": "更",
+            "py": [
+              "gèng"
+            ]
+          },
+          {
+            "t": "短",
+            "py": [
+              "duǎn"
+            ]
+          },
+          {
+            "t": "、",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "更",
+            "py": [
+              "gèng"
+            ]
+          },
+          {
+            "t": "密",
+            "py": [
+              "mì"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 6,
+      "image": "assets/books/book-06-light-and-rainbows/images/page_06.webp",
+      "scene": "Close-up on the wooden veranda table, Aina points curiously at a straight wooden pencil resting diagonally inside a clear drinking glass half-filled with water; the submerged lower half of the pencil looks noticeably shifted and broken sideways at the water line while Wei Ming watches.",
+      "targetIds": [
+        "refraction"
+      ],
+      "text": {
+        "en-GB": "Back at the table, Aina places a straight pencil inside a clear glass of water. At the water line, the pencil looks broken and shifted sideways. This happens through refraction because light changes speed between water and air.",
+        "ms-MY": "Kembali ke meja, Aina meletakkan sebatang pensel lurus di dalam segelas air jernih. Pada permukaan air, pensel itu kelihatan seolah-olah bengkok ke tepi. Fenomena ini ialah pembiasan kerana cahaya berubah kelajuan antara air dengan udara.",
+        "zh-CN": "回到桌边，爱娜把一支直铅笔放进透明水杯。在空气与水面交界处，铅笔好像断开并弯折了。这就是折射：光在水和空气之间传播时速度改变，方向随之偏转。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Back at the table, Aina places a straight pencil inside a clear glass of water. At the water line, the pencil looks broken and shifted sideways. This happens through "
+          },
+          {
+            "t": "refraction",
+            "target": "refraction"
+          },
+          {
+            "t": " because light changes speed between water and air."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Kembali ke meja, Aina meletakkan sebatang pensel lurus di dalam segelas air jernih. Pada permukaan air, pensel itu kelihatan seolah-olah bengkok ke tepi. Fenomena ini ialah "
+          },
+          {
+            "t": "pembiasan",
+            "target": "refraction",
+            "syl": [
+              "pem",
+              "bi",
+              "a",
+              "san"
+            ]
+          },
+          {
+            "t": " kerana cahaya berubah kelajuan antara air dengan udara."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "回",
+            "py": [
+              "huí"
+            ]
+          },
+          {
+            "t": "到",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "桌",
+            "py": [
+              "zhuō"
+            ]
+          },
+          {
+            "t": "边",
+            "py": [
+              "biān"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "爱",
+            "py": [
+              "ài"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "把",
+            "py": [
+              "bǎ"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yì"
+            ]
+          },
+          {
+            "t": "支",
+            "py": [
+              "zhī"
+            ]
+          },
+          {
+            "t": "直",
+            "py": [
+              "zhí"
+            ]
+          },
+          {
+            "t": "铅",
+            "py": [
+              "qiān"
+            ]
+          },
+          {
+            "t": "笔",
+            "py": [
+              "bǐ"
+            ]
+          },
+          {
+            "t": "放",
+            "py": [
+              "fàng"
+            ]
+          },
+          {
+            "t": "进",
+            "py": [
+              "jìn"
+            ]
+          },
+          {
+            "t": "透",
+            "py": [
+              "tòu"
+            ]
+          },
+          {
+            "t": "明",
+            "py": [
+              "míng"
+            ]
+          },
+          {
+            "t": "水",
+            "py": [
+              "shuǐ"
+            ]
+          },
+          {
+            "t": "杯",
+            "py": [
+              "bēi"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "空",
+            "py": [
+              "kōng"
+            ]
+          },
+          {
+            "t": "气",
+            "py": [
+              "qì"
+            ]
+          },
+          {
+            "t": "与",
+            "py": [
+              "yǔ"
+            ]
+          },
+          {
+            "t": "水",
+            "py": [
+              "shuǐ"
+            ]
+          },
+          {
+            "t": "面",
+            "py": [
+              "miàn"
+            ]
+          },
+          {
+            "t": "交",
+            "py": [
+              "jiāo"
+            ]
+          },
+          {
+            "t": "界",
+            "py": [
+              "jiè"
+            ]
+          },
+          {
+            "t": "处",
+            "py": [
+              "chù"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "铅",
+            "py": [
+              "qiān"
+            ]
+          },
+          {
+            "t": "笔",
+            "py": [
+              "bǐ"
+            ]
+          },
+          {
+            "t": "好",
+            "py": [
+              "hǎo"
+            ]
+          },
+          {
+            "t": "像",
+            "py": [
+              "xiàng"
+            ]
+          },
+          {
+            "t": "断",
+            "py": [
+              "duàn"
+            ]
+          },
+          {
+            "t": "开",
+            "py": [
+              "kāi"
+            ]
+          },
+          {
+            "t": "并",
+            "py": [
+              "bìng"
+            ]
+          },
+          {
+            "t": "弯",
+            "py": [
+              "wān"
+            ]
+          },
+          {
+            "t": "折",
+            "py": [
+              "zhé"
+            ]
+          },
+          {
+            "t": "了",
+            "py": [
+              "le"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "这",
+            "py": [
+              "zhè"
+            ]
+          },
+          {
+            "t": "就",
+            "py": [
+              "jiù"
+            ]
+          },
+          {
+            "t": "是",
+            "py": [
+              "shì"
+            ]
+          },
+          {
+            "t": "折射",
+            "py": [
+              "zhé",
+              "shè"
+            ],
+            "target": "refraction"
+          },
+          {
+            "t": "：",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "水",
+            "py": [
+              "shuǐ"
+            ]
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "空",
+            "py": [
+              "kōng"
+            ]
+          },
+          {
+            "t": "气",
+            "py": [
+              "qì"
+            ]
+          },
+          {
+            "t": "之",
+            "py": [
+              "zhī"
+            ]
+          },
+          {
+            "t": "间",
+            "py": [
+              "jiān"
+            ]
+          },
+          {
+            "t": "传",
+            "py": [
+              "chuán"
+            ]
+          },
+          {
+            "t": "播",
+            "py": [
+              "bō"
+            ]
+          },
+          {
+            "t": "时",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "速",
+            "py": [
+              "sù"
+            ]
+          },
+          {
+            "t": "度",
+            "py": [
+              "dù"
+            ]
+          },
+          {
+            "t": "改",
+            "py": [
+              "gǎi"
+            ]
+          },
+          {
+            "t": "变",
+            "py": [
+              "biàn"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "方",
+            "py": [
+              "fāng"
+            ]
+          },
+          {
+            "t": "向",
+            "py": [
+              "xiàng"
+            ]
+          },
+          {
+            "t": "随",
+            "py": [
+              "suí"
+            ]
+          },
+          {
+            "t": "之",
+            "py": [
+              "zhī"
+            ]
+          },
+          {
+            "t": "偏",
+            "py": [
+              "piān"
+            ]
+          },
+          {
+            "t": "转",
+            "py": [
+              "zhuǎn"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 7,
+      "image": "assets/books/book-06-light-and-rainbows/images/page_07.webp",
+      "scene": "A clear child-friendly storybook optical diagram resting as a watercolour illustration across the page: a single white beam enters the left angled face of a sparkling clear triangular glass prism and fans out to the right into seven crisp rays ordered red on top, orange, yellow, green, blue, indigo, and violet bent most sharply at the bottom.",
+      "targetIds": [
+        "prism",
+        "refraction",
+        "wavelength",
+        "violet"
+      ],
+      "text": {
+        "en-GB": "Inside a glass prism, every colour slows down slightly differently during refraction. Light with a shorter wavelength, such as violet, bends more sharply than red light. That spreads one white beam into seven separate colours.",
+        "ms-MY": "Di dalam prisma kaca, setiap warna mengalami perubahan kelajuan yang sedikit berbeza semasa pembiasan. Cahaya yang mempunyai panjang gelombang lebih pendek seperti ungu membengkok lebih kuat daripada merah. Maka, cahaya putih terurai menjadi tujuh warna.",
+        "zh-CN": "在玻璃棱镜里，光线发生折射时，各色光减速各有不同。波长较短的紫色光偏折得更明显，于是白光散开成七色。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Inside a glass "
+          },
+          {
+            "t": "prism",
+            "target": "prism"
+          },
+          {
+            "t": ", every colour slows down slightly differently during "
+          },
+          {
+            "t": "refraction",
+            "target": "refraction"
+          },
+          {
+            "t": ". Light with a shorter "
+          },
+          {
+            "t": "wavelength",
+            "target": "wavelength"
+          },
+          {
+            "t": ", such as "
+          },
+          {
+            "t": "violet",
+            "target": "violet"
+          },
+          {
+            "t": ", bends more sharply than red light. That spreads one white beam into seven separate colours."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Di dalam "
+          },
+          {
+            "t": "prisma",
+            "target": "prism",
+            "syl": [
+              "pris",
+              "ma"
+            ]
+          },
+          {
+            "t": " kaca, setiap warna mengalami perubahan kelajuan yang sedikit berbeza semasa "
+          },
+          {
+            "t": "pembiasan",
+            "target": "refraction",
+            "syl": [
+              "pem",
+              "bi",
+              "a",
+              "san"
+            ]
+          },
+          {
+            "t": ". Cahaya yang mempunyai "
+          },
+          {
+            "t": "panjang gelombang",
+            "target": "wavelength",
+            "syl": [
+              "pan",
+              "jang ",
+              "ge",
+              "lom",
+              "bang"
+            ]
+          },
+          {
+            "t": " lebih pendek seperti "
+          },
+          {
+            "t": "ungu",
+            "target": "violet",
+            "syl": [
+              "u",
+              "ngu"
+            ]
+          },
+          {
+            "t": " membengkok lebih kuat daripada merah. Maka, cahaya putih terurai menjadi tujuh warna."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "玻",
+            "py": [
+              "bō"
+            ]
+          },
+          {
+            "t": "璃",
+            "py": [
+              "li"
+            ]
+          },
+          {
+            "t": "棱镜",
+            "py": [
+              "léng",
+              "jìng"
+            ],
+            "target": "prism"
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "线",
+            "py": [
+              "xiàn"
+            ]
+          },
+          {
+            "t": "发",
+            "py": [
+              "fā"
+            ]
+          },
+          {
+            "t": "生",
+            "py": [
+              "shēng"
+            ]
+          },
+          {
+            "t": "折射",
+            "py": [
+              "zhé",
+              "shè"
+            ],
+            "target": "refraction"
+          },
+          {
+            "t": "时",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "各",
+            "py": [
+              "gè"
+            ]
+          },
+          {
+            "t": "色",
+            "py": [
+              "sè"
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "减",
+            "py": [
+              "jiǎn"
+            ]
+          },
+          {
+            "t": "速",
+            "py": [
+              "sù"
+            ]
+          },
+          {
+            "t": "各",
+            "py": [
+              "gè"
+            ]
+          },
+          {
+            "t": "有",
+            "py": [
+              "yǒu"
+            ]
+          },
+          {
+            "t": "不",
+            "py": [
+              "bù"
+            ]
+          },
+          {
+            "t": "同",
+            "py": [
+              "tóng"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "波长",
+            "py": [
+              "bō",
+              "cháng"
+            ],
+            "target": "wavelength"
+          },
+          {
+            "t": "较",
+            "py": [
+              "jiào"
+            ]
+          },
+          {
+            "t": "短",
+            "py": [
+              "duǎn"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "紫色",
+            "py": [
+              "zǐ",
+              "sè"
+            ],
+            "target": "violet"
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "偏",
+            "py": [
+              "piān"
+            ]
+          },
+          {
+            "t": "折",
+            "py": [
+              "zhé"
+            ]
+          },
+          {
+            "t": "得",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "更",
+            "py": [
+              "gèng"
+            ]
+          },
+          {
+            "t": "明",
+            "py": [
+              "míng"
+            ]
+          },
+          {
+            "t": "显",
+            "py": [
+              "xiǎn"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "于",
+            "py": [
+              "yú"
+            ]
+          },
+          {
+            "t": "是",
+            "py": [
+              "shì"
+            ]
+          },
+          {
+            "t": "白",
+            "py": [
+              "bái"
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "散",
+            "py": [
+              "sàn"
+            ]
+          },
+          {
+            "t": "开",
+            "py": [
+              "kāi"
+            ]
+          },
+          {
+            "t": "成",
+            "py": [
+              "chéng"
+            ]
+          },
+          {
+            "t": "七",
+            "py": [
+              "qī"
+            ]
+          },
+          {
+            "t": "色",
+            "py": [
+              "sè"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 8,
+      "image": "assets/books/book-06-light-and-rainbows/images/page_08.webp",
+      "scene": "Aina, Wei Ming, and Uncle Faris stand on an open hillside garden terrace seen from a three-quarter rear angle, with bright afternoon sunlight shining from behind their backs across the grass onto distant grey-blue rain clouds in front of them, where a vivid bright primary rainbow arches across the sky with red strictly on the top outer curve and violet on the bottom inner curve.",
+      "targetIds": [
+        "rainbow",
+        "sunlight",
+        "raindrop"
+      ],
+      "text": {
+        "en-GB": "They walk out onto the open terrace to see a real rainbow stretching across the clouds. Bright sunlight shines from behind their backs onto distant rain clouds in front. Each falling raindrop acts like a tiny prism and mirror.",
+        "ms-MY": "Mereka keluar ke laman terbuka dan menyaksikan pelangi terbentang di langit. Cahaya matahari memancar dari belakang mereka ke arah awan hujan di hadapan. Setiap titisan hujan bertindak seperti prisma dan cermin halus.",
+        "zh-CN": "他们走到花园露台，看见远处雨云上挂着一道彩虹。明亮的阳光从他们身后照向前方，无数颗雨滴像小棱镜和小镜子一样接住阳光。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "They walk out onto the open terrace to see a real "
+          },
+          {
+            "t": "rainbow",
+            "target": "rainbow"
+          },
+          {
+            "t": " stretching across the clouds. Bright "
+          },
+          {
+            "t": "sunlight",
+            "target": "sunlight"
+          },
+          {
+            "t": " shines from behind their backs onto distant rain clouds in front. Each falling "
+          },
+          {
+            "t": "raindrop",
+            "target": "raindrop"
+          },
+          {
+            "t": " acts like a tiny prism and mirror."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Mereka keluar ke laman terbuka dan menyaksikan "
+          },
+          {
+            "t": "pelangi",
+            "target": "rainbow",
+            "syl": [
+              "pe",
+              "la",
+              "ngi"
+            ]
+          },
+          {
+            "t": " terbentang di langit. "
+          },
+          {
+            "t": "Cahaya matahari",
+            "target": "sunlight",
+            "syl": [
+              "Ca",
+              "ha",
+              "ya ",
+              "ma",
+              "ta",
+              "ha",
+              "ri"
+            ]
+          },
+          {
+            "t": " memancar dari belakang mereka ke arah awan hujan di hadapan. Setiap "
+          },
+          {
+            "t": "titisan hujan",
+            "target": "raindrop",
+            "syl": [
+              "ti",
+              "ti",
+              "san ",
+              "hu",
+              "jan"
+            ]
+          },
+          {
+            "t": " bertindak seperti prisma dan cermin halus."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "他",
+            "py": [
+              "tā"
+            ]
+          },
+          {
+            "t": "们",
+            "py": [
+              "men"
+            ]
+          },
+          {
+            "t": "走",
+            "py": [
+              "zǒu"
+            ]
+          },
+          {
+            "t": "到",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "花",
+            "py": [
+              "huā"
+            ]
+          },
+          {
+            "t": "园",
+            "py": [
+              "yuán"
+            ]
+          },
+          {
+            "t": "露",
+            "py": [
+              "lù"
+            ]
+          },
+          {
+            "t": "台",
+            "py": [
+              "tái"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "看",
+            "py": [
+              "kàn"
+            ]
+          },
+          {
+            "t": "见",
+            "py": [
+              "jiàn"
+            ]
+          },
+          {
+            "t": "远",
+            "py": [
+              "yuǎn"
+            ]
+          },
+          {
+            "t": "处",
+            "py": [
+              "chù"
+            ]
+          },
+          {
+            "t": "雨",
+            "py": [
+              "yǔ"
+            ]
+          },
+          {
+            "t": "云",
+            "py": [
+              "yún"
+            ]
+          },
+          {
+            "t": "上",
+            "py": [
+              "shàng"
+            ]
+          },
+          {
+            "t": "挂",
+            "py": [
+              "guà"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yí"
+            ]
+          },
+          {
+            "t": "道",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "彩虹",
+            "py": [
+              "cǎi",
+              "hóng"
+            ],
+            "target": "rainbow"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "明亮",
+            "py": [
+              "míng",
+              "liàng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "阳光",
+            "py": [
+              "yáng",
+              "guāng"
+            ],
+            "target": "sunlight"
+          },
+          {
+            "t": "从",
+            "py": [
+              "cóng"
+            ]
+          },
+          {
+            "t": "他",
+            "py": [
+              "tā"
+            ]
+          },
+          {
+            "t": "们",
+            "py": [
+              "men"
+            ]
+          },
+          {
+            "t": "身",
+            "py": [
+              "shēn"
+            ]
+          },
+          {
+            "t": "后",
+            "py": [
+              "hòu"
+            ]
+          },
+          {
+            "t": "照",
+            "py": [
+              "zhào"
+            ]
+          },
+          {
+            "t": "向",
+            "py": [
+              "xiàng"
+            ]
+          },
+          {
+            "t": "前",
+            "py": [
+              "qián"
+            ]
+          },
+          {
+            "t": "方",
+            "py": [
+              "fāng"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "无",
+            "py": [
+              "wú"
+            ]
+          },
+          {
+            "t": "数",
+            "py": [
+              "shù"
+            ]
+          },
+          {
+            "t": "颗",
+            "py": [
+              "kē"
+            ]
+          },
+          {
+            "t": "雨滴",
+            "py": [
+              "yǔ",
+              "dī"
+            ],
+            "target": "raindrop"
+          },
+          {
+            "t": "像",
+            "py": [
+              "xiàng"
+            ]
+          },
+          {
+            "t": "小",
+            "py": [
+              "xiǎo"
+            ]
+          },
+          {
+            "t": "棱",
+            "py": [
+              "léng"
+            ]
+          },
+          {
+            "t": "镜",
+            "py": [
+              "jìng"
+            ]
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "小",
+            "py": [
+              "xiǎo"
+            ]
+          },
+          {
+            "t": "镜",
+            "py": [
+              "jìng"
+            ]
+          },
+          {
+            "t": "子",
+            "py": [
+              "zi"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yí"
+            ]
+          },
+          {
+            "t": "样",
+            "py": [
+              "yàng"
+            ]
+          },
+          {
+            "t": "接",
+            "py": [
+              "jiē"
+            ]
+          },
+          {
+            "t": "住",
+            "py": [
+              "zhù"
+            ]
+          },
+          {
+            "t": "阳",
+            "py": [
+              "yáng"
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 9,
+      "image": "assets/books/book-06-light-and-rainbows/images/page_09.webp",
+      "scene": "A clean hand-painted watercolour scientific cutaway illustration of one large glowing crystal-clear spherical raindrop suspended against a soft blue-grey rainy sky: a white ray of sunlight enters the upper-left side of the drop and bends slightly inside, bounces off the curved right inner back wall of the drop, and exits near the bottom travelling down and left, fanning out into rainbow colours with red angled slightly steeper and lower than violet.",
+      "targetIds": [
+        "raindrop",
+        "refraction",
+        "reflection"
+      ],
+      "text": {
+        "en-GB": "Inside one round raindrop, sunlight performs three steps. It bends entering by refraction, bounces off the back curved wall by reflection, and bends again exiting. Red leaves angled slightly lower than violet.",
+        "ms-MY": "Di dalam titisan hujan yang bulat, cahaya matahari melalui tiga langkah. Ia membengkok semasa masuk melalui pembiasan, mengalami pantulan di dinding belakang, lalu keluar dengan warna merah sedikit lebih rendah daripada ungu.",
+        "zh-CN": "在每一颗圆滚滚的雨滴里，光线会完成三个步骤。首先进入水滴时发生折射，接着在内壁后侧发生反射，最后再次折射飞出，红光出射角度略低于紫光。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Inside one round "
+          },
+          {
+            "t": "raindrop",
+            "target": "raindrop"
+          },
+          {
+            "t": ", sunlight performs three steps. It bends entering by "
+          },
+          {
+            "t": "refraction",
+            "target": "refraction"
+          },
+          {
+            "t": ", bounces off the back curved wall by "
+          },
+          {
+            "t": "reflection",
+            "target": "reflection"
+          },
+          {
+            "t": ", and bends again exiting. Red leaves angled slightly lower than violet."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Di dalam "
+          },
+          {
+            "t": "titisan hujan",
+            "target": "raindrop",
+            "syl": [
+              "ti",
+              "ti",
+              "san ",
+              "hu",
+              "jan"
+            ]
+          },
+          {
+            "t": " yang bulat, cahaya matahari melalui tiga langkah. Ia membengkok semasa masuk melalui "
+          },
+          {
+            "t": "pembiasan",
+            "target": "refraction",
+            "syl": [
+              "pem",
+              "bi",
+              "a",
+              "san"
+            ]
+          },
+          {
+            "t": ", mengalami "
+          },
+          {
+            "t": "pantulan",
+            "target": "reflection",
+            "syl": [
+              "pan",
+              "tu",
+              "lan"
+            ]
+          },
+          {
+            "t": " di dinding belakang, lalu keluar dengan warna merah sedikit lebih rendah daripada ungu."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "每",
+            "py": [
+              "měi"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yì"
+            ]
+          },
+          {
+            "t": "颗",
+            "py": [
+              "kē"
+            ]
+          },
+          {
+            "t": "圆",
+            "py": [
+              "yuán"
+            ]
+          },
+          {
+            "t": "滚",
+            "py": [
+              "gǔn"
+            ]
+          },
+          {
+            "t": "滚",
+            "py": [
+              "gǔn"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "雨滴",
+            "py": [
+              "yǔ",
+              "dī"
+            ],
+            "target": "raindrop"
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "线",
+            "py": [
+              "xiàn"
+            ]
+          },
+          {
+            "t": "会",
+            "py": [
+              "huì"
+            ]
+          },
+          {
+            "t": "完",
+            "py": [
+              "wán"
+            ]
+          },
+          {
+            "t": "成",
+            "py": [
+              "chéng"
+            ]
+          },
+          {
+            "t": "三",
+            "py": [
+              "sān"
+            ]
+          },
+          {
+            "t": "个",
+            "py": [
+              "ge"
+            ]
+          },
+          {
+            "t": "步",
+            "py": [
+              "bù"
+            ]
+          },
+          {
+            "t": "骤",
+            "py": [
+              "zhòu"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "首",
+            "py": [
+              "shǒu"
+            ]
+          },
+          {
+            "t": "先",
+            "py": [
+              "xiān"
+            ]
+          },
+          {
+            "t": "进",
+            "py": [
+              "jìn"
+            ]
+          },
+          {
+            "t": "入",
+            "py": [
+              "rù"
+            ]
+          },
+          {
+            "t": "水",
+            "py": [
+              "shuǐ"
+            ]
+          },
+          {
+            "t": "滴",
+            "py": [
+              "dī"
+            ]
+          },
+          {
+            "t": "时",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "发",
+            "py": [
+              "fā"
+            ]
+          },
+          {
+            "t": "生",
+            "py": [
+              "shēng"
+            ]
+          },
+          {
+            "t": "折射",
+            "py": [
+              "zhé",
+              "shè"
+            ],
+            "target": "refraction"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "接",
+            "py": [
+              "jiē"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "内",
+            "py": [
+              "nèi"
+            ]
+          },
+          {
+            "t": "壁",
+            "py": [
+              "bì"
+            ]
+          },
+          {
+            "t": "后",
+            "py": [
+              "hòu"
+            ]
+          },
+          {
+            "t": "侧",
+            "py": [
+              "cè"
+            ]
+          },
+          {
+            "t": "发",
+            "py": [
+              "fā"
+            ]
+          },
+          {
+            "t": "生",
+            "py": [
+              "shēng"
+            ]
+          },
+          {
+            "t": "反射",
+            "py": [
+              "fǎn",
+              "shè"
+            ],
+            "target": "reflection"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "最",
+            "py": [
+              "zuì"
+            ]
+          },
+          {
+            "t": "后",
+            "py": [
+              "hòu"
+            ]
+          },
+          {
+            "t": "再",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "次",
+            "py": [
+              "cì"
+            ]
+          },
+          {
+            "t": "折",
+            "py": [
+              "zhé"
+            ]
+          },
+          {
+            "t": "射",
+            "py": [
+              "shè"
+            ]
+          },
+          {
+            "t": "飞",
+            "py": [
+              "fēi"
+            ]
+          },
+          {
+            "t": "出",
+            "py": [
+              "chū"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "红",
+            "py": [
+              "hóng"
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "出",
+            "py": [
+              "chū"
+            ]
+          },
+          {
+            "t": "射",
+            "py": [
+              "shè"
+            ]
+          },
+          {
+            "t": "角",
+            "py": [
+              "jiǎo"
+            ]
+          },
+          {
+            "t": "度",
+            "py": [
+              "dù"
+            ]
+          },
+          {
+            "t": "略",
+            "py": [
+              "lüè"
+            ]
+          },
+          {
+            "t": "低",
+            "py": [
+              "dī"
+            ]
+          },
+          {
+            "t": "于",
+            "py": [
+              "yú"
+            ]
+          },
+          {
+            "t": "紫",
+            "py": [
+              "zǐ"
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 10,
+      "image": "assets/books/book-06-light-and-rainbows/images/page_10.webp",
+      "scene": "A serene wide watercolour landscape over a Malaysian tropical hillside with a large bright primary rainbow clearly showing red on the top outer curve and violet on the bottom inner curve; in the foreground on the right, Aina holds her notebook pointing upwards towards the top red band and lower violet band as Uncle Faris smiles beside Wei Ming.",
+      "targetIds": [
+        "rainbow",
+        "raindrop",
+        "spectrum",
+        "violet"
+      ],
+      "text": {
+        "en-GB": "Aina notices the primary rainbow puts red along its outer top edge. Higher drops send red light down to their eyes. Lower down, each raindrop sends the rest of the spectrum, ending with violet inside.",
+        "ms-MY": "Aina perasan warna merah sentiasa berada di bahagian luar paling atas pelangi. Pak Cik Faris menjelaskan bahawa titisan hujan yang lebih tinggi menghantar cahaya merah ke mata mereka. Titisan lebih rendah menghantar urutan spektrum hingga warna ungu di bahagian dalam.",
+        "zh-CN": "爱娜发现，彩虹的最外圈总是红色。法里斯叔叔笑着说，较高处的雨滴把红光送进眼睛，较低处则依次送来光谱里直至紫色的光。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Aina notices the primary "
+          },
+          {
+            "t": "rainbow",
+            "target": "rainbow"
+          },
+          {
+            "t": " puts red along its outer top edge. Higher drops send red light down to their eyes. Lower down, each "
+          },
+          {
+            "t": "raindrop",
+            "target": "raindrop"
+          },
+          {
+            "t": " sends the rest of the "
+          },
+          {
+            "t": "spectrum",
+            "target": "spectrum"
+          },
+          {
+            "t": ", ending with "
+          },
+          {
+            "t": "violet",
+            "target": "violet"
+          },
+          {
+            "t": " inside."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Aina perasan warna merah sentiasa berada di bahagian luar paling atas "
+          },
+          {
+            "t": "pelangi",
+            "target": "rainbow",
+            "syl": [
+              "pe",
+              "la",
+              "ngi"
+            ]
+          },
+          {
+            "t": ". Pak Cik Faris menjelaskan bahawa "
+          },
+          {
+            "t": "titisan hujan",
+            "target": "raindrop",
+            "syl": [
+              "ti",
+              "ti",
+              "san ",
+              "hu",
+              "jan"
+            ]
+          },
+          {
+            "t": " yang lebih tinggi menghantar cahaya merah ke mata mereka. Titisan lebih rendah menghantar urutan "
+          },
+          {
+            "t": "spektrum",
+            "target": "spectrum",
+            "syl": [
+              "spek",
+              "trum"
+            ]
+          },
+          {
+            "t": " hingga warna "
+          },
+          {
+            "t": "ungu",
+            "target": "violet",
+            "syl": [
+              "u",
+              "ngu"
+            ]
+          },
+          {
+            "t": " di bahagian dalam."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "爱",
+            "py": [
+              "ài"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "发",
+            "py": [
+              "fā"
+            ]
+          },
+          {
+            "t": "现",
+            "py": [
+              "xiàn"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "彩虹",
+            "py": [
+              "cǎi",
+              "hóng"
+            ],
+            "target": "rainbow"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "最",
+            "py": [
+              "zuì"
+            ]
+          },
+          {
+            "t": "外",
+            "py": [
+              "wài"
+            ]
+          },
+          {
+            "t": "圈",
+            "py": [
+              "quān"
+            ]
+          },
+          {
+            "t": "总",
+            "py": [
+              "zǒng"
+            ]
+          },
+          {
+            "t": "是",
+            "py": [
+              "shì"
+            ]
+          },
+          {
+            "t": "红",
+            "py": [
+              "hóng"
+            ]
+          },
+          {
+            "t": "色",
+            "py": [
+              "sè"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "法",
+            "py": [
+              "fǎ"
+            ]
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "斯",
+            "py": [
+              "sī"
+            ]
+          },
+          {
+            "t": "叔",
+            "py": [
+              "shū"
+            ]
+          },
+          {
+            "t": "叔",
+            "py": [
+              "shu"
+            ]
+          },
+          {
+            "t": "笑",
+            "py": [
+              "xiào"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "说",
+            "py": [
+              "shuō"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "较",
+            "py": [
+              "jiào"
+            ]
+          },
+          {
+            "t": "高",
+            "py": [
+              "gāo"
+            ]
+          },
+          {
+            "t": "处",
+            "py": [
+              "chù"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "雨滴",
+            "py": [
+              "yǔ",
+              "dī"
+            ],
+            "target": "raindrop"
+          },
+          {
+            "t": "把",
+            "py": [
+              "bǎ"
+            ]
+          },
+          {
+            "t": "红",
+            "py": [
+              "hóng"
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "送",
+            "py": [
+              "sòng"
+            ]
+          },
+          {
+            "t": "进",
+            "py": [
+              "jìn"
+            ]
+          },
+          {
+            "t": "眼",
+            "py": [
+              "yǎn"
+            ]
+          },
+          {
+            "t": "睛",
+            "py": [
+              "jing"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "较",
+            "py": [
+              "jiào"
+            ]
+          },
+          {
+            "t": "低",
+            "py": [
+              "dī"
+            ]
+          },
+          {
+            "t": "处",
+            "py": [
+              "chù"
+            ]
+          },
+          {
+            "t": "则",
+            "py": [
+              "zé"
+            ]
+          },
+          {
+            "t": "依",
+            "py": [
+              "yī"
+            ]
+          },
+          {
+            "t": "次",
+            "py": [
+              "cì"
+            ]
+          },
+          {
+            "t": "送",
+            "py": [
+              "sòng"
+            ]
+          },
+          {
+            "t": "来",
+            "py": [
+              "lái"
+            ]
+          },
+          {
+            "t": "光谱",
+            "py": [
+              "guāng",
+              "pǔ"
+            ],
+            "target": "spectrum"
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "直",
+            "py": [
+              "zhí"
+            ]
+          },
+          {
+            "t": "至",
+            "py": [
+              "zhì"
+            ]
+          },
+          {
+            "t": "紫色",
+            "py": [
+              "zǐ",
+              "sè"
+            ],
+            "target": "violet"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 11,
+      "image": "assets/books/book-06-light-and-rainbows/images/page_11.webp",
+      "scene": "Later in the bright afternoon, Uncle Faris, Aina, and Wei Ming stroll along a breezy Malaysian seaside boardwalk bordered by coconut palms beneath a vast clear cobalt-blue sky over calm turquoise sea, with Aina looking up curiously while Uncle Faris gestures gently towards the wide blue sky.",
+      "targetIds": [
+        "atmosphere",
+        "molecule",
+        "sunlight"
+      ],
+      "text": {
+        "en-GB": "By late afternoon they walk along the seaside promenade beneath a wide blue sky. Earth is wrapped in an invisible blanket called the atmosphere. Countless tiny gas particles float above, each gas molecule ready to meet passing sunlight.",
+        "ms-MY": "Pada lewat petang, mereka bersiar-siar di pesisir pantai di bawah langit biru yang luas. Bumi dilitupi lapisan udara yang dipanggil atmosfera. Udara terdiri daripada pelbagai molekul gas yang amat halus yang menyambut sinaran cahaya matahari dari angkasa.",
+        "zh-CN": "傍晚前，他们在海边步道散步，头顶是蔚蓝的天空。地球被一层厚厚的大气层包围，高空里飘浮着无数微小的气体分子，迎接着阳光。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "By late afternoon they walk along the seaside promenade beneath a wide blue sky. Earth is wrapped in an invisible blanket called the "
+          },
+          {
+            "t": "atmosphere",
+            "target": "atmosphere"
+          },
+          {
+            "t": ". Countless tiny gas particles float above, each gas "
+          },
+          {
+            "t": "molecule",
+            "target": "molecule"
+          },
+          {
+            "t": " ready to meet passing "
+          },
+          {
+            "t": "sunlight",
+            "target": "sunlight"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Pada lewat petang, mereka bersiar-siar di pesisir pantai di bawah langit biru yang luas. Bumi dilitupi lapisan udara yang dipanggil "
+          },
+          {
+            "t": "atmosfera",
+            "target": "atmosphere",
+            "syl": [
+              "at",
+              "mos",
+              "fe",
+              "ra"
+            ]
+          },
+          {
+            "t": ". Udara terdiri daripada pelbagai "
+          },
+          {
+            "t": "molekul",
+            "target": "molecule",
+            "syl": [
+              "mo",
+              "le",
+              "kul"
+            ]
+          },
+          {
+            "t": " gas yang amat halus yang menyambut sinaran "
+          },
+          {
+            "t": "cahaya matahari",
+            "target": "sunlight",
+            "syl": [
+              "ca",
+              "ha",
+              "ya ",
+              "ma",
+              "ta",
+              "ha",
+              "ri"
+            ]
+          },
+          {
+            "t": " dari angkasa."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "傍",
+            "py": [
+              "bàng"
+            ]
+          },
+          {
+            "t": "晚",
+            "py": [
+              "wǎn"
+            ]
+          },
+          {
+            "t": "前",
+            "py": [
+              "qián"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "他",
+            "py": [
+              "tā"
+            ]
+          },
+          {
+            "t": "们",
+            "py": [
+              "men"
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "海",
+            "py": [
+              "hǎi"
+            ]
+          },
+          {
+            "t": "边",
+            "py": [
+              "biān"
+            ]
+          },
+          {
+            "t": "步",
+            "py": [
+              "bù"
+            ]
+          },
+          {
+            "t": "道",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "散",
+            "py": [
+              "sàn"
+            ]
+          },
+          {
+            "t": "步",
+            "py": [
+              "bù"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "头",
+            "py": [
+              "tóu"
+            ]
+          },
+          {
+            "t": "顶",
+            "py": [
+              "dǐng"
+            ]
+          },
+          {
+            "t": "是",
+            "py": [
+              "shì"
+            ]
+          },
+          {
+            "t": "蔚",
+            "py": [
+              "wèi"
+            ]
+          },
+          {
+            "t": "蓝",
+            "py": [
+              "lán"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "天",
+            "py": [
+              "tiān"
+            ]
+          },
+          {
+            "t": "空",
+            "py": [
+              "kōng"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "地",
+            "py": [
+              "dì"
+            ]
+          },
+          {
+            "t": "球",
+            "py": [
+              "qiú"
+            ]
+          },
+          {
+            "t": "被",
+            "py": [
+              "bèi"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yì"
+            ]
+          },
+          {
+            "t": "层",
+            "py": [
+              "céng"
+            ]
+          },
+          {
+            "t": "厚",
+            "py": [
+              "hòu"
+            ]
+          },
+          {
+            "t": "厚",
+            "py": [
+              "hòu"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "大气层",
+            "py": [
+              "dà",
+              "qì",
+              "céng"
+            ],
+            "target": "atmosphere"
+          },
+          {
+            "t": "包",
+            "py": [
+              "bāo"
+            ]
+          },
+          {
+            "t": "围",
+            "py": [
+              "wéi"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "高",
+            "py": [
+              "gāo"
+            ]
+          },
+          {
+            "t": "空",
+            "py": [
+              "kōng"
+            ]
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "飘",
+            "py": [
+              "piāo"
+            ]
+          },
+          {
+            "t": "浮",
+            "py": [
+              "fú"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "无",
+            "py": [
+              "wú"
+            ]
+          },
+          {
+            "t": "数",
+            "py": [
+              "shù"
+            ]
+          },
+          {
+            "t": "微",
+            "py": [
+              "wēi"
+            ]
+          },
+          {
+            "t": "小",
+            "py": [
+              "xiǎo"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "气",
+            "py": [
+              "qì"
+            ]
+          },
+          {
+            "t": "体",
+            "py": [
+              "tǐ"
+            ]
+          },
+          {
+            "t": "分子",
+            "py": [
+              "fēn",
+              "zǐ"
+            ],
+            "target": "molecule"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "迎",
+            "py": [
+              "yíng"
+            ]
+          },
+          {
+            "t": "接",
+            "py": [
+              "jiē"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "阳光",
+            "py": [
+              "yáng",
+              "guāng"
+            ],
+            "target": "sunlight"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 12,
+      "image": "assets/books/book-06-light-and-rainbows/images/page_12.webp",
+      "scene": "On a shaded wooden seaside park bench, Uncle Faris shines a bright white LED torch horizontally into the left side of a clear glass jar filled with water and a few drops of milk. Viewed from the side, the cloudy liquid glows soft pale sky-blue, while the beam exiting the right side casts a distinct warm orange-yellow round glow onto a white card held upright by Aina as Wei Ming points excitedly.",
+      "targetIds": [
+        "scattering",
+        "molecule",
+        "wavelength",
+        "atmosphere"
+      ],
+      "text": {
+        "en-GB": "Uncle Faris shines a white torch through milky water, modelling Earth's atmosphere and each tiny gas molecule. From the side, the jar glows pale blue by scattering of short-wavelength light, while the light on the card glows orange.",
+        "ms-MY": "Di bangku taman, Pak Cik Faris memancarkan lampu suluh melalui air bersusu untuk meniru atmosfera. Titisan susu itu menjadi model bagi molekul gas di udara. Dari sisi, balang nampak biru pucat akibat penyerakan cahaya yang mempunyai panjang gelombang pendek, manakala cahaya pada kad nampak jingga.",
+        "zh-CN": "法里斯叔叔在长椅上做实验：白光手电照过加了几滴牛奶的清水，模拟大气层里的分子。侧面因波长较短的蓝光散射而泛蓝，白卡上却映出暖橙色。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Uncle Faris shines a white torch through milky water, modelling Earth's "
+          },
+          {
+            "t": "atmosphere",
+            "target": "atmosphere"
+          },
+          {
+            "t": " and each tiny gas "
+          },
+          {
+            "t": "molecule",
+            "target": "molecule"
+          },
+          {
+            "t": ". From the side, the jar glows pale blue by "
+          },
+          {
+            "t": "scattering",
+            "target": "scattering"
+          },
+          {
+            "t": " of short-"
+          },
+          {
+            "t": "wavelength",
+            "target": "wavelength"
+          },
+          {
+            "t": " light, while the light on the card glows orange."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Di bangku taman, Pak Cik Faris memancarkan lampu suluh melalui air bersusu untuk meniru "
+          },
+          {
+            "t": "atmosfera",
+            "target": "atmosphere",
+            "syl": [
+              "at",
+              "mos",
+              "fe",
+              "ra"
+            ]
+          },
+          {
+            "t": ". Titisan susu itu menjadi model bagi "
+          },
+          {
+            "t": "molekul",
+            "target": "molecule",
+            "syl": [
+              "mo",
+              "le",
+              "kul"
+            ]
+          },
+          {
+            "t": " gas di udara. Dari sisi, balang nampak biru pucat akibat "
+          },
+          {
+            "t": "penyerakan",
+            "target": "scattering",
+            "syl": [
+              "pe",
+              "nye",
+              "ra",
+              "kan"
+            ]
+          },
+          {
+            "t": " cahaya yang mempunyai "
+          },
+          {
+            "t": "panjang gelombang",
+            "target": "wavelength",
+            "syl": [
+              "pan",
+              "jang ",
+              "ge",
+              "lom",
+              "bang"
+            ]
+          },
+          {
+            "t": " pendek, manakala cahaya pada kad nampak jingga."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "法",
+            "py": [
+              "fǎ"
+            ]
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "斯",
+            "py": [
+              "sī"
+            ]
+          },
+          {
+            "t": "叔",
+            "py": [
+              "shū"
+            ]
+          },
+          {
+            "t": "叔",
+            "py": [
+              "shu"
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "长",
+            "py": [
+              "cháng"
+            ]
+          },
+          {
+            "t": "椅",
+            "py": [
+              "yǐ"
+            ]
+          },
+          {
+            "t": "上",
+            "py": [
+              "shàng"
+            ]
+          },
+          {
+            "t": "做",
+            "py": [
+              "zuò"
+            ]
+          },
+          {
+            "t": "实",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "验",
+            "py": [
+              "yàn"
+            ]
+          },
+          {
+            "t": "：",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "白",
+            "py": [
+              "bái"
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "手",
+            "py": [
+              "shǒu"
+            ]
+          },
+          {
+            "t": "电",
+            "py": [
+              "diàn"
+            ]
+          },
+          {
+            "t": "照",
+            "py": [
+              "zhào"
+            ]
+          },
+          {
+            "t": "过",
+            "py": [
+              "guò"
+            ]
+          },
+          {
+            "t": "加",
+            "py": [
+              "jiā"
+            ]
+          },
+          {
+            "t": "了",
+            "py": [
+              "le"
+            ]
+          },
+          {
+            "t": "几",
+            "py": [
+              "jǐ"
+            ]
+          },
+          {
+            "t": "滴",
+            "py": [
+              "dī"
+            ]
+          },
+          {
+            "t": "牛",
+            "py": [
+              "niú"
+            ]
+          },
+          {
+            "t": "奶",
+            "py": [
+              "nǎi"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "清",
+            "py": [
+              "qīng"
+            ]
+          },
+          {
+            "t": "水",
+            "py": [
+              "shuǐ"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "模",
+            "py": [
+              "mó"
+            ]
+          },
+          {
+            "t": "拟",
+            "py": [
+              "nǐ"
+            ]
+          },
+          {
+            "t": "大气层",
+            "py": [
+              "dà",
+              "qì",
+              "céng"
+            ],
+            "target": "atmosphere"
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "分子",
+            "py": [
+              "fēn",
+              "zǐ"
+            ],
+            "target": "molecule"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "侧",
+            "py": [
+              "cè"
+            ]
+          },
+          {
+            "t": "面",
+            "py": [
+              "miàn"
+            ]
+          },
+          {
+            "t": "因",
+            "py": [
+              "yīn"
+            ]
+          },
+          {
+            "t": "波长",
+            "py": [
+              "bō",
+              "cháng"
+            ],
+            "target": "wavelength"
+          },
+          {
+            "t": "较",
+            "py": [
+              "jiào"
+            ]
+          },
+          {
+            "t": "短",
+            "py": [
+              "duǎn"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "蓝",
+            "py": [
+              "lán"
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "散射",
+            "py": [
+              "sǎn",
+              "shè"
+            ],
+            "target": "scattering"
+          },
+          {
+            "t": "而",
+            "py": [
+              "ér"
+            ]
+          },
+          {
+            "t": "泛",
+            "py": [
+              "fàn"
+            ]
+          },
+          {
+            "t": "蓝",
+            "py": [
+              "lán"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "白",
+            "py": [
+              "bái"
+            ]
+          },
+          {
+            "t": "卡",
+            "py": [
+              "kǎ"
+            ]
+          },
+          {
+            "t": "上",
+            "py": [
+              "shàng"
+            ]
+          },
+          {
+            "t": "却",
+            "py": [
+              "què"
+            ]
+          },
+          {
+            "t": "映",
+            "py": [
+              "yìng"
+            ]
+          },
+          {
+            "t": "出",
+            "py": [
+              "chū"
+            ]
+          },
+          {
+            "t": "暖",
+            "py": [
+              "nuǎn"
+            ]
+          },
+          {
+            "t": "橙",
+            "py": [
+              "chéng"
+            ]
+          },
+          {
+            "t": "色",
+            "py": [
+              "sè"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 13,
+      "image": "assets/books/book-06-light-and-rainbows/images/page_13.webp",
+      "scene": "Wide peaceful watercolour view from the Malaysian coastal promenade as evening falls: the warm golden Sun drops very low just above the flat calm sea horizon while long low slanted sunbeams travel across a deep golden-tinted sky framed by silhouetted coconut palms; Aina, Wei Ming, and Uncle Faris stand near the wooden railing facing the sea.",
+      "targetIds": [
+        "horizon",
+        "atmosphere",
+        "sunlight"
+      ],
+      "text": {
+        "en-GB": "As evening approaches, the glowing Sun sinks low towards the sea horizon. Now every low ray of sunlight must travel a much longer distance through a thicker slice of Earth's atmosphere than at bright midday.",
+        "ms-MY": "Menjelang lewat petang, matahari mulai turun rendah menghampiri garisan ufuk laut. Kini setiap alur cahaya matahari terpaksa merentasi laluan lapisan atmosfera yang jauh lebih panjang dan tebal berbanding dengan waktu tengah hari.",
+        "zh-CN": "黄昏渐近，太阳低低地落向海面的地平线。这时，阳光斜射而来，必须穿过比正午厚得多的大气层。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "As evening approaches, the glowing Sun sinks low towards the sea "
+          },
+          {
+            "t": "horizon",
+            "target": "horizon"
+          },
+          {
+            "t": ". Now every low ray of "
+          },
+          {
+            "t": "sunlight",
+            "target": "sunlight"
+          },
+          {
+            "t": " must travel a much longer distance through a thicker slice of Earth's "
+          },
+          {
+            "t": "atmosphere",
+            "target": "atmosphere"
+          },
+          {
+            "t": " than at bright midday."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Menjelang lewat petang, matahari mulai turun rendah menghampiri garisan "
+          },
+          {
+            "t": "ufuk",
+            "target": "horizon",
+            "syl": [
+              "u",
+              "fuk"
+            ]
+          },
+          {
+            "t": " laut. Kini setiap alur "
+          },
+          {
+            "t": "cahaya matahari",
+            "target": "sunlight",
+            "syl": [
+              "ca",
+              "ha",
+              "ya ",
+              "ma",
+              "ta",
+              "ha",
+              "ri"
+            ]
+          },
+          {
+            "t": " terpaksa merentasi laluan lapisan "
+          },
+          {
+            "t": "atmosfera",
+            "target": "atmosphere",
+            "syl": [
+              "at",
+              "mos",
+              "fe",
+              "ra"
+            ]
+          },
+          {
+            "t": " yang jauh lebih panjang dan tebal berbanding dengan waktu tengah hari."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "黄",
+            "py": [
+              "huáng"
+            ]
+          },
+          {
+            "t": "昏",
+            "py": [
+              "hūn"
+            ]
+          },
+          {
+            "t": "渐",
+            "py": [
+              "jiàn"
+            ]
+          },
+          {
+            "t": "近",
+            "py": [
+              "jìn"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "太",
+            "py": [
+              "tài"
+            ]
+          },
+          {
+            "t": "阳",
+            "py": [
+              "yáng"
+            ]
+          },
+          {
+            "t": "低",
+            "py": [
+              "dī"
+            ]
+          },
+          {
+            "t": "低",
+            "py": [
+              "dī"
+            ]
+          },
+          {
+            "t": "地",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "落",
+            "py": [
+              "luò"
+            ]
+          },
+          {
+            "t": "向",
+            "py": [
+              "xiàng"
+            ]
+          },
+          {
+            "t": "海",
+            "py": [
+              "hǎi"
+            ]
+          },
+          {
+            "t": "面",
+            "py": [
+              "miàn"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "地平线",
+            "py": [
+              "dì",
+              "píng",
+              "xiàn"
+            ],
+            "target": "horizon"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "这",
+            "py": [
+              "zhè"
+            ]
+          },
+          {
+            "t": "时",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "阳光",
+            "py": [
+              "yáng",
+              "guāng"
+            ],
+            "target": "sunlight"
+          },
+          {
+            "t": "斜",
+            "py": [
+              "xié"
+            ]
+          },
+          {
+            "t": "射",
+            "py": [
+              "shè"
+            ]
+          },
+          {
+            "t": "而",
+            "py": [
+              "ér"
+            ]
+          },
+          {
+            "t": "来",
+            "py": [
+              "lái"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "必",
+            "py": [
+              "bì"
+            ]
+          },
+          {
+            "t": "须",
+            "py": [
+              "xū"
+            ]
+          },
+          {
+            "t": "穿",
+            "py": [
+              "chuān"
+            ]
+          },
+          {
+            "t": "过",
+            "py": [
+              "guò"
+            ]
+          },
+          {
+            "t": "比",
+            "py": [
+              "bǐ"
+            ]
+          },
+          {
+            "t": "正",
+            "py": [
+              "zhèng"
+            ]
+          },
+          {
+            "t": "午",
+            "py": [
+              "wǔ"
+            ]
+          },
+          {
+            "t": "厚",
+            "py": [
+              "hòu"
+            ]
+          },
+          {
+            "t": "得",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "多",
+            "py": [
+              "duō"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "大气层",
+            "py": [
+              "dà",
+              "qì",
+              "céng"
+            ],
+            "target": "atmosphere"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 14,
+      "image": "assets/books/book-06-light-and-rainbows/images/page_14.webp",
+      "scene": "A breathtaking Malaysian coastal evening sky glowing richly in vibrant tangerine orange, warm amber, and soft coral-red layered clouds above the sea, while Aina, Wei Ming, and Uncle Faris watch in quiet wonder from the wooden promenade boardwalk.",
+      "targetIds": [
+        "sunset",
+        "orange",
+        "scattering",
+        "wavelength"
+      ],
+      "text": {
+        "en-GB": "Along that extra-long journey, repeated scattering pushes most short blue waves away from their sight line. Mostly longer wavelength colours, such as orange, gold, and red, reach their eyes. That paints a breathtaking tropical sunset.",
+        "ms-MY": "Sepanjang laluan yang panjang itu, proses penyerakan memesongkan hampir semua cahaya biru keluar dari pandangan. Hanya cahaya dengan panjang gelombang lebih panjang seperti merah dan jingga sampai ke mata mereka. Itulah keindahan langit senja tropika.",
+        "zh-CN": "在这段漫长的路途中，不断发生的散射把大部分短波蓝光散射走了。只有波长较长的红光与橙色光留下来，染红了灿烂的晚霞。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Along that extra-long journey, repeated "
+          },
+          {
+            "t": "scattering",
+            "target": "scattering"
+          },
+          {
+            "t": " pushes most short blue waves away from their sight line. Mostly longer "
+          },
+          {
+            "t": "wavelength",
+            "target": "wavelength"
+          },
+          {
+            "t": " colours, such as "
+          },
+          {
+            "t": "orange",
+            "target": "orange"
+          },
+          {
+            "t": ", gold, and red, reach their eyes. That paints a breathtaking tropical "
+          },
+          {
+            "t": "sunset",
+            "target": "sunset"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Sepanjang laluan yang panjang itu, proses "
+          },
+          {
+            "t": "penyerakan",
+            "target": "scattering",
+            "syl": [
+              "pe",
+              "nye",
+              "ra",
+              "kan"
+            ]
+          },
+          {
+            "t": " memesongkan hampir semua cahaya biru keluar dari pandangan. Hanya cahaya dengan "
+          },
+          {
+            "t": "panjang gelombang",
+            "target": "wavelength",
+            "syl": [
+              "pan",
+              "jang ",
+              "ge",
+              "lom",
+              "bang"
+            ]
+          },
+          {
+            "t": " lebih panjang seperti merah dan "
+          },
+          {
+            "t": "jingga",
+            "target": "orange",
+            "syl": [
+              "jing",
+              "ga"
+            ]
+          },
+          {
+            "t": " sampai ke mata mereka. Itulah keindahan langit "
+          },
+          {
+            "t": "senja",
+            "target": "sunset",
+            "syl": [
+              "sen",
+              "ja"
+            ]
+          },
+          {
+            "t": " tropika."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "这",
+            "py": [
+              "zhè"
+            ]
+          },
+          {
+            "t": "段",
+            "py": [
+              "duàn"
+            ]
+          },
+          {
+            "t": "漫",
+            "py": [
+              "màn"
+            ]
+          },
+          {
+            "t": "长",
+            "py": [
+              "cháng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "路",
+            "py": [
+              "lù"
+            ]
+          },
+          {
+            "t": "途",
+            "py": [
+              "tú"
+            ]
+          },
+          {
+            "t": "中",
+            "py": [
+              "zhōng"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "不",
+            "py": [
+              "bú"
+            ]
+          },
+          {
+            "t": "断",
+            "py": [
+              "duàn"
+            ]
+          },
+          {
+            "t": "发",
+            "py": [
+              "fā"
+            ]
+          },
+          {
+            "t": "生",
+            "py": [
+              "shēng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "散射",
+            "py": [
+              "sǎn",
+              "shè"
+            ],
+            "target": "scattering"
+          },
+          {
+            "t": "把",
+            "py": [
+              "bǎ"
+            ]
+          },
+          {
+            "t": "大",
+            "py": [
+              "dà"
+            ]
+          },
+          {
+            "t": "部",
+            "py": [
+              "bù"
+            ]
+          },
+          {
+            "t": "分",
+            "py": [
+              "fen"
+            ]
+          },
+          {
+            "t": "短",
+            "py": [
+              "duǎn"
+            ]
+          },
+          {
+            "t": "波",
+            "py": [
+              "bō"
+            ]
+          },
+          {
+            "t": "蓝",
+            "py": [
+              "lán"
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "散",
+            "py": [
+              "sàn"
+            ]
+          },
+          {
+            "t": "射",
+            "py": [
+              "shè"
+            ]
+          },
+          {
+            "t": "走",
+            "py": [
+              "zǒu"
+            ]
+          },
+          {
+            "t": "了",
+            "py": [
+              "le"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "只",
+            "py": [
+              "zhǐ"
+            ]
+          },
+          {
+            "t": "有",
+            "py": [
+              "yǒu"
+            ]
+          },
+          {
+            "t": "波长",
+            "py": [
+              "bō",
+              "cháng"
+            ],
+            "target": "wavelength"
+          },
+          {
+            "t": "较",
+            "py": [
+              "jiào"
+            ]
+          },
+          {
+            "t": "长",
+            "py": [
+              "cháng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "红",
+            "py": [
+              "hóng"
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "与",
+            "py": [
+              "yǔ"
+            ]
+          },
+          {
+            "t": "橙色",
+            "py": [
+              "chéng",
+              "sè"
+            ],
+            "target": "orange"
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "留",
+            "py": [
+              "liú"
+            ]
+          },
+          {
+            "t": "下",
+            "py": [
+              "xià"
+            ]
+          },
+          {
+            "t": "来",
+            "py": [
+              "lái"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "染",
+            "py": [
+              "rǎn"
+            ]
+          },
+          {
+            "t": "红",
+            "py": [
+              "hóng"
+            ]
+          },
+          {
+            "t": "了",
+            "py": [
+              "le"
+            ]
+          },
+          {
+            "t": "灿",
+            "py": [
+              "càn"
+            ]
+          },
+          {
+            "t": "烂",
+            "py": [
+              "làn"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "晚霞",
+            "py": [
+              "wǎn",
+              "xiá"
+            ],
+            "target": "sunset"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 15,
+      "image": "assets/books/book-06-light-and-rainbows/images/page_15.webp",
+      "scene": "A serene wide watercolour view across mirror-calm coastal water at dusk: the shimmering flat sea surface clearly reflects the glowing orange and gold sunset clouds hanging just above the distant horizon line, with Aina and Wei Ming leaning peacefully on the boardwalk rail admiring the golden water.",
+      "targetIds": [
+        "reflection",
+        "sunset",
+        "orange",
+        "horizon"
+      ],
+      "text": {
+        "en-GB": "Just below the glowing horizon, the glassy sea turns quiet and flat. Smooth reflection bounces the bright orange glow of the clouds straight off the water. Both sky and sea shimmer together during this peaceful sunset.",
+        "ms-MY": "Di bawah garisan ufuk, permukaan laut menjadi tenang bagaikan cermin. Pantulan pada permukaan air yang licin memantulkan sinar awan jingga ke arah mereka. Langit dan laut berseri-seri sepanjang waktu senja itu.",
+        "zh-CN": "地平线下方，海面平静得像一面大镜子。光滑的水面通过反射，把橙色的云彩映照得清清楚楚，海天同辉，映照出壮丽的晚霞。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Just below the glowing "
+          },
+          {
+            "t": "horizon",
+            "target": "horizon"
+          },
+          {
+            "t": ", the glassy sea turns quiet and flat. Smooth "
+          },
+          {
+            "t": "reflection",
+            "target": "reflection"
+          },
+          {
+            "t": " bounces the bright "
+          },
+          {
+            "t": "orange",
+            "target": "orange"
+          },
+          {
+            "t": " glow of the clouds straight off the water. Both sky and sea shimmer together during this peaceful "
+          },
+          {
+            "t": "sunset",
+            "target": "sunset"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Di bawah garisan "
+          },
+          {
+            "t": "ufuk",
+            "target": "horizon",
+            "syl": [
+              "u",
+              "fuk"
+            ]
+          },
+          {
+            "t": ", permukaan laut menjadi tenang bagaikan cermin. "
+          },
+          {
+            "t": "Pantulan",
+            "target": "reflection",
+            "syl": [
+              "Pan",
+              "tu",
+              "lan"
+            ]
+          },
+          {
+            "t": " pada permukaan air yang licin memantulkan sinar awan "
+          },
+          {
+            "t": "jingga",
+            "target": "orange",
+            "syl": [
+              "jing",
+              "ga"
+            ]
+          },
+          {
+            "t": " ke arah mereka. Langit dan laut berseri-seri sepanjang waktu "
+          },
+          {
+            "t": "senja",
+            "target": "sunset",
+            "syl": [
+              "sen",
+              "ja"
+            ]
+          },
+          {
+            "t": " itu."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "地平线",
+            "py": [
+              "dì",
+              "píng",
+              "xiàn"
+            ],
+            "target": "horizon"
+          },
+          {
+            "t": "下",
+            "py": [
+              "xià"
+            ]
+          },
+          {
+            "t": "方",
+            "py": [
+              "fāng"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "海",
+            "py": [
+              "hǎi"
+            ]
+          },
+          {
+            "t": "面",
+            "py": [
+              "miàn"
+            ]
+          },
+          {
+            "t": "平",
+            "py": [
+              "píng"
+            ]
+          },
+          {
+            "t": "静",
+            "py": [
+              "jìng"
+            ]
+          },
+          {
+            "t": "得",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "像",
+            "py": [
+              "xiàng"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yí"
+            ]
+          },
+          {
+            "t": "面",
+            "py": [
+              "miàn"
+            ]
+          },
+          {
+            "t": "大",
+            "py": [
+              "dà"
+            ]
+          },
+          {
+            "t": "镜",
+            "py": [
+              "jìng"
+            ]
+          },
+          {
+            "t": "子",
+            "py": [
+              "zi"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "滑",
+            "py": [
+              "huá"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "水",
+            "py": [
+              "shuǐ"
+            ]
+          },
+          {
+            "t": "面",
+            "py": [
+              "miàn"
+            ]
+          },
+          {
+            "t": "通",
+            "py": [
+              "tōng"
+            ]
+          },
+          {
+            "t": "过",
+            "py": [
+              "guò"
+            ]
+          },
+          {
+            "t": "反射",
+            "py": [
+              "fǎn",
+              "shè"
+            ],
+            "target": "reflection"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "把",
+            "py": [
+              "bǎ"
+            ]
+          },
+          {
+            "t": "橙色",
+            "py": [
+              "chéng",
+              "sè"
+            ],
+            "target": "orange"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "云",
+            "py": [
+              "yún"
+            ]
+          },
+          {
+            "t": "彩",
+            "py": [
+              "cǎi"
+            ]
+          },
+          {
+            "t": "映",
+            "py": [
+              "yìng"
+            ]
+          },
+          {
+            "t": "照",
+            "py": [
+              "zhào"
+            ]
+          },
+          {
+            "t": "得",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "清",
+            "py": [
+              "qīng"
+            ]
+          },
+          {
+            "t": "清",
+            "py": [
+              "qīng"
+            ]
+          },
+          {
+            "t": "楚",
+            "py": [
+              "chǔ"
+            ]
+          },
+          {
+            "t": "楚",
+            "py": [
+              "chǔ"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "海",
+            "py": [
+              "hǎi"
+            ]
+          },
+          {
+            "t": "天",
+            "py": [
+              "tiān"
+            ]
+          },
+          {
+            "t": "同",
+            "py": [
+              "tóng"
+            ]
+          },
+          {
+            "t": "辉",
+            "py": [
+              "huī"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "映",
+            "py": [
+              "yìng"
+            ]
+          },
+          {
+            "t": "照",
+            "py": [
+              "zhào"
+            ]
+          },
+          {
+            "t": "出",
+            "py": [
+              "chū"
+            ]
+          },
+          {
+            "t": "壮",
+            "py": [
+              "zhuàng"
+            ]
+          },
+          {
+            "t": "丽",
+            "py": [
+              "lì"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "晚霞",
+            "py": [
+              "wǎn",
+              "xiá"
+            ],
+            "target": "sunset"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 16,
+      "image": "assets/books/book-06-light-and-rainbows/images/page_16.webp",
+      "scene": "In warm twilight glow with soft amber lanterns along a seaside boardwalk, Aina happily carries her open spiral science notebook and Wei Ming carefully cradles the clear triangular glass prism beside smiling Uncle Faris as fading orange sunset clouds linger peacefully over the calm sea behind them.",
+      "targetIds": [
+        "prism",
+        "sunlight",
+        "refraction",
+        "reflection",
+        "scattering",
+        "rainbow",
+        "sunset"
+      ],
+      "text": {
+        "en-GB": "Walking home beside glowing lanterns, Aina hugs her notebook while Wei Ming carries the prism. Now they understand how sunlight shapes daily skies. Through refraction, reflection, and scattering, white rays create every rainbow and sunset.",
+        "ms-MY": "Ketika berjalan pulang di bawah cahaya tanglung, Aina memeluk buku notanya manakala Wei Ming memegang prisma dengan cermat. Kini mereka faham sifat cahaya matahari. Melalui pembiasan, pantulan, dan penyerakan, terbentuklah pelangi serta senja.",
+        "zh-CN": "走在亮着暖光灯的回家路上，爱娜抱着笔记本，伟明小心捧着棱镜。他们终于明白，阳光靠着折射、反射与散射，变出了彩虹与晚霞。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Walking home beside glowing lanterns, Aina hugs her notebook while Wei Ming carries the "
+          },
+          {
+            "t": "prism",
+            "target": "prism"
+          },
+          {
+            "t": ". Now they understand how "
+          },
+          {
+            "t": "sunlight",
+            "target": "sunlight"
+          },
+          {
+            "t": " shapes daily skies. Through "
+          },
+          {
+            "t": "refraction",
+            "target": "refraction"
+          },
+          {
+            "t": ", "
+          },
+          {
+            "t": "reflection",
+            "target": "reflection"
+          },
+          {
+            "t": ", and "
+          },
+          {
+            "t": "scattering",
+            "target": "scattering"
+          },
+          {
+            "t": ", white rays create every "
+          },
+          {
+            "t": "rainbow",
+            "target": "rainbow"
+          },
+          {
+            "t": " and "
+          },
+          {
+            "t": "sunset",
+            "target": "sunset"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Ketika berjalan pulang di bawah cahaya tanglung, Aina memeluk buku notanya manakala Wei Ming memegang "
+          },
+          {
+            "t": "prisma",
+            "target": "prism",
+            "syl": [
+              "pris",
+              "ma"
+            ]
+          },
+          {
+            "t": " dengan cermat. Kini mereka faham sifat "
+          },
+          {
+            "t": "cahaya matahari",
+            "target": "sunlight",
+            "syl": [
+              "ca",
+              "ha",
+              "ya ",
+              "ma",
+              "ta",
+              "ha",
+              "ri"
+            ]
+          },
+          {
+            "t": ". Melalui "
+          },
+          {
+            "t": "pembiasan",
+            "target": "refraction",
+            "syl": [
+              "pem",
+              "bi",
+              "a",
+              "san"
+            ]
+          },
+          {
+            "t": ", "
+          },
+          {
+            "t": "pantulan",
+            "target": "reflection",
+            "syl": [
+              "pan",
+              "tu",
+              "lan"
+            ]
+          },
+          {
+            "t": ", dan "
+          },
+          {
+            "t": "penyerakan",
+            "target": "scattering",
+            "syl": [
+              "pe",
+              "nye",
+              "ra",
+              "kan"
+            ]
+          },
+          {
+            "t": ", terbentuklah "
+          },
+          {
+            "t": "pelangi",
+            "target": "rainbow",
+            "syl": [
+              "pe",
+              "la",
+              "ngi"
+            ]
+          },
+          {
+            "t": " serta "
+          },
+          {
+            "t": "senja",
+            "target": "sunset",
+            "syl": [
+              "sen",
+              "ja"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "走",
+            "py": [
+              "zǒu"
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "亮",
+            "py": [
+              "liàng"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "暖",
+            "py": [
+              "nuǎn"
+            ]
+          },
+          {
+            "t": "光",
+            "py": [
+              "guāng"
+            ]
+          },
+          {
+            "t": "灯",
+            "py": [
+              "dēng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "回",
+            "py": [
+              "huí"
+            ]
+          },
+          {
+            "t": "家",
+            "py": [
+              "jiā"
+            ]
+          },
+          {
+            "t": "路",
+            "py": [
+              "lù"
+            ]
+          },
+          {
+            "t": "上",
+            "py": [
+              "shàng"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "爱",
+            "py": [
+              "ài"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "抱",
+            "py": [
+              "bào"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "笔",
+            "py": [
+              "bǐ"
+            ]
+          },
+          {
+            "t": "记",
+            "py": [
+              "jì"
+            ]
+          },
+          {
+            "t": "本",
+            "py": [
+              "běn"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "伟",
+            "py": [
+              "wěi"
+            ]
+          },
+          {
+            "t": "明",
+            "py": [
+              "míng"
+            ]
+          },
+          {
+            "t": "小",
+            "py": [
+              "xiǎo"
+            ]
+          },
+          {
+            "t": "心",
+            "py": [
+              "xīn"
+            ]
+          },
+          {
+            "t": "捧",
+            "py": [
+              "pěng"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "棱镜",
+            "py": [
+              "léng",
+              "jìng"
+            ],
+            "target": "prism"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "他",
+            "py": [
+              "tā"
+            ]
+          },
+          {
+            "t": "们",
+            "py": [
+              "men"
+            ]
+          },
+          {
+            "t": "终",
+            "py": [
+              "zhōng"
+            ]
+          },
+          {
+            "t": "于",
+            "py": [
+              "yú"
+            ]
+          },
+          {
+            "t": "明",
+            "py": [
+              "míng"
+            ]
+          },
+          {
+            "t": "白",
+            "py": [
+              "bai"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "阳光",
+            "py": [
+              "yáng",
+              "guāng"
+            ],
+            "target": "sunlight"
+          },
+          {
+            "t": "靠",
+            "py": [
+              "kào"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "折射",
+            "py": [
+              "zhé",
+              "shè"
+            ],
+            "target": "refraction"
+          },
+          {
+            "t": "、",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "反射",
+            "py": [
+              "fǎn",
+              "shè"
+            ],
+            "target": "reflection"
+          },
+          {
+            "t": "与",
+            "py": [
+              "yǔ"
+            ]
+          },
+          {
+            "t": "散射",
+            "py": [
+              "sǎn",
+              "shè"
+            ],
+            "target": "scattering"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "变",
+            "py": [
+              "biàn"
+            ]
+          },
+          {
+            "t": "出",
+            "py": [
+              "chū"
+            ]
+          },
+          {
+            "t": "了",
+            "py": [
+              "le"
+            ]
+          },
+          {
+            "t": "彩虹",
+            "py": [
+              "cǎi",
+              "hóng"
+            ],
+            "target": "rainbow"
+          },
+          {
+            "t": "与",
+            "py": [
+              "yǔ"
+            ]
+          },
+          {
+            "t": "晚霞",
+            "py": [
+              "wǎn",
+              "xiá"
+            ],
+            "target": "sunset"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reviewPage": {
+    "title": {
+      "en-GB": "Words We Learnt",
+      "ms-MY": "Perkataan yang Kita Pelajari",
+      "zh-CN": "我们学会的词语"
+    },
+    "subtitle": {
+      "en-GB": "Tap any word to explore meanings, pronunciation, stroke order & writing practice.",
+      "ms-MY": "Ketik perkataan untuk lihat maksud, suku kata, sebutan & latihan menulis.",
+      "zh-CN": "点击任意词语查看释义、发音、笔顺动画与练字本。"
+    },
+    "celebration": {
+      "en-GB": "Brilliant work! You unlocked the physics of light!",
+      "ms-MY": "Syabas! Adik berjaya memahami rahsia fizik cahaya!",
+      "zh-CN": "太棒了！你解开了光线的物理秘密！"
+    }
+  }
+}

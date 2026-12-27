@@ -128,9 +128,11 @@
         "zh-CN": "日常职业"
       },
       "creator": "Ph. William Chai Yee Sian",
-      "status": "coming_soon",
-      "coverTint": "#E6F4EC",
-      "emoji": "🩺",
+      "status": "available",
+      "storyUrl": "./data/books/book-03-friendly-pharmacist/story.json",
+      "coverImage": "assets/books/book-03-friendly-pharmacist/images/cover.webp",
+      "audioBasePath": "assets/books/book-03-friendly-pharmacist/audio",
+      "workbookBasePath": "assets/books/book-03-friendly-pharmacist/workbooks",
       "pageCount": 12,
       "title": {
         "en-GB": "Meet Our Community Pharmacist",

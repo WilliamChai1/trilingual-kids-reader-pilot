@@ -1,0 +1,2956 @@
+{
+  "bookId": "book-03-friendly-pharmacist",
+  "ageGroup": "4-6",
+  "level": "Level 1B",
+  "ageRange": "4–6",
+  "subject": {
+    "en-GB": "Daily Professions",
+    "ms-MY": "Kerjaya Harian",
+    "zh-CN": "日常职业"
+  },
+  "theme": "Meeting our friendly Malaysian community pharmacist and learning how medicine labels, careful measuring, and adult supervision keep families safe and healthy",
+  "author": "Ph. William Chai Yee Sian",
+  "creator": "Ph. William Chai Yee Sian",
+  "audioBasePath": "assets/books/book-03-friendly-pharmacist/audio",
+  "workbookBasePath": "assets/books/book-03-friendly-pharmacist/workbooks",
+  "cover": {
+    "image": "assets/books/book-03-friendly-pharmacist/images/cover.webp",
+    "title": {
+      "en-GB": "Meet Our Community Pharmacist",
+      "ms-MY": "Kenali Ahli Farmasi Kita",
+      "zh-CN": "认识社区药剂师"
+    },
+    "titlePinyin": [
+      {
+        "char": "认",
+        "pinyin": "rèn"
+      },
+      {
+        "char": "识",
+        "pinyin": "shi"
+      },
+      {
+        "char": "社",
+        "pinyin": "shè"
+      },
+      {
+        "char": "区",
+        "pinyin": "qū"
+      },
+      {
+        "char": "药",
+        "pinyin": "yào"
+      },
+      {
+        "char": "剂",
+        "pinyin": "jì"
+      },
+      {
+        "char": "师",
+        "pinyin": "shī"
+      }
+    ],
+    "subtitle": {
+      "en-GB": "Level 1B • Daily Professions",
+      "ms-MY": "Tahap 1B • Kerjaya Harian",
+      "zh-CN": "第一级 B • 日常职业"
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "pharmacist",
+      "en-GB": "pharmacist",
+      "ms-MY": "ahli farmasi",
+      "msSyllables": [
+        "ah",
+        "li ",
+        "far",
+        "ma",
+        "si"
+      ],
+      "zh-CN": "药剂师",
+      "zhPinyin": "yào jì shī",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈfɑːməsɪst/",
+          "syllables": [
+            "phar",
+            "ma",
+            "cist"
+          ],
+          "phonics": "Digraph ph (/f/) + ar (/ɑː/) + ma (/mə/) + soft c before i (/sɪst/)",
+          "definition": "A trained health expert who prepares medicines, checks labels, and helps families use them safely.",
+          "example": "The friendly pharmacist answers Mummy's questions with a smile.",
+          "grammarNote": "Countable noun (a pharmacist, two pharmacists). Begins with 'ph' making the /f/ sound."
+        },
+        "ms-MY": {
+          "pos": "Kata Majmuk",
+          "sukuKata": [
+            "ah",
+            "li ",
+            "far",
+            "ma",
+            "si"
+          ],
+          "polaSukuKata": "VK + KV • KVK + KV + KV",
+          "kataDasar": "ahli + farmasi",
+          "penjodohBilangan": "seorang ahli farmasi",
+          "definition": "Pakar kesihatan bertauliah yang menyediakan ubat, menyemak label, dan memberi nasihat penggunaan ubat yang selamat.",
+          "example": "Seorang ahli farmasi yang ramah menerangkan cara makan ubat kepada ibu."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "yào jì shī",
+          "definition": "受过专业训练、负责核对药物并指导大家安全用药的医疗人员。",
+          "example": "药剂师耐心地教妈妈怎样给孩子量药。",
+          "collocations": [
+            "社区药剂师",
+            "药房",
+            "药剂"
+          ],
+          "characters": [
+            {
+              "char": "药",
+              "pinyin": "yào",
+              "radical": "艹",
+              "strokeCount": 9,
+              "structure": "上下结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "竖",
+                "撇折",
+                "撇折",
+                "提",
+                "撇",
+                "横折钩",
+                "点"
+              ]
+            },
+            {
+              "char": "剂",
+              "pinyin": "jì",
+              "radical": "刂",
+              "strokeCount": 8,
+              "structure": "左右结构",
+              "strokeNames": [
+                "点",
+                "横",
+                "撇",
+                "捺",
+                "撇",
+                "竖",
+                "竖",
+                "竖钩"
+              ]
+            },
+            {
+              "char": "师",
+              "pinyin": "shī",
+              "radical": "巾",
+              "strokeCount": 6,
+              "structure": "左右结构",
+              "strokeNames": [
+                "竖",
+                "撇",
+                "横",
+                "竖",
+                "横折钩",
+                "竖"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pharmacy",
+      "en-GB": "pharmacy",
+      "ms-MY": "farmasi",
+      "msSyllables": [
+        "far",
+        "ma",
+        "si"
+      ],
+      "zh-CN": "药房",
+      "zhPinyin": "yào fáng",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈfɑːməsi/",
+          "syllables": [
+            "phar",
+            "ma",
+            "cy"
+          ],
+          "phonics": "Digraph ph (/f/) + ar (/ɑː/) + ma (/mə/) + soft c before y (/s/) + final y (/i/)",
+          "definition": "A bright, clean shop or clinic counter where people collect medicines and ask health questions.",
+          "example": "We walk to our neighbourhood pharmacy near the bakery.",
+          "grammarNote": "Countable noun (a pharmacy, two pharmacies). British English uses 'pharmacy' or 'chemist'."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "far",
+            "ma",
+            "si"
+          ],
+          "polaSukuKata": "KVK + KV + KV",
+          "kataDasar": "farmasi",
+          "penjodohBilangan": "sebuah farmasi",
+          "definition": "Kedai atau kaunter kesihatan yang bersih tempat orang ramai mendapatkan ubat serta nasihat ahli farmasi.",
+          "example": "Kami singgah di sebuah farmasi berhampiran rumah pada waktu pagi."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "yào fáng",
+          "definition": "干净明亮、让人们买药和咨询用药安全的地方。",
+          "example": "这家社区药房就在我们家附近。",
+          "collocations": [
+            "社区药房",
+            "去药房",
+            "药房柜台"
+          ],
+          "characters": [
+            {
+              "char": "药",
+              "pinyin": "yào",
+              "radical": "艹",
+              "strokeCount": 9,
+              "structure": "上下结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "竖",
+                "撇折",
+                "撇折",
+                "提",
+                "撇",
+                "横折钩",
+                "点"
+              ]
+            },
+            {
+              "char": "房",
+              "pinyin": "fáng",
+              "radical": "户",
+              "strokeCount": 8,
+              "structure": "半包围结构",
+              "strokeNames": [
+                "点",
+                "横折",
+                "横",
+                "撇",
+                "点",
+                "横",
+                "横折钩",
+                "撇"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "medicine",
+      "en-GB": "medicine",
+      "ms-MY": "ubat",
+      "msSyllables": [
+        "u",
+        "bat"
+      ],
+      "zh-CN": "药",
+      "zhPinyin": "yào",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈmedɪsən/",
+          "syllables": [
+            "med",
+            "i",
+            "cine"
+          ],
+          "phonics": "med (/med/) + i (/ɪ/) + soft c (/s/) + ine (/ən/)",
+          "definition": "A special liquid or tablet that helps a sick person recover and feel better when given safely by an adult.",
+          "example": "Only Mummy or Daddy gives me my cough medicine.",
+          "grammarNote": "Usually uncountable (some medicine, a bottle of medicine). Keep out of children's reach."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "u",
+            "bat"
+          ],
+          "polaSukuKata": "V + KVK",
+          "kataDasar": "ubat",
+          "penjodohBilangan": "sebotol ubat",
+          "definition": "Bahan cecair atau tablet khas yang membantu badan sembuh apabila diberi mengikut arahan orang dewasa.",
+          "example": "Ibu menyimpan sebotol ubat batuk di tempat tinggi yang selamat."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "yào",
+          "definition": "生病时在大人照看下服用、帮助身体好起来的东西。",
+          "example": "生病的时候，要由大人帮我拿药。",
+          "collocations": [
+            "咳嗽药",
+            "吃药",
+            "药瓶"
+          ],
+          "characters": [
+            {
+              "char": "药",
+              "pinyin": "yào",
+              "radical": "艹",
+              "strokeCount": 9,
+              "structure": "上下结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "竖",
+                "撇折",
+                "撇折",
+                "提",
+                "撇",
+                "横折钩",
+                "点"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "check",
+      "en-GB": "check",
+      "ms-MY": "menyemak",
+      "msSyllables": [
+        "me",
+        "nye",
+        "mak"
+      ],
+      "zh-CN": "检查",
+      "zhPinyin": "jiǎn chá",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Verb",
+          "ipa": "/tʃek/",
+          "syllables": [
+            "check"
+          ],
+          "phonics": "Digraph ch (/tʃ/) + short e (/e/) + digraph ck (/k/)",
+          "definition": "To look closely at something to make sure it is right, clear, and safe.",
+          "example": "Always check the bottle before pouring any medicine.",
+          "grammarNote": "Action verb (check, checks, checking, checked)."
+        },
+        "ms-MY": {
+          "pos": "Kata Kerja Transitif",
+          "sukuKata": [
+            "me",
+            "nye",
+            "mak"
+          ],
+          "polaSukuKata": "KV + KV + KVK",
+          "kataDasar": "semak (Imbuhan awalan meN-)",
+          "penjodohBilangan": "",
+          "definition": "Memeriksa sesuatu dengan teliti supaya tepat, betul, dan selamat digunakan.",
+          "example": "Ahli farmasi menyemak nama pada botol ubat sebelum menyerahkannya."
+        },
+        "zh-CN": {
+          "pos": "动词",
+          "pinyin": "jiǎn chá",
+          "definition": "仔细查看，确认东西是不是正确、安全和清楚。",
+          "example": "倒药之前，大人一定要先检查瓶子上的字。",
+          "collocations": [
+            "仔细检查",
+            "检查标签",
+            "检查安全"
+          ],
+          "characters": [
+            {
+              "char": "检",
+              "pinyin": "jiǎn",
+              "radical": "木",
+              "strokeCount": 11,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "撇",
+                "点",
+                "撇",
+                "捺",
+                "横",
+                "点",
+                "点",
+                "撇",
+                "横"
+              ]
+            },
+            {
+              "char": "查",
+              "pinyin": "chá",
+              "radical": "木",
+              "strokeCount": 9,
+              "structure": "上下结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "撇",
+                "捺",
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "横"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "help",
+      "en-GB": "help",
+      "ms-MY": "membantu",
+      "msSyllables": [
+        "mem",
+        "ban",
+        "tu"
+      ],
+      "zh-CN": "帮助",
+      "zhPinyin": "bāng zhù",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Verb",
+          "ipa": "/help/",
+          "syllables": [
+            "help"
+          ],
+          "phonics": "h (/h/) + short e (/e/) + blend lp (/lp/)",
+          "definition": "To give useful support or care so someone else stays well or learns what to do.",
+          "example": "Our community pharmacist loves to help families.",
+          "grammarNote": "Action verb (help, helps, helping, helped). Can also be a noun (a big help)."
+        },
+        "ms-MY": {
+          "pos": "Kata Kerja Transitif",
+          "sukuKata": [
+            "mem",
+            "ban",
+            "tu"
+          ],
+          "polaSukuKata": "KVK + KVK + KV",
+          "kataDasar": "bantu (Imbuhan awalan meN-)",
+          "penjodohBilangan": "",
+          "definition": "Memberi pertolongan atau bimbingan kepada seseorang supaya urusannya menjadi mudah dan selamat.",
+          "example": "Beliau selalu membantu ibu bapa memahami jadual ubat anak."
+        },
+        "zh-CN": {
+          "pos": "动词",
+          "pinyin": "bāng zhù",
+          "definition": "给予关心、支持或指导，让别人更轻松或更安全。",
+          "example": "药剂师热心地帮助每位家长。",
+          "collocations": [
+            "互相帮助",
+            "热心帮助",
+            "帮助大家"
+          ],
+          "characters": [
+            {
+              "char": "帮",
+              "pinyin": "bāng",
+              "radical": "巾",
+              "strokeCount": 9,
+              "structure": "上下结构",
+              "strokeNames": [
+                "横",
+                "横",
+                "横",
+                "撇",
+                "横撇弯钩",
+                "竖",
+                "竖",
+                "横折钩",
+                "竖"
+              ]
+            },
+            {
+              "char": "助",
+              "pinyin": "zhù",
+              "radical": "力",
+              "strokeCount": 7,
+              "structure": "左右结构",
+              "strokeNames": [
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "提",
+                "横折钩",
+                "撇"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "safe",
+      "en-GB": "safe",
+      "ms-MY": "selamat",
+      "msSyllables": [
+        "se",
+        "la",
+        "mat"
+      ],
+      "zh-CN": "安全",
+      "zhPinyin": "ān quán",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Adjective",
+          "ipa": "/seɪf/",
+          "syllables": [
+            "safe"
+          ],
+          "phonics": "s (/s/) + split digraph a-e (/eɪ/) + f (/f/)",
+          "definition": "Free from harm or danger, and properly looked after.",
+          "example": "We keep every bottle on a high, safe shelf at home.",
+          "grammarNote": "Describing word (adjective). Opposite: 'unsafe'."
+        },
+        "ms-MY": {
+          "pos": "Kata Adjektif",
+          "sukuKata": [
+            "se",
+            "la",
+            "mat"
+          ],
+          "polaSukuKata": "KV + KV + KVK",
+          "kataDasar": "selamat",
+          "penjodohBilangan": "",
+          "definition": "Bebas daripada bahaya, kerosakan, atau risiko apabila mengikut peraturan dengan betul.",
+          "example": "Penggunaan ubat yang selamat dapat melindungi kesihatan kanak-kanak."
+        },
+        "zh-CN": {
+          "pos": "形容词",
+          "pinyin": "ān quán",
+          "definition": "没有危险、让人放心并且受到好好保护的。",
+          "example": "把药放在高处的柜子里更安全。",
+          "collocations": [
+            "安全用药",
+            "很安全",
+            "注意安全"
+          ],
+          "characters": [
+            {
+              "char": "安",
+              "pinyin": "ān",
+              "radical": "宀",
+              "strokeCount": 6,
+              "structure": "上下结构",
+              "strokeNames": [
+                "点",
+                "点",
+                "横钩",
+                "撇点",
+                "撇",
+                "横"
+              ]
+            },
+            {
+              "char": "全",
+              "pinyin": "quán",
+              "radical": "人",
+              "strokeCount": 6,
+              "structure": "上下结构",
+              "strokeNames": [
+                "撇",
+                "捺",
+                "横",
+                "横",
+                "竖",
+                "横"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "label",
+      "en-GB": "label",
+      "ms-MY": "label",
+      "msSyllables": [
+        "la",
+        "bel"
+      ],
+      "zh-CN": "标签",
+      "zhPinyin": "biāo qiān",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈleɪbəl/",
+          "syllables": [
+            "la",
+            "bel"
+          ],
+          "phonics": "Open syllable la (/leɪ/) + bel (/bəl/)",
+          "definition": "A small sticker on a bottle that tells adults the medicine name, dose, and time to take it.",
+          "example": "Mummy reads the white label on the bottle very carefully.",
+          "grammarNote": "Countable noun (a label, two labels). Keep the label clean so it stays easy to read."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "la",
+            "bel"
+          ],
+          "polaSukuKata": "KV + KVK",
+          "kataDasar": "label",
+          "penjodohBilangan": "sekeping label",
+          "definition": "Kepingan pelekat kecil pada botol yang menerangkan nama ubat, sukatan dos, dan waktu makan ubat.",
+          "example": "Sekeping label yang jelas membantu ibu memberi ubat dengan tepat."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "biāo qiān",
+          "definition": "贴在瓶子或盒子上、写明药名和用法的小纸条。",
+          "example": "药瓶上的标签写清楚了吃药的时间。",
+          "collocations": [
+            "药瓶标签",
+            "贴标签",
+            "看标签"
+          ],
+          "characters": [
+            {
+              "char": "标",
+              "pinyin": "biāo",
+              "radical": "木",
+              "strokeCount": 9,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "撇",
+                "点",
+                "横",
+                "横",
+                "竖钩",
+                "撇",
+                "点"
+              ]
+            },
+            {
+              "char": "签",
+              "pinyin": "qiān",
+              "radical": "竹",
+              "strokeCount": 13,
+              "structure": "上下结构",
+              "strokeNames": [
+                "撇",
+                "横",
+                "点",
+                "撇",
+                "横",
+                "点",
+                "撇",
+                "捺",
+                "横",
+                "点",
+                "点",
+                "撇",
+                "横"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "measure",
+      "en-GB": "measure",
+      "ms-MY": "menyukat",
+      "msSyllables": [
+        "me",
+        "nyu",
+        "kat"
+      ],
+      "zh-CN": "量取",
+      "zhPinyin": "liáng qǔ",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Verb",
+          "ipa": "/ˈmeʒə/",
+          "syllables": [
+            "mea",
+            "sure"
+          ],
+          "phonics": "m (/m/) + ea (/e/) + s making /ʒ/ + ure (/ə/)",
+          "definition": "To find the exact amount of liquid using a marked cup or oral syringe.",
+          "example": "Adults measure liquid medicine carefully with a clear cup.",
+          "grammarNote": "Action verb (measure, measures, measuring, measured). Use the cup from the pharmacy, never a kitchen spoon."
+        },
+        "ms-MY": {
+          "pos": "Kata Kerja Transitif",
+          "sukuKata": [
+            "me",
+            "nyu",
+            "kat"
+          ],
+          "polaSukuKata": "KV + KV + KVK",
+          "kataDasar": "sukat (Imbuhan awalan meN-)",
+          "penjodohBilangan": "",
+          "definition": "Menentukan jumlah cecair dengan tepat menggunakan cawan penyukat atau picagari khas.",
+          "example": "Ibu menyukat ubat cecair menggunakan cawan penyukat yang bertanda."
+        },
+        "zh-CN": {
+          "pos": "动词",
+          "pinyin": "liáng qǔ",
+          "definition": "用带刻度的量杯或喂药器，准确地量出需要的药水分量。",
+          "example": "妈妈用小量杯仔细量取药水。",
+          "collocations": [
+            "量取药水",
+            "准确量取",
+            "量杯"
+          ],
+          "characters": [
+            {
+              "char": "量",
+              "pinyin": "liáng",
+              "radical": "里",
+              "strokeCount": 12,
+              "structure": "上下结构",
+              "strokeNames": [
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "横",
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "竖",
+                "横",
+                "横"
+              ]
+            },
+            {
+              "char": "取",
+              "pinyin": "qǔ",
+              "radical": "又",
+              "strokeCount": 8,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "竖",
+                "横",
+                "横",
+                "提",
+                "横撇",
+                "捺"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dose",
+      "en-GB": "dose",
+      "ms-MY": "dos",
+      "msSyllables": [
+        "dos"
+      ],
+      "zh-CN": "剂量",
+      "zhPinyin": "jì liàng",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/dəʊs/",
+          "syllables": [
+            "dose"
+          ],
+          "phonics": "d (/d/) + split digraph o-e (/əʊ/) + s (/s/)",
+          "definition": "The exact amount of medicine a person needs to take at one time.",
+          "example": "The pharmacist shows Mummy the exact dose for my age.",
+          "grammarNote": "Countable noun (one dose, two doses). British English uses millilitres (mL) to measure liquid doses."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "dos"
+          ],
+          "polaSukuKata": "KVK",
+          "kataDasar": "dos",
+          "penjodohBilangan": "",
+          "definition": "Sukatan ubat yang tepat yang perlu diambil pada satu-satu masa mengikut umur dan berat badan.",
+          "example": "Sukatan satu dos ubat mesti mengikut arahan ahli farmasi."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "jì liàng",
+          "definition": "每一次需要服用多少药的准确数量。",
+          "example": "药剂师提醒妈妈按孩子的年龄量好剂量。",
+          "collocations": [
+            "安全剂量",
+            "正确剂量",
+            "一次剂量"
+          ],
+          "characters": [
+            {
+              "char": "剂",
+              "pinyin": "jì",
+              "radical": "刂",
+              "strokeCount": 8,
+              "structure": "左右结构",
+              "strokeNames": [
+                "点",
+                "横",
+                "撇",
+                "捺",
+                "撇",
+                "竖",
+                "竖",
+                "竖钩"
+              ]
+            },
+            {
+              "char": "量",
+              "pinyin": "liàng",
+              "radical": "里",
+              "strokeCount": 12,
+              "structure": "上下结构",
+              "strokeNames": [
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "横",
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "竖",
+                "横",
+                "横"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "healthy",
+      "en-GB": "healthy",
+      "ms-MY": "sihat",
+      "msSyllables": [
+        "si",
+        "hat"
+      ],
+      "zh-CN": "健康",
+      "zhPinyin": "jiàn kāng",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Adjective",
+          "ipa": "/ˈhelθi/",
+          "syllables": [
+            "heal",
+            "thy"
+          ],
+          "phonics": "h (/h/) + ea (/e/) + l + digraph th (/θ/) + final y (/i/)",
+          "definition": "Feeling strong, well, and full of energy in your body and mind.",
+          "example": "Good sleep, clean water, and fruit help me stay healthy.",
+          "grammarNote": "Describing word (adjective). Noun form: 'health'."
+        },
+        "ms-MY": {
+          "pos": "Kata Adjektif",
+          "sukuKata": [
+            "si",
+            "hat"
+          ],
+          "polaSukuKata": "KV + KVK",
+          "kataDasar": "sihat",
+          "penjodohBilangan": "",
+          "definition": "Keadaan tubuh badan yang cergas, bertenaga, dan bebas daripada penyakit.",
+          "example": "Kita perlu tidur awal dan minum air bersih agar badan sentiasa sihat."
+        },
+        "zh-CN": {
+          "pos": "形容词",
+          "pinyin": "jiàn kāng",
+          "definition": "身体结实、有精神，没有生病的好状态。",
+          "example": "多喝水、早点睡觉，身体才会健康。",
+          "collocations": [
+            "保持健康",
+            "身体健康",
+            "恢复健康"
+          ],
+          "characters": [
+            {
+              "char": "健",
+              "pinyin": "jiàn",
+              "radical": "亻",
+              "strokeCount": 10,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇",
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "横",
+                "横",
+                "竖",
+                "横折折撇",
+                "捺"
+              ]
+            },
+            {
+              "char": "康",
+              "pinyin": "kāng",
+              "radical": "广",
+              "strokeCount": 11,
+              "structure": "半包围结构",
+              "strokeNames": [
+                "点",
+                "横",
+                "撇",
+                "横折",
+                "横",
+                "横",
+                "竖钩",
+                "点",
+                "提",
+                "撇",
+                "捺"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "image": "assets/books/book-03-friendly-pharmacist/images/page_01.webp",
+      "scene": "Mummy and Mei walk hand-in-hand up to a bright, welcoming Malaysian community pharmacy doorway with a clean green cross sign and potted plants.",
+      "text": {
+        "en-GB": "We visit the pharmacy to stay healthy.",
+        "ms-MY": "Kami pergi ke farmasi untuk kekal sihat.",
+        "zh-CN": "为了保持健康，我们来到药房。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "We visit the "
+          },
+          {
+            "t": "pharmacy",
+            "target": "pharmacy"
+          },
+          {
+            "t": " to stay "
+          },
+          {
+            "t": "healthy",
+            "target": "healthy"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Kami pergi ke "
+          },
+          {
+            "t": "farmasi",
+            "target": "pharmacy",
+            "syl": [
+              "far",
+              "ma",
+              "si"
+            ]
+          },
+          {
+            "t": " untuk kekal "
+          },
+          {
+            "t": "sihat",
+            "target": "healthy",
+            "syl": [
+              "si",
+              "hat"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "为",
+            "py": [
+              "wèi"
+            ]
+          },
+          {
+            "t": "了",
+            "py": [
+              "le"
+            ]
+          },
+          {
+            "t": "保",
+            "py": [
+              "bǎo"
+            ]
+          },
+          {
+            "t": "持",
+            "py": [
+              "chí"
+            ]
+          },
+          {
+            "t": "健康",
+            "py": [
+              "jiàn",
+              "kāng"
+            ],
+            "target": "healthy"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ]
+          },
+          {
+            "t": "们",
+            "py": [
+              "men"
+            ]
+          },
+          {
+            "t": "来",
+            "py": [
+              "lái"
+            ]
+          },
+          {
+            "t": "到",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "药房",
+            "py": [
+              "yào",
+              "fáng"
+            ],
+            "target": "pharmacy"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "image": "assets/books/book-03-friendly-pharmacist/images/page_02.webp",
+      "scene": "Inside the clean, sunlit pharmacy, the friendly Malaysian pharmacist in a crisp white coat with a green cross pin smiles warmly across the counter as Mummy and Mei greet him.",
+      "text": {
+        "en-GB": "Our friendly pharmacist smiles and helps us.",
+        "ms-MY": "Ahli farmasi yang mesra tersenyum dan membantu kami.",
+        "zh-CN": "亲切的药剂师微笑着帮助我们。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Our friendly "
+          },
+          {
+            "t": "pharmacist",
+            "target": "pharmacist"
+          },
+          {
+            "t": " smiles and "
+          },
+          {
+            "t": "helps",
+            "target": "help"
+          },
+          {
+            "t": " us."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Ahli farmasi",
+            "target": "pharmacist",
+            "syl": [
+              "Ah",
+              "li ",
+              "far",
+              "ma",
+              "si"
+            ]
+          },
+          {
+            "t": " yang mesra tersenyum dan "
+          },
+          {
+            "t": "membantu",
+            "target": "help",
+            "syl": [
+              "mem",
+              "ban",
+              "tu"
+            ]
+          },
+          {
+            "t": " kami."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "亲",
+            "py": [
+              "qīn"
+            ]
+          },
+          {
+            "t": "切",
+            "py": [
+              "qiè"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "药剂师",
+            "py": [
+              "yào",
+              "jì",
+              "shī"
+            ],
+            "target": "pharmacist"
+          },
+          {
+            "t": "微",
+            "py": [
+              "wēi"
+            ]
+          },
+          {
+            "t": "笑",
+            "py": [
+              "xiào"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "帮助",
+            "py": [
+              "bāng",
+              "zhù"
+            ],
+            "target": "help"
+          },
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ]
+          },
+          {
+            "t": "们",
+            "py": [
+              "men"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 3,
+      "image": "assets/books/book-03-friendly-pharmacist/images/page_03.webp",
+      "scene": "Behind the pharmacy counter, the pharmacist gently picks up an amber bottle of children's cough syrup from neatly arranged shelves and inspects it carefully while Mei and Mummy watch.",
+      "text": {
+        "en-GB": "The pharmacist checks the right cough medicine.",
+        "ms-MY": "Ahli farmasi menyemak ubat batuk yang sesuai.",
+        "zh-CN": "药剂师仔细检查合适的咳嗽药。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "The "
+          },
+          {
+            "t": "pharmacist",
+            "target": "pharmacist"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "checks",
+            "target": "check"
+          },
+          {
+            "t": " the right cough "
+          },
+          {
+            "t": "medicine",
+            "target": "medicine"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Ahli farmasi",
+            "target": "pharmacist",
+            "syl": [
+              "Ah",
+              "li ",
+              "far",
+              "ma",
+              "si"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "menyemak",
+            "target": "check",
+            "syl": [
+              "me",
+              "nye",
+              "mak"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "ubat",
+            "target": "medicine",
+            "syl": [
+              "u",
+              "bat"
+            ]
+          },
+          {
+            "t": " batuk yang sesuai."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "药剂师",
+            "py": [
+              "yào",
+              "jì",
+              "shī"
+            ],
+            "target": "pharmacist"
+          },
+          {
+            "t": "仔",
+            "py": [
+              "zǐ"
+            ]
+          },
+          {
+            "t": "细",
+            "py": [
+              "xì"
+            ]
+          },
+          {
+            "t": "检查",
+            "py": [
+              "jiǎn",
+              "chá"
+            ],
+            "target": "check"
+          },
+          {
+            "t": "合",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "适",
+            "py": [
+              "shì"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "咳",
+            "py": [
+              "ké"
+            ]
+          },
+          {
+            "t": "嗽",
+            "py": [
+              "sou"
+            ]
+          },
+          {
+            "t": "药",
+            "py": [
+              "yào"
+            ],
+            "target": "medicine"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 4,
+      "image": "assets/books/book-03-friendly-pharmacist/images/page_04.webp",
+      "scene": "At the counter, the pharmacist holds the amber medicine bottle close under bright overhead light, carefully examining the clean white sticker label on the front with a focused smile.",
+      "text": {
+        "en-GB": "The pharmacist checks the clear medicine label.",
+        "ms-MY": "Ahli farmasi menyemak label ubat yang jelas.",
+        "zh-CN": "药剂师认真检查这瓶药的标签。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "The "
+          },
+          {
+            "t": "pharmacist",
+            "target": "pharmacist"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "checks",
+            "target": "check"
+          },
+          {
+            "t": " the clear "
+          },
+          {
+            "t": "medicine",
+            "target": "medicine"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "label",
+            "target": "label"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Ahli farmasi",
+            "target": "pharmacist",
+            "syl": [
+              "Ah",
+              "li ",
+              "far",
+              "ma",
+              "si"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "menyemak",
+            "target": "check",
+            "syl": [
+              "me",
+              "nye",
+              "mak"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "label",
+            "target": "label",
+            "syl": [
+              "la",
+              "bel"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "ubat",
+            "target": "medicine",
+            "syl": [
+              "u",
+              "bat"
+            ]
+          },
+          {
+            "t": " yang jelas."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "药剂师",
+            "py": [
+              "yào",
+              "jì",
+              "shī"
+            ],
+            "target": "pharmacist"
+          },
+          {
+            "t": "认",
+            "py": [
+              "rèn"
+            ]
+          },
+          {
+            "t": "真",
+            "py": [
+              "zhēn"
+            ]
+          },
+          {
+            "t": "检查",
+            "py": [
+              "jiǎn",
+              "chá"
+            ],
+            "target": "check"
+          },
+          {
+            "t": "这",
+            "py": [
+              "zhè"
+            ]
+          },
+          {
+            "t": "瓶",
+            "py": [
+              "píng"
+            ]
+          },
+          {
+            "t": "药",
+            "py": [
+              "yào"
+            ],
+            "target": "medicine"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "标签",
+            "py": [
+              "biāo",
+              "qiān"
+            ],
+            "target": "label"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 5,
+      "image": "assets/books/book-03-friendly-pharmacist/images/page_05.webp",
+      "scene": "Close-up across the wooden pharmacy counter showing the pharmacist pointing gently to the neat lines on the bottle's white label so Mummy can read it clearly, while Mei nods attentively beside her.",
+      "text": {
+        "en-GB": "He checks the label so medicine stays safe.",
+        "ms-MY": "Beliau menyemak label supaya ubat sentiasa selamat.",
+        "zh-CN": "他仔细检查标签，确保这瓶药很安全。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "He "
+          },
+          {
+            "t": "checks",
+            "target": "check"
+          },
+          {
+            "t": " the "
+          },
+          {
+            "t": "label",
+            "target": "label"
+          },
+          {
+            "t": " so "
+          },
+          {
+            "t": "medicine",
+            "target": "medicine"
+          },
+          {
+            "t": " stays "
+          },
+          {
+            "t": "safe",
+            "target": "safe"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Beliau "
+          },
+          {
+            "t": "menyemak",
+            "target": "check",
+            "syl": [
+              "me",
+              "nye",
+              "mak"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "label",
+            "target": "label",
+            "syl": [
+              "la",
+              "bel"
+            ]
+          },
+          {
+            "t": " supaya "
+          },
+          {
+            "t": "ubat",
+            "target": "medicine",
+            "syl": [
+              "u",
+              "bat"
+            ]
+          },
+          {
+            "t": " sentiasa "
+          },
+          {
+            "t": "selamat",
+            "target": "safe",
+            "syl": [
+              "se",
+              "la",
+              "mat"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "他",
+            "py": [
+              "tā"
+            ]
+          },
+          {
+            "t": "仔",
+            "py": [
+              "zǐ"
+            ]
+          },
+          {
+            "t": "细",
+            "py": [
+              "xì"
+            ]
+          },
+          {
+            "t": "检查",
+            "py": [
+              "jiǎn",
+              "chá"
+            ],
+            "target": "check"
+          },
+          {
+            "t": "标签",
+            "py": [
+              "biāo",
+              "qiān"
+            ],
+            "target": "label"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "确",
+            "py": [
+              "què"
+            ]
+          },
+          {
+            "t": "保",
+            "py": [
+              "bǎo"
+            ]
+          },
+          {
+            "t": "这",
+            "py": [
+              "zhè"
+            ]
+          },
+          {
+            "t": "瓶",
+            "py": [
+              "píng"
+            ]
+          },
+          {
+            "t": "药",
+            "py": [
+              "yào"
+            ],
+            "target": "medicine"
+          },
+          {
+            "t": "很",
+            "py": [
+              "hěn"
+            ]
+          },
+          {
+            "t": "安全",
+            "py": [
+              "ān",
+              "quán"
+            ],
+            "target": "safe"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 6,
+      "image": "assets/books/book-03-friendly-pharmacist/images/page_06.webp",
+      "scene": "The pharmacist stands by the counter demonstrating a clear plastic measuring cup and oral dosing syringe beside the amber bottle, showing Mummy how to measure the exact safe dose while Mei watches curiously.",
+      "text": {
+        "en-GB": "The pharmacist helps Mummy measure a safe dose.",
+        "ms-MY": "Ahli farmasi membantu ibu menyukat dos yang selamat.",
+        "zh-CN": "药剂师帮助妈妈学习量取安全的剂量。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "The "
+          },
+          {
+            "t": "pharmacist",
+            "target": "pharmacist"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "helps",
+            "target": "help"
+          },
+          {
+            "t": " Mummy "
+          },
+          {
+            "t": "measure",
+            "target": "measure"
+          },
+          {
+            "t": " a "
+          },
+          {
+            "t": "safe",
+            "target": "safe"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "dose",
+            "target": "dose"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Ahli farmasi",
+            "target": "pharmacist",
+            "syl": [
+              "Ah",
+              "li ",
+              "far",
+              "ma",
+              "si"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "membantu",
+            "target": "help",
+            "syl": [
+              "mem",
+              "ban",
+              "tu"
+            ]
+          },
+          {
+            "t": " ibu "
+          },
+          {
+            "t": "menyukat",
+            "target": "measure",
+            "syl": [
+              "me",
+              "nyu",
+              "kat"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "dos",
+            "target": "dose",
+            "syl": [
+              "dos"
+            ]
+          },
+          {
+            "t": " yang "
+          },
+          {
+            "t": "selamat",
+            "target": "safe",
+            "syl": [
+              "se",
+              "la",
+              "mat"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "药剂师",
+            "py": [
+              "yào",
+              "jì",
+              "shī"
+            ],
+            "target": "pharmacist"
+          },
+          {
+            "t": "帮助",
+            "py": [
+              "bāng",
+              "zhù"
+            ],
+            "target": "help"
+          },
+          {
+            "t": "妈",
+            "py": [
+              "mā"
+            ]
+          },
+          {
+            "t": "妈",
+            "py": [
+              "ma"
+            ]
+          },
+          {
+            "t": "学",
+            "py": [
+              "xué"
+            ]
+          },
+          {
+            "t": "习",
+            "py": [
+              "xí"
+            ]
+          },
+          {
+            "t": "量取",
+            "py": [
+              "liáng",
+              "qǔ"
+            ],
+            "target": "measure"
+          },
+          {
+            "t": "安全",
+            "py": [
+              "ān",
+              "quán"
+            ],
+            "target": "safe"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "剂量",
+            "py": [
+              "jì",
+              "liàng"
+            ],
+            "target": "dose"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 7,
+      "image": "assets/books/book-03-friendly-pharmacist/images/page_07.webp",
+      "scene": "The pharmacist gently places the capped amber bottle and clear measuring cup into a neat white paper pharmacy bag with a green cross icon and hands it to Mummy, gesturing upward to remind her to store it high and safe.",
+      "text": {
+        "en-GB": "The pharmacist helps Mummy keep medicine safe.",
+        "ms-MY": "Ahli farmasi membantu ibu menyimpan ubat dengan selamat.",
+        "zh-CN": "药剂师帮助妈妈了解怎样安全收好药。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "The "
+          },
+          {
+            "t": "pharmacist",
+            "target": "pharmacist"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "helps",
+            "target": "help"
+          },
+          {
+            "t": " Mummy keep "
+          },
+          {
+            "t": "medicine",
+            "target": "medicine"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "safe",
+            "target": "safe"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Ahli farmasi",
+            "target": "pharmacist",
+            "syl": [
+              "Ah",
+              "li ",
+              "far",
+              "ma",
+              "si"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "membantu",
+            "target": "help",
+            "syl": [
+              "mem",
+              "ban",
+              "tu"
+            ]
+          },
+          {
+            "t": " ibu menyimpan "
+          },
+          {
+            "t": "ubat",
+            "target": "medicine",
+            "syl": [
+              "u",
+              "bat"
+            ]
+          },
+          {
+            "t": " dengan "
+          },
+          {
+            "t": "selamat",
+            "target": "safe",
+            "syl": [
+              "se",
+              "la",
+              "mat"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "药剂师",
+            "py": [
+              "yào",
+              "jì",
+              "shī"
+            ],
+            "target": "pharmacist"
+          },
+          {
+            "t": "帮助",
+            "py": [
+              "bāng",
+              "zhù"
+            ],
+            "target": "help"
+          },
+          {
+            "t": "妈",
+            "py": [
+              "mā"
+            ]
+          },
+          {
+            "t": "妈",
+            "py": [
+              "ma"
+            ]
+          },
+          {
+            "t": "了",
+            "py": [
+              "liǎo"
+            ]
+          },
+          {
+            "t": "解",
+            "py": [
+              "jiě"
+            ]
+          },
+          {
+            "t": "怎",
+            "py": [
+              "zěn"
+            ]
+          },
+          {
+            "t": "样",
+            "py": [
+              "yàng"
+            ]
+          },
+          {
+            "t": "安全",
+            "py": [
+              "ān",
+              "quán"
+            ],
+            "target": "safe"
+          },
+          {
+            "t": "收",
+            "py": [
+              "shōu"
+            ]
+          },
+          {
+            "t": "好",
+            "py": [
+              "hǎo"
+            ]
+          },
+          {
+            "t": "药",
+            "py": [
+              "yào"
+            ],
+            "target": "medicine"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 8,
+      "image": "assets/books/book-03-friendly-pharmacist/images/page_08.webp",
+      "scene": "In the sunlit pharmacy doorway, Mummy holds Mei's hand and the white pharmacy bag with the green cross icon as Mei turns back to wave a happy goodbye to the smiling pharmacist behind the counter.",
+      "text": {
+        "en-GB": "We wave goodbye and leave the bright pharmacy.",
+        "ms-MY": "Kami melambai mesra sebelum keluar dari farmasi.",
+        "zh-CN": "我们在明亮的药房门口挥手道别。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "We wave goodbye and leave the bright "
+          },
+          {
+            "t": "pharmacy",
+            "target": "pharmacy"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Kami melambai mesra sebelum keluar dari "
+          },
+          {
+            "t": "farmasi",
+            "target": "pharmacy",
+            "syl": [
+              "far",
+              "ma",
+              "si"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ]
+          },
+          {
+            "t": "们",
+            "py": [
+              "men"
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "明",
+            "py": [
+              "míng"
+            ]
+          },
+          {
+            "t": "亮",
+            "py": [
+              "liàng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "药房",
+            "py": [
+              "yào",
+              "fáng"
+            ],
+            "target": "pharmacy"
+          },
+          {
+            "t": "门",
+            "py": [
+              "mén"
+            ]
+          },
+          {
+            "t": "口",
+            "py": [
+              "kǒu"
+            ]
+          },
+          {
+            "t": "挥",
+            "py": [
+              "huī"
+            ]
+          },
+          {
+            "t": "手",
+            "py": [
+              "shǒu"
+            ]
+          },
+          {
+            "t": "道",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "别",
+            "py": [
+              "bié"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 9,
+      "image": "assets/books/book-03-friendly-pharmacist/images/page_09.webp",
+      "scene": "In a cosy, sunlit Malaysian home kitchen, Mummy takes the amber bottle down from a high upper cupboard and carefully reads its white label at the table while Mei sits patiently beside her.",
+      "text": {
+        "en-GB": "At home, Mummy checks the medicine label.",
+        "ms-MY": "Di rumah, ibu menyemak label ubat dahulu.",
+        "zh-CN": "回到家，妈妈先检查这瓶药的标签。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "At home, Mummy "
+          },
+          {
+            "t": "checks",
+            "target": "check"
+          },
+          {
+            "t": " the "
+          },
+          {
+            "t": "medicine",
+            "target": "medicine"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "label",
+            "target": "label"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Di rumah, ibu "
+          },
+          {
+            "t": "menyemak",
+            "target": "check",
+            "syl": [
+              "me",
+              "nye",
+              "mak"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "label",
+            "target": "label",
+            "syl": [
+              "la",
+              "bel"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "ubat",
+            "target": "medicine",
+            "syl": [
+              "u",
+              "bat"
+            ]
+          },
+          {
+            "t": " dahulu."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "回",
+            "py": [
+              "huí"
+            ]
+          },
+          {
+            "t": "到",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "家",
+            "py": [
+              "jiā"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "妈",
+            "py": [
+              "mā"
+            ]
+          },
+          {
+            "t": "妈",
+            "py": [
+              "ma"
+            ]
+          },
+          {
+            "t": "先",
+            "py": [
+              "xiān"
+            ]
+          },
+          {
+            "t": "检查",
+            "py": [
+              "jiǎn",
+              "chá"
+            ],
+            "target": "check"
+          },
+          {
+            "t": "这",
+            "py": [
+              "zhè"
+            ]
+          },
+          {
+            "t": "瓶",
+            "py": [
+              "píng"
+            ]
+          },
+          {
+            "t": "药",
+            "py": [
+              "yào"
+            ],
+            "target": "medicine"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "标签",
+            "py": [
+              "biāo",
+              "qiān"
+            ],
+            "target": "label"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 10,
+      "image": "assets/books/book-03-friendly-pharmacist/images/page_10.webp",
+      "scene": "At the bright kitchen table, Mummy looks closely at eye level as she pours one exact small dose from the amber bottle into the clear plastic measuring cup while Mei watches safely with her hands folded.",
+      "text": {
+        "en-GB": "Mummy checks and measures one safe dose.",
+        "ms-MY": "Ibu menyemak lalu menyukat satu dos yang selamat.",
+        "zh-CN": "妈妈仔细检查，为我量取一个安全的剂量。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Mummy "
+          },
+          {
+            "t": "checks",
+            "target": "check"
+          },
+          {
+            "t": " and "
+          },
+          {
+            "t": "measures",
+            "target": "measure"
+          },
+          {
+            "t": " one "
+          },
+          {
+            "t": "safe",
+            "target": "safe"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "dose",
+            "target": "dose"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Ibu "
+          },
+          {
+            "t": "menyemak",
+            "target": "check",
+            "syl": [
+              "me",
+              "nye",
+              "mak"
+            ]
+          },
+          {
+            "t": " lalu "
+          },
+          {
+            "t": "menyukat",
+            "target": "measure",
+            "syl": [
+              "me",
+              "nyu",
+              "kat"
+            ]
+          },
+          {
+            "t": " satu "
+          },
+          {
+            "t": "dos",
+            "target": "dose",
+            "syl": [
+              "dos"
+            ]
+          },
+          {
+            "t": " yang "
+          },
+          {
+            "t": "selamat",
+            "target": "safe",
+            "syl": [
+              "se",
+              "la",
+              "mat"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "妈",
+            "py": [
+              "mā"
+            ]
+          },
+          {
+            "t": "妈",
+            "py": [
+              "ma"
+            ]
+          },
+          {
+            "t": "仔",
+            "py": [
+              "zǐ"
+            ]
+          },
+          {
+            "t": "细",
+            "py": [
+              "xì"
+            ]
+          },
+          {
+            "t": "检查",
+            "py": [
+              "jiǎn",
+              "chá"
+            ],
+            "target": "check"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "为",
+            "py": [
+              "wèi"
+            ]
+          },
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ]
+          },
+          {
+            "t": "量取",
+            "py": [
+              "liáng",
+              "qǔ"
+            ],
+            "target": "measure"
+          },
+          {
+            "t": "一",
+            "py": [
+              "yí"
+            ]
+          },
+          {
+            "t": "个",
+            "py": [
+              "ge"
+            ]
+          },
+          {
+            "t": "安全",
+            "py": [
+              "ān",
+              "quán"
+            ],
+            "target": "safe"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "剂量",
+            "py": [
+              "jì",
+              "liàng"
+            ],
+            "target": "dose"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 11,
+      "image": "assets/books/book-03-friendly-pharmacist/images/page_11.webp",
+      "scene": "In the warm home kitchen after taking her medicine with a glass of water, Mei smiles brightly and feels much better beside Mummy, with the capped bottle tucked safely high inside an upper cupboard behind them.",
+      "text": {
+        "en-GB": "This safe dose helps me feel healthy again.",
+        "ms-MY": "Dos yang selamat ini membantu saya kembali sihat.",
+        "zh-CN": "这个安全的剂量帮助我恢复健康。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "This "
+          },
+          {
+            "t": "safe",
+            "target": "safe"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "dose",
+            "target": "dose"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "helps",
+            "target": "help"
+          },
+          {
+            "t": " me feel "
+          },
+          {
+            "t": "healthy",
+            "target": "healthy"
+          },
+          {
+            "t": " again."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Dos",
+            "target": "dose",
+            "syl": [
+              "Dos"
+            ]
+          },
+          {
+            "t": " yang "
+          },
+          {
+            "t": "selamat",
+            "target": "safe",
+            "syl": [
+              "se",
+              "la",
+              "mat"
+            ]
+          },
+          {
+            "t": " ini "
+          },
+          {
+            "t": "membantu",
+            "target": "help",
+            "syl": [
+              "mem",
+              "ban",
+              "tu"
+            ]
+          },
+          {
+            "t": " saya kembali "
+          },
+          {
+            "t": "sihat",
+            "target": "healthy",
+            "syl": [
+              "si",
+              "hat"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "这",
+            "py": [
+              "zhè"
+            ]
+          },
+          {
+            "t": "个",
+            "py": [
+              "ge"
+            ]
+          },
+          {
+            "t": "安全",
+            "py": [
+              "ān",
+              "quán"
+            ],
+            "target": "safe"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "剂量",
+            "py": [
+              "jì",
+              "liàng"
+            ],
+            "target": "dose"
+          },
+          {
+            "t": "帮助",
+            "py": [
+              "bāng",
+              "zhù"
+            ],
+            "target": "help"
+          },
+          {
+            "t": "我",
+            "py": [
+              "wǒ"
+            ]
+          },
+          {
+            "t": "恢",
+            "py": [
+              "huī"
+            ]
+          },
+          {
+            "t": "复",
+            "py": [
+              "fù"
+            ]
+          },
+          {
+            "t": "健康",
+            "py": [
+              "jiàn",
+              "kāng"
+            ],
+            "target": "healthy"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 12,
+      "image": "assets/books/book-03-friendly-pharmacist/images/page_12.webp",
+      "scene": "A joyful warm closing scene outside the sunny Malaysian community pharmacy: the smiling pharmacist stands beside happy, healthy families including Mummy and Mei waving warmly under clear blue skies and tropical greenery.",
+      "text": {
+        "en-GB": "Our pharmacy and pharmacist help families stay healthy.",
+        "ms-MY": "Farmasi dan ahli farmasi membantu keluarga kekal sihat.",
+        "zh-CN": "社区药房和药剂师帮助每个家庭保持健康。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Our "
+          },
+          {
+            "t": "pharmacy",
+            "target": "pharmacy"
+          },
+          {
+            "t": " and "
+          },
+          {
+            "t": "pharmacist",
+            "target": "pharmacist"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "help",
+            "target": "help"
+          },
+          {
+            "t": " families stay "
+          },
+          {
+            "t": "healthy",
+            "target": "healthy"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Farmasi",
+            "target": "pharmacy",
+            "syl": [
+              "Far",
+              "ma",
+              "si"
+            ]
+          },
+          {
+            "t": " dan "
+          },
+          {
+            "t": "ahli farmasi",
+            "target": "pharmacist",
+            "syl": [
+              "ah",
+              "li ",
+              "far",
+              "ma",
+              "si"
+            ]
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "membantu",
+            "target": "help",
+            "syl": [
+              "mem",
+              "ban",
+              "tu"
+            ]
+          },
+          {
+            "t": " keluarga kekal "
+          },
+          {
+            "t": "sihat",
+            "target": "healthy",
+            "syl": [
+              "si",
+              "hat"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "社",
+            "py": [
+              "shè"
+            ]
+          },
+          {
+            "t": "区",
+            "py": [
+              "qū"
+            ]
+          },
+          {
+            "t": "药房",
+            "py": [
+              "yào",
+              "fáng"
+            ],
+            "target": "pharmacy"
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "药剂师",
+            "py": [
+              "yào",
+              "jì",
+              "shī"
+            ],
+            "target": "pharmacist"
+          },
+          {
+            "t": "帮助",
+            "py": [
+              "bāng",
+              "zhù"
+            ],
+            "target": "help"
+          },
+          {
+            "t": "每",
+            "py": [
+              "měi"
+            ]
+          },
+          {
+            "t": "个",
+            "py": [
+              "ge"
+            ]
+          },
+          {
+            "t": "家",
+            "py": [
+              "jiā"
+            ]
+          },
+          {
+            "t": "庭",
+            "py": [
+              "tíng"
+            ]
+          },
+          {
+            "t": "保",
+            "py": [
+              "bǎo"
+            ]
+          },
+          {
+            "t": "持",
+            "py": [
+              "chí"
+            ]
+          },
+          {
+            "t": "健康",
+            "py": [
+              "jiàn",
+              "kāng"
+            ],
+            "target": "healthy"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reviewPage": {
+    "title": {
+      "en-GB": "Words We Learnt",
+      "ms-MY": "Perkataan yang Kita Pelajari",
+      "zh-CN": "我们学会的词语"
+    },
+    "subtitle": {
+      "en-GB": "Tap any word to explore meanings, pronunciation, stroke order & writing practice.",
+      "ms-MY": "Ketik perkataan untuk lihat maksud, suku kata, sebutan & latihan menulis.",
+      "zh-CN": "点击任意词语查看释义、发音、笔顺动画与练字本。"
+    },
+    "celebration": {
+      "en-GB": "Well done! You learnt how our pharmacist helps us!",
+      "ms-MY": "Syabas! Adik mengenali tugas ahli farmasi kita!",
+      "zh-CN": "真棒！你认识了亲切的社区药剂师！"
+    }
+  }
+}

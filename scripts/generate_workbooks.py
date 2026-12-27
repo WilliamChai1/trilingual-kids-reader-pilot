@@ -636,7 +636,7 @@ def build_header_html(book_title: str, level_str: str, lang_mode: str) -> str:
 def build_footer_html(page_label: str) -> str:
     return f"""
     <div class="wb-footer">
-      <span>TigaTales™ Trilingual Workbook • Created by {CREATOR_NAME} • 25× Practice (10 Tracing + 15 Independent)</span>
+      <span>TigaTales™ • Created by {CREATOR_NAME}</span>
       <strong>{esc(page_label)}</strong>
     </div>
     """
@@ -656,7 +656,7 @@ def build_en_sheet(story: dict, vocab: dict, page_label: str) -> str:
     trace_slots = "".join(four_line_slot_html(i, word_text, True, font_pt, trace_h) for i in range(1, 11))
     blank_slots = "".join(four_line_slot_html(i, word_text, False, font_pt, blank_h) for i in range(11, 26))
     if is_long:
-        blank_slots += f'<div class="done-badge-slot" style="height:{blank_h}mm;">★ 25 / 25 Completed!</div>'
+        blank_slots += f'<div class="done-badge-slot" style="height:{blank_h}mm;">★ Well Done!</div>'
         blank_grid_cls = "fl-grid-phrase"
     else:
         blank_grid_cls = "fl-grid-3"
@@ -688,14 +688,14 @@ def build_en_sheet(story: dict, vocab: dict, page_label: str) -> str:
       </div>
 
       <div class="sec-bar trace-bar">
-        <span>Part 1 — Trace the Word (10 Times)</span>
-        <span class="sec-sub">Start at the green dot and rest each letter on the coral line</span>
+        <span>Trace the Word</span>
+        <span class="sec-sub">Start at the green dot and follow the lines</span>
       </div>
       <div class="fl-grid-2"{grid_style}>{trace_slots}</div>
 
       <div class="sec-bar">
-        <span>Part 2 — Write Independently (15 Times)</span>
-        <span class="sec-sub">Write neatly without tracing (#11–#25)</span>
+        <span>Write on Your Own</span>
+        <span class="sec-sub">Write neatly on the lines</span>
       </div>
       <div class="{blank_grid_cls}"{grid_style}>{blank_slots}</div>
 
@@ -717,7 +717,7 @@ def build_ms_sheet(story: dict, vocab: dict, page_label: str) -> str:
     trace_slots = "".join(four_line_slot_html(i, word_text, True, font_pt, trace_h) for i in range(1, 11))
     blank_slots = "".join(four_line_slot_html(i, word_text, False, font_pt, blank_h) for i in range(11, 26))
     if is_long:
-        blank_slots += f'<div class="done-badge-slot" style="height:{blank_h}mm;">★ 25 / 25 Selesai!</div>'
+        blank_slots += f'<div class="done-badge-slot" style="height:{blank_h}mm;">★ Syabas!</div>'
         blank_grid_cls = "fl-grid-phrase"
     else:
         blank_grid_cls = "fl-grid-3"
@@ -743,7 +743,7 @@ def build_ms_sheet(story: dict, vocab: dict, page_label: str) -> str:
           <span class="meta-chip"><b>Kata Dasar:</b> {esc(d["kataDasar"])}</span>
           {penjodoh_chip}
         </div>
-        <div class="dict-line"><b>Takrifan (KSSR):</b> {esc(d["definition"])}</div>
+        <div class="dict-line"><b>Takrifan:</b> {esc(d["definition"])}</div>
         <div class="dict-line"><b>Ayat Contoh:</b> {esc(d["example"])}</div>
         <div class="dict-cross">
           <b>UK English:</b> {esc(vocab["en-GB"])} &nbsp;•&nbsp;
@@ -752,14 +752,14 @@ def build_ms_sheet(story: dict, vocab: dict, page_label: str) -> str:
       </div>
 
       <div class="sec-bar trace-bar">
-        <span>Bahagian 1 — Latihan Surih / Menekap (10 Kali)</span>
-        <span class="sec-sub">Mula dari titik hijau dan ikut garisan asas</span>
+        <span>Latihan Surih</span>
+        <span class="sec-sub">Mula dari titik hijau dan ikut garisan</span>
       </div>
       <div class="fl-grid-2"{grid_style}>{trace_slots}</div>
 
       <div class="sec-bar">
-        <span>Bahagian 2 — Latihan Menulis Sendiri (15 Kali)</span>
-        <span class="sec-sub">Tulis dengan kemas tanpa garisan surih (#11–#25)</span>
+        <span>Menulis Sendiri</span>
+        <span class="sec-sub">Tulis dengan kemas di atas garisan</span>
       </div>
       <div class="{blank_grid_cls}"{grid_style}>{blank_slots}</div>
 
@@ -860,13 +860,13 @@ def build_zh_sheet(story: dict, vocab: dict, strokes_db: dict, page_label: str) 
             )
         practice_html = f"""
         <div class="sec-bar trace-bar">
-          <span>第一部分：描红练习（10 遍）</span>
-          <span class="sec-sub">先看上方笔顺，再顺着灰色笔画描写</span>
+          <span>描红练习</span>
+          <span class="sec-sub">先看上方笔顺，顺着灰色笔画描写</span>
         </div>
         <div class="zh-grid-1">{"".join(trace_units)}</div>
         <div class="sec-bar">
-          <span>第二部分：独立书写（15 遍）</span>
-          <span class="sec-sub">对照米字格工整书写（第 11–25 遍）</span>
+          <span>独立书写</span>
+          <span class="sec-sub">对照米字格工整书写</span>
         </div>
         <div class="zh-grid-1">{"".join(blank_units)}</div>
         """
@@ -898,13 +898,13 @@ def build_zh_sheet(story: dict, vocab: dict, strokes_db: dict, page_label: str) 
             )
         practice_html = f"""
         <div class="sec-bar trace-bar">
-          <span>第一部分：描红练习（10 遍）</span>
-          <span class="sec-sub">每个词语写满一组米字格（第 1–10 遍）</span>
+          <span>描红练习</span>
+          <span class="sec-sub">先看上方笔顺，顺着灰色笔画描写</span>
         </div>
         <div class="zh-grid-2">{"".join(trace_units)}</div>
         <div class="sec-bar">
-          <span>第二部分：独立书写（15 遍）</span>
-          <span class="sec-sub">独立书写，注意字形结构匀称（第 11–25 遍）</span>
+          <span>独立书写</span>
+          <span class="sec-sub">对照米字格工整书写</span>
         </div>
         <div class="zh-grid-2">{"".join(blank_units)}</div>
         """
@@ -936,11 +936,11 @@ def build_zh_sheet(story: dict, vocab: dict, strokes_db: dict, page_label: str) 
                 f'<div class="zh-py-row">{py_cells}</div>'
                 f'<div class="zh-box-row">{boxes}</div></div>'
             )
-        all_units.append('<div class="zh-reward-span">★ 太棒了！已完成 25 遍书写练习！</div>')
+        all_units.append('<div class="zh-reward-span">★ 太棒了！写得真好！</div>')
         practice_html = f"""
         <div class="sec-bar trace-bar">
-          <span>描红练习 #1–#10（浅红标号）&nbsp;•&nbsp;独立书写 #11–#25（绿色标号）</span>
-          <span class="sec-sub">共 25 遍米字格书写练习</span>
+          <span>描红与独立书写</span>
+          <span class="sec-sub">先描红，再独立工整书写</span>
         </div>
         <div class="{grid_cls}">{"".join(all_units)}</div>
         """
@@ -970,8 +970,8 @@ def build_zh_sheet(story: dict, vocab: dict, strokes_db: dict, page_label: str) 
       </div>
 
       <div class="sec-bar stroke-bar" style="{stroke_bar_style}">
-        <span>笔顺示范（KSSR 华文规范笔顺 • 红色为当前笔画）</span>
-        <span class="sec-sub">Stroke Order Demonstration</span>
+        <span>笔顺示范</span>
+        <span class="sec-sub">红色为当前笔画</span>
       </div>
       <div class="{stroke_panel_cls}">{"".join(stroke_rows)}</div>
 
@@ -991,34 +991,28 @@ def build_cover_sheet(story: dict, lang_mode: str) -> str:
     age = story.get("ageRange", "")
 
     if lang_mode == "en-GB":
-        sub = "UK English Writing Practice Workbook"
+        sub = "UK English Writing Workbook"
         main_title = f"{esc(title_en)}"
         chips_html = "".join(f'<span class="cov-word-chip">{esc(v["en-GB"])}</span>' for v in vocab)
-        feats = ["✓ British RP IPA & Phonics", "✓ 10× Tracing per Word", "✓ 15× Independent Writing", "✓ 4-Line Primary Guides"]
-        list_heading = f"Included Vocabulary ({len(vocab)} words × 25 repetitions each)"
+        list_heading = f"Vocabulary ({len(vocab)} words)"
     elif lang_mode == "ms-MY":
-        sub = "Buku Latihan Menulis Bahasa Malaysia (KSSR)"
+        sub = "Buku Latihan Menulis Bahasa Malaysia"
         main_title = f"{esc(title_ms)}"
         chips_html = "".join(f'<span class="cov-word-chip">{esc(v["ms-MY"])}</span>' for v in vocab)
-        feats = ["✓ Pola Suku Kata & Kamus Dewan", "✓ 10× Latihan Surih", "✓ 15× Menulis Sendiri", "✓ Garisan Empat KSSR"]
-        list_heading = f"Senarai Perkataan ({len(vocab)} perkataan × 25 kali setiap satu)"
+        list_heading = f"Senarai Perkataan ({len(vocab)} perkataan)"
     elif lang_mode == "zh-CN":
-        sub = "华文笔顺与米字格书写练习册 (SJKC KSSR)"
+        sub = "华文笔顺与米字格练字本"
         main_title = f"{esc(title_zh)}"
         chips_html = "".join(f'<span class="cov-word-chip">{esc(v["zh-CN"])} ({esc(v["zhPinyin"])})</span>' for v in vocab)
-        feats = ["✓ 部首、总笔画与结构", "✓ 逐笔红色笔顺示范", "✓ 10 遍描红 + 15 遍独立写", "✓ 标准米字格"]
-        list_heading = f"本册词语清单（共 {len(vocab)} 词 × 每词 25 遍）"
+        list_heading = f"本册词语（共 {len(vocab)} 词）"
     else:
-        sub = "Complete Trilingual Writing Practice Workbook (EN • BM • 中文)"
+        sub = "Trilingual Writing Workbook (EN • BM • 中文)"
         main_title = f"{esc(title_en)}<br><span style='font-size:16pt;color:#C84B31;'>{esc(title_ms)}</span><br><span style='font-size:17pt;color:#1D6F5A;'>{esc(title_zh)}</span>"
         chips_html = "".join(
             f'<span class="cov-word-chip">{esc(v["en-GB"])} • {esc(v["ms-MY"])} • {esc(v["zh-CN"])}</span>'
             for v in vocab
         )
-        feats = ["✓ All 3 Languages Included", "✓ Kamus & Pola Suku Kata", "✓ 中文部首与笔顺示范", "✓ 25× Writing per Word"]
-        list_heading = f"Complete Vocabulary ({len(vocab)} words × 3 languages = {len(vocab)*3} worksheets)"
-
-    feat_html = "".join(f'<span class="cov-feat">{esc(f)}</span>' for f in feats)
+        list_heading = f"Vocabulary ({len(vocab)} words)"
 
     return f"""
     <section class="sheet cover-sheet">
@@ -1026,7 +1020,7 @@ def build_cover_sheet(story: dict, lang_mode: str) -> str:
         {svg_logo_inline(46)}
         <div>
           <h2>Tiga<span class="coral">Tales</span><sup>™</sup></h2>
-          <p>Trilingual Storybooks &amp; KSSR Writing Workbooks • Ages 3–12</p>
+          <p>Trilingual Storybooks &amp; Writing Workbooks</p>
         </div>
       </div>
 
@@ -1034,7 +1028,6 @@ def build_cover_sheet(story: dict, lang_mode: str) -> str:
         <div class="cov-pill">{esc(level)} • Ages {esc(age)}</div>
         <h1 class="cov-title">{main_title}</h1>
         <p class="cov-sub">{esc(sub)}</p>
-        <div class="cov-features">{feat_html}</div>
         <div class="cov-wordlist">
           <h3>{esc(list_heading)}</h3>
           <div class="cov-chips">{chips_html}</div>
@@ -1048,8 +1041,7 @@ def build_cover_sheet(story: dict, lang_mode: str) -> str:
       </div>
 
       <div class="cov-foot">
-        <strong>Created by {CREATOR_NAME}</strong><br>
-        TigaTales™ • Printable A4 Edition (100% Vector Guides &amp; Stroke Diagrams)
+        <strong>Created by {CREATOR_NAME}</strong>
       </div>
     </section>
     """

@@ -13,7 +13,7 @@
  */
 window.READER_CONFIG = Object.freeze({
   appName: 'TigaTales™',
-  appVersion: 'v2.6.0',
+  appVersion: 'v2.6.1',
   appTagline: 'Trilingual Storybooks • Ages 3–12',
   creatorName: 'Ph. William Chai Yee Sian',
 
@@ -184,13 +184,15 @@ window.READER_CONFIG = Object.freeze({
 
   resolveWordWorkbookUrl(lang, wordId, storyOrBook = null) {
     const wbBase = this.resolveWorkbookBasePath(storyOrBook);
-    return this.resolveMediaUrl(`${wbBase}/${lang}/word_${wordId}.pdf`);
+    const v = encodeURIComponent(this.appVersion || 'v1');
+    return `${this.resolveMediaUrl(`${wbBase}/${lang}/word_${wordId}.pdf`)}?v=${v}`;
   },
 
   resolveBookWorkbookUrl(langOrTrilingual = 'trilingual', storyOrBook = null) {
     const wbBase = this.resolveWorkbookBasePath(storyOrBook);
     const key = String(langOrTrilingual || 'trilingual');
-    return this.resolveMediaUrl(`${wbBase}/workbook-${key}.pdf`);
+    const v = encodeURIComponent(this.appVersion || 'v1');
+    return `${this.resolveMediaUrl(`${wbBase}/workbook-${key}.pdf`)}?v=${v}`;
   },
 
   resolvePageAudioUrl(lang, pageNumber, storyOrBook = null) {

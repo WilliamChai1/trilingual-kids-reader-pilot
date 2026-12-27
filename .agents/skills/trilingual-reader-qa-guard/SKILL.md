@@ -31,12 +31,12 @@ Before generating illustrations or audio (and again AFTER illustrations are gene
 
 ---
 
-## 3. Printable A4 Writing Workbook Gate (Clean UI Copy!)
+## 3. Printable A4 Writing Workbook Gate (Clean UI & PDF Copy!)
 - Run `python3 scripts/generate_workbooks.py --book <bookId>` (or `--book ALL`) and confirm **zero errors**.
 - Internally, every target word in all 3 languages (`en-GB`, `ms-MY`, `zh-CN`) MUST have a downloadable A4 PDF with **exact 25 repetitions (10 tracing + 15 independent non-tracing)**, crisp vector 4-line primary guides (`en-GB`/`ms-MY`) or Malaysian SJK(C) 米字格 grids with progressive coral-red 笔顺示范 thumbnails (`zh-CN`).
-- Each book MUST also generate per-language full-book PDFs and `workbook-trilingual.pdf`, and set `"workbookBasePath": "assets/books/<bookId>/workbooks"` in both `story.json` and `data/catalog.json` (resolved through `CONFIG.resolveWorkbookBasePath` for future Cloudflare R2 migration).
-- **Clean Parent/Child UI Copy Rule:** NEVER display technical jargon like `"25×"`, `"PDF"`, `"Printable"`, `"10 tracing + 15 independent..."`, or noisy bottom story-page hints (`tapWordHint`) in visible app UI text or `reviewPage.subtitle`. Use concise, friendly copy (`Writing Practice Workbooks` / `Practice This Word` / `Full Book Workbook` / `All 3 Languages` / `N pages`).
-- Visually inspect sample generated PDFs (including the highest-stroke-count Chinese word) and confirm HTTP 200 + `application/pdf` header for single-word and full-book links.
+- Each book MUST also generate per-language full-book PDFs and `workbook-trilingual.pdf`, and set `"workbookBasePath": "assets/books/<bookId>/workbooks"` in both `story.json` and `data/catalog.json` (resolved through `CONFIG.resolveWorkbookBasePath` with `?v=${appVersion}` cache-busting for future Cloudflare R2 migration).
+- **Clean Parent/Child UI & PDF Copy Rule:** NEVER display marketing or technical jargon in visible app UI text, `reviewPage.subtitle`, OR inside PDF workbook covers/headers/footers/bars — specifically no `"25×"`, `"PDF"`, `"Printable A4 Edition"`, `"100% Vector Guides"`, `"10 Tracing + 15 Independent"`, feature check-pills, curriculum jargon like `"(KSSR)"`, or noisy bottom story-page hints (`tapWordHint`). Keep labels warm, concise, and student-focused (`Writing Practice Workbooks` / `Practice This Word` / `Trace the Word` / `Write on Your Own` / `Latihan Surih` / `Menulis Sendiri` / `描红练习` / `独立书写`).
+- Visually inspect sample generated PDFs (including the highest-stroke-count Chinese word and the trilingual cover) and confirm HTTP 200 + `application/pdf` header for single-word and full-book links.
 
 ---
 
@@ -49,7 +49,7 @@ On every code update, verify ALL of the following remain intact:
 5. **Account, Subscription & 24h Countdown:** Shows start date, expiry snapped to **12:00 AM MYT** of next day, MYR plans (RM 30 / RM 85 / RM 160 / RM 300), live Supabase voucher calculator, direct WhatsApp (`+601110990693`) & Email links, and 24-hour verification countdown.
 6. **Continuous Bedtime Story Mode via Web Audio API (RM 0 / Zero AI Tokens):** Pre-rendered `assets/audio/bedtime-lullaby.mp3` MUST play via a single decoded Web Audio API `AudioBufferSourceNode` + `GainNode` (`loop = true`, smooth `setTargetAtTime` ducking `0.14` → `0.06`). It MUST play continuously without restarting across all page flips, language switches, mode switches, and `#word-dict-modal` opens until toggled off or exiting the book.
 7. **Smart PWA Install Prompt & Standalone Fullscreen:** Shows install banner ONLY when NOT running in `standalone` installed mode; auto-fullscreen skips native `requestFullscreen()` in standalone PWA mode to suppress Android Chrome's fullscreen toast.
-8. **App Version & Audio Cache-Busting Hygiene:** Bump `CONFIG.appVersion` in `config.js`, static `data-app-version` badges, AND `CACHE_NAME` in `sw.js` (keeping `'./data/hanzi-strokes.json'` in `APP_SHELL` and bypassing `.pdf` downloads) on every release. Every audio resolver in `config.js` MUST append `?v=${encodeURIComponent(this.appVersion)}` so mobile HTTP disk caches never hold onto stale MP3s.
+8. **App Version, Audio & Workbook Cache-Busting Hygiene:** Bump `CONFIG.appVersion` in `config.js`, static `data-app-version` badges, AND `CACHE_NAME` in `sw.js` (keeping `'./data/hanzi-strokes.json'` in `APP_SHELL` and bypassing `.pdf` downloads) on every release. Every audio and workbook resolver in `config.js` MUST append `?v=${encodeURIComponent(this.appVersion)}` so mobile HTTP disk caches never hold onto stale MP3s or PDFs.
 9. **Screen Wake Lock + Dual-Viewport Browser QA:** Verify BOTH **Smartphone Portrait (`390×844`)** (confirming `Bahasa Malaysia` tab does NOT truncate!) AND **Tablet Landscape (`1024×768`)** with zero console errors and zero overflow.
 
 ---
@@ -61,5 +61,5 @@ On every code update, verify ALL of the following remain intact:
   - **Bahasa Malaysia (`ms-MY`):** STRICTLY `edge-tts` `ms-MY-YasminNeural` ONLY — NEVER override with non-Malaysian GPU voices.
   - Every book MUST generate `cover.mp3`, `page_{NN}.mp3`, `word_{id}.mp3`, **`def_{id}.mp3`**, and **`ex_{id}.mp3`** in all 3 languages.
   - **Mandatory Audio Audit:** Directly verify all actual repo flashcards (`word_*`), tricky nouns (`ball`, `I`, `我`), `def_*`, and `ex_*` via `view_file` before committing or deploying!
-- Confirm zero `drive.google.com` URLs or stale `Little Sprout` references anywhere; ensure `.github/workflows/deploy-pages.yml` excludes `/archive`, `/scripts`, `/supabase`, `/colab`, `*.epub`, `*.sql`, and `*.ipynb`.
+- Confirm zero `drive.google.com` URLs or stale `Little Sprout` references anywhere; ensure `.github/workflows/deploy-pages.yml` excludes `/archive`, `/scripts`, `/supabase`, `/colab`, `.agents`, `GEMINI.md`, `*.epub`, `*.sql`, and `*.ipynb`.
 - Always set `git config user.name "WilliamChai1"` and `git config user.email "56224026+WilliamChai1@users.noreply.github.com"` before every commit/push.

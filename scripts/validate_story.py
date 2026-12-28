@@ -5,6 +5,7 @@ Run before generating audio or publishing any new book (Book #1, Book #2, ...).
 
 Usage:
     python3 scripts/validate_story.py data/story.json
+    python3 scripts/validate_story.py data/books/<bookId>/story.json --require-motion
 """
 
 import json
@@ -13,8 +14,121 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+VALID_MOTION_TYPES = {"flow", "absorb", "streamline", "sunbeam", "glow", "float"}
+VALID_FLOW_SHAPES = {"droplet", "nutrient", "sparkle", "dot"}
+VALID_FLOAT_SHAPES = {"sparkle", "dot"}
 
-def validate_story(story_path: Path) -> None:
+
+def _is_num(val) -> bool:
+    return isinstance(val, (int, float)) and not isinstance(val, bool)
+
+
+def validate_motion(pnum: int, motion, errors: list) -> None:
+    if not isinstance(motion, dict):
+        errors.append(f"Page {pnum} 'motion' must be an object.")
+        return
+
+    vb = motion.get("viewBox", "0 0 1024 768")
+    if not isinstance(vb, str):
+        errors.append(f"Page {pnum} motion.viewBox must be a string (e.g. '0 0 1024 768').")
+    else:
+        parts = re.split(r"[\s,]+", vb.strip())
+        try:
+            nums = [float(x) for x in parts]
+        except ValueError:
+            nums = []
+        if len(nums) != 4 or nums[2] <= 0 or nums[3] <= 0:
+            errors.append(f"Page {pnum} motion.viewBox invalid: {vb!r} (expected 4 numbers with w,h > 0).")
+
+    layers = motion.get("layers")
+    if not isinstance(layers, list) or not layers:
+        errors.append(f"Page {pnum} motion.layers must be a non-empty list.")
+        return
+
+    for idx, lyr in enumerate(layers):
+        if not isinstance(lyr, dict):
+            errors.append(f"Page {pnum} motion.layers[{idx}] must be an object.")
+            continue
+        ltype = lyr.get("type")
+        if ltype not in VALID_MOTION_TYPES:
+            errors.append(
+                f"Page {pnum} motion.layers[{idx}] invalid type {ltype!r} (allowed: {sorted(VALID_MOTION_TYPES)})."
+            )
+            continue
+
+        if ltype == "flow":
+            if not isinstance(lyr.get("path"), str) or not lyr["path"].strip():
+                errors.append(f"Page {pnum} motion.layers[{idx}] (flow) missing non-empty 'path'.")
+            if "shape" in lyr and lyr["shape"] not in VALID_FLOW_SHAPES:
+                errors.append(
+                    f"Page {pnum} motion.layers[{idx}] (flow) invalid shape {lyr['shape']!r}."
+                )
+            for nf in ("count", "dur", "scale"):
+                if nf in lyr and (not _is_num(lyr[nf]) or lyr[nf] <= 0):
+                    errors.append(f"Page {pnum} motion.layers[{idx}] (flow) '{nf}' must be > 0.")
+
+        elif ltype == "absorb":
+            pts = lyr.get("points")
+            if not isinstance(pts, list) or not pts:
+                errors.append(f"Page {pnum} motion.layers[{idx}] (absorb) requires non-empty 'points' list.")
+            else:
+                for pi, pt in enumerate(pts):
+                    if not isinstance(pt, (list, tuple)) or len(pt) < 2 or not _is_num(pt[0]) or not _is_num(pt[1]):
+                        errors.append(f"Page {pnum} motion.layers[{idx}] (absorb) points[{pi}] must be [x, y, ...].")
+
+        elif ltype == "streamline":
+            paths = lyr.get("paths")
+            single = lyr.get("path")
+            if isinstance(paths, list) and paths:
+                for pi, pitem in enumerate(paths):
+                    if isinstance(pitem, str):
+                        if not pitem.strip():
+                            errors.append(f"Page {pnum} motion.layers[{idx}] (streamline) paths[{pi}] is empty.")
+                    elif isinstance(pitem, dict):
+                        if not isinstance(pitem.get("d"), str) or not pitem["d"].strip():
+                            errors.append(f"Page {pnum} motion.layers[{idx}] (streamline) paths[{pi}].d missing.")
+                    else:
+                        errors.append(f"Page {pnum} motion.layers[{idx}] (streamline) paths[{pi}] invalid.")
+            elif not (isinstance(single, str) and single.strip()):
+                errors.append(f"Page {pnum} motion.layers[{idx}] (streamline) requires 'paths' or 'path'.")
+
+        elif ltype == "sunbeam":
+            beams = lyr.get("beams")
+            if not isinstance(beams, list) or not beams:
+                errors.append(f"Page {pnum} motion.layers[{idx}] (sunbeam) requires non-empty 'beams' list.")
+            else:
+                for bi, b in enumerate(beams):
+                    if not isinstance(b, dict) or not isinstance(b.get("points"), str) or not b["points"].strip():
+                        errors.append(f"Page {pnum} motion.layers[{idx}] (sunbeam) beams[{bi}].points missing.")
+
+        elif ltype == "glow":
+            if not _is_num(lyr.get("cx")) or not _is_num(lyr.get("cy")):
+                errors.append(f"Page {pnum} motion.layers[{idx}] (glow) requires numeric 'cx' and 'cy'.")
+            if "sparkles" in lyr:
+                sps = lyr["sparkles"]
+                if not isinstance(sps, list):
+                    errors.append(f"Page {pnum} motion.layers[{idx}] (glow) 'sparkles' must be a list.")
+                else:
+                    for si, sp in enumerate(sps):
+                        if not isinstance(sp, (list, tuple)) or len(sp) < 2 or not _is_num(sp[0]) or not _is_num(sp[1]):
+                            errors.append(f"Page {pnum} motion.layers[{idx}] (glow) sparkles[{si}] must be [x, y, ...].")
+
+        elif ltype == "float":
+            paths = lyr.get("paths")
+            single = lyr.get("path")
+            if isinstance(paths, list) and paths:
+                for pi, pitem in enumerate(paths):
+                    if not isinstance(pitem, str) or not pitem.strip():
+                        errors.append(f"Page {pnum} motion.layers[{idx}] (float) paths[{pi}] must be a non-empty string.")
+            elif not (isinstance(single, str) and single.strip()):
+                errors.append(f"Page {pnum} motion.layers[{idx}] (float) requires 'paths' or 'path'.")
+            if "shape" in lyr and lyr["shape"] not in VALID_FLOAT_SHAPES:
+                errors.append(
+                    f"Page {pnum} motion.layers[{idx}] (float) invalid shape {lyr['shape']!r}."
+                )
+
+
+def validate_story(story_path: Path, require_motion: bool = False) -> None:
     with story_path.open("r", encoding="utf-8") as f:
         story = json.load(f)
 
@@ -22,17 +136,18 @@ def validate_story(story_path: Path) -> None:
     vocab = story.get("vocabulary", [])
     errors = []
     warnings = []
+    motion_pages = []
 
     level_str = str(story.get("level", "")).lower()
     age_group = str(story.get("ageGroup", "")).strip()
     if age_group == "3-4" or "pre-reader" in level_str:
-        band = {"pages": 10, "vocab": (8, 8), "en_words": (3, 5), "min_repeat": 2, "min_core_5x": 0}
+        band = {"pages": 10, "vocab": (8, 8), "en_words": (3, 5), "min_repeat": 2, "min_core_5x": 0, "min_motion": 2}
     elif age_group == "7-9" or "level 2" in level_str:
-        band = {"pages": 14, "vocab": (12, 14), "en_words": (10, 22), "min_repeat": 1, "min_core_5x": 0}
+        band = {"pages": 14, "vocab": (12, 14), "en_words": (10, 22), "min_repeat": 1, "min_core_5x": 0, "min_motion": 3}
     elif age_group == "10-12" or "level 3" in level_str:
-        band = {"pages": 16, "vocab": (14, 16), "en_words": (22, 40), "min_repeat": 1, "min_core_5x": 0}
+        band = {"pages": 16, "vocab": (14, 16), "en_words": (22, 40), "min_repeat": 1, "min_core_5x": 0, "min_motion": 3}
     else:
-        band = {"pages": 12, "vocab": (10, 12), "en_words": (4, 8), "min_repeat": 3, "min_core_5x": 5}
+        band = {"pages": 12, "vocab": (10, 12), "en_words": (4, 8), "min_repeat": 3, "min_core_5x": 5, "min_motion": 2}
 
     if len(pages) != band["pages"]:
         errors.append(f"Expected {band['pages']} story pages for {story.get('level', 'Level 1')}, found {len(pages)}.")
@@ -159,6 +274,10 @@ def validate_story(story_path: Path) -> None:
         if len(scene) < 20:
             errors.append(f"Page {pnum} is missing a clear scene description for picture-to-text alignment QA.")
 
+        if "motion" in p:
+            motion_pages.append(pnum)
+            validate_motion(pnum, p["motion"], errors)
+
         # 1. UK British English rules
         if ";" in en:
             errors.append(f"Page {pnum} EN contains semicolon (avoid in children's readers): {en}")
@@ -239,6 +358,21 @@ def validate_story(story_path: Path) -> None:
             f"Expected at least {band['min_core_5x']} core sight words repeating >=5 times naturally across all 3 languages (got {high_freq_count})."
         )
 
+    if require_motion and len(motion_pages) < band["min_motion"]:
+        errors.append(
+            f"Expected at least {band['min_motion']} animated page.motion overlay(s) for ageGroup {age_group or '4-6'} "
+            f"(found {len(motion_pages)}: {motion_pages}). Follow tigatales-svg-motion-overlay."
+        )
+    elif not require_motion and len(motion_pages) == 0:
+        warnings.append(
+            f"No page.motion overlays found. New books should include at least {band['min_motion']} "
+            f"SVG motion overlay page(s) per tigatales-svg-motion-overlay (use --require-motion to enforce)."
+        )
+    if len(motion_pages) > 6:
+        warnings.append(
+            f"Found {len(motion_pages)} animated pages ({motion_pages}). Keep motion focused on 2–5 key pages so narrative reading stays calm."
+        )
+
     if errors:
         print("VALIDATION FAILED:")
         for err in errors:
@@ -246,6 +380,7 @@ def validate_story(story_path: Path) -> None:
         sys.exit(1)
 
     print(f"VALIDATION PASSED for {story_path}!")
+    print(f"  Motion overlays: {len(motion_pages)} page(s) -> {motion_pages}")
     for vid in vocab_ids:
         print(
             f"  {vid:10s}: EN={counts['en-GB'][vid]:2d}  "
@@ -258,5 +393,8 @@ def validate_story(story_path: Path) -> None:
 
 
 if __name__ == "__main__":
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data/story.json")
-    validate_story(target)
+    args = sys.argv[1:]
+    req_motion = "--require-motion" in args
+    pos_args = [a for a in args if a != "--require-motion"]
+    target = Path(pos_args[0]) if pos_args else Path("data/story.json")
+    validate_story(target, require_motion=req_motion)

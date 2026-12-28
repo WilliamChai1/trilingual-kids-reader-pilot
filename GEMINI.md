@@ -11,7 +11,8 @@ These rules apply automatically to every conversation working inside `WilliamCha
   - `git config user.email "56224026+WilliamChai1@users.noreply.github.com"`
 
 ## 2. Mandatory Core Skills (Load Before Acting)
-- **Creating or updating any book:** Call `lookup_skill` for `tigatales-curriculum-book-factory`, `trilingual-reader-qa-guard`, and `tigatales-colab-studio-voices`.
+- **Creating or updating any book:** Call `lookup_skill` for `tigatales-curriculum-book-factory`, `tigatales-svg-motion-overlay`, `trilingual-reader-qa-guard`, and `tigatales-colab-studio-voices`.
+- **Mandatory SVG Motion Overlays (ALL Future Books, Ages 3–12):** Every newly created book MUST apply lightweight `page.motion` SVG overlays (`js/stem-motion.js`, ~3–5 KB/page) on **2–3 gentle comprehension pages (Ages 3–6)** or **3–5 mechanism pages (Ages 7–12)** so readers understand key actions and STEM concepts visually. Keep narrative pages calm/static (≤ 6 animated pages), validate with `python3 scripts/validate_story.py <story.json> --require-motion`, and visually verify alignment on both `390×844` and `1024×768`.
 - **Committing / pushing:** Follow `vercel-git-author-guard`.
 
 ## 3. Conditional `google-gemini/demolab` Skill Triggers

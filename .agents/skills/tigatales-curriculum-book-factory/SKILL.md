@@ -33,9 +33,10 @@ Every grade can spawn unlimited original books across these 7 pillars (always gr
 ---
 
 ## 3. Mandatory Book Creation Workflow
-1. **Pedagogy, Fact Outline & Malaysian Dictionary Metadata First:**
+1. **Pedagogy, Fact Outline, Motion Plan & Malaysian Dictionary Metadata First:**
    - **Ages 7–12 STEM / Academic / Society / Professionals books:** First call `lookup_skill("deep-research")` (see Section 4 below) to verify Malaysian KSSR / DLP / UK KS2 facts, safety rules, and metric/MYR units before drafting!
    - Draft the full chronological outline + target vocabulary + scientific/civic fact-check sheet across all 3 languages (`en-GB`, `ms-MY` with `syl`, `zh-CN` with tone-sandhi `py`).
+   - **Designate SVG Motion Overlay pages upfront:** Pick **2–3 gentle comprehension pages (Ages 3–6)** or **3–5 mechanism pages (Ages 7–12)** (≤ 6 pages total) right in the outline so artwork & motion reinforce reader understanding.
    - Populate full **`vocabulary[].dictionary`** metadata for EVERY target word across all 3 languages:
      - **`en-GB`**: British RP `ipa`, `phonics`, `syllables`, `pos`, KS1/KSSR `definition`, `example`, and positive UK-only `grammarNote` (never mention US spellings or banned phrases even as counter-examples, so `validate_story.py` stays clean).
      - **`ms-MY`**: Kamus Dewan / Tatabahasa Dewan `sukuKata` (exact match to token), `polaSukuKata` (Malaysian KSSR rule: digraphs `ng`, `ny`, `sy`, `kh`, `gh` count as **ONE consonant `K`**, e.g. `bintang` = `KVK + KVK`, `kuning` = `KV + KVK`), `kataDasar`, `imbuhan` (or `"Tiada (Kata Dasar)"`), `golonganKata`, `penjodohBilangan` (if applicable), `takrifan`, `ayatContoh`.
@@ -47,10 +48,11 @@ Every grade can spawn unlimited original books across these 7 pillars (always gr
    - Set `"creator": "Ph. William Chai Yee Sian"` and `"author": "Ph. William Chai Yee Sian"` in both `story.json` and `data/catalog.json`.
 3. **Offline Hanzi Stroke Data & Strict Validator:**
    - Run `python3 scripts/build_hanzi_strokes.py` to pull any newly introduced Hanzi characters into `data/hanzi-strokes.json` (asserts `len(strokes) == len(medians) == strokeCount == len(strokeNames)`).
-   - Run `python3 scripts/validate_story.py <path/to/story.json>` and confirm ZERO errors (covers US spellings, Indonesianisms, `sukuKata` concatenation, `zh-CN` collocations, and `characters[]` stroke parity).
+   - Run `python3 scripts/validate_story.py <path/to/story.json> --require-motion` on all newly created books once `page.motion` overlays are added, and confirm ZERO errors (covers US spellings, Indonesianisms, `sukuKata` concatenation, `zh-CN` collocations, `characters[]` stroke parity, and `page.motion` schema & age-band count).
 4. **Independent Chief-Editor Subagent Audit:** Invoke a `research` subagent cold to verify storyline chronology, STEM factual accuracy, UK English grammar, KSSR BM *Tatabahasa Dewan*, dictionary accuracy, and idiomatic Mandarin + Pinyin/笔画 parity.
-5. **Consistent Character Sheet & Watercolour Artwork (or Diagrams for Ages 7–12):**
+5. **Consistent Character Sheet, Watercolour Artwork & SVG Motion Overlays:**
    - Lock a character sheet first (or reuse an approved recurring series character sheet); generate full-bleed `1024×768` `.webp` illustrations (zero white vignette borders); inspect EVERY illustration against its 3 sentences for exact verb/gaze/object alignment.
+   - For pages designated for `page.motion`, prompt `generate_image` to keep moving cutaway/tube/vein/beam/liquid channels clean of frozen painted droplets or static arrows. After generating artwork, follow `tigatales-svg-motion-overlay` to measure exact pixel landmarks via Python/PIL and author `page.motion` layers in `story.json`.
    - **Ages 7–12 diagram / cutaway / chart / map pages:** Call `lookup_skill("research-visuals")` (see Section 4 below) before generating diagrams, cutaways, anatomy views, maps, or educational charts — use Antigravity's built-in `generate_image` + clean HTML/SVG overlays exported as lightweight `1024×768` `.webp`.
 6. **Printable A4 Writing Practice Workbooks (Clean UI):**
    - Run `python3 scripts/generate_workbooks.py --book <bookId>` (Playwright Headless Chromium, `Noto Sans CJK SC`, vector 4-line primary guides, Malaysian SJK(C) 米字格 grids, progressive coral-red 笔顺示范 thumbnails).
@@ -64,7 +66,7 @@ Every grade can spawn unlimited original books across these 7 pillars (always gr
    - Spot-audit actual generated repo MP3s (`word_*`, `def_*`, `ex_*`, and any tricky nouns/tones) before deploying!
    - Remember UX rule: tapping words **inside story reading** plays word audio only; dictionary modal (with Definition & Example Sentence playback) opens **only** from the end-of-book Review Page.
    - Build the private archival EPUB3 inside `/archive/<bookId>-trilingual.epub` using `scripts/build_epub.py --story <story.json> --out archive/<bookId>-trilingual.epub` (never linked in frontend).
-8. **Catalog, Cache & Dual-Viewport QA:** Register the book in `data/catalog.json` with `ageGroup`, `subject`, `creator`, `storyUrl`, `audioBasePath`, `workbookBasePath`, `coverImage`, and `status: "available"`; bump `CONFIG.appVersion`, static badges, and `sw.js` `CACHE_NAME` (audio resolvers auto-append `?v=${appVersion}`); run `trilingual-reader-qa-guard` verification on both `390×844` and `1024×768`, then deploy to GitHub Pages as `WilliamChai1`.
+8. **Catalog, Cache & Dual-Viewport QA:** Register the book in `data/catalog.json` with `ageGroup`, `subject`, `creator`, `storyUrl`, `audioBasePath`, `workbookBasePath`, `coverImage`, and `status: "available"`; bump `CONFIG.appVersion`, static badges, and `sw.js` `CACHE_NAME` (audio resolvers auto-append `?v=${appVersion}`); run `trilingual-reader-qa-guard` verification AND visually inspect every animated `page.motion` screenshot on both `390×844` and `1024×768`, then deploy to GitHub Pages as `WilliamChai1`.
 
 ---
 
@@ -72,21 +74,16 @@ Every grade can spawn unlimited original books across these 7 pillars (always gr
 
 | Scenario | Mandatory Action |
 | :--- | :--- |
-| **Ages 3–6 everyday storybooks** (`3-4`, `4-6`) | Stay on the fast watercolour picture-book pipeline (`tigatales-curriculum-book-factory`, `trilingual-reader-qa-guard`, `tigatales-colab-studio-voices`). **Skip DemoLab skills** to preserve warm picture-book style and speed. |
+| **Ages 3–6 everyday storybooks** (`3-4`, `4-6`) | Stay on the fast watercolour picture-book pipeline (`tigatales-curriculum-book-factory`, `tigatales-svg-motion-overlay`, `trilingual-reader-qa-guard`, `tigatales-colab-studio-voices`). **Skip DemoLab skills** to preserve warm picture-book style and speed. |
 | **Ages 7–12 STEM / Science / Biology / Physics / Chemistry / Maths / Society / Professionals books** (`7-9`, `10-12`) | **MUST** call `lookup_skill("deep-research")` during Step 1 to verify Malaysian KSSR / DLP / UK KS2 facts, safety rules, and units before drafting.<br>**MUST** call `lookup_skill("research-visuals")` for any page needing a science diagram, anatomy view, cutaway, map, or educational chart — using Antigravity's built-in `generate_image` + clean HTML/SVG overlays exported as lightweight `1024×768` `.webp` (no separate `GEMINI_API_KEY` needed unless explicitly running DemoLab's standalone scripts). |
 | **PWA UI / Bookshelf / Account / Parent Sales Page redesigns** | **MUST** call `lookup_skill("gemini-frontend-design")` before editing layout, typography, or styling. |
 | **`nano-banana-parallax`** | **NEVER use inside regular TigaTales™ graded-reader books** (3× 4K parallax layers bloat repo size and hurt mobile reader loading). Reserve strictly for standalone marketing/promotional microsites if explicitly requested by the founder. |
 
 ---
 
-## 5. Optional STEM SVG Motion Overlays (`js/stem-motion.js`)
-- For **Ages 7–12 STEM books**, animate **2–5 key mechanism pages per book** (e.g., absorption, transport, photosynthesis, light refraction) using an optional declarative `page.motion` block (`"viewBox": "0 0 1024 768"`, `"layers": [...]`) rendered by `js/stem-motion.js` (~3–5 KB/page, 60 fps, RM 0 ongoing cost).
-- Supported layer primitives:
-  - `flow` (`shape`: `'droplet' | 'nutrient' | 'sparkle' | 'dot'`, optional dashed `trail`)
-  - `absorb` (concentric inward-soaking rings at contact points)
-  - `streamline` (translucent gas/air/light breeze ribbons — use for gases like oxygen, NOT fake underwater bubbles)
-  - `sunbeam` (soft breathing diagonal light rays)
-  - `glow` (pulsing energy core with twinkling sparkles)
-  - `float` (delicate twinkling particles drifting along paths)
-- For future animated cutaway artwork, leave the painted channels reasonably clean of frozen static droplets so moving SVG particles glide cleanly with minimal visual doubling.
-- Keep all animated streams scientifically faithful (exact direction of flow, e.g., roots → stem → leaves) and verify alignment visually on both `1024×768` and `390×844` before publishing.
+## 5. Mandatory SVG Motion Overlays for All Books (Ages 3–12)
+- **MUST call `lookup_skill("tigatales-svg-motion-overlay")`** on **every future book** across ALL age bands (`3-4`, `4-6`, `7-9`, `10-12`), not just STEM books!
+- Add lightweight declarative `page.motion` (`"viewBox": "0 0 1024 768"`, `"layers": [...]`, ~3–5 KB/page, 60 fps, RM 0 ongoing cost) rendered by `js/stem-motion.js` on:
+  - **2–3 gentle comprehension pages** for **Ages 3–6** (e.g., counting pulse glow, rolling/bouncing paths, soft rain/breeze, pouring/measuring flow).
+  - **3–5 mechanism pages** for **Ages 7–12** (e.g., absorption, transport, photosynthesis, refraction, circuits, forces, maths/money flow).
+- Never animate every page (cap at ≤ 6 animated pages). Validate every new book with `python3 scripts/validate_story.py <story.json> --require-motion` and visually verify alignment on both `1024×768` and `390×844` before publishing.

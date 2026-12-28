@@ -2718,6 +2718,140 @@
             ]
           }
         ]
+      },
+      "motion": {
+        "viewBox": "0 0 1024 768",
+        "layers": [
+          {
+            "type": "absorb",
+            "color": "#8CE0FF",
+            "radius": 24,
+            "dur": 2.6,
+            "points": [
+              [
+                195,
+                285,
+                0.0
+              ],
+              [
+                355,
+                445,
+                0.5
+              ],
+              [
+                512,
+                485,
+                1.0
+              ],
+              [
+                655,
+                385,
+                1.5
+              ],
+              [
+                795,
+                265,
+                2.0
+              ]
+            ]
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 140 315 Q 230 235 335 150 Q 430 95 492 18",
+            "count": 3,
+            "dur": 4.2,
+            "scale": 0.92,
+            "opacity": 0.92,
+            "trail": {
+              "color": "#8CE0FF",
+              "width": 2.6,
+              "opacity": 0.34,
+              "dasharray": "8 14",
+              "speed": 1.8
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 265 405 Q 355 320 435 205 Q 478 125 496 18",
+            "count": 3,
+            "dur": 4.0,
+            "scale": 0.88,
+            "opacity": 0.92,
+            "trail": {
+              "color": "#8CE0FF",
+              "width": 2.4,
+              "opacity": 0.32,
+              "dasharray": "8 14",
+              "speed": 1.7
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 255 565 Q 355 430 430 275 Q 475 160 498 16",
+            "count": 4,
+            "dur": 4.8,
+            "scale": 0.9,
+            "opacity": 0.92,
+            "trail": {
+              "color": "#8CE0FF",
+              "width": 2.6,
+              "opacity": 0.34,
+              "dasharray": "9 15",
+              "speed": 1.8
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 498 640 Q 515 470 500 290 Q 496 140 502 14",
+            "count": 4,
+            "dur": 4.6,
+            "scale": 1.0,
+            "opacity": 0.94,
+            "trail": {
+              "color": "#8CE0FF",
+              "width": 3.0,
+              "opacity": 0.36,
+              "dasharray": "10 15",
+              "speed": 1.7
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 695 570 Q 645 410 590 255 Q 545 140 510 16",
+            "count": 4,
+            "dur": 4.7,
+            "scale": 0.9,
+            "opacity": 0.92,
+            "trail": {
+              "color": "#8CE0FF",
+              "width": 2.6,
+              "opacity": 0.34,
+              "dasharray": "9 15",
+              "speed": 1.8
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 855 310 Q 750 220 645 145 Q 565 88 514 18",
+            "count": 3,
+            "dur": 4.3,
+            "scale": 0.92,
+            "opacity": 0.92,
+            "trail": {
+              "color": "#8CE0FF",
+              "width": 2.6,
+              "opacity": 0.34,
+              "dasharray": "8 14",
+              "speed": 1.8
+            }
+          }
+        ]
       }
     },
     {
@@ -3370,6 +3504,151 @@
             ]
           }
         ]
+      },
+      "motion": {
+        "viewBox": "0 0 1024 768",
+        "layers": [
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 310 708 Q 375 678 445 645 Q 484 615 492 568",
+            "count": 3,
+            "dur": 3.1,
+            "scale": 0.9,
+            "opacity": 0.94
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 405 735 Q 452 690 486 640 Q 498 605 505 568",
+            "count": 3,
+            "dur": 3.0,
+            "scale": 0.9,
+            "opacity": 0.94
+          },
+          {
+            "type": "flow",
+            "shape": "nutrient",
+            "path": "M 405 735 Q 452 690 486 640 Q 498 605 505 568",
+            "count": 2,
+            "dur": 3.0,
+            "delay": 0.5,
+            "scale": 0.95,
+            "opacity": 0.96
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 612 732 Q 565 690 538 640 Q 524 605 519 568",
+            "count": 3,
+            "dur": 3.1,
+            "scale": 0.9,
+            "opacity": 0.94
+          },
+          {
+            "type": "flow",
+            "shape": "nutrient",
+            "path": "M 612 732 Q 565 690 538 640 Q 524 605 519 568",
+            "count": 2,
+            "dur": 3.1,
+            "delay": 0.55,
+            "scale": 0.95,
+            "opacity": 0.96
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 695 688 Q 625 665 562 638 Q 536 608 532 568",
+            "count": 3,
+            "dur": 3.2,
+            "scale": 0.9,
+            "opacity": 0.94
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 492 568 L 491 180 Q 486 134 438 106 Q 402 96 372 98",
+            "count": 4,
+            "dur": 4.0,
+            "scale": 0.96,
+            "opacity": 0.94,
+            "trail": {
+              "color": "#A3E8FF",
+              "width": 2.4,
+              "opacity": 0.36,
+              "dasharray": "8 12",
+              "speed": 1.35
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 505 568 L 505 205 L 504 20",
+            "count": 4,
+            "dur": 3.9,
+            "scale": 1.04,
+            "opacity": 0.95,
+            "trail": {
+              "color": "#A3E8FF",
+              "width": 2.6,
+              "opacity": 0.38,
+              "dasharray": "9 13",
+              "speed": 1.3
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "nutrient",
+            "path": "M 505 568 L 505 205 L 504 20",
+            "count": 3,
+            "dur": 3.9,
+            "delay": 0.45,
+            "scale": 0.96,
+            "opacity": 0.96
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 519 568 L 519 205 L 520 20",
+            "count": 4,
+            "dur": 4.1,
+            "scale": 1.04,
+            "opacity": 0.95,
+            "trail": {
+              "color": "#A3E8FF",
+              "width": 2.6,
+              "opacity": 0.38,
+              "dasharray": "9 13",
+              "speed": 1.35
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "nutrient",
+            "path": "M 519 568 L 519 205 L 520 20",
+            "count": 3,
+            "dur": 4.1,
+            "delay": 0.5,
+            "scale": 0.96,
+            "opacity": 0.96
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 532 568 L 533 180 Q 538 134 584 106 Q 618 96 648 98",
+            "count": 4,
+            "dur": 4.0,
+            "scale": 0.96,
+            "opacity": 0.94,
+            "trail": {
+              "color": "#A3E8FF",
+              "width": 2.4,
+              "opacity": 0.36,
+              "dasharray": "8 12",
+              "speed": 1.35
+            }
+          }
+        ]
       }
     },
     {
@@ -3670,6 +3949,123 @@
             "py": [
               ""
             ]
+          }
+        ]
+      },
+      "motion": {
+        "viewBox": "0 0 1024 768",
+        "layers": [
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 168 672 Q 225 588 286 518 Q 470 404 670 292 Q 780 232 882 184",
+            "count": 6,
+            "dur": 4.6,
+            "scale": 0.96,
+            "opacity": 0.94,
+            "trail": {
+              "color": "#A8EAFF",
+              "width": 3.4,
+              "opacity": 0.42,
+              "dasharray": "10 14",
+              "speed": 1.4
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 300 508 Q 330 390 365 292 Q 395 230 432 190",
+            "count": 3,
+            "dur": 3.4,
+            "scale": 0.72,
+            "opacity": 0.9,
+            "trail": {
+              "color": "#B3EEFF",
+              "width": 2.0,
+              "opacity": 0.34,
+              "dasharray": "6 12",
+              "speed": 1.5
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 442 422 Q 492 325 538 242 Q 565 200 595 168",
+            "count": 3,
+            "dur": 3.2,
+            "scale": 0.72,
+            "opacity": 0.9,
+            "trail": {
+              "color": "#B3EEFF",
+              "width": 2.0,
+              "opacity": 0.34,
+              "dasharray": "6 12",
+              "speed": 1.5
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 588 338 Q 642 268 692 212 Q 722 185 752 172",
+            "count": 2,
+            "dur": 2.9,
+            "scale": 0.7,
+            "opacity": 0.88,
+            "trail": {
+              "color": "#B3EEFF",
+              "width": 1.8,
+              "opacity": 0.32,
+              "dasharray": "6 12",
+              "speed": 1.5
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 302 512 Q 415 516 495 548 Q 550 572 595 594",
+            "count": 3,
+            "dur": 3.4,
+            "scale": 0.72,
+            "opacity": 0.9,
+            "trail": {
+              "color": "#B3EEFF",
+              "width": 2.0,
+              "opacity": 0.34,
+              "dasharray": "6 12",
+              "speed": 1.5
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 465 408 Q 565 415 642 442 Q 690 462 728 475",
+            "count": 3,
+            "dur": 3.2,
+            "scale": 0.72,
+            "opacity": 0.9,
+            "trail": {
+              "color": "#B3EEFF",
+              "width": 2.0,
+              "opacity": 0.34,
+              "dasharray": "6 12",
+              "speed": 1.5
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 612 326 Q 692 332 752 346 Q 790 356 818 362",
+            "count": 2,
+            "dur": 2.9,
+            "scale": 0.7,
+            "opacity": 0.88,
+            "trail": {
+              "color": "#B3EEFF",
+              "width": 1.8,
+              "opacity": 0.32,
+              "dasharray": "6 12",
+              "speed": 1.5
+            }
           }
         ]
       }
@@ -4640,6 +5036,115 @@
             ]
           }
         ]
+      },
+      "motion": {
+        "viewBox": "0 0 1024 768",
+        "layers": [
+          {
+            "type": "sunbeam",
+            "beams": [
+              {
+                "points": "810,0 895,0 535,445 430,395",
+                "opacity": 0.32,
+                "dur": 4.5,
+                "delay": 0.0
+              },
+              {
+                "points": "890,0 985,0 595,465 500,425",
+                "opacity": 0.34,
+                "dur": 5.0,
+                "delay": 1.3
+              },
+              {
+                "points": "970,0 1024,0 1024,70 615,490 545,455",
+                "opacity": 0.28,
+                "dur": 4.8,
+                "delay": 2.4
+              }
+            ]
+          },
+          {
+            "type": "flow",
+            "shape": "droplet",
+            "path": "M 168 672 Q 225 588 286 518 Q 385 468 475 438",
+            "count": 4,
+            "dur": 3.8,
+            "scale": 0.94,
+            "opacity": 0.94,
+            "trail": {
+              "color": "#A3E8FF",
+              "width": 3.0,
+              "opacity": 0.4,
+              "dasharray": "9 13",
+              "speed": 1.4
+            }
+          },
+          {
+            "type": "streamline",
+            "color": "#EEF9FF",
+            "width": 3.2,
+            "opacity": 0.76,
+            "dash": 56,
+            "gap": 115,
+            "dur": 4.2,
+            "paths": [
+              {
+                "d": "M 185 320 Q 255 375 330 408 Q 385 426 432 436",
+                "delay": 0.0
+              },
+              {
+                "d": "M 885 425 Q 785 452 680 452 Q 610 450 545 445",
+                "delay": 1.4
+              }
+            ]
+          },
+          {
+            "type": "glow",
+            "cx": 477,
+            "cy": 443,
+            "r": 95,
+            "color": "#FFF6B3",
+            "dur": 3.4,
+            "sparkles": [
+              [
+                448,
+                418,
+                0.85,
+                0.0
+              ],
+              [
+                505,
+                420,
+                1.0,
+                0.6
+              ],
+              [
+                474,
+                468,
+                0.9,
+                1.1
+              ],
+              [
+                435,
+                456,
+                0.72,
+                1.6
+              ],
+              [
+                522,
+                462,
+                0.82,
+                2.1
+              ],
+              [
+                480,
+                398,
+                0.78,
+                2.7
+              ]
+            ]
+          }
+        ]
       }
     },
     {
@@ -4973,6 +5478,51 @@
             "t": "。",
             "py": [
               ""
+            ]
+          }
+        ]
+      },
+      "motion": {
+        "viewBox": "0 0 1024 768",
+        "layers": [
+          {
+            "type": "streamline",
+            "color": "#DCF6FF",
+            "width": 4.0,
+            "opacity": 0.9,
+            "dash": 74,
+            "gap": 122,
+            "dur": 4.5,
+            "paths": [
+              {
+                "d": "M 555 430 Q 540 330 510 272 Q 478 232 435 225",
+                "width": 3.8,
+                "delay": 0.0
+              },
+              {
+                "d": "M 635 375 Q 612 275 568 205 Q 515 162 438 195",
+                "width": 4.2,
+                "delay": 1.2
+              },
+              {
+                "d": "M 725 405 Q 685 280 650 198 Q 628 148 735 145",
+                "width": 3.8,
+                "delay": 2.3
+              }
+            ]
+          },
+          {
+            "type": "float",
+            "shape": "sparkle",
+            "color": "#FFFFFF",
+            "count": 4,
+            "dur": 5.2,
+            "scale": 0.86,
+            "opacity": 0.95,
+            "paths": [
+              "M 560 445 Q 545 340 508 265 Q 476 226 436 222",
+              "M 642 382 Q 618 280 572 200 Q 518 158 442 192",
+              "M 720 415 Q 690 288 655 196 Q 635 152 730 144"
             ]
           }
         ]

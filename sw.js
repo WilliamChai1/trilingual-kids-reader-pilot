@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trilingual-reader-pilot-v25';
+const CACHE_NAME = 'trilingual-reader-pilot-v26';
 
 const APP_SHELL = [
   './',
@@ -7,6 +7,7 @@ const APP_SHELL = [
   './manifest.webmanifest',
   './css/styles.css',
   './js/auth.js',
+  './js/stem-motion.js',
   './js/app.js',
   './data/catalog.json',
   './data/story.json',
@@ -63,7 +64,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Immutable media (WebP, MP3, PNG): Cache-First for instant mobile reading
-  const isMedia = /\.(webp|mp3|png|jpg|jpeg|svg|woff2?)$/i.test(url.pathname);
+  const isMedia = /\.(webp|gif|mp3|png|jpg|jpeg|svg|woff2?)$/i.test(url.pathname);
   if (isMedia) {
     event.respondWith(
       caches.match(request).then((cached) => {

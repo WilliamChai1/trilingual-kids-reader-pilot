@@ -76,3 +76,17 @@ Every grade can spawn unlimited original books across these 7 pillars (always gr
 | **Ages 7–12 STEM / Science / Biology / Physics / Chemistry / Maths / Society / Professionals books** (`7-9`, `10-12`) | **MUST** call `lookup_skill("deep-research")` during Step 1 to verify Malaysian KSSR / DLP / UK KS2 facts, safety rules, and units before drafting.<br>**MUST** call `lookup_skill("research-visuals")` for any page needing a science diagram, anatomy view, cutaway, map, or educational chart — using Antigravity's built-in `generate_image` + clean HTML/SVG overlays exported as lightweight `1024×768` `.webp` (no separate `GEMINI_API_KEY` needed unless explicitly running DemoLab's standalone scripts). |
 | **PWA UI / Bookshelf / Account / Parent Sales Page redesigns** | **MUST** call `lookup_skill("gemini-frontend-design")` before editing layout, typography, or styling. |
 | **`nano-banana-parallax`** | **NEVER use inside regular TigaTales™ graded-reader books** (3× 4K parallax layers bloat repo size and hurt mobile reader loading). Reserve strictly for standalone marketing/promotional microsites if explicitly requested by the founder. |
+
+---
+
+## 5. Optional STEM SVG Motion Overlays (`js/stem-motion.js`)
+- For **Ages 7–12 STEM books**, animate **2–5 key mechanism pages per book** (e.g., absorption, transport, photosynthesis, light refraction) using an optional declarative `page.motion` block (`"viewBox": "0 0 1024 768"`, `"layers": [...]`) rendered by `js/stem-motion.js` (~3–5 KB/page, 60 fps, RM 0 ongoing cost).
+- Supported layer primitives:
+  - `flow` (`shape`: `'droplet' | 'nutrient' | 'sparkle' | 'dot'`, optional dashed `trail`)
+  - `absorb` (concentric inward-soaking rings at contact points)
+  - `streamline` (translucent gas/air/light breeze ribbons — use for gases like oxygen, NOT fake underwater bubbles)
+  - `sunbeam` (soft breathing diagonal light rays)
+  - `glow` (pulsing energy core with twinkling sparkles)
+  - `float` (delicate twinkling particles drifting along paths)
+- For future animated cutaway artwork, leave the painted channels reasonably clean of frozen static droplets so moving SVG particles glide cleanly with minimal visual doubling.
+- Keep all animated streams scientifically faithful (exact direction of flow, e.g., roots → stem → leaves) and verify alignment visually on both `1024×768` and `390×844` before publishing.

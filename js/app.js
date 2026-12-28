@@ -52,6 +52,8 @@
       wbBook: 'Full Book Workbook',
       wbTri: 'All 3 Languages',
       wbPages: (n) => `${n} pages`,
+      pauseMotion: 'Pause animation',
+      playMotion: 'Play animation',
     },
     'ms-MY': {
       libraryHeading: 'Pilih Buku Cerita',
@@ -82,6 +84,8 @@
       wbBook: 'Buku Latihan Penuh',
       wbTri: 'Semua 3 Bahasa',
       wbPages: (n) => `${n} halaman`,
+      pauseMotion: 'Jeda animasi',
+      playMotion: 'Mainkan animasi',
     },
     'zh-CN': {
       libraryHeading: '选择一本绘本',
@@ -112,6 +116,8 @@
       wbBook: '全册练字本',
       wbTri: '三语合订本',
       wbPages: (n) => `${n} 页`,
+      pauseMotion: '暂停动画',
+      playMotion: '播放动画',
     },
   };
 
@@ -1524,7 +1530,52 @@
     const shield = document.createElement('div');
     shield.className = 'media-shield';
 
-    artWrap.append(pageBadge, img, shield);
+    artWrap.append(pageBadge, img);
+
+    if (pageObj.motion && window.STEM_MOTION) {
+      const motionSvg = window.STEM_MOTION.buildOverlay(pageObj.motion);
+      if (motionSvg) {
+        artWrap.appendChild(motionSvg);
+
+        const prefersReduced =
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) {
+          window.STEM_MOTION.setPaused(motionSvg, true);
+        }
+
+        const motionBtn = document.createElement('button');
+        motionBtn.type = 'button';
+        motionBtn.className = 'stem-motion-toggle';
+
+        const PAUSE_ICON =
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.2" height="16" rx="1.2"></rect><rect x="13.8" y="4" width="4.2" height="16" rx="1.2"></rect></svg>';
+        const PLAY_ICON =
+          '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7,4.5 20,12 7,19.5"></polygon></svg>';
+
+        const syncMotionBtn = (paused) => {
+          const label = paused ? t.playMotion : t.pauseMotion;
+          motionBtn.innerHTML = paused ? PLAY_ICON : PAUSE_ICON;
+          motionBtn.setAttribute('aria-pressed', String(paused));
+          motionBtn.setAttribute('aria-label', label);
+          motionBtn.setAttribute('title', label);
+        };
+
+        syncMotionBtn(prefersReduced);
+        motionBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const nextPaused = !window.STEM_MOTION.isPaused(motionSvg);
+          window.STEM_MOTION.setPaused(motionSvg, nextPaused);
+          syncMotionBtn(nextPaused);
+        });
+        motionBtn.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+        motionBtn.addEventListener('touchstart', (ev) => ev.stopPropagation(), { passive: true });
+
+        artWrap.appendChild(motionBtn);
+      }
+    }
+
+    artWrap.appendChild(shield);
 
     const textPanel = document.createElement('div');
     textPanel.className = 'story-text-panel';

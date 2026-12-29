@@ -145,6 +145,7 @@
     recordSaleForm: document.getElementById('record-sale-form'),
     sfEmail: document.getElementById('sf-email'),
     sfChild: document.getElementById('sf-child'),
+    sfAge: document.getElementById('sf-age'),
     sfPlan: document.getElementById('sf-plan'),
     sfVoucher: document.getElementById('sf-voucher'),
     sfChannel: document.getElementById('sf-channel'),
@@ -845,7 +846,7 @@
         return `
           <tr>
             <td>${fmtDateMyt(r.paid_at)}</td>
-            <td><strong>${escapeHtml(r.customer_email)}</strong></td>
+            <td><strong>${escapeHtml(r.customer_email)}</strong>${r.child_name ? `<div style="font-size:0.78rem;color:#685b52;">Child: ${escapeHtml(r.child_name)}</div>` : ''}</td>
             <td><span class="pill ${isTuition ? 'pill-blue' : 'pill-grey'}">${escapeHtml(r.plan_label)}</span></td>
             <td>${discParts.length ? discParts.join(' • ') : '—'}</td>
             <td class="num"><strong>${fmtRm(r.net_paid_rm)}</strong></td>
@@ -875,7 +876,7 @@
           <tr>
             <td>${idx + 1}</td>
             <td>${fmtDateMyt(r.paid_at)}</td>
-            <td>${escapeHtml(r.customer_email)}</td>
+            <td>${escapeHtml(r.customer_email)}${r.child_name ? `<div style="font-size:0.78rem;color:#685b52;">Child: ${escapeHtml(r.child_name)}</div>` : ''}</td>
             <td>${escapeHtml(r.plan_label)}</td>
             <td>${r.voucher_code ? escapeHtml(r.voucher_code) : '—'}</td>
             <td class="num">${fmtRm(r.net_paid_rm)}</td>
@@ -1570,12 +1571,15 @@ function jsonOut(obj) { return ContentService.createTextOutput(JSON.stringify(ob
   function renderUsers() {
     if (!dom.usersList) return;
     const q = state.userQuery.trim().toLowerCase();
-    const list = state.profiles.filter(
-      (p) =>
-        !q ||
-        String(p.email || '').toLowerCase().includes(q) ||
-        String(p.child_name || '').toLowerCase().includes(q)
-    );
+    const list = state.profiles.filter((p) => {
+      if (!q) return true;
+      if (String(p.email || '').toLowerCase().includes(q)) return true;
+      if (String(p.child_name || '').toLowerCase().includes(q)) return true;
+      return (
+        Array.isArray(p.children) &&
+        p.children.some((c) => String(c.child_name || '').toLowerCase().includes(q))
+      );
+    });
 
     if (!list.length) {
       dom.usersList.innerHTML = `<div class="empty-state">No matching subscribers found.</div>`;
@@ -1589,6 +1593,17 @@ function jsonOut(obj) { return ContentService.createTextOutput(JSON.stringify(ob
         u.subscription_status === 'active' ? 'pill-green'
           : u.subscription_status === 'trial' ? 'pill-gold' : 'pill-coral';
       const creditBal = Number(u.app_credit_balance_rm || 0);
+      const childrenHtml =
+        Array.isArray(u.children) && u.children.length
+          ? u.children
+              .map(
+                (c) =>
+                  `<span class="pill pill-blue">${escapeHtml(c.avatar_emoji || '🦁')} ${escapeHtml(c.child_name)} (${escapeHtml(c.age_group || '4-6')}) • ${Number(c.books_completed || 0)}✓</span>`
+              )
+              .join('')
+          : u.child_name
+            ? `<span class="pill pill-blue">${escapeHtml(u.child_name)}</span>`
+            : '';
 
       const card = document.createElement('div');
       card.className = 'item-row-card';
@@ -1596,7 +1611,7 @@ function jsonOut(obj) { return ContentService.createTextOutput(JSON.stringify(ob
         <div class="item-info">
           <div class="item-title">
             <span>${escapeHtml(u.email)}</span>
-            ${u.child_name ? `<span class="pill pill-blue">${escapeHtml(u.child_name)}</span>` : ''}
+            ${childrenHtml}
             <span class="pill ${pillClass}">${escapeHtml(u.subscription_status)}</span>
             <span class="pill pill-grey">${escapeHtml(programmeBadgeLabel(u.programme_type))}</span>
             ${creditBal > 0 ? `<span class="pill pill-green">Credit: ${fmtRm(creditBal)}</span>` : ''}
@@ -1795,7 +1810,8 @@ function jsonOut(obj) { return ContentService.createTextOutput(JSON.stringify(ob
       card.innerHTML = `
         <div class="item-info">
           <div class="item-title">
-            <span>${escapeHtml(e.student_name)}</span>
+            <span>${escapeHtml(e.avatar_emoji || '🦁')} ${escapeHtml(e.student_name)}</span>
+            <span class="pill pill-grey">Ages ${escapeHtml(e.age_group || '4-6')}</span>
             <span class="pill ${stCls}">${escapeHtml(e.status)}</span>
             <span class="pill pill-blue">${e.programme_type === 'tuition_2x' ? '2×/wk 90m' : '1×/wk 90m'} • ${fmtRm(e.monthly_fee_rm)}/mo</span>
             <span class="pill pill-grey">${e.books_completed || 0} book(s) read</span>
@@ -2174,10 +2190,12 @@ function jsonOut(obj) { return ContentService.createTextOutput(JSON.stringify(ob
             p_notes: dom.sfNotes.value.trim() || null,
             p_apply_upgrade_credit: Boolean(dom.sfApplyCredit && dom.sfApplyCredit.checked),
             p_child_name: dom.sfChild.value.trim() || null,
+            p_age_group: dom.sfAge && dom.sfAge.value ? dom.sfAge.value : null,
           });
           const credNote = Number(saved.credit_applied_rm || 0) > 0 ? ` (Credit applied: −${fmtRm(saved.credit_applied_rm)})` : '';
           showToast(`Recorded ${saved.plan_label} (${fmtRm(saved.net_paid_rm)})${credNote} & activated ${dom.sfEmail.value.trim()}!`);
           dom.recordSaleForm.reset();
+          if (dom.sfAge) dom.sfAge.value = '';
           if (dom.sfApplyCredit) dom.sfApplyCredit.checked = true;
           if (dom.sfCreditPreview) dom.sfCreditPreview.classList.add('hidden');
           await loadDashboard();

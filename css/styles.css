@@ -3656,3 +3656,495 @@ body.bedtime-mode .hanzi-studio-card {
   font-size: 0.96rem;
   color: #1e3a8a;
 }
+
+/* ==========================================================================
+   TigaTales™ v2.10.0 — Multi-Child Profile Switcher & Native <dialog>
+   ========================================================================== */
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+.child-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 168px;
+  padding: 0 11px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 800;
+  transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.child-pill-btn:hover {
+  background: var(--accent-gold-bg);
+  border-color: var(--accent-gold-border);
+}
+
+.child-pill-btn:active {
+  transform: scale(0.97);
+}
+
+.child-pill-avatar {
+  font-size: 1rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.child-pill-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Account summary Family Readers row */
+.acct-row-children {
+  align-items: flex-start;
+}
+
+.acct-children-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  text-align: right;
+}
+
+.acct-inline-link-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-leaf-dark);
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.acct-tuition-child-block {
+  padding-top: 8px;
+  border-top: 1px solid rgba(30, 58, 138, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.acct-tuition-child-block:first-of-type {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.acct-tuition-child-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-reading);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.tuition-sync-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tuition-sync-child-tag {
+  font-weight: 800;
+  color: #1e40af;
+}
+
+/* Native <dialog> — never set display unconditionally so closed state stays hidden */
+dialog.child-dialog {
+  width: min(520px, calc(100vw - 24px));
+  max-height: min(88dvh, 720px);
+  padding: 0;
+  margin: auto;
+  border: 1.5px solid var(--border-warm);
+  border-radius: var(--radius-xl);
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  box-shadow: 0 24px 60px rgba(43, 34, 30, 0.24);
+  overflow: auto;
+}
+
+dialog.child-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.child-dialog::backdrop {
+  background: rgba(31, 24, 18, 0.52);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.child-dialog[open] .child-dialog-surface {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+}
+
+.child-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.child-dialog-title {
+  margin: 0;
+  font-family: var(--font-reading);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.child-dialog-sub {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--ink-secondary);
+}
+
+.child-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.child-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1.5px solid var(--border-warm);
+  transition: border-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.child-card.is-active {
+  background: var(--accent-leaf-soft);
+  border-color: var(--accent-leaf);
+}
+
+.child-card-pick {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  min-height: 92px;
+  width: 100%;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  text-align: center;
+}
+
+.child-card-pick:focus-visible {
+  outline: 3px solid var(--accent-leaf);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.child-card-emoji {
+  font-size: 2.1rem;
+  line-height: 1.1;
+}
+
+.child-card-name {
+  font-family: var(--font-reading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  word-break: break-word;
+}
+
+.child-card-meta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.child-card-edit {
+  align-self: center;
+  margin-top: auto;
+  min-height: 36px;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--ink-secondary);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.child-card-edit:hover {
+  background: var(--bg-paper-deep);
+  color: var(--ink-primary);
+  border-color: var(--ink-muted);
+}
+
+.child-picker-footer {
+  display: flex;
+  justify-content: stretch;
+  margin-top: 14px;
+}
+
+.child-add-btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 16px;
+  border-radius: var(--radius-lg);
+  border: 1.5px dashed var(--accent-leaf);
+  background: var(--surface);
+  color: var(--accent-leaf-dark);
+  font-family: var(--font-reading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 140ms ease;
+}
+
+.child-add-btn:hover {
+  background: var(--accent-leaf-soft);
+}
+
+.child-add-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Form view inside native dialog */
+.child-profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.child-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.child-label,
+.child-legend {
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.child-text-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid #968779;
+  background: var(--surface);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: max(1rem, 1em);
+  font-weight: 700;
+}
+
+.child-text-input:focus-visible {
+  outline: 3px solid var(--accent-leaf);
+  outline-offset: 2px;
+  border-color: var(--accent-leaf);
+}
+
+.child-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.child-radio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.child-choice-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.child-radio-item input:checked + .child-choice-label {
+  background: var(--accent-leaf);
+  border-color: var(--accent-leaf-dark);
+  color: #ffffff;
+}
+
+.child-radio-item input:focus-visible + .child-choice-label {
+  outline: 3px solid var(--accent-leaf);
+  outline-offset: 2px;
+}
+
+.child-avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.child-avatar-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  font-size: 1.55rem;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 140ms ease;
+}
+
+.child-avatar-item input:checked + .child-avatar-label {
+  background: var(--accent-gold-bg);
+  border-color: var(--accent-leaf);
+  box-shadow: 0 0 0 2px rgba(46, 125, 91, 0.28);
+}
+
+.child-avatar-item input:focus-visible + .child-avatar-label {
+  outline: 3px solid var(--accent-leaf);
+  outline-offset: 2px;
+}
+
+.child-form-error {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--accent-coral);
+}
+
+.child-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.child-primary-btn,
+.child-secondary-btn,
+.child-danger-btn {
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-reading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 140ms ease;
+}
+
+.child-primary-btn {
+  border: 0;
+  background: var(--accent-leaf);
+  color: #ffffff;
+  flex: 1 1 140px;
+}
+
+.child-primary-btn:hover {
+  background: var(--accent-leaf-dark);
+}
+
+.child-primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.child-secondary-btn {
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-primary);
+}
+
+.child-danger-btn {
+  border: 1.5px solid rgba(217, 78, 66, 0.45);
+  background: var(--accent-coral-soft);
+  color: var(--accent-coral);
+}
+
+@media (max-width: 520px) {
+  .child-pill-btn {
+    max-width: 156px;
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 0.78rem;
+  }
+
+  dialog.child-dialog[open] .child-dialog-surface {
+    padding: 16px;
+  }
+
+  .child-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .child-pill-btn,
+  .child-card,
+  .child-card-edit,
+  .child-add-btn,
+  .child-choice-label,
+  .child-avatar-label,
+  .child-primary-btn,
+  .child-secondary-btn,
+  .child-danger-btn {
+    transition: none;
+  }
+}

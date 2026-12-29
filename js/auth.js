@@ -404,6 +404,11 @@
     lastVerifyMs = 0;
     pendingAuthRedirect = false;
     setRegisteredUid('');
+    try {
+      sessionStorage.removeItem('tkr_child_picked_session_v1');
+    } catch {
+      // Ignore
+    }
     if (!isSupabaseMode()) {
       clearPilotAuth();
       return;
@@ -418,7 +423,251 @@
   }
 
   // -------------------------------------------------------------------------
-  // Reading Progress Sync (Per-Language Completion Dates + Cloud Sync)
+  // Multi-Child Profiles (Per-Parent Sibling & Twin Switcher)
+  // -------------------------------------------------------------------------
+  const VALID_AGE_GROUPS = new Set(['3-4', '4-6', '7-9', '10-12']);
+  const DEFAULT_AVATARS = ['🦁', '🐼', '🦊', '🐰', '🦉', '🐢', '🦋', '🦖'];
+  const MAX_CHILDREN = 6;
+
+  function activeChildStorageKey(uid) {
+    const base = (CONFIG.storageKeys && CONFIG.storageKeys.activeChildId) || 'tkr_active_child_v1';
+    return `${base}_${uid || 'pilot'}`;
+  }
+
+  function cachedChildrenStorageKey(uid) {
+    const base = (CONFIG.storageKeys && CONFIG.storageKeys.localChildren) || 'tkr_local_children_v1';
+    return `${base}_${uid || 'pilot'}`;
+  }
+
+  function getActiveChildId(uid) {
+    try {
+      return localStorage.getItem(activeChildStorageKey(uid)) || '';
+    } catch {
+      return '';
+    }
+  }
+
+  function setActiveChildId(uid, childId) {
+    try {
+      const key = activeChildStorageKey(uid);
+      if (childId) localStorage.setItem(key, String(childId));
+      else localStorage.removeItem(key);
+    } catch {
+      // Ignore
+    }
+  }
+
+  function readCachedChildren(uid) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(cachedChildrenStorageKey(uid)) || '[]');
+      return Array.isArray(raw) ? raw : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function writeCachedChildren(uid, list) {
+    try {
+      localStorage.setItem(cachedChildrenStorageKey(uid), JSON.stringify(Array.isArray(list) ? list : []));
+    } catch {
+      // Ignore
+    }
+  }
+
+  function normalizeChildRow(row) {
+    return {
+      id: String(row.id || ''),
+      child_name: String(row.child_name || row.childName || 'Reader 1').trim().slice(0, 60) || 'Reader 1',
+      age_group: VALID_AGE_GROUPS.has(row.age_group || row.ageGroup) ? (row.age_group || row.ageGroup) : '4-6',
+      avatar_emoji: String(row.avatar_emoji || row.avatarEmoji || '🦁'),
+      is_default: Boolean(row.is_default ?? row.isDefault),
+      created_at: row.created_at || new Date().toISOString(),
+    };
+  }
+
+  async function loadChildProfiles() {
+    if (!isSupabaseMode()) {
+      let list = readCachedChildren('pilot').map(normalizeChildRow);
+      if (!list.length) {
+        list = [
+          normalizeChildRow({
+            id: 'pilot-child-1',
+            child_name: 'Reader 1',
+            age_group: '4-6',
+            avatar_emoji: '🦁',
+            is_default: true,
+          }),
+        ];
+        writeCachedChildren('pilot', list);
+      }
+      return list;
+    }
+
+    let uid = 'supabase';
+    try {
+      const sb = getClient();
+      const { data: sess } = await sb.auth.getSession();
+      uid = sess?.session?.user?.id || '';
+      if (!uid) return [];
+
+      const { data, error } = await sb
+        .from('child_profiles')
+        .select('id, child_name, age_group, avatar_emoji, is_default, created_at')
+        .order('is_default', { ascending: false })
+        .order('created_at', { ascending: true });
+
+      if (error) {
+        const cached = readCachedChildren(uid).map(normalizeChildRow);
+        return cached;
+      }
+
+      let rows = Array.isArray(data) ? data.map(normalizeChildRow) : [];
+      if (!rows.length) {
+        const { data: inserted, error: insErr } = await sb
+          .from('child_profiles')
+          .insert({
+            user_id: uid,
+            child_name: 'Reader 1',
+            age_group: '4-6',
+            avatar_emoji: '🦁',
+            is_default: true,
+          })
+          .select('id, child_name, age_group, avatar_emoji, is_default, created_at')
+          .single();
+        if (!insErr && inserted) {
+          rows = [normalizeChildRow(inserted)];
+        }
+      }
+      writeCachedChildren(uid, rows);
+      return rows;
+    } catch {
+      return readCachedChildren(uid).map(normalizeChildRow);
+    }
+  }
+
+  async function saveChildProfile({ id = null, childName = '', ageGroup = '4-6', avatarEmoji = '🦁' } = {}) {
+    const cleanName = String(childName || '').trim().slice(0, 60);
+    if (!cleanName) throw new Error('Please enter a child name.');
+    const cleanAge = VALID_AGE_GROUPS.has(ageGroup) ? ageGroup : '4-6';
+    const cleanEmoji = DEFAULT_AVATARS.includes(avatarEmoji) ? avatarEmoji : '🦁';
+
+    if (!isSupabaseMode()) {
+      const list = readCachedChildren('pilot').map(normalizeChildRow);
+      if (id) {
+        const idx = list.findIndex((c) => c.id === id);
+        if (idx === -1) throw new Error('Child profile not found.');
+        list[idx] = { ...list[idx], child_name: cleanName, age_group: cleanAge, avatar_emoji: cleanEmoji };
+        writeCachedChildren('pilot', list);
+        return list[idx];
+      }
+      if (list.length >= MAX_CHILDREN) {
+        throw new Error('Maximum of 6 child profiles per family account.');
+      }
+      const created = normalizeChildRow({
+        id: `pilot-child-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        child_name: cleanName,
+        age_group: cleanAge,
+        avatar_emoji: cleanEmoji,
+        is_default: list.length === 0,
+      });
+      list.push(created);
+      writeCachedChildren('pilot', list);
+      return created;
+    }
+
+    const sb = getClient();
+    const { data: sess } = await sb.auth.getSession();
+    const uid = sess?.session?.user?.id;
+    if (!uid) throw new Error('Please sign in first.');
+
+    if (id) {
+      const { data, error } = await sb
+        .from('child_profiles')
+        .update({
+          child_name: cleanName,
+          age_group: cleanAge,
+          avatar_emoji: cleanEmoji,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', id)
+        .eq('user_id', uid)
+        .select('id, child_name, age_group, avatar_emoji, is_default, created_at')
+        .single();
+      if (error) throw error;
+      const normalized = normalizeChildRow(data);
+      const next = readCachedChildren(uid).map((c) => (c.id === normalized.id ? normalized : c));
+      writeCachedChildren(uid, next);
+      return normalized;
+    }
+
+    const existing = readCachedChildren(uid);
+    if (existing.length >= MAX_CHILDREN) {
+      throw new Error('Maximum of 6 child profiles per family account.');
+    }
+    const { data, error } = await sb
+      .from('child_profiles')
+      .insert({
+        user_id: uid,
+        child_name: cleanName,
+        age_group: cleanAge,
+        avatar_emoji: cleanEmoji,
+        is_default: existing.length === 0,
+      })
+      .select('id, child_name, age_group, avatar_emoji, is_default, created_at')
+      .single();
+    if (error) throw error;
+    const normalized = normalizeChildRow(data);
+    writeCachedChildren(uid, [...existing, normalized]);
+    return normalized;
+  }
+
+  async function deleteChildProfile(childId) {
+    if (!childId) throw new Error('Child profile ID is required.');
+    const clearChildProgressCache = () => {
+      try {
+        const prefix = (CONFIG.storageKeys && CONFIG.storageKeys.localChildProgressPrefix) || 'tkr_child_progress_v1_';
+        localStorage.removeItem(`${prefix}${childId}`);
+      } catch {
+        // Ignore
+      }
+    };
+
+    if (!isSupabaseMode()) {
+      const list = readCachedChildren('pilot').map(normalizeChildRow);
+      if (list.length <= 1) {
+        throw new Error('Keep at least 1 child profile.');
+      }
+      const next = list.filter((c) => c.id !== childId);
+      if (!next.some((c) => c.is_default) && next.length) next[0].is_default = true;
+      writeCachedChildren('pilot', next);
+      clearChildProgressCache();
+      if (getActiveChildId('pilot') === childId) setActiveChildId('pilot', next[0].id);
+      return true;
+    }
+
+    const sb = getClient();
+    const { data: sess } = await sb.auth.getSession();
+    const uid = sess?.session?.user?.id;
+    if (!uid) throw new Error('Please sign in first.');
+
+    const { error } = await sb
+      .from('child_profiles')
+      .delete()
+      .eq('id', childId)
+      .eq('user_id', uid);
+    if (error) throw error;
+
+    clearChildProgressCache();
+    const next = readCachedChildren(uid).filter((c) => c.id !== childId);
+    writeCachedChildren(uid, next);
+    if (getActiveChildId(uid) === childId) {
+      setActiveChildId(uid, next[0] ? next[0].id : '');
+    }
+    return true;
+  }
+
+  // -------------------------------------------------------------------------
+  // Reading Progress Sync (Per-Child + Per-Language Completion Dates)
   // -------------------------------------------------------------------------
   function todayMytIsoDate() {
     try {
@@ -433,33 +682,73 @@
     }
   }
 
-  function readLocalProgress() {
+  function progressKeyForChild(childId) {
+    if (!childId) return CONFIG.storageKeys.localProgress;
+    const prefix = (CONFIG.storageKeys && CONFIG.storageKeys.localChildProgressPrefix) || 'tkr_child_progress_v1_';
+    return `${prefix}${childId}`;
+  }
+
+  function readLocalProgress(childId = null) {
     try {
-      return JSON.parse(localStorage.getItem(CONFIG.storageKeys.localProgress) || '{}');
+      const key = progressKeyForChild(childId);
+      const raw = localStorage.getItem(key);
+      if (raw) return JSON.parse(raw);
+      return {};
     } catch {
       return {};
     }
   }
 
-  function writeLocalProgress(map) {
+  function writeLocalProgress(map, childId = null) {
     try {
-      localStorage.setItem(CONFIG.storageKeys.localProgress, JSON.stringify(map));
+      localStorage.setItem(progressKeyForChild(childId), JSON.stringify(map));
     } catch {
       // Ignore
     }
   }
 
-  async function loadAllProgress() {
-    const localMap = readLocalProgress();
+  function mergeProgressRows(localMap, rows) {
+    const merged = { ...localMap };
+    rows.forEach((row) => {
+      const localRow = localMap[row.book_id] || {};
+      const mergedLangs = {
+        ...(localRow.completedLangs || {}),
+        ...(row.completed_langs && typeof row.completed_langs === 'object' ? row.completed_langs : {}),
+      };
+      merged[row.book_id] = {
+        lastPage: Math.max(row.last_page || 0, localRow.lastPage || 0),
+        completed: Boolean(row.completed || localRow.completed || Object.keys(mergedLangs).length > 0),
+        completedLangs: mergedLangs,
+      };
+    });
+    return merged;
+  }
+
+  async function loadAllProgress(childId = null) {
+    const localMap = readLocalProgress(childId);
     if (!isSupabaseMode()) return localMap;
 
     try {
       const sb = getClient();
+
+      if (childId) {
+        const { data, error } = await sb
+          .from('child_reading_progress')
+          .select('book_id, last_page, completed, completed_langs')
+          .eq('child_id', childId);
+
+        if (!error && Array.isArray(data)) {
+          const merged = mergeProgressRows(localMap, data);
+          writeLocalProgress(merged, childId);
+          return merged;
+        }
+      }
+
+      // Legacy fallback if childId absent or child_reading_progress query fails
       let { data, error } = await sb
         .from('reading_progress')
         .select('book_id, last_page, completed, completed_langs');
 
-      // Graceful fallback if upgrade_v2.sql hasn't been applied in Supabase yet
       if (error) {
         const fallback = await sb
           .from('reading_progress')
@@ -470,29 +759,17 @@
 
       if (error || !Array.isArray(data)) return localMap;
 
-      const merged = { ...localMap };
-      data.forEach((row) => {
-        const localRow = localMap[row.book_id] || {};
-        const mergedLangs = {
-          ...(localRow.completedLangs || {}),
-          ...(row.completed_langs && typeof row.completed_langs === 'object' ? row.completed_langs : {}),
-        };
-        merged[row.book_id] = {
-          lastPage: Math.max(row.last_page || 0, localRow.lastPage || 0),
-          completed: Boolean(row.completed || localRow.completed || Object.keys(mergedLangs).length > 0),
-          completedLangs: mergedLangs,
-        };
-      });
-      writeLocalProgress(merged);
+      const merged = mergeProgressRows(localMap, data);
+      writeLocalProgress(merged, childId);
       return merged;
     } catch {
       return localMap;
     }
   }
 
-  async function saveBookProgress(bookId, lastPage, completed = false, lang = 'en-GB') {
+  async function saveBookProgress(bookId, lastPage, completed = false, lang = 'en-GB', childId = null) {
     if (!bookId) return;
-    const localMap = readLocalProgress();
+    const localMap = readLocalProgress(childId);
     const prev = localMap[bookId] || { lastPage: 0, completed: false, completedLangs: {} };
     const nextLangs = { ...(prev.completedLangs || {}) };
 
@@ -506,7 +783,7 @@
       completedLangs: nextLangs,
     };
     localMap[bookId] = next;
-    writeLocalProgress(localMap);
+    writeLocalProgress(localMap, childId);
 
     if (!isSupabaseMode()) return;
 
@@ -516,6 +793,23 @@
       const uid = sess?.session?.user?.id;
       if (!uid) return;
 
+      if (childId) {
+        const childPayload = {
+          child_id: childId,
+          user_id: uid,
+          book_id: bookId,
+          last_page: next.lastPage,
+          completed: next.completed,
+          completed_langs: next.completedLangs,
+          updated_at: new Date().toISOString(),
+        };
+        const { error: cErr } = await sb
+          .from('child_reading_progress')
+          .upsert(childPayload, { onConflict: 'child_id,book_id' });
+        if (!cErr) return;
+      }
+
+      // Legacy fallback if childId omitted or table unavailable
       const payload = {
         user_id: uid,
         book_id: bookId,
@@ -530,7 +824,6 @@
         .upsert(payload, { onConflict: 'user_id,book_id' });
 
       if (error) {
-        // Fallback if completed_langs column not yet migrated
         delete payload.completed_langs;
         await sb.from('reading_progress').upsert(payload, { onConflict: 'user_id,book_id' });
       }
@@ -767,7 +1060,13 @@
   }
 
   async function loadTuitionUpdates() {
-    const empty = { enrolled: false, enrollments: [], recentSessions: [], bookClassNotes: {} };
+    const empty = {
+      enrolled: false,
+      enrollments: [],
+      recentSessions: [],
+      bookClassNotes: {},
+      bookClassNotesByChild: {},
+    };
     if (!isSupabaseMode()) return empty;
     try {
       const sb = getClient();
@@ -780,6 +1079,10 @@
         enrollments: Array.isArray(data.enrollments) ? data.enrollments : [],
         recentSessions: Array.isArray(data.recentSessions) ? data.recentSessions : [],
         bookClassNotes: data.bookClassNotes && typeof data.bookClassNotes === 'object' ? data.bookClassNotes : {},
+        bookClassNotesByChild:
+          data.bookClassNotesByChild && typeof data.bookClassNotesByChild === 'object'
+            ? data.bookClassNotesByChild
+            : {},
       };
     } catch {
       return empty;
@@ -807,6 +1110,11 @@
     checkSession,
     onSignedIn,
     signOut,
+    getActiveChildId,
+    setActiveChildId,
+    loadChildProfiles,
+    saveChildProfile,
+    deleteChildProfile,
     loadAllProgress,
     saveBookProgress,
     loadTuitionUpdates,

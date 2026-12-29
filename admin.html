@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/admin.css?v=2.9.3" />
+  <link rel="stylesheet" href="./css/admin.css?v=2.10.0" />
 </head>
 <body>
   <!-- =====================================================================
@@ -24,7 +24,7 @@
         <img src="./assets/icons/tigatales-logo.svg" alt="TigaTales™ Logo" width="42" height="42" />
         <div>
           <h1><span class="tiga">Tiga</span>Tales<sup>™</sup></h1>
-          <span class="sub">Founder Admin Console • <span data-app-version>v2.9.3</span></span>
+          <span class="sub">Founder Admin Console • <span data-app-version>v2.10.0</span></span>
         </div>
       </div>
 
@@ -56,7 +56,7 @@
           <div>
             <strong><span class="tiga">Tiga</span>Tales<sup>™</sup> Admin</strong>
             <span class="header-meta">
-              <span id="admin-email-badge">—</span> • <span data-app-version>v2.9.3</span>
+              <span id="admin-email-badge">—</span> • <span data-app-version>v2.10.0</span>
             </span>
           </div>
         </div>
@@ -261,14 +261,24 @@
         <details class="admin-card collapsible-card">
           <summary class="collapsible-summary">+ Record App / Tuition Sale &amp; Auto-Activate Parent (1-Click)</summary>
           <form id="record-sale-form" class="form-grid mt-12">
-            <div class="grid-3">
+            <div class="grid-4">
               <label class="field">
                 <span>Parent Email *</span>
                 <input id="sf-email" type="email" placeholder="parent@gmail.com" required />
               </label>
               <label class="field">
                 <span>Child Name (Optional)</span>
-                <input id="sf-child" type="text" placeholder="e.g. Aidan Tan" />
+                <input id="sf-child" type="text" placeholder="e.g. Aidan Tan (creates profile)" />
+              </label>
+              <label class="field">
+                <span>Child Age Group</span>
+                <select id="sf-age">
+                  <option value="">Auto / Ages 4–6</option>
+                  <option value="3-4">Ages 3–4</option>
+                  <option value="4-6">Ages 4–6</option>
+                  <option value="7-9">Ages 7–9</option>
+                  <option value="10-12">Ages 10–12</option>
+                </select>
               </label>
               <label class="field">
                 <span>Plan / Programme</span>
@@ -835,8 +845,8 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
-  <script src="./config.js?v=2.9.3" defer></script>
-  <script src="./js/auth.js?v=2.9.3" defer></script>
-  <script src="./js/admin.js?v=2.9.3" defer></script>
+  <script src="./config.js?v=2.10.0" defer></script>
+  <script src="./js/auth.js?v=2.10.0" defer></script>
+  <script src="./js/admin.js?v=2.10.0" defer></script>
 </body>
 </html>

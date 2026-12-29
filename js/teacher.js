@@ -298,22 +298,18 @@
               : 'Parent email not yet signed into TigaTales™ app — reading progress will sync automatically once linked.'
           }</span>`;
 
-      // Find most recent non-rejected class session recorded for this student
+      // Find most recent non-rejected class session recorded strictly for this enrolment
       let lastClassHtml = '';
+      const matchesStudent = (a) =>
+        a.enrollment_id
+          ? a.enrollment_id === s.id
+          : Boolean(s.student_user_id && a.user_id && a.user_id === s.student_user_id);
       const lastSess = state.sessions.find((sess) => {
         if (sess.wage_status === 'rejected' || !Array.isArray(sess.attendance)) return false;
-        return sess.attendance.some(
-          (a) =>
-            (a.enrollment_id && a.enrollment_id === s.id) ||
-            (s.student_user_id && a.user_id && a.user_id === s.student_user_id)
-        );
+        return sess.attendance.some(matchesStudent);
       });
       if (lastSess) {
-        const entry = lastSess.attendance.find(
-          (a) =>
-            (a.enrollment_id && a.enrollment_id === s.id) ||
-            (s.student_user_id && a.user_id && a.user_id === s.student_user_id)
-        );
+        const entry = lastSess.attendance.find(matchesStudent);
         const attText = entry && entry.present ? 'Present' : 'Absent';
         const wbText = entry && entry.workbook_status ? `Workbook: ${entry.workbook_status}` : '';
         const bookText = lastSess.book_title || (lastSess.book_id ? getBookTitle(lastSess.book_id) : '');
@@ -331,7 +327,8 @@
         <div class="student-top">
           <div>
             <div class="student-title">
-              <span>${escapeHtml(s.student_name)}</span>
+              <span>${escapeHtml(s.avatar_emoji || '🦁')} ${escapeHtml(s.student_name)}</span>
+              <span class="pill pill-grey">Ages ${escapeHtml(s.age_group || '4-6')}</span>
               <span class="pill pill-blue">${escapeHtml(progLabel)}</span>
               ${s.class_name ? `<span class="pill pill-grey">${escapeHtml(s.class_name)}</span>` : ''}
             </div>
@@ -463,6 +460,7 @@
       const row = document.createElement('div');
       row.className = 'att-row';
       row.dataset.enrollmentId = s.id;
+      row.dataset.childId = s.child_id || '';
       row.dataset.userId = s.student_user_id || '';
       row.dataset.studentName = s.student_name;
       row.innerHTML = `
@@ -660,6 +658,7 @@
         e.preventDefault();
         const attendance = Array.from(dom.tlAttendanceList.querySelectorAll('.att-row')).map((row) => ({
           enrollment_id: row.dataset.enrollmentId || null,
+          child_id: row.dataset.childId || null,
           user_id: row.dataset.userId || null,
           student_name: row.dataset.studentName || '',
           present: Boolean(row.querySelector('.att-present').checked),

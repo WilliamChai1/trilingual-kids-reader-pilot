@@ -54,6 +54,22 @@
       wbPages: (n) => `${n} pages`,
       pauseMotion: 'Pause animation',
       playMotion: 'Play animation',
+      whoIsReading: 'Who is reading today?',
+      whoIsReadingSub: 'Each child keeps their own books, progress, and class updates.',
+      addChild: '+ Add Child Profile',
+      maxChildrenNote: 'Maximum of 6 child profiles reached.',
+      editChild: 'Edit',
+      addChildTitle: 'Add Child Profile',
+      editChildTitle: 'Edit Child Profile',
+      saveChild: 'Save Profile',
+      removeChild: 'Remove',
+      cancelChild: 'Cancel',
+      childNameReq: 'Please enter a child name.',
+      childActiveLabel: 'Reading now',
+      childSwitchToast: (name) => `Switched reader to ${name}`,
+      agesPrefix: (g) => `Ages ${g}`,
+      childRemoveConfirm: (name) => `Remove ${name}'s profile and reading progress?`,
+      manageReaders: 'Manage Readers',
     },
     'ms-MY': {
       libraryHeading: 'Pilih Buku Cerita',
@@ -86,6 +102,22 @@
       wbPages: (n) => `${n} halaman`,
       pauseMotion: 'Jeda animasi',
       playMotion: 'Mainkan animasi',
+      whoIsReading: 'Siapa yang membaca hari ini?',
+      whoIsReadingSub: 'Setiap anak menyimpan buku, rekod bacaan, dan kemas kini kelas tersendiri.',
+      addChild: '+ Tambah Profil Anak',
+      maxChildrenNote: 'Had maksimum 6 profil anak telah dicapai.',
+      editChild: 'Ubah',
+      addChildTitle: 'Tambah Profil Anak',
+      editChildTitle: 'Ubah Profil Anak',
+      saveChild: 'Simpan Profil',
+      removeChild: 'Padam',
+      cancelChild: 'Batal',
+      childNameReq: 'Sila masukkan nama anak.',
+      childActiveLabel: 'Sedang membaca',
+      childSwitchToast: (name) => `Profil ditukar kepada ${name}`,
+      agesPrefix: (g) => `Umur ${g}`,
+      childRemoveConfirm: (name) => `Padam profil ${name} dan rekod bacaannya?`,
+      manageReaders: 'Urus Pembaca',
     },
     'zh-CN': {
       libraryHeading: '选择一本绘本',
@@ -118,6 +150,22 @@
       wbPages: (n) => `${n} 页`,
       pauseMotion: '暂停动画',
       playMotion: '播放动画',
+      whoIsReading: '今天是谁来阅读呢？',
+      whoIsReadingSub: '每位小朋友都有独立的书架、阅读进度和课堂记录。',
+      addChild: '+ 添加孩子档案',
+      maxChildrenNote: '每个家庭账户最多可添加 6 位孩子档案。',
+      editChild: '编辑',
+      addChildTitle: '添加孩子档案',
+      editChildTitle: '编辑孩子档案',
+      saveChild: '保存档案',
+      removeChild: '删除',
+      cancelChild: '取消',
+      childNameReq: '请输入孩子的名字。',
+      childActiveLabel: '当前阅读',
+      childSwitchToast: (name) => `已切换至 ${name}`,
+      agesPrefix: (g) => `${g}岁`,
+      childRemoveConfirm: (name) => `确定要删除 ${name} 的档案及阅读记录吗？`,
+      manageReaders: '管理孩子档案',
     },
   };
 
@@ -131,6 +179,10 @@
     catalog: null,
     selectedAge: 'all',
     progressMap: {},
+    children: [],
+    activeChildId: '',
+    childDialogOpen: false,
+    childFormMode: 'picker', // 'picker' | 'form'
     tuitionUpdates: null,
     account: null,
     pendingOtpEmail: '',
@@ -231,10 +283,32 @@
     tuitionSyncBanner: document.getElementById('tuition-sync-banner'),
     btnTeacherPortal: document.getElementById('btn-teacher-portal'),
     btnAdminConsole: document.getElementById('btn-admin-console'),
+    btnChildSwitcher: document.getElementById('btn-child-switcher'),
+    childPillAvatar: document.getElementById('child-pill-avatar'),
+    childPillName: document.getElementById('child-pill-name'),
     btnOpenAccount: document.getElementById('btn-open-account'),
     accountStatusPill: document.getElementById('account-status-pill'),
     btnLibrarySignout: document.getElementById('btn-library-signout'),
     libLangButtons: Array.from(document.querySelectorAll('.lib-lang-btn')),
+
+    // Child Profile Switcher <dialog>
+    childDialog: document.getElementById('child-switcher-dialog'),
+    childDialogTitle: document.getElementById('child-dialog-title'),
+    childDialogSub: document.getElementById('child-dialog-sub'),
+    btnCloseChildDialog: document.getElementById('btn-close-child-dialog'),
+    childPickerView: document.getElementById('child-picker-view'),
+    childCardsGrid: document.getElementById('child-cards-grid'),
+    btnAddChildOpen: document.getElementById('btn-add-child-open'),
+    childFormView: document.getElementById('child-form-view'),
+    childProfileForm: document.getElementById('child-profile-form'),
+    childFormId: document.getElementById('child-form-id'),
+    childNameInput: document.getElementById('child-name-input'),
+    childFormError: document.getElementById('child-form-error'),
+    btnChildFormCancel: document.getElementById('btn-child-form-cancel'),
+    btnChildFormDelete: document.getElementById('btn-child-form-delete'),
+    btnChildFormSave: document.getElementById('btn-child-form-save'),
+    acctChildrenList: document.getElementById('acct-children-list'),
+    btnAcctManageChildren: document.getElementById('btn-acct-manage-children'),
 
     // Reader
     readerShell: document.getElementById('reader-shell'),
@@ -863,11 +937,20 @@
       footer.append(progressTag, cta);
       body.append(title, desc, creatorEl, langStrip);
 
-      // Show synchronized "Covered in Class" pill when a teacher logged this book for this student
+      // Show synchronized "Covered in Class" pill strictly for the active child
+      const activeNotesByChild =
+        state.tuitionUpdates && state.tuitionUpdates.bookClassNotesByChild;
+      const activeChildMap =
+        activeNotesByChild && state.activeChildId
+          ? activeNotesByChild[state.activeChildId]
+          : null;
       const classNote =
-        state.tuitionUpdates &&
-        state.tuitionUpdates.bookClassNotes &&
-        state.tuitionUpdates.bookClassNotes[book.id];
+        (activeChildMap && activeChildMap[book.id]) ||
+        (!activeNotesByChild &&
+          state.children.length <= 1 &&
+          state.tuitionUpdates &&
+          state.tuitionUpdates.bookClassNotes &&
+          state.tuitionUpdates.bookClassNotes[book.id]);
       if (classNote) {
         const chip = document.createElement('span');
         chip.className = 'book-class-chip';
@@ -901,17 +984,72 @@
     return parts.join(' • ');
   }
 
-  function renderTuitionBanner() {
-    if (!dom.tuitionSyncBanner) return;
+  function getActiveChild() {
+    if (!Array.isArray(state.children) || !state.children.length) return null;
+    return state.children.find((c) => c.id === state.activeChildId) || state.children[0];
+  }
+
+  async function resolveCurrentUid() {
+    if (!AUTH.isSupabaseMode()) return 'pilot';
+    try {
+      const u = await AUTH.getSessionUser();
+      return (u && u.id) || 'supabase';
+    } catch {
+      return 'supabase';
+    }
+  }
+
+  function syncChildSwitcherPill() {
+    const active = getActiveChild();
+    if (!dom.btnChildSwitcher) return;
+    if (!active) {
+      dom.btnChildSwitcher.classList.add('hidden');
+      return;
+    }
+    dom.btnChildSwitcher.classList.remove('hidden');
+    if (dom.childPillAvatar) dom.childPillAvatar.textContent = active.avatar_emoji || '🦁';
+    if (dom.childPillName) dom.childPillName.textContent = active.child_name || 'Reader 1';
+    dom.btnChildSwitcher.title = `${active.child_name} (Ages ${active.age_group})`;
+  }
+
+  function getEnrollmentsForActiveChild() {
     const data = state.tuitionUpdates;
     if (!data || !data.enrolled || !Array.isArray(data.enrollments) || !data.enrollments.length) {
+      return [];
+    }
+    if (!state.activeChildId) return data.enrollments;
+    const matched = data.enrollments.filter(
+      (e) => e.child_id && e.child_id === state.activeChildId
+    );
+    if (matched.length) return matched;
+    // Legacy single-child account fallback where child_id wasn't linked yet
+    if (state.children.length <= 1 && data.enrollments.every((e) => !e.child_id)) {
+      return data.enrollments;
+    }
+    return [];
+  }
+
+  function getSessionsForEnrollment(enr) {
+    const data = state.tuitionUpdates;
+    if (!data || !Array.isArray(data.recentSessions)) return [];
+    return data.recentSessions.filter((s) => {
+      if (s.enrollment_id && enr.id) return s.enrollment_id === enr.id;
+      if (s.child_id && enr.child_id) return s.child_id === enr.child_id;
+      return !s.enrollment_id && !s.child_id;
+    });
+  }
+
+  function renderTuitionBanner() {
+    if (!dom.tuitionSyncBanner) return;
+    const activeEnrollments = getEnrollmentsForActiveChild();
+    if (!activeEnrollments.length) {
       dom.tuitionSyncBanner.classList.add('hidden');
       dom.tuitionSyncBanner.innerHTML = '';
       return;
     }
 
-    const enr = data.enrollments[0];
-    const sessions = Array.isArray(data.recentSessions) ? data.recentSessions : [];
+    const enr = activeEnrollments[0];
+    const sessions = getSessionsForEnrollment(enr);
     const progLabel = enr.programme_type === 'tuition_2x' ? '2×/Week • 90m' : '1×/Week • 90m';
 
     dom.tuitionSyncBanner.innerHTML = '';
@@ -956,7 +1094,7 @@
     } else {
       const empty = document.createElement('div');
       empty.className = 'tuition-sync-meta';
-      empty.textContent = 'Connected to your teacher — class notes and book progress will appear here after each lesson.';
+      empty.textContent = 'Connected to your teacher. Class notes and book progress will appear here after each lesson.';
       dom.tuitionSyncBanner.appendChild(empty);
     }
 
@@ -972,28 +1110,222 @@
       return;
     }
 
-    const enr = data.enrollments[0];
-    const sessions = Array.isArray(data.recentSessions) ? data.recentSessions : [];
     dom.acctTuitionCard.innerHTML = '';
     const h = document.createElement('h3');
-    h.textContent = `Tuition Enrolment • ${enr.student_name || 'Student'}`;
-    const info = document.createElement('div');
-    info.className = 'tuition-sync-meta';
-    info.textContent = [enr.class_name, enr.schedule_label, enr.teacher_name].filter(Boolean).join(' • ');
-    dom.acctTuitionCard.append(h, info);
+    h.textContent =
+      data.enrollments.length > 1
+        ? `Tuition Enrolments (${data.enrollments.length} Children)`
+        : `Tuition Enrolment • ${data.enrollments[0].student_name || 'Student'}`;
+    dom.acctTuitionCard.appendChild(h);
 
-    if (sessions.length) {
-      const ul = document.createElement('ul');
-      ul.className = 'tuition-history-list';
-      sessions.slice(0, 5).forEach((s) => {
-        const li = document.createElement('li');
-        li.className = 'tuition-history-item';
-        li.textContent = formatTuitionHistoryLine(s);
-        ul.appendChild(li);
-      });
-      dom.acctTuitionCard.appendChild(ul);
-    }
+    data.enrollments.forEach((enr) => {
+      const block = document.createElement('div');
+      block.className = 'acct-tuition-child-block';
+
+      if (data.enrollments.length > 1) {
+        const cHead = document.createElement('div');
+        cHead.className = 'acct-tuition-child-head';
+        cHead.textContent = `${enr.avatar_emoji || '🦁'} ${enr.student_name || 'Student'} (${enr.age_group || '4-6'})`;
+        block.appendChild(cHead);
+      }
+
+      const info = document.createElement('div');
+      info.className = 'tuition-sync-meta';
+      const prog = enr.programme_type === 'tuition_2x' ? '2×/Week 90m' : '1×/Week 90m';
+      info.textContent = [prog, enr.class_name, enr.schedule_label, enr.teacher_name]
+        .filter(Boolean)
+        .join(' • ');
+      block.appendChild(info);
+
+      const sessions = getSessionsForEnrollment(enr);
+      if (sessions.length) {
+        const ul = document.createElement('ul');
+        ul.className = 'tuition-history-list';
+        sessions.slice(0, 4).forEach((s) => {
+          const li = document.createElement('li');
+          li.className = 'tuition-history-item';
+          li.textContent = formatTuitionHistoryLine(s);
+          ul.appendChild(li);
+        });
+        block.appendChild(ul);
+      } else {
+        const empty = document.createElement('div');
+        empty.className = 'tuition-sync-meta';
+        empty.textContent = 'No class sessions recorded yet.';
+        block.appendChild(empty);
+      }
+      dom.acctTuitionCard.appendChild(block);
+    });
+
     dom.acctTuitionCard.classList.remove('hidden');
+  }
+
+  function renderChildSwitcherDialog() {
+    const t = UI_STRINGS[state.lang] || UI_STRINGS['en-GB'];
+    if (dom.childDialogTitle) {
+      dom.childDialogTitle.textContent =
+        state.childFormMode === 'form'
+          ? (dom.childFormId && dom.childFormId.value ? t.editChildTitle : t.addChildTitle)
+          : t.whoIsReading;
+    }
+    if (dom.childDialogSub) {
+      dom.childDialogSub.textContent = t.whoIsReadingSub;
+      dom.childDialogSub.classList.toggle('hidden', state.childFormMode === 'form');
+    }
+    if (dom.childPickerView) dom.childPickerView.classList.toggle('hidden', state.childFormMode === 'form');
+    if (dom.childFormView) dom.childFormView.classList.toggle('hidden', state.childFormMode !== 'form');
+    if (dom.btnChildFormSave) dom.btnChildFormSave.textContent = t.saveChild;
+    if (dom.btnChildFormCancel) dom.btnChildFormCancel.textContent = t.cancelChild;
+    if (dom.btnChildFormDelete) dom.btnChildFormDelete.textContent = t.removeChild;
+    if (dom.btnAddChildOpen) {
+      const atMax = state.children.length >= 6;
+      dom.btnAddChildOpen.disabled = atMax;
+      dom.btnAddChildOpen.textContent = atMax ? t.maxChildrenNote : t.addChild;
+    }
+
+    if (!dom.childCardsGrid) return;
+    dom.childCardsGrid.innerHTML = '';
+    state.children.forEach((child) => {
+      const isActive = child.id === state.activeChildId;
+      const card = document.createElement('div');
+      card.className = `child-card${isActive ? ' is-active' : ''}`;
+
+      const pickBtn = document.createElement('button');
+      pickBtn.type = 'button';
+      pickBtn.className = 'child-card-pick';
+      pickBtn.setAttribute('aria-pressed', String(isActive));
+      if (isActive) pickBtn.setAttribute('autofocus', '');
+
+      const emoji = document.createElement('span');
+      emoji.className = 'child-card-emoji';
+      emoji.setAttribute('aria-hidden', 'true');
+      emoji.textContent = child.avatar_emoji || '🦁';
+
+      const name = document.createElement('span');
+      name.className = 'child-card-name';
+      name.textContent = child.child_name;
+
+      const meta = document.createElement('span');
+      meta.className = 'child-card-meta';
+      meta.textContent = isActive
+        ? `${t.agesPrefix(child.age_group)} • ${t.childActiveLabel}`
+        : t.agesPrefix(child.age_group);
+
+      pickBtn.append(emoji, name, meta);
+      pickBtn.addEventListener('click', () => selectActiveChild(child.id));
+
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'child-card-edit';
+      editBtn.textContent = t.editChild;
+      editBtn.setAttribute('aria-label', `${t.editChild} ${child.child_name}`);
+      editBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openChildForm(child);
+      });
+
+      card.append(pickBtn, editBtn);
+      dom.childCardsGrid.appendChild(card);
+    });
+  }
+
+  function openChildForm(child = null) {
+    state.childFormMode = 'form';
+    if (dom.childFormId) dom.childFormId.value = child ? child.id : '';
+    if (dom.childNameInput) {
+      dom.childNameInput.value = child ? child.child_name : '';
+      dom.childNameInput.removeAttribute('aria-invalid');
+    }
+    if (dom.childFormError) dom.childFormError.textContent = '';
+
+    const targetAge = (child && child.age_group) || '4-6';
+    const ageRadio = dom.childProfileForm
+      ? dom.childProfileForm.querySelector(`input[name="age_group"][value="${targetAge}"]`)
+      : null;
+    if (ageRadio) ageRadio.checked = true;
+
+    const avatars = ['🦁', '🐼', '🦊', '🐰', '🦉', '🐢', '🦋', '🦖'];
+    const defaultAv = avatars[state.children.length % avatars.length];
+    const targetEmoji = (child && child.avatar_emoji) || defaultAv;
+    const avRadio = dom.childProfileForm
+      ? dom.childProfileForm.querySelector(`input[name="avatar_emoji"][value="${targetEmoji}"]`)
+      : null;
+    if (avRadio) avRadio.checked = true;
+
+    if (dom.btnChildFormDelete) {
+      const canDelete = Boolean(child && state.children.length > 1);
+      dom.btnChildFormDelete.classList.toggle('hidden', !canDelete);
+    }
+
+    renderChildSwitcherDialog();
+    if (dom.childNameInput) dom.childNameInput.focus();
+  }
+
+  function openChildSwitcherDialog({ editChild = null } = {}) {
+    if (!dom.childDialog) return;
+    if (editChild) {
+      openChildForm(editChild);
+    } else {
+      state.childFormMode = 'picker';
+      renderChildSwitcherDialog();
+    }
+    state.childDialogOpen = true;
+    if (!dom.childDialog.open) {
+      try {
+        dom.childDialog.showModal();
+      } catch {
+        dom.childDialog.setAttribute('open', '');
+      }
+      pushNavState({ view: 'child-switcher' });
+    }
+  }
+
+  let closingChildFromPopState = false;
+
+  function closeChildSwitcherDialog({ fromPopState = false } = {}) {
+    if (!dom.childDialog) return;
+    state.childDialogOpen = false;
+    state.childFormMode = 'picker';
+    closingChildFromPopState = Boolean(fromPopState);
+    if (dom.childDialog.open) {
+      dom.childDialog.close();
+      return;
+    }
+    if (!closingChildFromPopState && window.history.state && window.history.state.view === 'child-switcher') {
+      try {
+        ignoreNextPopState = true;
+        window.history.back();
+      } catch {
+        ignoreNextPopState = false;
+      }
+    }
+    closingChildFromPopState = false;
+  }
+
+  async function selectActiveChild(childId) {
+    const target = state.children.find((c) => c.id === childId);
+    if (!target) return;
+    try {
+      sessionStorage.setItem('tkr_child_picked_session_v1', '1');
+    } catch {
+      // Ignore
+    }
+    const uid = await resolveCurrentUid();
+    state.activeChildId = target.id;
+    AUTH.setActiveChildId(uid, target.id);
+    syncChildSwitcherPill();
+
+    // Auto-select matching age shelf when switching kids
+    if (state.catalog && Array.isArray(state.catalog.ageGroups)) {
+      const valid = state.catalog.ageGroups.some((g) => g.id === target.age_group);
+      state.selectedAge = valid ? target.age_group : 'all';
+    }
+
+    state.progressMap = await AUTH.loadAllProgress(state.activeChildId);
+    renderTuitionBanner();
+    const t = UI_STRINGS[state.lang] || UI_STRINGS['en-GB'];
+    renderLibrary({ toast: t.childSwitchToast(target.child_name) });
+    closeChildSwitcherDialog();
   }
 
   async function openLibrary({ toast = '', fromPopState = false } = {}) {
@@ -1008,7 +1340,17 @@
 
     try {
       await loadCatalog();
-      state.progressMap = await AUTH.loadAllProgress();
+
+      const uid = await resolveCurrentUid();
+      state.children = await AUTH.loadChildProfiles();
+      const savedChildId = AUTH.getActiveChildId(uid);
+      const validSaved = state.children.find((c) => c.id === savedChildId);
+      const chosen = validSaved || state.children.find((c) => c.is_default) || state.children[0] || null;
+      state.activeChildId = chosen ? chosen.id : '';
+      if (chosen) AUTH.setActiveChildId(uid, chosen.id);
+      syncChildSwitcherPill();
+
+      state.progressMap = await AUTH.loadAllProgress(state.activeChildId || null);
       state.paymentClaim = await AUTH.loadPaymentClaim();
       state.tuitionUpdates = typeof AUTH.loadTuitionUpdates === 'function'
         ? await AUTH.loadTuitionUpdates()
@@ -1042,6 +1384,17 @@
           await openBook(targetBook);
           return;
         }
+      }
+
+      // Automatically prompt "Who is reading?" once per session for multi-child families
+      let pickedThisSession = false;
+      try {
+        pickedThisSession = sessionStorage.getItem('tkr_child_picked_session_v1') === '1';
+      } catch {
+        pickedThisSession = true;
+      }
+      if (!state.classroomMode && state.children.length >= 2 && !pickedThisSession) {
+        openChildSwitcherDialog();
       }
     } catch (err) {
       dom.bookshelfGrid.innerHTML = `<p class="gate-error">Could not load library. Please refresh.</p>`;
@@ -2668,6 +3021,7 @@
   }
 
   function recordCurrentProgress(isDone) {
+    if (state.classroomMode) return;
     if (!state.story || !state.story.bookId) return;
     const savedPage = Math.min(state.pageIndex, state.story.pages.length);
     const prev = state.progressMap[state.story.bookId] || { lastPage: 0, completed: false, completedLangs: {} };
@@ -2680,7 +3034,7 @@
       completed: Boolean(prev.completed || isDone || Object.keys(nextLangs).length > 0),
       completedLangs: nextLangs,
     };
-    AUTH.saveBookProgress(state.story.bookId, savedPage, isDone, state.lang);
+    AUTH.saveBookProgress(state.story.bookId, savedPage, isDone, state.lang, state.activeChildId || null);
   }
 
   function goToPage(targetIndex, { triggeredByAutoFlip = false, fromPopState = false } = {}) {
@@ -2785,7 +3139,7 @@
   function installBackNavigationGuard() {
     // Re-arm a trusted user-activated history entry on any real touch/click whenever needed
     const armOnGesture = () => {
-      if (state.view === 'gate' || historyGuardArmed || state.wordModalOpen) return;
+      if (state.view === 'gate' || historyGuardArmed || state.wordModalOpen || state.childDialogOpen) return;
       if (state.view === 'reader') {
         pushNavState({ view: 'reader', page: state.pageIndex }, true);
       } else if (state.view === 'library') {
@@ -2800,6 +3154,12 @@
         return;
       }
       historyGuardArmed = false;
+
+      // -1. If native "Who is reading?" dialog is open, back-swipe closes it first
+      if (state.childDialogOpen) {
+        closeChildSwitcherDialog({ fromPopState: true });
+        return;
+      }
 
       // 0. If Word Dictionary & Hanzi Stroke modal is open, back-swipe closes it cleanly first
       if (state.wordModalOpen) {
@@ -3264,6 +3624,16 @@
     if (dom.acctDevices) {
       dom.acctDevices.textContent = `${acct.activeDevices || 1} / ${acct.maxDevices || 2} Devices`;
     }
+    if (dom.acctChildrenList) {
+      dom.acctChildrenList.textContent =
+        Array.isArray(state.children) && state.children.length
+          ? state.children.map((c) => `${c.avatar_emoji || '🦁'} ${c.child_name} (${c.age_group})`).join(', ')
+          : '—';
+    }
+    if (dom.btnAcctManageChildren) {
+      const t = UI_STRINGS[state.lang] || UI_STRINGS['en-GB'];
+      dom.btnAcctManageChildren.textContent = t.manageReaders;
+    }
 
     if (dom.btnContactWhatsapp) {
       dom.btnContactWhatsapp.href = buildWhatsAppLink(
@@ -3402,7 +3772,7 @@
       'touchend',
       (e) => {
         if (e.changedTouches.length !== 1) return;
-        if (state.wordModalOpen || state.accountModalOpen) return;
+        if (state.wordModalOpen || state.accountModalOpen || state.childDialogOpen) return;
         // Ignore OS edge-back swipes (< 24px from left/right bezel) so they don't double-fire with popstate
         if (touchStartX < 24 || touchStartX > window.innerWidth - 24) return;
 
@@ -3434,7 +3804,7 @@
         closeAccountModal();
         return;
       }
-      if (state.view !== 'reader' || state.wordModalOpen || state.accountModalOpen) return;
+      if (state.view !== 'reader' || state.wordModalOpen || state.accountModalOpen || state.childDialogOpen) return;
       if (e.key === 'ArrowRight') {
         unlockAudioOnGesture();
         if (state.pageIndex === 0) {
@@ -3455,12 +3825,15 @@
   async function handleSignOut() {
     stopAudio();
     pauseBedtimeAudio();
+    closeChildSwitcherDialog({ fromPopState: true });
     closeWordModal({ fromPopState: true });
     closeAccountModal({ fromPopState: true });
     exitReadingFullscreen();
     releaseScreenWakeLock();
     await AUTH.signOut();
     state.account = null;
+    state.children = [];
+    state.activeChildId = '';
     state.pageIndex = 0;
     dom.gateInput.value = '';
     dom.parentEmailInput.value = '';
@@ -3640,6 +4013,147 @@
     if (dom.accountModal) {
       dom.accountModal.addEventListener('click', (e) => {
         if (e.target === dom.accountModal) closeAccountModal();
+      });
+    }
+
+    // Native "Who is reading?" Child Profile Switcher <dialog>
+    if (dom.btnChildSwitcher) {
+      dom.btnChildSwitcher.addEventListener('click', () => openChildSwitcherDialog());
+    }
+    if (dom.btnAcctManageChildren) {
+      dom.btnAcctManageChildren.addEventListener('click', () => {
+        closeAccountModal();
+        setTimeout(() => openChildSwitcherDialog(), 0);
+      });
+    }
+    if (dom.btnCloseChildDialog) {
+      dom.btnCloseChildDialog.addEventListener('click', () => closeChildSwitcherDialog());
+    }
+    if (dom.btnAddChildOpen) {
+      dom.btnAddChildOpen.addEventListener('click', () => openChildForm(null));
+    }
+    if (dom.btnChildFormCancel) {
+      dom.btnChildFormCancel.addEventListener('click', () => {
+        state.childFormMode = 'picker';
+        if (dom.childFormError) dom.childFormError.textContent = '';
+        renderChildSwitcherDialog();
+      });
+    }
+    if (dom.childNameInput) {
+      dom.childNameInput.addEventListener('input', () => {
+        if (dom.childFormError) dom.childFormError.textContent = '';
+        dom.childNameInput.removeAttribute('aria-invalid');
+      });
+    }
+    if (dom.childDialog) {
+      dom.childDialog.addEventListener('close', () => {
+        state.childDialogOpen = false;
+        state.childFormMode = 'picker';
+        try {
+          sessionStorage.setItem('tkr_child_picked_session_v1', '1');
+        } catch {
+          // Ignore
+        }
+        const fromPop = closingChildFromPopState;
+        closingChildFromPopState = false;
+        if (!fromPop && window.history.state && window.history.state.view === 'child-switcher') {
+          try {
+            ignoreNextPopState = true;
+            window.history.back();
+          } catch {
+            ignoreNextPopState = false;
+          }
+        }
+      });
+
+      // Modern Web Guidance Safari fallback for <dialog closedby="any">
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        const outside = (e, dlg) => {
+          const r = dlg.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        dom.childDialog.addEventListener('pointerdown', (e) => {
+          pressedOutside = outside(e, dom.childDialog);
+        });
+        dom.childDialog.addEventListener('pointerup', (e) => {
+          if (pressedOutside && outside(e, dom.childDialog)) dom.childDialog.close();
+        });
+      }
+    }
+    if (dom.childProfileForm) {
+      dom.childProfileForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const t = UI_STRINGS[state.lang] || UI_STRINGS['en-GB'];
+        const cleanName = dom.childNameInput ? dom.childNameInput.value.trim() : '';
+        if (!cleanName) {
+          if (dom.childFormError) dom.childFormError.textContent = t.childNameReq;
+          if (dom.childNameInput) {
+            dom.childNameInput.setAttribute('aria-invalid', 'true');
+            dom.childNameInput.focus();
+          }
+          return;
+        }
+        const ageInput = dom.childProfileForm.querySelector('input[name="age_group"]:checked');
+        const avatarInput = dom.childProfileForm.querySelector('input[name="avatar_emoji"]:checked');
+        const editId = dom.childFormId && dom.childFormId.value ? dom.childFormId.value : null;
+
+        if (dom.btnChildFormSave) dom.btnChildFormSave.disabled = true;
+        if (dom.childFormError) dom.childFormError.textContent = '';
+        try {
+          const saved = await AUTH.saveChildProfile({
+            id: editId,
+            childName: cleanName,
+            ageGroup: ageInput ? ageInput.value : '4-6',
+            avatarEmoji: avatarInput ? avatarInput.value : '🦁',
+          });
+          state.children = await AUTH.loadChildProfiles();
+          if (saved && saved.id) {
+            await selectActiveChild(saved.id);
+          } else {
+            state.childFormMode = 'picker';
+            renderChildSwitcherDialog();
+          }
+        } catch (err) {
+          if (dom.childFormError) {
+            dom.childFormError.textContent = (err && err.message) || 'Could not save child profile.';
+          }
+        } finally {
+          if (dom.btnChildFormSave) dom.btnChildFormSave.disabled = false;
+        }
+      });
+    }
+    if (dom.btnChildFormDelete) {
+      dom.btnChildFormDelete.addEventListener('click', async () => {
+        const editId = dom.childFormId && dom.childFormId.value ? dom.childFormId.value : '';
+        if (!editId) return;
+        const target = state.children.find((c) => c.id === editId);
+        const t = UI_STRINGS[state.lang] || UI_STRINGS['en-GB'];
+        if (!window.confirm(t.childRemoveConfirm((target && target.child_name) || 'this child'))) {
+          return;
+        }
+        dom.btnChildFormDelete.disabled = true;
+        if (dom.childFormError) dom.childFormError.textContent = '';
+        try {
+          await AUTH.deleteChildProfile(editId);
+          state.children = await AUTH.loadChildProfiles();
+          const fallback = state.children.find((c) => c.is_default) || state.children[0] || null;
+          const uid = await resolveCurrentUid();
+          state.activeChildId = fallback ? fallback.id : '';
+          if (fallback) AUTH.setActiveChildId(uid, fallback.id);
+          syncChildSwitcherPill();
+          state.progressMap = await AUTH.loadAllProgress(state.activeChildId || null);
+          state.childFormMode = 'picker';
+          renderTuitionBanner();
+          renderLibrary();
+          renderChildSwitcherDialog();
+        } catch (err) {
+          if (dom.childFormError) {
+            dom.childFormError.textContent = (err && err.message) || 'Could not remove child profile.';
+          }
+        } finally {
+          dom.btnChildFormDelete.disabled = false;
+        }
       });
     }
     // Word Dictionary & Interactive Hanzi Stroke Studio Modal

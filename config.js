@@ -13,7 +13,7 @@
  */
 window.READER_CONFIG = Object.freeze({
   appName: 'TigaTales™',
-  appVersion: 'v2.9.3',
+  appVersion: 'v2.10.0',
   appTagline: 'Trilingual Storybooks • Ages 3–12',
   creatorName: 'Ph. William Chai Yee Sian',
 
@@ -184,6 +184,9 @@ window.READER_CONFIG = Object.freeze({
     prefs: 'tkr_pilot_prefs_v1',
     deviceId: 'tkr_device_id_v1',
     localProgress: 'tkr_local_progress_v1',
+    activeChildId: 'tkr_active_child_v1',
+    localChildren: 'tkr_local_children_v1',
+    localChildProgressPrefix: 'tkr_child_progress_v1_',
     paymentClaim: 'tkr_payment_claim_v1',
     pwaInstallDismissed: 'tkr_pwa_install_dismissed_v1',
     pwaInstalled: 'tkr_pwa_installed_v1',

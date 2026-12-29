@@ -2753,6 +2753,7 @@ body.bedtime-mode .cover-art-wrap img {
 .dict-modal-body {
   gap: 12px;
   padding: 14px 16px;
+  overscroll-behavior: contain;
 }
 
 .dict-info-card {
@@ -4145,6 +4146,370 @@ dialog.child-dialog[open] .child-dialog-surface {
   .child-primary-btn,
   .child-secondary-btn,
   .child-danger-btn {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   TigaTales™ v2.10.1 — Landscape Single-Page TV / Teaching Dictionary Layout
+   Keeps smartphone portrait vertical with non-truncated Bahasa Malaysia tab,
+   while expanding into a 2-column, zero-scroll landscape screen on TVs,
+   Classroom Mode (?classroom=1), laptops, and landscape tablets.
+   ========================================================================== */
+
+.dict-toolbar {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--border-warm);
+  flex-shrink: 0;
+}
+
+.dict-toolbar .dict-lang-tabs {
+  border-bottom: none;
+}
+
+.dict-word-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px 7px;
+}
+
+.dict-word-nav.hidden {
+  display: none;
+}
+
+.dict-word-step-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  justify-content: center;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+}
+
+.dict-word-step-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.dict-word-counter {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink-secondary);
+  min-width: 44px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact landscape phones (e.g. 844×390): widen sheet and place toolbar on one row */
+@media (orientation: landscape) and (max-height: 499px) {
+  #word-dict-modal .dict-modal-sheet {
+    max-width: min(94dvw, 760px);
+    max-height: 94dvh;
+  }
+
+  .dict-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 14px;
+  }
+
+  .dict-toolbar .dict-lang-tabs {
+    padding: 0;
+    background: transparent;
+    flex: 1 1 auto;
+    max-width: 480px;
+  }
+
+  .dict-toolbar .dict-word-nav {
+    padding: 0;
+    flex-shrink: 0;
+  }
+}
+
+/* TV / Classroom Teaching Mode / Laptop / Tablet Landscape (zero-scroll single page) */
+@media (orientation: landscape) and (min-width: 820px) and (min-height: 500px) {
+  #word-dict-modal {
+    padding: max(12px, env(safe-area-inset-top)) 18px max(12px, env(safe-area-inset-bottom));
+  }
+
+  #word-dict-modal .dict-modal-sheet {
+    width: min(94dvw, 1280px);
+    max-width: 1280px;
+    height: min(92dvh, 780px);
+    max-height: 92dvh;
+  }
+
+  body.classroom-mode #word-dict-modal,
+  body.is-tv-fullscreen #word-dict-modal {
+    padding: max(8px, env(safe-area-inset-top)) 14px max(8px, env(safe-area-inset-bottom));
+  }
+
+  body.classroom-mode #word-dict-modal .dict-modal-sheet,
+  body.is-tv-fullscreen #word-dict-modal .dict-modal-sheet {
+    width: min(96dvw, 1480px);
+    max-width: 1480px;
+    height: min(94dvh, 880px);
+    max-height: 94dvh;
+    box-shadow: 0 28px 72px rgba(18, 14, 10, 0.34);
+  }
+
+  #word-dict-modal .dict-modal-header {
+    align-items: center;
+    padding: clamp(9px, 1.3dvh, 14px) clamp(16px, 2dvw, 24px);
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  #word-dict-modal .dict-header-main {
+    flex-direction: row;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+
+  #word-dict-modal .dict-header-word {
+    font-size: clamp(1.45rem, 1rem + 1.05vw, 2.2rem);
+    line-height: 1.15;
+  }
+
+  #word-dict-modal .dict-header-sub {
+    font-size: clamp(0.86rem, 0.72rem + 0.4vw, 1.12rem);
+  }
+
+  #word-dict-modal .dict-pos-pill {
+    font-size: clamp(0.74rem, 0.68rem + 0.2vw, 0.86rem);
+    padding: 3px 11px;
+  }
+
+  #word-dict-modal .dict-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: clamp(6px, 0.9dvh, 10px) clamp(16px, 2dvw, 24px);
+  }
+
+  #word-dict-modal .dict-toolbar .dict-lang-tabs {
+    display: inline-grid;
+    grid-template-columns: repeat(3, minmax(126px, auto));
+    gap: 8px;
+    padding: 0;
+    background: transparent;
+  }
+
+  #word-dict-modal .dict-toolbar .dict-tab-btn {
+    padding: 6px 14px;
+    font-size: clamp(0.82rem, 0.74rem + 0.25vw, 0.95rem);
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+  }
+
+  #word-dict-modal .dict-toolbar .dict-word-nav {
+    padding: 0;
+    gap: 8px;
+  }
+
+  #word-dict-modal .dict-word-step-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  #word-dict-modal .dict-word-counter {
+    font-size: clamp(0.82rem, 0.74rem + 0.22vw, 0.95rem);
+    min-width: 52px;
+  }
+
+  #word-dict-modal .dict-modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: clamp(10px, 1.6dvh, 18px) clamp(16px, 2dvw, 24px);
+    gap: clamp(10px, 1.4dvh, 16px) clamp(14px, 1.8dvw, 22px);
+  }
+
+  #word-dict-modal .dict-modal-body[data-dict-lang='en-GB'],
+  #word-dict-modal .dict-modal-body[data-dict-lang='ms-MY'] {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'breakdown meaning'
+      'cross     meaning';
+    align-items: stretch;
+  }
+
+  #word-dict-modal .dict-modal-body[data-dict-lang='zh-CN']:not(.no-hanzi-studio) {
+    display: grid;
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.36fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'meaning studio'
+      'cross   studio';
+    align-items: stretch;
+  }
+
+  #word-dict-modal .dict-panel-breakdown {
+    grid-area: breakdown;
+  }
+
+  #word-dict-modal .dict-panel-meaning {
+    grid-area: meaning;
+  }
+
+  #word-dict-modal .dict-panel-studio {
+    grid-area: studio;
+  }
+
+  #word-dict-modal .dict-panel-cross {
+    grid-area: cross;
+  }
+
+  #word-dict-modal .dict-info-card {
+    padding: clamp(12px, 1.8dvh, 20px) clamp(14px, 1.8dvw, 22px);
+    gap: clamp(10px, 1.5dvh, 16px);
+    justify-content: center;
+    min-height: 0;
+  }
+
+  #word-dict-modal .dict-sukukata-banner {
+    padding: clamp(8px, 1.2dvh, 13px) 14px;
+  }
+
+  #word-dict-modal .dict-sukukata-big {
+    font-size: clamp(1.45rem, 1.05rem + 0.95vw, 2.15rem);
+  }
+
+  #word-dict-modal .dict-meta-item {
+    padding: clamp(8px, 1.1dvh, 12px) 12px;
+  }
+
+  #word-dict-modal .dict-meta-k {
+    font-size: clamp(0.68rem, 0.62rem + 0.18vw, 0.8rem);
+  }
+
+  #word-dict-modal .dict-meta-v {
+    font-size: clamp(0.9rem, 0.78rem + 0.35vw, 1.12rem);
+  }
+
+  #word-dict-modal .dict-section-label {
+    font-size: clamp(0.72rem, 0.64rem + 0.22vw, 0.86rem);
+  }
+
+  #word-dict-modal .dict-inline-speak-btn {
+    font-size: clamp(0.75rem, 0.68rem + 0.2vw, 0.88rem);
+    padding: 4px 12px;
+  }
+
+  #word-dict-modal .dict-definition {
+    font-size: clamp(1rem, 0.82rem + 0.52vw, 1.38rem);
+    line-height: 1.46;
+  }
+
+  #word-dict-modal .dict-example {
+    font-size: clamp(0.95rem, 0.8rem + 0.48vw, 1.28rem);
+    line-height: 1.45;
+    padding: clamp(8px, 1.2dvh, 13px) 14px;
+  }
+
+  #word-dict-modal .dict-note {
+    font-size: clamp(0.84rem, 0.74rem + 0.28vw, 1.02rem);
+  }
+
+  #word-dict-modal .dict-colloc-chip {
+    font-size: clamp(0.86rem, 0.76rem + 0.28vw, 1.06rem);
+    padding: 5px 12px;
+  }
+
+  #word-dict-modal .dict-cross-btn {
+    padding: clamp(8px, 1.1dvh, 12px) 13px;
+  }
+
+  #word-dict-modal .dict-cross-word {
+    font-size: clamp(0.96rem, 0.84rem + 0.34vw, 1.18rem);
+  }
+
+  /* Interactive Hanzi Stroke Studio sized to fit even 17-stroke characters without scroll */
+  #word-dict-modal .hanzi-studio-card {
+    padding: clamp(10px, 1.5dvh, 18px) clamp(14px, 1.7dvw, 22px);
+    gap: clamp(8px, 1.2dvh, 14px);
+    justify-content: space-between;
+    min-height: 0;
+  }
+
+  #word-dict-modal .hanzi-studio-title {
+    font-size: clamp(0.86rem, 0.74rem + 0.3vw, 1.04rem);
+  }
+
+  #word-dict-modal .hanzi-char-btn {
+    padding: 4px 13px;
+    font-size: clamp(0.95rem, 0.82rem + 0.35vw, 1.18rem);
+  }
+
+  #word-dict-modal .hanzi-stage-wrap {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: clamp(12px, 1.6dvw, 22px);
+  }
+
+  #word-dict-modal .hanzi-mizige-wrap {
+    width: clamp(136px, 21dvh, 210px);
+    height: clamp(136px, 21dvh, 210px);
+    flex: 0 0 auto;
+    aspect-ratio: 1;
+  }
+
+  #word-dict-modal .hanzi-stat-pill {
+    font-size: clamp(0.76rem, 0.68rem + 0.22vw, 0.92rem);
+    padding: 4px 10px;
+  }
+
+  #word-dict-modal .hanzi-current-stroke {
+    font-size: clamp(0.88rem, 0.76rem + 0.35vw, 1.12rem);
+  }
+
+  #word-dict-modal .hanzi-ctrl-btn {
+    font-size: clamp(0.8rem, 0.72rem + 0.22vw, 0.95rem);
+    padding: 6px 14px;
+  }
+
+  #word-dict-modal .hanzi-step-strip {
+    gap: clamp(4px, 0.6dvh, 7px);
+  }
+
+  #word-dict-modal .hanzi-step-thumb {
+    width: clamp(34px, 5dvh, 46px);
+    height: clamp(34px, 5dvh, 46px);
+  }
+
+  #word-dict-modal .hanzi-names-list {
+    font-size: clamp(0.74rem, 0.66rem + 0.22vw, 0.9rem);
+    line-height: 1.38;
+  }
+
+  #word-dict-modal .dict-download-bar {
+    padding: clamp(7px, 1dvh, 10px) clamp(16px, 2dvw, 24px);
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  #word-dict-modal .dict-dl-btn {
+    padding: 7px 12px;
+    font-size: clamp(0.76rem, 0.7rem + 0.2vw, 0.88rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dict-tab-btn,
+  .dict-word-step-btn,
+  .dict-dl-btn,
+  .dict-inline-speak-btn,
+  .dict-cross-btn {
     transition: none;
   }
 }

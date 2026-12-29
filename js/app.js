@@ -70,6 +70,8 @@
       agesPrefix: (g) => `Ages ${g}`,
       childRemoveConfirm: (name) => `Remove ${name}'s profile and reading progress?`,
       manageReaders: 'Manage Readers',
+      prevWord: 'Previous word',
+      nextWord: 'Next word',
     },
     'ms-MY': {
       libraryHeading: 'Pilih Buku Cerita',
@@ -118,6 +120,8 @@
       agesPrefix: (g) => `Umur ${g}`,
       childRemoveConfirm: (name) => `Padam profil ${name} dan rekod bacaannya?`,
       manageReaders: 'Urus Pembaca',
+      prevWord: 'Perkataan sebelum',
+      nextWord: 'Perkataan seterusnya',
     },
     'zh-CN': {
       libraryHeading: '选择一本绘本',
@@ -166,6 +170,8 @@
       agesPrefix: (g) => `${g}岁`,
       childRemoveConfirm: (name) => `确定要删除 ${name} 的档案及阅读记录吗？`,
       manageReaders: '管理孩子档案',
+      prevWord: '上一个词',
+      nextWord: '下一个词',
     },
   };
 
@@ -379,6 +385,10 @@
     dictListenLabel: document.getElementById('dict-listen-label'),
     btnCloseWordDict: document.getElementById('btn-close-word-dict'),
     dictTabButtons: Array.from(document.querySelectorAll('.dict-tab-btn')),
+    dictWordNav: document.getElementById('dict-word-nav'),
+    btnDictPrevWord: document.getElementById('btn-dict-prev-word'),
+    btnDictNextWord: document.getElementById('btn-dict-next-word'),
+    dictWordCounter: document.getElementById('dict-word-counter'),
     wordDictBody: document.getElementById('word-dict-body'),
     wordDictDownloads: document.getElementById('word-dict-downloads'),
 
@@ -505,6 +515,7 @@
     const active = isNativeFs || state.immersiveMode;
 
     dom.readerShell.classList.toggle('is-reading-fullscreen', active);
+    document.body.classList.toggle('is-tv-fullscreen', active);
     dom.btnFullscreen.setAttribute('aria-pressed', String(active));
     dom.iconFsEnter.classList.toggle('hidden', active);
     dom.iconFsExit.classList.toggle('hidden', !active);
@@ -2278,7 +2289,7 @@
 
   function buildDictCrossStrip(wordObj, currentLang) {
     const strip = document.createElement('div');
-    strip.className = 'dict-cross-strip';
+    strip.className = 'dict-cross-strip dict-panel-cross';
     const labels = {
       'en-GB': 'UK English',
       'ms-MY': 'Bahasa Malaysia',
@@ -2317,7 +2328,7 @@
     }
 
     const card = document.createElement('section');
-    card.className = 'hanzi-studio-card';
+    card.className = 'hanzi-studio-card dict-panel-studio';
 
     const head = document.createElement('div');
     head.className = 'hanzi-studio-head';
@@ -2573,6 +2584,51 @@
     dom.wordDictDownloads.append(wordBtn, bookBtn, triBtn);
   }
 
+  function getDictVocabList() {
+    return state.story && Array.isArray(state.story.vocabulary)
+      ? state.story.vocabulary.filter((w) => w && w.dictionary)
+      : [];
+  }
+
+  function updateDictWordNav(wordObj, lang) {
+    if (!dom.dictWordNav || !dom.dictWordCounter) return;
+    const list = getDictVocabList();
+    const idx = wordObj ? list.findIndex((w) => w.id === wordObj.id) : -1;
+    if (list.length <= 1 || idx < 0) {
+      dom.dictWordNav.classList.add('hidden');
+      return;
+    }
+    const t = UI_STRINGS[lang] || UI_STRINGS['en-GB'];
+    dom.dictWordNav.classList.remove('hidden');
+    dom.dictWordCounter.textContent = `${idx + 1} / ${list.length}`;
+    if (dom.btnDictPrevWord) {
+      dom.btnDictPrevWord.disabled = idx <= 0;
+      dom.btnDictPrevWord.setAttribute('aria-label', t.prevWord);
+      dom.btnDictPrevWord.title = t.prevWord;
+    }
+    if (dom.btnDictNextWord) {
+      dom.btnDictNextWord.disabled = idx >= list.length - 1;
+      dom.btnDictNextWord.setAttribute('aria-label', t.nextWord);
+      dom.btnDictNextWord.title = t.nextWord;
+    }
+  }
+
+  function navigateDictWord(delta) {
+    if (!state.wordModalOpen || !state.activeDictWord) return;
+    const list = getDictVocabList();
+    const idx = list.findIndex((w) => w.id === state.activeDictWord.id);
+    if (idx < 0) return;
+    const nextIdx = idx + delta;
+    if (nextIdx < 0 || nextIdx >= list.length) return;
+    stopAudio();
+    stopHanziAnimation();
+    state.activeDictWord = list[nextIdx];
+    state.activeHanziIdx = 0;
+    state.activeHanziStep = 0;
+    renderWordDictModal();
+    playWordDictAudio();
+  }
+
   async function renderWordDictModal() {
     const wordObj = state.activeDictWord;
     if (!wordObj || !dom.wordDictModal || !dom.wordDictBody) return;
@@ -2587,6 +2643,7 @@
     dom.dictTabButtons.forEach((btn) => {
       btn.setAttribute('aria-selected', String(btn.dataset.dictLang === lang));
     });
+    updateDictWordNav(wordObj, lang);
 
     // Header
     dom.wordDictTitle.innerHTML = '';
@@ -2609,11 +2666,15 @@
       dom.wordDictPhonetic.textContent = `${d.pinyin || wordObj.zhPinyin}${totalSt ? ` • 共 ${totalSt} 画` : ''}`;
     }
 
+    dom.wordDictBody.dataset.dictLang = lang;
     dom.wordDictBody.innerHTML = '';
+    dom.wordDictBody.scrollTop = 0;
 
     if (lang === 'en-GB') {
-      const card = document.createElement('div');
-      card.className = 'dict-info-card';
+      dom.wordDictBody.classList.remove('no-hanzi-studio');
+
+      const breakdownCard = document.createElement('div');
+      breakdownCard.className = 'dict-info-card dict-panel-breakdown';
 
       const grid = document.createElement('div');
       grid.className = 'dict-meta-grid';
@@ -2622,7 +2683,10 @@
         createDictMetaItem('Syllables', Array.isArray(d.syllables) ? `${d.syllables.join(' · ')} (${d.syllables.length})` : '—'),
         createDictMetaItem('Phonics Breakdown', d.phonics || '—', true)
       );
-      card.appendChild(grid);
+      breakdownCard.appendChild(grid);
+
+      const meaningCard = document.createElement('div');
+      meaningCard.className = 'dict-info-card dict-panel-meaning';
 
       const enStage = state.story && (state.story.ageGroup === '10-12' || state.story.ageGroup === '7-9')
         ? 'KS2 / KSSR'
@@ -2644,17 +2708,19 @@
         role: 'ex',
       });
 
-      card.append(defBlock, exBlock);
+      meaningCard.append(defBlock, exBlock);
       if (d.grammarNote) {
         const noteP = document.createElement('p');
         noteP.className = 'dict-note';
         noteP.textContent = `Grammar Note: ${d.grammarNote}`;
-        card.appendChild(noteP);
+        meaningCard.appendChild(noteP);
       }
-      dom.wordDictBody.append(card, buildDictCrossStrip(wordObj, lang));
+      dom.wordDictBody.append(breakdownCard, meaningCard, buildDictCrossStrip(wordObj, lang));
     } else if (lang === 'ms-MY') {
-      const card = document.createElement('div');
-      card.className = 'dict-info-card';
+      dom.wordDictBody.classList.remove('no-hanzi-studio');
+
+      const breakdownCard = document.createElement('div');
+      breakdownCard.className = 'dict-info-card dict-panel-breakdown';
 
       const banner = document.createElement('div');
       banner.className = 'dict-sukukata-banner';
@@ -2665,7 +2731,7 @@
       pola.className = 'dict-pola-badge';
       pola.textContent = `Pola: ${d.polaSukuKata || '—'}`;
       banner.append(big, pola);
-      card.appendChild(banner);
+      breakdownCard.appendChild(banner);
 
       const grid = document.createElement('div');
       grid.className = 'dict-meta-grid';
@@ -2676,7 +2742,10 @@
       if (d.penjodohBilangan) {
         grid.appendChild(createDictMetaItem('Penjodoh Bilangan', d.penjodohBilangan, true));
       }
-      card.appendChild(grid);
+      breakdownCard.appendChild(grid);
+
+      const meaningCard = document.createElement('div');
+      meaningCard.className = 'dict-info-card dict-panel-meaning';
 
       const defBlock = createDictSpeakSection({
         labelText: 'Takrifan (Kamus Dewan / KSSR)',
@@ -2695,11 +2764,11 @@
         role: 'ex',
       });
 
-      card.append(defBlock, exBlock);
-      dom.wordDictBody.append(card, buildDictCrossStrip(wordObj, lang));
+      meaningCard.append(defBlock, exBlock);
+      dom.wordDictBody.append(breakdownCard, meaningCard, buildDictCrossStrip(wordObj, lang));
     } else {
       const card = document.createElement('div');
-      card.className = 'dict-info-card';
+      card.className = 'dict-info-card dict-panel-meaning';
 
       const defBlock = createDictSpeakSection({
         labelText: '华文释义 (SJKC KSSR)',
@@ -2738,6 +2807,8 @@
 
       const strokesDb = await loadHanziStrokes();
       if (state.activeDictWord !== wordObj || state.activeDictLang !== 'zh-CN') return;
+      const hasHanzi = Array.isArray(d.characters) && d.characters.length > 0;
+      dom.wordDictBody.classList.toggle('no-hanzi-studio', !hasHanzi);
       const hanziCard = renderHanziStudio(d, strokesDb);
       dom.wordDictBody.append(card, hanziCard, buildDictCrossStrip(wordObj, lang));
     }
@@ -3804,6 +3875,22 @@
         closeAccountModal();
         return;
       }
+      if (state.wordModalOpen && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+        const tgt = e.target;
+        const inEditable =
+          tgt &&
+          (tgt.tagName === 'INPUT' ||
+            tgt.tagName === 'TEXTAREA' ||
+            tgt.tagName === 'SELECT' ||
+            tgt.isContentEditable);
+        const inTablist = tgt && typeof tgt.closest === 'function' && tgt.closest('.dict-lang-tabs');
+        if (!inEditable && !inTablist) {
+          e.preventDefault();
+          unlockAudioOnGesture();
+          navigateDictWord(e.key === 'ArrowLeft' ? -1 : 1);
+          return;
+        }
+      }
       if (state.view !== 'reader' || state.wordModalOpen || state.accountModalOpen || state.childDialogOpen) return;
       if (e.key === 'ArrowRight') {
         unlockAudioOnGesture();
@@ -4176,6 +4263,18 @@
         });
       });
     }
+    if (dom.btnDictPrevWord) {
+      dom.btnDictPrevWord.addEventListener('click', () => {
+        unlockAudioOnGesture();
+        navigateDictWord(-1);
+      });
+    }
+    if (dom.btnDictNextWord) {
+      dom.btnDictNextWord.addEventListener('click', () => {
+        unlockAudioOnGesture();
+        navigateDictWord(1);
+      });
+    }
     if (dom.planTabButtons && dom.planTabButtons.length) {
       dom.planTabButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -4366,6 +4465,7 @@
       if (qs.get('classroom') === '1') {
         state.classroomMode = true;
         state.pendingClassroomBook = qs.get('book') || '';
+        document.body.classList.add('classroom-mode');
       }
     } catch {
       // Ignore malformed query string

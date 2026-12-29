@@ -68,6 +68,8 @@
     tlBook: document.getElementById('tl-book'),
     tlTeacherWrap: document.getElementById('tl-teacher-wrap'),
     tlTeacher: document.getElementById('tl-teacher'),
+    tlLangChecks: Array.from(document.querySelectorAll('.tl-lang-check')),
+    tlSyncProgress: document.getElementById('tl-sync-progress'),
     tlPresentCount: document.getElementById('tl-present-count'),
     tlAttendanceList: document.getElementById('tl-attendance-list'),
     tlNotes: document.getElementById('tl-notes'),
@@ -296,6 +298,33 @@
               : 'Parent email not yet signed into TigaTales™ app — reading progress will sync automatically once linked.'
           }</span>`;
 
+      // Find most recent non-rejected class session recorded for this student
+      let lastClassHtml = '';
+      const lastSess = state.sessions.find((sess) => {
+        if (sess.wage_status === 'rejected' || !Array.isArray(sess.attendance)) return false;
+        return sess.attendance.some(
+          (a) =>
+            (a.enrollment_id && a.enrollment_id === s.id) ||
+            (s.student_user_id && a.user_id && a.user_id === s.student_user_id)
+        );
+      });
+      if (lastSess) {
+        const entry = lastSess.attendance.find(
+          (a) =>
+            (a.enrollment_id && a.enrollment_id === s.id) ||
+            (s.student_user_id && a.user_id && a.user_id === s.student_user_id)
+        );
+        const attText = entry && entry.present ? 'Present' : 'Absent';
+        const wbText = entry && entry.workbook_status ? `Workbook: ${entry.workbook_status}` : '';
+        const bookText = lastSess.book_title || (lastSess.book_id ? getBookTitle(lastSess.book_id) : '');
+        const shortDate = fmtDateMyt(lastSess.session_date).replace(/\s+\d{4}$/, '');
+        const parts = [`<strong>Last Class: ${escapeHtml(shortDate)}</strong>`, escapeHtml(attText)];
+        if (bookText) parts.push(escapeHtml(bookText));
+        if (wbText) parts.push(escapeHtml(wbText));
+        if (entry && entry.note) parts.push(`“${escapeHtml(entry.note)}”`);
+        lastClassHtml = `<div class="last-class-strip">${parts.join(' • ')}</div>`;
+      }
+
       const card = document.createElement('div');
       card.className = 'student-card';
       card.innerHTML = `
@@ -311,6 +340,7 @@
           <span class="pill ${linked ? 'pill-green' : 'pill-gold'}">${linked ? 'App Synced' : 'Pending App Login'}</span>
         </div>
         <div class="sync-books-grid">${booksHtml}</div>
+        ${lastClassHtml}
       `;
       dom.studentsList.appendChild(card);
     });
@@ -639,6 +669,8 @@
         const bookId = dom.tlBook ? dom.tlBook.value || null : null;
         const bookTitle = bookId ? getBookTitle(bookId) : null;
         const teacherId = state.isAdminPreview && dom.tlTeacher && dom.tlTeacher.value ? dom.tlTeacher.value : null;
+        const langsCovered = dom.tlLangChecks.filter((cb) => cb.checked).map((cb) => cb.value);
+        const syncProgress = dom.tlSyncProgress ? Boolean(dom.tlSyncProgress.checked) : true;
 
         dom.btnTlSubmit.disabled = true;
         dom.btnTlSubmit.textContent = 'Saving…';
@@ -652,8 +684,14 @@
             p_attendance: attendance,
             p_lesson_notes: dom.tlNotes.value.trim() || null,
             p_teacher_id: teacherId,
+            p_langs_covered: langsCovered.length ? langsCovered : ['en-GB', 'ms-MY', 'zh-CN'],
+            p_sync_progress: syncProgress,
           });
-          showToast(`Session logged (${fmtRm(saved.computed_wage_rm)} est. wage) — sent for approval!`);
+          const syncedMsg =
+            saved && Number(saved.synced_students || 0) > 0
+              ? ` • Synced to ${Number(saved.synced_students)} student account(s)!`
+              : '';
+          showToast(`Session logged (${fmtRm(saved.computed_wage_rm)} est. wage)${syncedMsg}`);
           dom.tlNotes.value = '';
           await loadPortal();
           switchTab('earnings');

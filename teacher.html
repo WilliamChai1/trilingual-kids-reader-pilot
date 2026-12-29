@@ -21,7 +21,7 @@
         <img src="./assets/icons/tigatales-logo.svg" alt="TigaTales™ Logo" width="42" height="42" />
         <div>
           <h1><span class="tiga">Tiga</span>Tales<sup>™</sup></h1>
-          <span class="sub">Teacher Teaching Portal • <span data-app-version>v2.9.0</span></span>
+          <span class="sub">Teacher Teaching Portal • <span data-app-version>v2.9.1</span></span>
         </div>
       </div>
 
@@ -53,7 +53,7 @@
           <div>
             <strong><span class="tiga">Tiga</span>Tales<sup>™</sup> Teacher</strong>
             <span class="header-meta">
-              <span id="t-identity-badge">—</span> • <span data-app-version>v2.9.0</span>
+              <span id="t-identity-badge">—</span> • <span data-app-version>v2.9.1</span>
             </span>
           </div>
         </div>
@@ -154,6 +154,19 @@
             <label id="tl-teacher-wrap" class="field hidden">
               <span>Teacher Profile (Admin Override)</span>
               <select id="tl-teacher"></select>
+            </label>
+          </div>
+
+          <div class="sync-options-bar">
+            <div class="lang-check-group" role="group" aria-label="Languages covered in class">
+              <span class="lang-check-label">Languages Covered:</span>
+              <label class="lang-check-pill"><input id="tl-lang-en" type="checkbox" class="tl-lang-check" value="en-GB" checked /> UK English</label>
+              <label class="lang-check-pill"><input id="tl-lang-bm" type="checkbox" class="tl-lang-check" value="ms-MY" checked /> Bahasa Malaysia</label>
+              <label class="lang-check-pill"><input id="tl-lang-zh" type="checkbox" class="tl-lang-check" value="zh-CN" checked /> 中文</label>
+            </div>
+            <label class="sync-toggle-label">
+              <input id="tl-sync-progress" type="checkbox" checked />
+              <span>Sync book progress &amp; remarks to present students' app accounts</span>
             </label>
           </div>
 

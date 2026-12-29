@@ -766,6 +766,26 @@
     return data;
   }
 
+  async function loadTuitionUpdates() {
+    const empty = { enrolled: false, enrollments: [], recentSessions: [], bookClassNotes: {} };
+    if (!isSupabaseMode()) return empty;
+    try {
+      const sb = getClient();
+      const { data: sess } = await sb.auth.getSession();
+      if (!sess?.session) return empty;
+      const { data, error } = await sb.rpc('student_get_tuition_updates');
+      if (error || !data || typeof data !== 'object') return empty;
+      return {
+        enrolled: Boolean(data.enrolled),
+        enrollments: Array.isArray(data.enrollments) ? data.enrollments : [],
+        recentSessions: Array.isArray(data.recentSessions) ? data.recentSessions : [],
+        bookClassNotes: data.bookClassNotes && typeof data.bookClassNotes === 'object' ? data.bookClassNotes : {},
+      };
+    } catch {
+      return empty;
+    }
+  }
+
   function onSignedIn(callback) {
     if (!isSupabaseMode() || typeof callback !== 'function') return;
     const sb = getClient();
@@ -789,6 +809,7 @@
     signOut,
     loadAllProgress,
     saveBookProgress,
+    loadTuitionUpdates,
     loadPaymentClaim,
     submitPaymentClaim,
     clearPaymentClaim,

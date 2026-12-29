@@ -94,7 +94,84 @@ update public.vouchers
 set max_discount_rm = 42, updated_at = now()
 where upper(code) = 'LAUNCH10' and coalesce(max_discount_rm, 0) < 42;
 
--- 4. Update Session RPCs to Return Tuition Programme & Credit Metadata
+-- 4. Auto-Link Helper & Updated Session RPCs (Auto-Links Pre-Enrolled Families!)
+create or replace function public.link_pending_tuition_enrollments(
+  p_user_id uuid,
+  p_email text
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_clean text := lower(trim(coalesce(p_email, '')));
+  v_student_name text;
+  v_prog_type text;
+begin
+  if p_user_id is null or v_clean = '' then
+    return;
+  end if;
+
+  -- Link any pending tuition enrolment matching this parent's exact Google Gmail
+  update public.tuition_enrollments
+  set student_user_id = p_user_id, updated_at = now()
+  where student_user_id is null
+    and lower(parent_email) = v_clean;
+
+  -- Sync child_name & programme_type from active enrolment without touching expiry/Lifetime
+  select te.student_name, te.programme_type
+    into v_student_name, v_prog_type
+  from public.tuition_enrollments te
+  where (te.student_user_id = p_user_id or lower(te.parent_email) = v_clean)
+    and te.status = 'active'
+  order by te.updated_at desc
+  limit 1;
+
+  if found then
+    update public.profiles
+    set
+      child_name = coalesce(nullif(trim(child_name), ''), v_student_name),
+      programme_type = case when coalesce(programme_type, 'app_only') = 'app_only' then v_prog_type else programme_type end,
+      updated_at = now()
+    where id = p_user_id
+      and (
+        nullif(trim(child_name), '') is null
+        or coalesce(programme_type, 'app_only') = 'app_only'
+      );
+  end if;
+exception when undefined_table then
+  -- Safe guard if called before tuition_enrollments table exists on very first boot
+  null;
+end;
+$$;
+
+revoke all on function public.link_pending_tuition_enrollments(uuid, text) from public, anon, authenticated;
+
+-- Automatically link pre-enrolled families the instant they create their account
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.profiles (id, email, subscription_status, plan_name, max_devices, expires_at)
+  values (
+    new.id,
+    coalesce(new.email, ''),
+    'trial',
+    '7-Day Free Trial',
+    2,
+    public.myt_end_midnight(now(), 7)
+  )
+  on conflict (id) do nothing;
+
+  perform public.link_pending_tuition_enrollments(new.id, coalesce(new.email, ''));
+  return new;
+end;
+$$;
+
 create or replace function public.register_device_session(
   p_device_id text,
   p_device_label text default 'Web Browser'
@@ -122,6 +199,9 @@ begin
     from auth.users where id = v_uid
     returning * into v_profile;
   end if;
+
+  perform public.link_pending_tuition_enrollments(v_uid, v_profile.email);
+  select * into v_profile from public.profiles where id = v_uid;
 
   if v_profile.subscription_status = 'expired' or v_profile.expires_at < now() then
     return jsonb_build_object(
@@ -197,6 +277,11 @@ begin
   end if;
 
   select * into v_profile from public.profiles where id = v_uid;
+  if found then
+    perform public.link_pending_tuition_enrollments(v_uid, v_profile.email);
+    select * into v_profile from public.profiles where id = v_uid;
+  end if;
+
   if not found or v_profile.subscription_status = 'expired' or v_profile.expires_at < now() then
     return jsonb_build_object(
       'valid', false,
@@ -296,6 +381,7 @@ create table if not exists public.teaching_sessions (
   duration_minutes integer not null default 90 check (duration_minutes between 15 and 480),
   book_id text,
   book_title text,
+  langs_covered text[] not null default array['en-GB', 'ms-MY', 'zh-CN']::text[],
   student_count integer not null default 0,
   attendance jsonb not null default '[]'::jsonb,
   lesson_notes text,
@@ -312,6 +398,10 @@ create table if not exists public.teaching_sessions (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Safe upgrade if teaching_sessions was created by an earlier tuition_v4.sql run
+alter table public.teaching_sessions
+  add column if not exists langs_covered text[] not null default array['en-GB', 'ms-MY', 'zh-CN']::text[];
 
 create index if not exists idx_teaching_sessions_month_teacher
   on public.teaching_sessions (pay_month, teacher_id, session_date desc);
@@ -833,15 +923,16 @@ begin
     'enrollments', coalesce((
       select jsonb_agg(
         to_jsonb(te) || jsonb_build_object(
+          'student_user_id', coalesce(te.student_user_id, p_match.id),
           'class_name', tc.class_name,
           'teacher_name', t.full_name,
           'books_completed', coalesce((
             select count(*) from public.reading_progress rp
-            where rp.user_id = te.student_user_id and rp.completed = true
+            where rp.user_id = coalesce(te.student_user_id, p_match.id) and rp.completed = true
           ), 0),
           'latest_read_at', (
             select max(rp.updated_at) from public.reading_progress rp
-            where rp.user_id = te.student_user_id
+            where rp.user_id = coalesce(te.student_user_id, p_match.id)
           ),
           'progress_books', coalesce((
             select jsonb_agg(
@@ -855,12 +946,13 @@ begin
               order by rp.updated_at desc
             )
             from public.reading_progress rp
-            where rp.user_id = te.student_user_id
+            where rp.user_id = coalesce(te.student_user_id, p_match.id)
           ), '[]'::jsonb)
         )
         order by te.status asc, te.student_name asc
       )
       from public.tuition_enrollments te
+      left join public.profiles p_match on p_match.id = te.student_user_id or (te.student_user_id is null and lower(p_match.email) = lower(te.parent_email))
       left join public.tuition_classes tc on tc.id = te.class_id
       left join public.teachers t on t.id = te.teacher_id
     ), '[]'::jsonb),
@@ -1279,7 +1371,7 @@ begin
       select jsonb_agg(
         jsonb_build_object(
           'id', te.id,
-          'student_user_id', te.student_user_id,
+          'student_user_id', coalesce(te.student_user_id, p_match.id),
           'parent_email', te.parent_email,
           'student_name', te.student_name,
           'class_id', te.class_id,
@@ -1300,12 +1392,13 @@ begin
               order by rp.updated_at desc
             )
             from public.reading_progress rp
-            where rp.user_id = te.student_user_id
+            where rp.user_id = coalesce(te.student_user_id, p_match.id)
           ), '[]'::jsonb)
         )
         order by te.student_name asc
       )
       from public.tuition_enrollments te
+      left join public.profiles p_match on p_match.id = te.student_user_id or (te.student_user_id is null and lower(p_match.email) = lower(te.parent_email))
       left join public.tuition_classes tc on tc.id = te.class_id
       where te.status = 'active'
         and (v_is_admin or te.teacher_id = v_teacher.id or tc.teacher_id = v_teacher.id)
@@ -1324,6 +1417,9 @@ begin
 end;
 $$;
 
+-- Replace old 8-arg signature cleanly so PostgREST never hits ambiguity
+drop function if exists public.teacher_log_session(uuid, date, integer, text, text, jsonb, text, uuid);
+
 create or replace function public.teacher_log_session(
   p_class_id uuid,
   p_session_date date,
@@ -1332,7 +1428,9 @@ create or replace function public.teacher_log_session(
   p_book_title text default null,
   p_attendance jsonb default '[]'::jsonb,
   p_lesson_notes text default null,
-  p_teacher_id uuid default null
+  p_teacher_id uuid default null,
+  p_langs_covered text[] default array['en-GB', 'ms-MY', 'zh-CN']::text[],
+  p_sync_progress boolean default true
 )
 returns jsonb
 language plpgsql
@@ -1346,8 +1444,21 @@ declare
   v_class public.tuition_classes%rowtype;
   v_dur integer := greatest(15, least(480, coalesce(p_duration_minutes, 90)));
   v_date date := coalesce(p_session_date, ((now() at time zone 'Asia/Kuala_Lumpur')::date));
+  v_date_str text := to_char(v_date, 'YYYY-MM-DD');
+  v_clean_book text := nullif(trim(coalesce(p_book_id, '')), '');
+  v_langs text[] := array(
+    select distinct x
+    from unnest(coalesce(p_langs_covered, array['en-GB', 'ms-MY', 'zh-CN']::text[])) as x
+    where x in ('en-GB', 'ms-MY', 'zh-CN')
+  );
+  v_lang_dates jsonb := '{}'::jsonb;
+  v_lang_code text;
   v_present integer := 0;
   v_wage numeric(10, 2);
+  v_elem jsonb;
+  v_target_uid uuid;
+  v_enr_id uuid;
+  v_synced_count integer := 0;
   v_row public.teaching_sessions%rowtype;
 begin
   if not public.is_tigatales_teacher() then
@@ -1393,14 +1504,14 @@ begin
   );
 
   insert into public.teaching_sessions (
-    teacher_id, class_id, session_date, duration_minutes, book_id, book_title,
+    teacher_id, class_id, session_date, duration_minutes, book_id, book_title, langs_covered,
     student_count, attendance, lesson_notes,
     pay_type_snapshot, base_rate_snapshot_rm, per_student_bonus_snapshot_rm,
     bonus_rm, computed_wage_rm, wage_status, pay_month,
     created_by_email
   )
   values (
-    v_teacher.id, p_class_id, v_date, v_dur, p_book_id, p_book_title,
+    v_teacher.id, p_class_id, v_date, v_dur, v_clean_book, p_book_title, v_langs,
     v_present, coalesce(p_attendance, '[]'::jsonb), p_lesson_notes,
     v_teacher.pay_type, v_teacher.base_rate_rm, v_teacher.per_student_bonus_rm,
     0, v_wage, 'pending', to_char(v_date, 'YYYY-MM'),
@@ -1408,7 +1519,206 @@ begin
   )
   returning * into v_row;
 
-  return to_jsonb(v_row);
+  -- Two-Way Sync: push covered book & selected languages to every present student's reading_progress
+  if coalesce(p_sync_progress, true) and v_clean_book is not null and coalesce(array_length(v_langs, 1), 0) > 0 then
+    foreach v_lang_code in array v_langs loop
+      v_lang_dates := jsonb_set(v_lang_dates, array[v_lang_code], to_jsonb(v_date_str), true);
+    end loop;
+
+    for v_elem in select * from jsonb_array_elements(coalesce(p_attendance, '[]'::jsonb)) loop
+      if coalesce((v_elem ->> 'present')::boolean, false) then
+        v_target_uid := null;
+        if nullif(trim(coalesce(v_elem ->> 'user_id', '')), '') is not null then
+          begin
+            v_target_uid := (v_elem ->> 'user_id')::uuid;
+          exception when invalid_text_representation then
+            v_target_uid := null;
+          end;
+        end if;
+
+        if v_target_uid is null and nullif(trim(coalesce(v_elem ->> 'enrollment_id', '')), '') is not null then
+          begin
+            v_enr_id := (v_elem ->> 'enrollment_id')::uuid;
+            select coalesce(te.student_user_id, p.id) into v_target_uid
+            from public.tuition_enrollments te
+            left join public.profiles p on lower(p.email) = lower(te.parent_email)
+            where te.id = v_enr_id
+            limit 1;
+          exception when invalid_text_representation then
+            v_target_uid := null;
+          end;
+        end if;
+
+        if v_target_uid is not null then
+          insert into public.reading_progress (user_id, book_id, last_page, completed, completed_langs, updated_at)
+          values (v_target_uid, v_clean_book, 12, true, v_lang_dates, now())
+          on conflict (user_id, book_id) do update set
+            last_page = greatest(public.reading_progress.last_page, 12),
+            completed = true,
+            -- Preserve earlier home completion dates (right-hand object wins on duplicate keys)
+            completed_langs = v_lang_dates || coalesce(public.reading_progress.completed_langs, '{}'::jsonb),
+            updated_at = now();
+          v_synced_count := v_synced_count + 1;
+        end if;
+      end if;
+    end loop;
+  end if;
+
+  return to_jsonb(v_row) || jsonb_build_object('synced_students', v_synced_count);
+end;
+$$;
+
+-- Parent-Safe Two-Way Sync Reader RPC (strictly scoped to auth.uid() / JWT email)
+create or replace function public.student_get_tuition_updates()
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_email text := lower(coalesce(auth.jwt() ->> 'email', ''));
+  v_enrollments jsonb := '[]'::jsonb;
+  v_enr_ids uuid[] := array[]::uuid[];
+  v_recent jsonb := '[]'::jsonb;
+  v_book_notes jsonb := '{}'::jsonb;
+begin
+  if v_uid is null then
+    return jsonb_build_object(
+      'enrolled', false,
+      'enrollments', '[]'::jsonb,
+      'recentSessions', '[]'::jsonb,
+      'bookClassNotes', '{}'::jsonb
+    );
+  end if;
+
+  -- Opportunistically auto-link any pre-enrolled tuition record for this parent email
+  perform public.link_pending_tuition_enrollments(v_uid, v_email);
+
+  select
+    coalesce(jsonb_agg(
+      jsonb_build_object(
+        'id', te.id,
+        'student_name', te.student_name,
+        'programme_type', te.programme_type,
+        'status', te.status,
+        'class_name', tc.class_name,
+        'schedule_label', tc.schedule_label,
+        'teacher_name', t.full_name
+      )
+      order by te.updated_at desc
+    ), '[]'::jsonb),
+    coalesce(array_agg(te.id), array[]::uuid[])
+  into v_enrollments, v_enr_ids
+  from public.tuition_enrollments te
+  left join public.tuition_classes tc on tc.id = te.class_id
+  left join public.teachers t on t.id = coalesce(te.teacher_id, tc.teacher_id)
+  where te.status = 'active'
+    and (te.student_user_id = v_uid or lower(te.parent_email) = v_email);
+
+  if coalesce(array_length(v_enr_ids, 1), 0) = 0 then
+    return jsonb_build_object(
+      'enrolled', false,
+      'enrollments', '[]'::jsonb,
+      'recentSessions', '[]'::jsonb,
+      'bookClassNotes', '{}'::jsonb
+    );
+  end if;
+
+  with matched_sessions as (
+    select
+      ts.id,
+      ts.session_date,
+      ts.created_at,
+      ts.book_id,
+      ts.book_title,
+      coalesce(ts.langs_covered, array['en-GB', 'ms-MY', 'zh-CN']::text[]) as langs_covered,
+      ts.lesson_notes,
+      tc.class_name,
+      t.full_name as teacher_name,
+      coalesce((elem ->> 'present')::boolean, false) as present,
+      coalesce(elem ->> 'workbook_status', '') as workbook_status,
+      coalesce(elem ->> 'note', '') as student_note
+    from public.teaching_sessions ts
+    left join public.tuition_classes tc on tc.id = ts.class_id
+    left join public.teachers t on t.id = ts.teacher_id
+    cross join lateral jsonb_array_elements(coalesce(ts.attendance, '[]'::jsonb)) as elem
+    where ts.wage_status <> 'rejected'
+      and (
+        nullif(trim(coalesce(elem ->> 'user_id', '')), '') = v_uid::text
+        or (
+          nullif(trim(coalesce(elem ->> 'enrollment_id', '')), '') is not null
+          and (elem ->> 'enrollment_id') = any(select x::text from unnest(v_enr_ids) as x)
+        )
+      )
+    order by ts.session_date desc, ts.created_at desc
+    limit 10
+  )
+  select coalesce(jsonb_agg(
+    jsonb_build_object(
+      'id', m.id,
+      'session_date', m.session_date,
+      'class_name', m.class_name,
+      'teacher_name', m.teacher_name,
+      'book_id', m.book_id,
+      'book_title', m.book_title,
+      'langs_covered', m.langs_covered,
+      'present', m.present,
+      'workbook_status', m.workbook_status,
+      'student_note', m.student_note,
+      'lesson_notes', m.lesson_notes
+    )
+    order by m.session_date desc, m.created_at desc
+  ), '[]'::jsonb)
+  into v_recent
+  from matched_sessions m;
+
+  with latest_per_book as (
+    select distinct on (ts.book_id)
+      ts.book_id,
+      ts.session_date,
+      ts.book_title,
+      coalesce(ts.langs_covered, array['en-GB', 'ms-MY', 'zh-CN']::text[]) as langs_covered,
+      ts.lesson_notes,
+      t.full_name as teacher_name,
+      coalesce(elem ->> 'workbook_status', '') as workbook_status,
+      coalesce(elem ->> 'note', '') as student_note
+    from public.teaching_sessions ts
+    left join public.teachers t on t.id = ts.teacher_id
+    cross join lateral jsonb_array_elements(coalesce(ts.attendance, '[]'::jsonb)) as elem
+    where ts.wage_status <> 'rejected'
+      and ts.book_id is not null
+      and coalesce((elem ->> 'present')::boolean, false) = true
+      and (
+        nullif(trim(coalesce(elem ->> 'user_id', '')), '') = v_uid::text
+        or (
+          nullif(trim(coalesce(elem ->> 'enrollment_id', '')), '') is not null
+          and (elem ->> 'enrollment_id') = any(select x::text from unnest(v_enr_ids) as x)
+        )
+      )
+    order by ts.book_id, ts.session_date desc, ts.created_at desc
+  )
+  select coalesce(jsonb_object_agg(
+    l.book_id,
+    jsonb_build_object(
+      'session_date', l.session_date,
+      'book_title', l.book_title,
+      'langs_covered', l.langs_covered,
+      'teacher_name', l.teacher_name,
+      'workbook_status', l.workbook_status,
+      'student_note', l.student_note,
+      'lesson_notes', l.lesson_notes
+    )
+  ), '{}'::jsonb)
+  into v_book_notes
+  from latest_per_book l;
+
+  return jsonb_build_object(
+    'enrolled', true,
+    'enrollments', v_enrollments,
+    'recentSessions', v_recent,
+    'bookClassNotes', v_book_notes
+  );
 end;
 $$;
 
@@ -1428,4 +1738,5 @@ grant execute on function public.admin_review_session(uuid, text, integer, numer
 grant execute on function public.admin_mark_teacher_month_paid(uuid, text) to authenticated;
 grant execute on function public.admin_log_session(uuid, uuid, date, integer, text, text, integer, numeric, text, text) to authenticated;
 grant execute on function public.teacher_get_portal() to authenticated;
-grant execute on function public.teacher_log_session(uuid, date, integer, text, text, jsonb, text, uuid) to authenticated;
+grant execute on function public.teacher_log_session(uuid, date, integer, text, text, jsonb, text, uuid, text[], boolean) to authenticated;
+grant execute on function public.student_get_tuition_updates() to authenticated;

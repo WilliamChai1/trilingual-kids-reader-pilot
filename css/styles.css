@@ -3539,3 +3539,120 @@ body.bedtime-mode .hanzi-studio-card {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   TigaTales™ v2.9.1 — Two-Way Tuition Sync Banner, Book Class Pill & Card
+   ========================================================================== */
+
+.tuition-sync-banner {
+  margin: 0 0 18px;
+  padding: 13px 16px;
+  border-radius: var(--radius-lg);
+  background: #eff6ff;
+  border: 1.5px solid #bfdbfe;
+  color: #1e3a8a;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tuition-sync-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.tuition-sync-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--font-reading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.tuition-sync-pill {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: #dbeafe;
+  color: #1e40af;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.tuition-sync-meta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.tuition-sync-latest {
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #1e293b;
+}
+
+.tuition-sync-details summary {
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #1e40af;
+}
+
+.tuition-history-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tuition-history-item {
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #dbeafe;
+  font-size: 0.8rem;
+  color: #1e293b;
+  line-height: 1.4;
+}
+
+.book-class-chip {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  margin-top: 2px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.acct-tuition-card {
+  background: #eff6ff;
+  border: 1.5px solid #bfdbfe;
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.84rem;
+  color: #1e3a8a;
+}
+
+.acct-tuition-card h3 {
+  margin: 0;
+  font-family: var(--font-reading);
+  font-size: 0.96rem;
+  color: #1e3a8a;
+}

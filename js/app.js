@@ -131,6 +131,7 @@
     catalog: null,
     selectedAge: 'all',
     progressMap: {},
+    tuitionUpdates: null,
     account: null,
     pendingOtpEmail: '',
 
@@ -227,6 +228,7 @@
     libraryToast: document.getElementById('library-toast'),
     ageFilterBar: document.getElementById('age-filter-bar'),
     bookshelfGrid: document.getElementById('bookshelf-grid'),
+    tuitionSyncBanner: document.getElementById('tuition-sync-banner'),
     btnTeacherPortal: document.getElementById('btn-teacher-portal'),
     btnAdminConsole: document.getElementById('btn-admin-console'),
     btnOpenAccount: document.getElementById('btn-open-account'),
@@ -267,6 +269,7 @@
     acctStart: document.getElementById('acct-start'),
     acctEnd: document.getElementById('acct-end'),
     acctDevices: document.getElementById('acct-devices'),
+    acctTuitionCard: document.getElementById('acct-tuition-card'),
     claimCountdownCard: document.getElementById('claim-countdown-card'),
     claimTimerDisplay: document.getElementById('claim-timer-display'),
     claimTimerDetail: document.getElementById('claim-timer-detail'),
@@ -858,10 +861,139 @@
       }
 
       footer.append(progressTag, cta);
-      body.append(title, desc, creatorEl, langStrip, footer);
+      body.append(title, desc, creatorEl, langStrip);
+
+      // Show synchronized "Covered in Class" pill when a teacher logged this book for this student
+      const classNote =
+        state.tuitionUpdates &&
+        state.tuitionUpdates.bookClassNotes &&
+        state.tuitionUpdates.bookClassNotes[book.id];
+      if (classNote) {
+        const chip = document.createElement('span');
+        chip.className = 'book-class-chip';
+        const dShort = formatShortCompletionDate(classNote.session_date);
+        const prefix =
+          state.lang === 'ms-MY' ? 'Kelas' : state.lang === 'zh-CN' ? '课堂' : 'Class';
+        const wbSuffix = classNote.workbook_status ? ` • ${classNote.workbook_status}` : '';
+        chip.textContent = `${prefix} ${dShort}${wbSuffix}`;
+        const tipParts = [];
+        if (classNote.teacher_name) tipParts.push(classNote.teacher_name);
+        if (classNote.student_note) tipParts.push(classNote.student_note);
+        if (classNote.lesson_notes) tipParts.push(classNote.lesson_notes);
+        if (tipParts.length) chip.title = tipParts.join(' — ');
+        body.appendChild(chip);
+      }
+
+      body.append(footer);
       card.append(cover, body);
       dom.bookshelfGrid.appendChild(card);
     });
+  }
+
+  function formatTuitionHistoryLine(sess) {
+    const dShort = formatShortCompletionDate(sess.session_date);
+    const att = sess.present ? 'Present' : 'Absent';
+    const parts = [dShort, att];
+    if (sess.book_title) parts.push(sess.book_title);
+    if (sess.workbook_status) parts.push(`Workbook: ${sess.workbook_status}`);
+    if (sess.student_note) parts.push(`“${sess.student_note}”`);
+    else if (sess.lesson_notes) parts.push(sess.lesson_notes);
+    return parts.join(' • ');
+  }
+
+  function renderTuitionBanner() {
+    if (!dom.tuitionSyncBanner) return;
+    const data = state.tuitionUpdates;
+    if (!data || !data.enrolled || !Array.isArray(data.enrollments) || !data.enrollments.length) {
+      dom.tuitionSyncBanner.classList.add('hidden');
+      dom.tuitionSyncBanner.innerHTML = '';
+      return;
+    }
+
+    const enr = data.enrollments[0];
+    const sessions = Array.isArray(data.recentSessions) ? data.recentSessions : [];
+    const progLabel = enr.programme_type === 'tuition_2x' ? '2×/Week • 90m' : '1×/Week • 90m';
+
+    dom.tuitionSyncBanner.innerHTML = '';
+    const head = document.createElement('div');
+    head.className = 'tuition-sync-head';
+    const titleEl = document.createElement('div');
+    titleEl.className = 'tuition-sync-title';
+    titleEl.textContent = enr.student_name ? `${enr.student_name}'s Tuition Class` : 'Tuition Class Updates';
+    const pill = document.createElement('span');
+    pill.className = 'tuition-sync-pill';
+    pill.textContent = progLabel;
+    titleEl.appendChild(pill);
+    const meta = document.createElement('span');
+    meta.className = 'tuition-sync-meta';
+    meta.textContent = [enr.class_name, enr.schedule_label, enr.teacher_name].filter(Boolean).join(' • ');
+    head.append(titleEl, meta);
+    dom.tuitionSyncBanner.appendChild(head);
+
+    if (sessions.length) {
+      const latest = document.createElement('div');
+      latest.className = 'tuition-sync-latest';
+      latest.textContent = `Latest Class: ${formatTuitionHistoryLine(sessions[0])}`;
+      dom.tuitionSyncBanner.appendChild(latest);
+
+      if (sessions.length > 1) {
+        const det = document.createElement('details');
+        det.className = 'tuition-sync-details';
+        const sum = document.createElement('summary');
+        sum.textContent = `View recent classes (${sessions.length})`;
+        det.appendChild(sum);
+        const ul = document.createElement('ul');
+        ul.className = 'tuition-history-list';
+        sessions.slice(0, 6).forEach((s) => {
+          const li = document.createElement('li');
+          li.className = 'tuition-history-item';
+          li.textContent = formatTuitionHistoryLine(s);
+          ul.appendChild(li);
+        });
+        det.appendChild(ul);
+        dom.tuitionSyncBanner.appendChild(det);
+      }
+    } else {
+      const empty = document.createElement('div');
+      empty.className = 'tuition-sync-meta';
+      empty.textContent = 'Connected to your teacher — class notes and book progress will appear here after each lesson.';
+      dom.tuitionSyncBanner.appendChild(empty);
+    }
+
+    dom.tuitionSyncBanner.classList.remove('hidden');
+  }
+
+  function renderAcctTuitionCard() {
+    if (!dom.acctTuitionCard) return;
+    const data = state.tuitionUpdates;
+    if (!data || !data.enrolled || !Array.isArray(data.enrollments) || !data.enrollments.length) {
+      dom.acctTuitionCard.classList.add('hidden');
+      dom.acctTuitionCard.innerHTML = '';
+      return;
+    }
+
+    const enr = data.enrollments[0];
+    const sessions = Array.isArray(data.recentSessions) ? data.recentSessions : [];
+    dom.acctTuitionCard.innerHTML = '';
+    const h = document.createElement('h3');
+    h.textContent = `Tuition Enrolment • ${enr.student_name || 'Student'}`;
+    const info = document.createElement('div');
+    info.className = 'tuition-sync-meta';
+    info.textContent = [enr.class_name, enr.schedule_label, enr.teacher_name].filter(Boolean).join(' • ');
+    dom.acctTuitionCard.append(h, info);
+
+    if (sessions.length) {
+      const ul = document.createElement('ul');
+      ul.className = 'tuition-history-list';
+      sessions.slice(0, 5).forEach((s) => {
+        const li = document.createElement('li');
+        li.className = 'tuition-history-item';
+        li.textContent = formatTuitionHistoryLine(s);
+        ul.appendChild(li);
+      });
+      dom.acctTuitionCard.appendChild(ul);
+    }
+    dom.acctTuitionCard.classList.remove('hidden');
   }
 
   async function openLibrary({ toast = '', fromPopState = false } = {}) {
@@ -878,6 +1010,10 @@
       await loadCatalog();
       state.progressMap = await AUTH.loadAllProgress();
       state.paymentClaim = await AUTH.loadPaymentClaim();
+      state.tuitionUpdates = typeof AUTH.loadTuitionUpdates === 'function'
+        ? await AUTH.loadTuitionUpdates()
+        : null;
+      renderTuitionBanner();
       renderLibrary({ toast });
       if (dom.btnAdminConsole) {
         AUTH.checkIsAdmin().then((isAdmin) => {
@@ -3138,6 +3274,7 @@
       dom.btnContactEmail.href = `mailto:${CONFIG.support.email}?subject=${encodeURIComponent('TigaTales™ Support Enquiry')}`;
     }
 
+    renderAcctTuitionCard();
     renderPlanSelector();
     updatePriceSummary();
     state.paymentClaim = await AUTH.loadPaymentClaim();

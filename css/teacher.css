@@ -812,3 +812,78 @@ body {
     min-width: 0;
   }
 }
+
+/* Two-Way Teacher <-> Student Sync Controls (v2.9.1) */
+.sync-options-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+}
+
+.lang-check-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-check-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.lang-check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--blue-border);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.lang-check-pill input,
+.sync-toggle-label input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+}
+
+.sync-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--blue);
+  cursor: pointer;
+}
+
+.last-class-strip {
+  margin-top: 2px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  color: var(--blue);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.last-class-strip strong {
+  color: #1e3a8a;
+}

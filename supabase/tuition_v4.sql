@@ -58,7 +58,7 @@ begin
 exception when duplicate_object then null;
 end $$;
 
--- Allow 'direct_cash' channel alongside existing channels
+-- Allow 'dekaixuan_centre' (Cash/DuitNow at Dekaixuan/Deemcee centre) while keeping legacy values valid
 do $$
 declare
   v_cname text;
@@ -76,7 +76,7 @@ end $$;
 
 alter table public.sales_transactions
   add constraint sales_transactions_payment_channel_check
-  check (payment_channel in ('dekaixuan_fpx', 'dekaixuan_card', 'direct_duitnow', 'direct_cash'));
+  check (payment_channel in ('dekaixuan_fpx', 'dekaixuan_card', 'dekaixuan_centre', 'direct_duitnow', 'direct_cash'));
 
 -- 3. Seed & Adjust Starter Vouchers for RM 39/109/199/349 App + RM 240/420 Tuition
 insert into public.vouchers (code, label, discount_type, discount_value, max_discount_rm, min_spend_rm, max_uses, is_active)
@@ -334,13 +334,15 @@ create table if not exists public.teachers (
   full_name text not null,
   phone text,
   pay_type text not null default 'hourly' check (pay_type in ('hourly', 'per_session')),
-  base_rate_rm numeric(10, 2) not null default 60.00 check (base_rate_rm >= 0),
+  base_rate_rm numeric(10, 2) not null default 30.00 check (base_rate_rm >= 0),
   per_student_bonus_rm numeric(10, 2) not null default 0.00 check (per_student_bonus_rm >= 0),
   is_active boolean not null default true,
   notes text,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.teachers alter column base_rate_rm set default 30.00;
 
 create table if not exists public.tuition_classes (
   id uuid primary key default gen_random_uuid(),
@@ -602,6 +604,7 @@ declare
   v_credit_applied numeric(10, 2) := 0;
   v_net_paid numeric(10, 2);
   v_gw numeric(10, 2);
+  v_after_gw numeric(10, 2);
   v_comm_pct numeric(5, 2);
   v_comm_rm numeric(10, 2);
   v_net_creator numeric(10, 2);
@@ -673,13 +676,15 @@ begin
     else 0.00
   end);
 
+  -- Dekaixuan commission: 20% for App-Only, 30% for Tuition (after deducting txn fee)
   v_comm_pct := coalesce(p_commission_pct, case
-    when p_payment_channel like 'dekaixuan_%' then 20.00
+    when p_payment_channel like 'dekaixuan_%' then case when v_cat = 'tuition' then 30.00 else 20.00 end
     else 0.00
   end);
 
-  v_comm_rm := round((v_net_paid * v_comm_pct / 100.0)::numeric, 2);
-  v_net_creator := greatest(0, round((v_net_paid - v_gw - v_comm_rm)::numeric, 2));
+  v_after_gw := greatest(0, round((v_net_paid - v_gw)::numeric, 2));
+  v_comm_rm := round((v_after_gw * v_comm_pct / 100.0)::numeric, 2);
+  v_net_creator := greatest(0, round((v_after_gw - v_comm_rm)::numeric, 2));
 
   update public.payment_claims
   set status = 'approved', credit_applied_rm = v_credit_applied, notes = coalesce(p_notes, notes)
@@ -745,6 +750,7 @@ declare
   v_vcheck jsonb;
   v_used_code text := null;
   v_gw numeric(10, 2);
+  v_after_gw numeric(10, 2);
   v_comm_pct numeric(5, 2);
   v_comm_rm numeric(10, 2);
   v_net_creator numeric(10, 2);
@@ -795,13 +801,15 @@ begin
     else 0.00
   end);
 
+  -- Dekaixuan commission: 20% for App-Only, 30% for Tuition (after deducting txn fee)
   v_comm_pct := coalesce(p_commission_pct, case
-    when p_payment_channel like 'dekaixuan_%' then 20.00
+    when p_payment_channel like 'dekaixuan_%' then case when v_cat = 'tuition' then 30.00 else 20.00 end
     else 0.00
   end);
 
-  v_comm_rm := round((v_net_paid * v_comm_pct / 100.0)::numeric, 2);
-  v_net_creator := greatest(0, round((v_net_paid - v_gw - v_comm_rm)::numeric, 2));
+  v_after_gw := greatest(0, round((v_net_paid - v_gw)::numeric, 2));
+  v_comm_rm := round((v_after_gw * v_comm_pct / 100.0)::numeric, 2);
+  v_net_creator := greatest(0, round((v_after_gw - v_comm_rm)::numeric, 2));
 
   if v_has_profile then
     if v_cat = 'tuition' then
@@ -980,7 +988,7 @@ create or replace function public.admin_upsert_teacher(
   p_full_name text default '',
   p_phone text default null,
   p_pay_type text default 'hourly',
-  p_base_rate_rm numeric default 60,
+  p_base_rate_rm numeric default 30,
   p_per_student_bonus_rm numeric default 0,
   p_is_active boolean default true,
   p_notes text default null

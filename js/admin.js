@@ -103,6 +103,7 @@
     sfPlan: document.getElementById('sf-plan'),
     sfVoucher: document.getElementById('sf-voucher'),
     sfChannel: document.getElementById('sf-channel'),
+    sfCommPct: document.getElementById('sf-comm-pct'),
     sfNotes: document.getElementById('sf-notes'),
     sfApplyCredit: document.getElementById('sf-apply-credit'),
     btnSfPreviewCredit: document.getElementById('btn-sf-preview-credit'),
@@ -338,10 +339,14 @@
         </div>
         <div class="item-actions">
           <select class="claim-channel-select" aria-label="Payment channel">
-            <option value="dekaixuan_fpx">Dekaixuan FPX (RM1.50 + 20%)</option>
-            <option value="dekaixuan_card">Dekaixuan Card (2.5% + 20%)</option>
-            <option value="direct_duitnow">Direct DuitNow (RM0 + 0%)</option>
-            <option value="direct_cash">Direct Cash (RM0 + 0%)</option>
+            <option value="dekaixuan_fpx"${!isTuition ? ' selected' : ''}>Dekaixuan FPX (RM 1.50 fee)</option>
+            <option value="dekaixuan_card">Dekaixuan Card / eWallet (2.5% fee)</option>
+            <option value="dekaixuan_centre"${isTuition ? ' selected' : ''}>Dekaixuan Centre Cash/DuitNow (RM 0 fee)</option>
+          </select>
+          <select class="claim-comm-select" aria-label="Dekaixuan commission rate">
+            <option value="">Auto (${isTuition ? '30%' : '20%'})</option>
+            <option value="20">20%</option>
+            <option value="30">30%</option>
           </select>
           <button class="btn btn-sm btn-primary btn-approve-claim" type="button">✓ 1-Click Approve</button>
           <button class="btn btn-sm btn-danger-outline btn-reject-claim" type="button">Reject</button>
@@ -349,6 +354,7 @@
       `;
 
       const chSel = card.querySelector('.claim-channel-select');
+      const commSel = card.querySelector('.claim-comm-select');
       const approveBtn = card.querySelector('.btn-approve-claim');
       const rejectBtn = card.querySelector('.btn-reject-claim');
 
@@ -359,6 +365,7 @@
           await AUTH.callAdminRpc('admin_approve_claim', {
             p_claim_id: c.id,
             p_payment_channel: chSel.value,
+            p_commission_pct: commSel && commSel.value ? Number(commSel.value) : null,
           });
           showToast(`Approved ${c.email} (${c.plan_label}) & recorded sale!`);
           await loadDashboard();
@@ -401,22 +408,28 @@
               : minSpend >= 100 ? 109
                 : 39;
 
+    const isTuitionSample = samplePlan === 240 || samplePlan === 420;
+    const commRate = isTuitionSample ? 0.30 : 0.20;
+    const channelLabel = isTuitionSample ? 'Dekaixuan Centre' : 'Dekaixuan FPX';
+
     let disc = type === 'percent' ? (samplePlan * val) / 100 : val;
     if (cap !== null && cap >= 0) disc = Math.min(disc, cap);
     disc = Math.min(disc, samplePlan);
 
     const netPaid = Math.max(0, samplePlan - disc);
-    const fpx = netPaid > 0 ? 1.5 : 0;
-    const dekaixuan = netPaid * 0.2;
-    const preTax = Math.max(0, netPaid - fpx - dekaixuan);
+    const txnFee = isTuitionSample ? 0 : (netPaid > 0 ? 1.5 : 0);
+    const afterTxn = Math.max(0, netPaid - txnFee);
+    const dekaixuan = afterTxn * commRate;
+    const preTax = Math.max(0, afterTxn - dekaixuan);
     const tax24 = preTax * 0.24;
     const takeHome = preTax - tax24;
     const netPct = netPaid > 0 ? ((takeHome / netPaid) * 100).toFixed(1) : '0.0';
 
     dom.voucherMarginPreview.innerHTML =
-      `<strong>Margin Check (on RM ${samplePlan} plan, Dekaixuan FPX):</strong> ` +
+      `<strong>Margin Check (on RM ${samplePlan} ${isTuitionSample ? 'Tuition' : 'App'} plan, ${channelLabel}):</strong> ` +
       `Customer pays <strong>${fmtRm(netPaid)}</strong> (−${fmtRm(disc)}) → ` +
-      `Dekaixuan 20%: −${fmtRm(dekaixuan)} → FPX: −${fmtRm(fpx)} → ` +
+      `Txn Fee: −${fmtRm(txnFee)} → ` +
+      `Dekaixuan ${Math.round(commRate * 100)}%: −${fmtRm(dekaixuan)} → ` +
       `Collectible: <strong>${fmtRm(preTax)}</strong> → ` +
       `After 24% tax: <strong>${fmtRm(takeHome)} (${netPct}% net)</strong>`;
   }
@@ -564,6 +577,8 @@
       commission: 0,
       dekaixuanCollectible: 0,
       dekaixuanNetPaid: 0,
+      dekaixuanCentreNet: 0,
+      dekaixuanOnlineNet: 0,
       dekaixuanCount: 0,
       directNet: 0,
       totalCreatorIncome: 0,
@@ -597,10 +612,13 @@
       sum.commission += comm;
       sum.totalCreatorIncome += netCreator;
 
-      if (String(r.payment_channel || '').startsWith('dekaixuan_')) {
+      const ch = String(r.payment_channel || '');
+      if (ch.startsWith('dekaixuan_')) {
         sum.dekaixuanCount += 1;
         sum.dekaixuanNetPaid += paid;
         sum.dekaixuanCollectible += netCreator;
+        if (ch === 'dekaixuan_centre') sum.dekaixuanCentreNet += netCreator;
+        else sum.dekaixuanOnlineNet += netCreator;
       } else {
         sum.directNet += netCreator;
       }
@@ -632,9 +650,11 @@
     dom.kpiNetpaid.textContent = fmtRm(s.netPaid);
     dom.kpiDiscounts.textContent = `Vouchers: −${fmtRm(s.discounts)} • Credits: −${fmtRm(s.credits)}`;
     dom.kpiDeductions.textContent = `−${fmtRm(s.commission + s.gatewayFees)}`;
-    dom.kpiFeeSplit.textContent = `Comm: ${fmtRm(s.commission)} • Fees: ${fmtRm(s.gatewayFees)}`;
+    dom.kpiFeeSplit.textContent = `Comm: ${fmtRm(s.commission)} • Txn Fees: ${fmtRm(s.gatewayFees)}`;
     dom.kpiCollectible.textContent = fmtRm(s.dekaixuanCollectible);
-    dom.kpiDirect.textContent = `Direct DuitNow/Cash: ${fmtRm(s.directNet)}`;
+    dom.kpiDirect.textContent =
+      `Centre Cash/DuitNow: ${fmtRm(s.dekaixuanCentreNet)} • Online: ${fmtRm(s.dekaixuanOnlineNet)}` +
+      (s.directNet > 0 ? ` • Legacy: ${fmtRm(s.directNet)}` : '');
     if (dom.kpiWages) dom.kpiWages.textContent = `−${fmtRm(s.approvedWages)}`;
     if (dom.kpiWagesSub) dom.kpiWagesSub.textContent = `${s.approvedSessionCount} approved/paid • ${s.pendingSessionCount} pending`;
     dom.kpiTakehome.textContent = fmtRm(s.takeHome);
@@ -649,8 +669,8 @@
       `Billed To: ${company}\n` +
       `• Dekaixuan Transactions: ${s.dekaixuanCount}\n` +
       `• Net Collected: ${fmtRm(s.dekaixuanNetPaid)}\n` +
-      `• Less Gateway Fees: −${fmtRm(s.gatewayFees)}\n` +
-      `• Less 20% Commission: −${fmtRm(s.commission)}\n` +
+      `• Less Payment Transaction Fees: −${fmtRm(s.gatewayFees)}\n` +
+      `• Less Dekaixuan Commission (20% App / 30% Tuition): −${fmtRm(s.commission)}\n` +
       `*Total Net Payable to Ph. William Chai Yee Sian: ${fmtRm(s.dekaixuanCollectible)}*\n` +
       `Thank you!`;
     if (dom.btnWhatsappInvoice) {
@@ -669,8 +689,9 @@
         const chLabel =
           r.payment_channel === 'dekaixuan_fpx' ? 'Dekaixuan FPX'
             : r.payment_channel === 'dekaixuan_card' ? 'Dekaixuan Card'
-              : r.payment_channel === 'direct_cash' ? 'Direct Cash'
-                : 'Direct DuitNow';
+              : r.payment_channel === 'dekaixuan_centre' ? 'Dekaixuan Centre'
+                : r.payment_channel === 'direct_cash' ? 'Legacy Direct Cash'
+                  : 'Legacy Direct DuitNow';
         const isTuition = r.revenue_category === 'tuition' || String(r.plan_id || '').startsWith('tuition_');
         const discParts = [];
         if (r.voucher_code) discParts.push(`${escapeHtml(r.voucher_code)} (−${fmtRm(r.discount_rm)})`);
@@ -713,7 +734,7 @@
             <td>${r.voucher_code ? escapeHtml(r.voucher_code) : '—'}</td>
             <td class="num">${fmtRm(r.net_paid_rm)}</td>
             <td class="num">−${fmtRm(r.gateway_fee_rm)}</td>
-            <td class="num">−${fmtRm(r.commission_rm)}</td>
+            <td class="num">−${fmtRm(r.commission_rm)} (${Number(r.commission_rate_pct || 0)}%)</td>
             <td class="num"><strong>${fmtRm(r.net_payable_to_creator_rm)}</strong></td>
           </tr>`
           )
@@ -747,14 +768,14 @@
           <div style="text-align:right;">
             <strong>BILL TO (Collection Partner):</strong><br/>
             ${escapeHtml(company)}<br/>
-            Commission Rate: 20.0% on Net Collected Receipts
+            Commission: 20% App Subscriptions • 30% Tuition Classes (after transaction fee)
           </div>
         </div>
         <table class="inv-table">
           <thead>
             <tr>
               <th>#</th><th>Date</th><th>Subscriber Email</th><th>Plan</th><th>Voucher</th>
-              <th class="num">Net Paid</th><th class="num">Gateway Fee</th><th class="num">20% Comm</th><th class="num">Net Payable</th>
+              <th class="num">Net Paid</th><th class="num">Txn Fee</th><th class="num">Dekaixuan Comm</th><th class="num">Net Payable</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -764,8 +785,8 @@
           <tr><td>Less Voucher Discounts</td><td class="num">−${fmtRm(s.discounts)}</td></tr>
           <tr><td>Less Upgrade Credits Applied</td><td class="num">−${fmtRm(s.credits)}</td></tr>
           <tr><td><strong>Net Collected by ${escapeHtml(company)}</strong></td><td class="num">${fmtRm(s.netPaid)}</td></tr>
-          <tr><td>Less Payment Gateway Fees</td><td class="num">−${fmtRm(s.gatewayFees)}</td></tr>
-          <tr><td>Less ${escapeHtml(company)} Commission (20%)</td><td class="num">−${fmtRm(s.commission)}</td></tr>
+          <tr><td>Less Payment Transaction Fees</td><td class="num">−${fmtRm(s.gatewayFees)}</td></tr>
+          <tr><td>Less ${escapeHtml(company)} Commission (20% App / 30% Tuition)</td><td class="num">−${fmtRm(s.commission)}</td></tr>
           <tr class="grand"><td>TOTAL PAYABLE TO CREATOR</td><td class="num">${fmtRm(s.dekaixuanCollectible)}</td></tr>
         </table>
         <div class="inv-foot">
@@ -1478,6 +1499,7 @@
             p_plan_id: dom.sfPlan.value,
             p_voucher_code: dom.sfVoucher.value.trim() || null,
             p_payment_channel: dom.sfChannel.value,
+            p_commission_pct: dom.sfCommPct && dom.sfCommPct.value ? Number(dom.sfCommPct.value) : null,
             p_notes: dom.sfNotes.value.trim() || null,
             p_apply_upgrade_credit: Boolean(dom.sfApplyCredit && dom.sfApplyCredit.checked),
             p_child_name: dom.sfChild.value.trim() || null,

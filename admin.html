@@ -21,7 +21,7 @@
         <img src="./assets/icons/tigatales-logo.svg" alt="TigaTales™ Logo" width="42" height="42" />
         <div>
           <h1><span class="tiga">Tiga</span>Tales<sup>™</sup></h1>
-          <span class="sub">Founder Admin Console • <span data-app-version>v2.9.1</span></span>
+          <span class="sub">Founder Admin Console • <span data-app-version>v2.9.2</span></span>
         </div>
       </div>
 
@@ -53,7 +53,7 @@
           <div>
             <strong><span class="tiga">Tiga</span>Tales<sup>™</sup> Admin</strong>
             <span class="header-meta">
-              <span id="admin-email-badge">—</span> • <span data-app-version>v2.9.1</span>
+              <span id="admin-email-badge">—</span> • <span data-app-version>v2.9.2</span>
             </span>
           </div>
         </div>
@@ -175,7 +175,7 @@
         <div class="panel-head">
           <div>
             <h2>Monthly Sales, P&amp;L &amp; Dekaixuan Settlement</h2>
-            <p class="panel-sub">Combines App-Only &amp; Tuition revenue, voucher discounts, pro-rata credits, 20% Dekaixuan commission, approved teacher wages, and estimated 24% LHDN tax.</p>
+            <p class="panel-sub">Combines App-Only &amp; Tuition revenue, voucher discounts, pro-rata credits, Dekaixuan commission (20% App / 30% Tuition after txn fee), approved teacher wages, and estimated 24% LHDN tax.</p>
           </div>
           <div class="month-toolbar">
             <label class="inline-field">
@@ -198,14 +198,14 @@
             <span id="kpi-discounts" class="kpi-sub">Vouchers: −RM 0 • Credits: −RM 0</span>
           </div>
           <div class="kpi-card">
-            <span class="kpi-label">Dekaixuan 20% + Fees</span>
+            <span class="kpi-label">Dekaixuan Comm + Txn Fees</span>
             <strong id="kpi-deductions" class="kpi-val kpi-coral">−RM 0.00</strong>
-            <span id="kpi-fee-split" class="kpi-sub">Comm: RM 0 • Fees: RM 0</span>
+            <span id="kpi-fee-split" class="kpi-sub">App 20% • Tuition 30% (after txn)</span>
           </div>
           <div class="kpi-card kpi-highlight">
             <span class="kpi-label">Invoice Collectible (Dekaixuan)</span>
             <strong id="kpi-collectible" class="kpi-val kpi-leaf">RM 0.00</strong>
-            <span id="kpi-direct" class="kpi-sub">Direct DuitNow/Cash: RM 0.00</span>
+            <span id="kpi-direct" class="kpi-sub">Centre Cash/DuitNow: RM 0 • Online: RM 0</span>
           </div>
           <div class="kpi-card">
             <span class="kpi-label">Teacher Wages (Payroll)</span>
@@ -269,7 +269,7 @@
                 </select>
               </label>
             </div>
-            <div class="grid-3 align-end">
+            <div class="grid-4 align-end">
               <label class="field">
                 <span>Voucher Code (optional)</span>
                 <input id="sf-voucher" type="text" placeholder="e.g. TUITION30" />
@@ -277,10 +277,17 @@
               <label class="field">
                 <span>Payment Channel</span>
                 <select id="sf-channel">
-                  <option value="dekaixuan_fpx">Dekaixuan FPX (RM 1.50 fee + 20% comm)</option>
-                  <option value="dekaixuan_card">Dekaixuan Card/eWallet (2.5% fee + 20% comm)</option>
-                  <option value="direct_duitnow">Direct DuitNow to Me (RM 0 fee + 0% comm)</option>
-                  <option value="direct_cash">Direct Cash at Centre (RM 0 fee + 0% comm)</option>
+                  <option value="dekaixuan_fpx">Dekaixuan FPX (RM 1.50 fee)</option>
+                  <option value="dekaixuan_card">Dekaixuan Card (2.5% fee)</option>
+                  <option value="dekaixuan_centre">Dekaixuan Centre (RM 0 fee)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Dekaixuan Commission</span>
+                <select id="sf-comm-pct">
+                  <option value="">Auto (20% / 30%)</option>
+                  <option value="20">20% (App)</option>
+                  <option value="30">30% (Tuition)</option>
                 </select>
               </label>
               <label class="field">
@@ -311,7 +318,7 @@
                 <th>Voucher / Credit</th>
                 <th class="num">Net Paid</th>
                 <th>Channel / Fees</th>
-                <th class="num">20% Comm</th>
+                <th class="num">Dekaixuan Comm</th>
                 <th class="num">Net to You</th>
                 <th>Status</th>
               </tr>
@@ -373,7 +380,7 @@
             </label>
             <label class="field">
               <span>Base Rate (RM) *</span>
-              <input id="tf-rate" type="number" step="0.50" min="0" value="60" required />
+              <input id="tf-rate" type="number" step="0.50" min="0" value="30" required />
             </label>
             <label class="field">
               <span>Per-Student Incentive (RM)</span>

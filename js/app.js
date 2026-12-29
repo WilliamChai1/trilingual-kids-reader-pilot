@@ -136,10 +136,15 @@
 
     // Account modal, subscription plans, voucher & 24h claim state
     accountModalOpen: false,
+    selectedPlanTab: 'app', // 'app' | 'tuition'
     selectedPlanId: '12m',
     appliedVoucher: null,
     paymentClaim: null,
     claimTimerInterval: null,
+
+    // Teacher Classroom / Projector launch mode (?classroom=1&book=<id>)
+    classroomMode: false,
+    pendingClassroomBook: '',
 
     story: null,
     currentBookMeta: null,
@@ -222,6 +227,7 @@
     libraryToast: document.getElementById('library-toast'),
     ageFilterBar: document.getElementById('age-filter-bar'),
     bookshelfGrid: document.getElementById('bookshelf-grid'),
+    btnTeacherPortal: document.getElementById('btn-teacher-portal'),
     btnAdminConsole: document.getElementById('btn-admin-console'),
     btnOpenAccount: document.getElementById('btn-open-account'),
     accountStatusPill: document.getElementById('account-status-pill'),
@@ -231,6 +237,7 @@
     // Reader
     readerShell: document.getElementById('reader-shell'),
     bookStage: document.getElementById('book-stage'),
+    btnBackTeacher: document.getElementById('btn-back-teacher'),
     btnLibrary: document.getElementById('btn-library'),
     btnHome: document.getElementById('btn-home'),
     btnBedtime: document.getElementById('btn-bedtime'),
@@ -265,6 +272,10 @@
     claimTimerDetail: document.getElementById('claim-timer-detail'),
     btnClaimWhatsapp: document.getElementById('btn-claim-whatsapp'),
     btnClaimRecheck: document.getElementById('btn-claim-recheck'),
+    planTabButtons: Array.from(document.querySelectorAll('.plan-mode-btn')),
+    tuitionInfoStrip: document.getElementById('tuition-info-strip'),
+    proRataCreditBanner: document.getElementById('pro-rata-credit-banner'),
+    proRataCreditText: document.getElementById('pro-rata-credit-text'),
     planGrid: document.getElementById('plan-grid'),
     voucherInput: document.getElementById('voucher-input'),
     btnApplyVoucher: document.getElementById('btn-apply-voucher'),
@@ -274,6 +285,8 @@
     priceDiscountRow: document.getElementById('price-discount-row'),
     priceDiscountLabel: document.getElementById('price-discount-label'),
     priceDiscountVal: document.getElementById('price-discount-val'),
+    priceCreditRow: document.getElementById('price-credit-row'),
+    priceCreditVal: document.getElementById('price-credit-val'),
     priceFinal: document.getElementById('price-final'),
     btnSubscribeWhatsapp: document.getElementById('btn-subscribe-whatsapp'),
     btnSubmitPaymentClaim: document.getElementById('btn-submit-payment-claim'),
@@ -870,6 +883,29 @@
         AUTH.checkIsAdmin().then((isAdmin) => {
           dom.btnAdminConsole.classList.toggle('hidden', !isAdmin);
         });
+      }
+      if (dom.btnTeacherPortal) {
+        AUTH.checkIsTeacher().then((isTeacher) => {
+          dom.btnTeacherPortal.classList.toggle('hidden', !isTeacher);
+        });
+      }
+
+      // Support 1-click Teacher Portal classroom projector launch (?classroom=1&book=<id>)
+      if (state.pendingClassroomBook && state.catalog && Array.isArray(state.catalog.books)) {
+        const targetId = state.pendingClassroomBook;
+        state.pendingClassroomBook = '';
+        const targetBook = state.catalog.books.find(
+          (b) => b.id === targetId && b.status === 'available'
+        );
+        if (targetBook) {
+          state.readingMode = 'manual';
+          syncHeaderControls();
+          if (dom.btnBackTeacher) {
+            dom.btnBackTeacher.classList.toggle('hidden', !state.classroomMode);
+          }
+          await openBook(targetBook);
+          return;
+        }
       }
     } catch (err) {
       dom.bookshelfGrid.innerHTML = `<p class="gate-error">Could not load library. Please refresh.</p>`;
@@ -2714,13 +2750,68 @@
     }
   }
 
+  function getActivePlanList() {
+    if (state.selectedPlanTab === 'tuition') {
+      return Array.isArray(CONFIG.tuitionPlans) ? CONFIG.tuitionPlans : [];
+    }
+    return Array.isArray(CONFIG.plans) ? CONFIG.plans : [];
+  }
+
   function getSelectedPlan() {
-    const plans = CONFIG.plans || [];
-    return plans.find((p) => p.id === state.selectedPlanId) || plans[plans.length - 1] || {
-      id: '1m',
-      label: '1 Month',
-      priceRm: 30,
-      days: 30,
+    const allPlans = [
+      ...(Array.isArray(CONFIG.plans) ? CONFIG.plans : []),
+      ...(Array.isArray(CONFIG.tuitionPlans) ? CONFIG.tuitionPlans : []),
+    ];
+    const tabList = getActivePlanList();
+    return (
+      tabList.find((p) => p.id === state.selectedPlanId) ||
+      allPlans.find((p) => p.id === state.selectedPlanId) ||
+      tabList[tabList.length - 1] ||
+      allPlans[0] || {
+        id: '1m',
+        label: '1 Month',
+        priceRm: 39,
+        days: 30,
+        category: 'app',
+      }
+    );
+  }
+
+  function estimateProRataUpgradeCredit(acct) {
+    if (!acct) return { eligible: false, remainingDays: 0, originalDays: 0, originalPaidRm: 0, unusedAppCreditRm: 0, existingBalanceRm: 0, totalCreditRm: 0 };
+    const existingBal = Math.max(0, Number(acct.appCreditBalanceRm || 0));
+    const expiresMs = acct.expiresAt ? new Date(acct.expiresAt).getTime() : 0;
+    const isLifetime = expiresMs > 0 && new Date(acct.expiresAt).getUTCFullYear() >= 2090;
+    const progType = acct.programmeType || 'app_only';
+    let remDays = 0;
+    let origDays = Number(acct.lastPaidDays || 0);
+    let origPaid = Number(acct.lastPaidAmountRm || 0);
+    let unused = 0;
+
+    if (!isLifetime && progType === 'app_only' && acct.subscriptionStatus === 'active' && expiresMs > Date.now()) {
+      remDays = Math.max(0, Math.floor((expiresMs - Date.now()) / 86400000));
+      if (origPaid <= 0 || origDays <= 0) {
+        const pn = String(acct.planName || '');
+        if (/12\s*Month/i.test(pn)) { origPaid = 349; origDays = 365; }
+        else if (/6\s*Month/i.test(pn)) { origPaid = 199; origDays = 180; }
+        else if (/3\s*Month/i.test(pn)) { origPaid = 109; origDays = 90; }
+        else if (/1\s*Month|Monthly/i.test(pn)) { origPaid = 39; origDays = 30; }
+      }
+      if (origPaid > 0 && origDays > 0 && remDays > 0) {
+        remDays = Math.min(remDays, origDays);
+        unused = Math.round(((remDays / origDays) * origPaid) * 100) / 100;
+      }
+    }
+
+    const totalCreditRm = Math.round((unused + existingBal) * 100) / 100;
+    return {
+      eligible: totalCreditRm > 0,
+      remainingDays: remDays,
+      originalDays: origDays,
+      originalPaidRm: origPaid,
+      unusedAppCreditRm: unused,
+      existingBalanceRm: existingBal,
+      totalCreditRm,
     };
   }
 
@@ -2747,8 +2838,17 @@
       }
     }
 
-    const finalAmount = Math.max(0, Math.round((original - discount) * 100) / 100);
-    return { original, discount, finalAmount, valid, reason };
+    const afterVoucher = Math.max(0, Math.round((original - discount) * 100) / 100);
+    let creditApplied = 0;
+    let creditInfo = null;
+    if (plan.category === 'tuition') {
+      creditInfo = estimateProRataUpgradeCredit(state.account);
+      if (creditInfo.eligible) {
+        creditApplied = Math.min(afterVoucher, creditInfo.totalCreditRm);
+      }
+    }
+    const finalAmount = Math.max(0, Math.round((afterVoucher - creditApplied) * 100) / 100);
+    return { original, discount, afterVoucher, creditApplied, creditInfo, finalAmount, valid, reason };
   }
 
   function buildWhatsAppLink(message) {
@@ -2756,14 +2856,33 @@
     return `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
   }
 
-  function renderPlanSelector() {
-    if (!dom.planGrid || !Array.isArray(CONFIG.plans)) return;
-    dom.planGrid.innerHTML = '';
+  function syncPlanTabUI() {
+    if (dom.planTabButtons && dom.planTabButtons.length) {
+      dom.planTabButtons.forEach((btn) => {
+        btn.setAttribute('aria-selected', String(btn.dataset.planTab === state.selectedPlanTab));
+      });
+    }
+    if (dom.tuitionInfoStrip) {
+      dom.tuitionInfoStrip.classList.toggle('hidden', state.selectedPlanTab !== 'tuition');
+    }
+  }
 
-    CONFIG.plans.forEach((plan) => {
+  function renderPlanSelector() {
+    syncPlanTabUI();
+    if (!dom.planGrid) return;
+    const list = getActivePlanList();
+    if (!list.some((p) => p.id === state.selectedPlanId) && list.length) {
+      state.selectedPlanId = state.selectedPlanTab === 'tuition' ? list[0].id : list[list.length - 1].id;
+    }
+
+    dom.planGrid.innerHTML = '';
+    dom.planGrid.classList.toggle('is-tuition-grid', state.selectedPlanTab === 'tuition');
+
+    list.forEach((plan) => {
+      const isTuition = plan.category === 'tuition';
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'plan-option';
+      btn.className = `plan-option${isTuition ? ' is-tuition' : ''}`;
       btn.setAttribute('role', 'radio');
       btn.setAttribute('aria-checked', String(plan.id === state.selectedPlanId));
 
@@ -2773,13 +2892,23 @@
 
       const priceEl = document.createElement('span');
       priceEl.className = 'plan-opt-price';
-      priceEl.textContent = `RM ${plan.priceRm}`;
+      priceEl.textContent = `RM ${plan.priceRm}${isTuition ? '/mo' : ''}`;
 
       const subEl = document.createElement('span');
       subEl.className = 'plan-opt-sub';
-      subEl.textContent = `RM ${Number(plan.perMonthRm).toFixed(2).replace(/\.00$/, '')}/mo`;
+      subEl.textContent = isTuition
+        ? `${plan.shortLabel} • RM ${Number(plan.perSessionRm).toFixed(2).replace(/\.00$/, '')}/session`
+        : `RM ${Number(plan.perMonthRm).toFixed(2).replace(/\.00$/, '')}/mo`;
 
       btn.append(nameEl, priceEl, subEl);
+
+      if (isTuition && plan.includes) {
+        const incEl = document.createElement('span');
+        incEl.className = 'plan-opt-includes';
+        incEl.textContent = plan.includes;
+        btn.appendChild(incEl);
+      }
+
       if (plan.badge) {
         const badgeEl = document.createElement('span');
         badgeEl.className = 'plan-opt-badge';
@@ -2799,10 +2928,28 @@
 
   function updatePriceSummary() {
     const plan = getSelectedPlan();
+    const isTuition = plan.category === 'tuition';
     const calc = computeDiscountedPricing(plan, state.appliedVoucher);
 
-    if (dom.pricePlanName) dom.pricePlanName.textContent = `${plan.label} Family Pass`;
+    if (dom.pricePlanName) {
+      dom.pricePlanName.textContent = isTuition
+        ? `${plan.label} (${plan.shortLabel})`
+        : `${plan.label} Family Pass`;
+    }
     if (dom.priceOriginal) dom.priceOriginal.textContent = `RM ${calc.original.toFixed(2)}`;
+
+    if (dom.proRataCreditBanner && dom.proRataCreditText) {
+      const showCredit = isTuition && calc.creditInfo && calc.creditInfo.eligible;
+      dom.proRataCreditBanner.classList.toggle('hidden', !showCredit);
+      if (showCredit) {
+        const info = calc.creditInfo;
+        const rolloverRm = Math.max(0, Math.round((info.totalCreditRm - calc.creditApplied) * 100) / 100);
+        dom.proRataCreditText.textContent =
+          `Active App Credit Detected: ${info.remainingDays > 0 ? `${info.remainingDays} unused days` : 'Saved balance'} ` +
+          `≈ RM ${info.totalCreditRm.toFixed(2)} offset applied to Month 1` +
+          `${rolloverRm > 0 ? ` (RM ${rolloverRm.toFixed(2)} rolls over to Month 2)` : ''}. No cash refunds.`;
+      }
+    }
 
     if (state.appliedVoucher && !calc.valid && calc.reason) {
       if (dom.voucherFeedback) {
@@ -2825,6 +2972,12 @@
     if (dom.priceDiscountVal) {
       dom.priceDiscountVal.textContent = `-RM ${calc.discount.toFixed(2)}`;
     }
+    if (dom.priceCreditRow) {
+      dom.priceCreditRow.classList.toggle('hidden', calc.creditApplied <= 0);
+    }
+    if (dom.priceCreditVal) {
+      dom.priceCreditVal.textContent = `-RM ${calc.creditApplied.toFixed(2)}`;
+    }
     if (dom.priceFinal) {
       dom.priceFinal.textContent = `RM ${calc.finalAmount.toFixed(2)}`;
     }
@@ -2832,13 +2985,21 @@
     const email = (state.account && state.account.email) || '(my Google email)';
     const voucherNote =
       state.appliedVoucher && calc.valid ? `\nVoucher: ${state.appliedVoucher.code} (-RM ${calc.discount.toFixed(2)})` : '';
-    const waText =
-      `Hi TigaTales™! I would like to subscribe:\n` +
-      `• Email: ${email}\n` +
-      `• Plan: ${plan.label} (RM ${calc.original.toFixed(2)})` +
-      `${voucherNote}\n` +
-      `• Total Payable: RM ${calc.finalAmount.toFixed(2)}\n` +
-      `Please share payment details / activate my family account.`;
+    const creditNote =
+      calc.creditApplied > 0 ? `\nEst. Pro-Rata App Credit: -RM ${calc.creditApplied.toFixed(2)}` : '';
+    const waText = isTuition
+      ? `Hi TigaTales™! I would like to enrol in Reading & Writing Tuition (App included FREE):\n` +
+        `• Email: ${email}\n` +
+        `• Programme: ${plan.label} — ${plan.shortLabel} (RM ${calc.original.toFixed(2)}/mo)` +
+        `${voucherNote}${creditNote}\n` +
+        `• Est. Month 1 Payable: RM ${calc.finalAmount.toFixed(2)}\n` +
+        `Please share available class slots and confirm my enrolment.`
+      : `Hi TigaTales™! I would like to subscribe:\n` +
+        `• Email: ${email}\n` +
+        `• Plan: ${plan.label} (RM ${calc.original.toFixed(2)})` +
+        `${voucherNote}\n` +
+        `• Total Payable: RM ${calc.finalAmount.toFixed(2)}\n` +
+        `Please share payment details / activate my family account.`;
 
     if (dom.btnSubscribeWhatsapp) {
       dom.btnSubscribeWhatsapp.href = buildWhatsAppLink(waText);
@@ -3364,6 +3525,21 @@
         });
       });
     }
+    if (dom.planTabButtons && dom.planTabButtons.length) {
+      dom.planTabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextTab = btn.dataset.planTab === 'tuition' ? 'tuition' : 'app';
+          if (state.selectedPlanTab === nextTab) return;
+          state.selectedPlanTab = nextTab;
+          const list = getActivePlanList();
+          if (list.length) {
+            state.selectedPlanId = nextTab === 'tuition' ? list[0].id : list[list.length - 1].id;
+          }
+          renderPlanSelector();
+          updatePriceSummary();
+        });
+      });
+    }
     if (dom.btnApplyVoucher) {
       dom.btnApplyVoucher.addEventListener('click', applyVoucherCode);
     }
@@ -3385,6 +3561,8 @@
           originalAmountRm: calc.original,
           voucherCode: state.appliedVoucher && calc.valid ? state.appliedVoucher.code : '',
           discountRm: calc.valid ? calc.discount : 0,
+          creditAppliedRm: calc.creditApplied || 0,
+          revenueCategory: plan.category || 'app',
           finalAmountRm: calc.finalAmount,
           email: (state.account && state.account.email) || '',
         });
@@ -3531,6 +3709,17 @@
   }
 
   async function init() {
+    // Detect Teacher Portal classroom launch params (?classroom=1&book=<bookId>)
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      if (qs.get('classroom') === '1') {
+        state.classroomMode = true;
+        state.pendingClassroomBook = qs.get('book') || '';
+      }
+    } catch {
+      // Ignore malformed query string
+    }
+
     // Stamp current version badge across Gate, Library, Reader & Account modal
     if (CONFIG.appVersion) {
       dom.versionBadges.forEach((el) => {

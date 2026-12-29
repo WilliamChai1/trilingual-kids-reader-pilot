@@ -24,7 +24,7 @@ jobs:
       - name: Stage public PWA files only (exclude /archive, /scripts, /supabase, /colab)
         run: |
           mkdir -p _site
-          cp index.html admin.html privacy.html terms.html config.js manifest.webmanifest sw.js _site/
+          cp index.html admin.html teacher.html privacy.html terms.html config.js manifest.webmanifest sw.js _site/
           cp -r css js data assets _site/
           touch _site/.nojekyll
           # Safety assertion: ensure private archive, SQL, scripts, colab, .agents, GEMINI.md, or EPUB files are never deployed

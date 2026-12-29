@@ -286,6 +286,12 @@
             expiresAt: reg.expires_at || null,
             activeDevices: reg.active_devices || 1,
             maxDevices: reg.max_devices || 2,
+            childName: reg.child_name || '',
+            programmeType: reg.programme_type || 'app_only',
+            appCreditBalanceRm: Number(reg.app_credit_balance_rm || 0),
+            lastPaidPlanId: reg.last_paid_plan_id || '',
+            lastPaidAmountRm: Number(reg.last_paid_amount_rm || 0),
+            lastPaidDays: Number(reg.last_paid_days || 0),
           };
         }
         return {
@@ -296,6 +302,12 @@
           planName: (reg && reg.plan_name) || '7-Day Free Trial',
           createdAt: (reg && reg.created_at) || user?.created_at || null,
           expiresAt: (reg && reg.expires_at) || null,
+          childName: (reg && reg.child_name) || '',
+          programmeType: (reg && reg.programme_type) || 'app_only',
+          appCreditBalanceRm: Number((reg && reg.app_credit_balance_rm) || 0),
+          lastPaidPlanId: (reg && reg.last_paid_plan_id) || '',
+          lastPaidAmountRm: Number((reg && reg.last_paid_amount_rm) || 0),
+          lastPaidDays: Number((reg && reg.last_paid_days) || 0),
         };
       } catch (err) {
         console.error('Device registration RPC error:', err);
@@ -307,6 +319,8 @@
           createdAt: user?.created_at || null,
           activeDevices: 1,
           maxDevices: 2,
+          programmeType: 'app_only',
+          appCreditBalanceRm: 0,
         };
       }
     }
@@ -337,6 +351,12 @@
         expiresAt: data.expires_at || null,
         activeDevices: data.active_devices || 1,
         maxDevices: data.max_devices || 2,
+        childName: data.child_name || '',
+        programmeType: data.programme_type || 'app_only',
+        appCreditBalanceRm: Number(data.app_credit_balance_rm || 0),
+        lastPaidPlanId: data.last_paid_plan_id || '',
+        lastPaidAmountRm: Number(data.last_paid_amount_rm || 0),
+        lastPaidDays: Number(data.last_paid_days || 0),
       };
     }
 
@@ -360,6 +380,12 @@
         planName: data.plan_name || '7-Day Free Trial',
         createdAt: data.created_at || user?.created_at || null,
         expiresAt: data.expires_at || null,
+        childName: data.child_name || '',
+        programmeType: data.programme_type || 'app_only',
+        appCreditBalanceRm: Number(data.app_credit_balance_rm || 0),
+        lastPaidPlanId: data.last_paid_plan_id || '',
+        lastPaidAmountRm: Number(data.last_paid_amount_rm || 0),
+        lastPaidDays: Number(data.last_paid_days || 0),
       };
     }
 
@@ -567,7 +593,17 @@
     return localClaim;
   }
 
-  async function submitPaymentClaim({ planId, planLabel, originalAmountRm, voucherCode = '', discountRm = 0, finalAmountRm, email = '' }) {
+  async function submitPaymentClaim({
+    planId,
+    planLabel,
+    originalAmountRm,
+    voucherCode = '',
+    discountRm = 0,
+    creditAppliedRm = 0,
+    revenueCategory = 'app',
+    finalAmountRm,
+    email = '',
+  }) {
     const now = new Date();
     const deadline = new Date(now.getTime() + 24 * 60 * 60 * 1000);
     const claim = {
@@ -576,6 +612,8 @@
       originalAmountRm,
       voucherCode,
       discountRm,
+      creditAppliedRm: Number(creditAppliedRm || 0),
+      revenueCategory: revenueCategory || 'app',
       finalAmountRm,
       status: 'pending',
       submittedAt: now.toISOString(),
@@ -590,7 +628,7 @@
         const uid = sess?.session?.user?.id;
         const userEmail = email || sess?.session?.user?.email || '';
         if (uid) {
-          await sb.from('payment_claims').insert({
+          const payload = {
             user_id: uid,
             email: userEmail,
             plan_id: planId,
@@ -598,11 +636,20 @@
             original_amount_rm: originalAmountRm,
             voucher_code: voucherCode || null,
             discount_rm: discountRm,
+            credit_applied_rm: claim.creditAppliedRm,
+            revenue_category: claim.revenueCategory,
             final_amount_rm: finalAmountRm,
             status: 'pending',
             submitted_at: claim.submittedAt,
             approval_deadline_at: claim.approvalDeadlineAt,
-          });
+          };
+          const { error } = await sb.from('payment_claims').insert(payload);
+          if (error) {
+            // Fallback if tuition_v4.sql columns haven't been run yet
+            delete payload.credit_applied_rm;
+            delete payload.revenue_category;
+            await sb.from('payment_claims').insert(payload);
+          }
         }
       } catch {
         // Non-fatal if payment_claims table not created yet
@@ -696,6 +743,29 @@
     return data;
   }
 
+  async function checkIsTeacher() {
+    if (!isSupabaseMode()) return false;
+    try {
+      const sb = getClient();
+      const { data: sess } = await sb.auth.getSession();
+      if (!sess?.session) return false;
+      const { data, error } = await sb.rpc('is_tigatales_teacher');
+      return !error && data === true;
+    } catch {
+      return false;
+    }
+  }
+
+  async function callTeacherRpc(fnName, params = {}) {
+    if (!isSupabaseMode()) {
+      throw new Error('Supabase mode is required for Teacher Portal.');
+    }
+    const sb = getClient();
+    const { data, error } = await sb.rpc(fnName, params);
+    if (error) throw error;
+    return data;
+  }
+
   function onSignedIn(callback) {
     if (!isSupabaseMode() || typeof callback !== 'function') return;
     const sb = getClient();
@@ -726,5 +796,7 @@
     getSessionUser,
     checkIsAdmin,
     callAdminRpc,
+    checkIsTeacher,
+    callTeacherRpc,
   });
 })();

@@ -730,7 +730,9 @@ body {
 }
 
 @media (max-width: 900px) {
-  .kpi-grid {
+  .kpi-grid,
+  .kpi-grid-6,
+  .kpi-grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -740,6 +742,151 @@ body {
 
   .grid-3,
   .invoice-meta-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .span-2 {
+    grid-column: span 1;
+  }
+}
+
+/* ==========================================================================
+   TigaTales™ v2.9.0 — Combined P&L, Tuition & Teacher Payroll Styles
+   ========================================================================== */
+
+.kpi-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kpi-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kpi-profit {
+  background: #f2f9f5;
+  border-color: #9fc9b2;
+}
+
+.kpi-val,
+.data-table td.num,
+.data-table th.num,
+.margin-preview-bar {
+  font-variant-numeric: tabular-nums;
+}
+
+.data-table th.num,
+.data-table td.num {
+  text-align: right;
+}
+
+.pill-blue {
+  background: #eff6ff;
+  color: #1e40af;
+}
+
+.section-head-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.section-head-inline .card-title {
+  margin: 0;
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.mb-18 {
+  margin-bottom: 18px;
+}
+
+.p-12 {
+  padding: 12px;
+}
+
+.table-title-row {
+  padding: 12px 14px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-title-row h3 {
+  margin: 0;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+}
+
+.sale-credit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.grow-input {
+  flex: 1;
+  min-width: 220px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.align-end-self {
+  align-self: end;
+}
+
+.session-mini-input {
+  width: 78px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-soft);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.inline-label-sm {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+@media (max-width: 900px) {
+  .kpi-grid-6,
+  .kpi-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .span-2 {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 520px) {
+  .kpi-grid-6,
+  .kpi-grid-4 {
     grid-template-columns: 1fr;
   }
 }

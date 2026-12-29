@@ -22,8 +22,16 @@
     h2 { font-family: 'Fredoka', sans-serif; font-size: 1.18rem; margin: 22px 0 8px; color: var(--leaf); }
     p, li { color: var(--ink); font-size: 0.96rem; }
     ul { padding-left: 20px; }
+    .callout { background: #f2f9f5; border: 1.5px solid #bfe0ce; border-left: 5px solid var(--leaf); border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+    .callout strong { color: #1f5c41; }
+    .formula { display: block; margin: 8px 0; padding: 10px 12px; background: #ffffff; border: 1px dashed #9fc9b2; border-radius: 8px; font-weight: 800; font-size: 0.9rem; color: #1f5c41; }
+    .plan-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.92rem; }
+    .plan-table th, .plan-table td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
+    .plan-table th { background: #f7f1e7; font-weight: 800; }
+    .plan-table td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
     .back { display: inline-block; margin-top: 24px; color: var(--leaf); font-weight: 800; text-decoration: none; }
     .back:hover { text-decoration: underline; }
+    @media (max-width: 520px) { main { padding: 20px 16px; } .plan-table { font-size: 0.84rem; } .plan-table th, .plan-table td { padding: 7px 8px; } }
   </style>
 </head>
 <body>
@@ -33,24 +41,68 @@
       <span><span class="tiga">Tiga</span>Tales<sup>™</sup></span>
     </a>
     <h1>Terms of Service</h1>
-    <p class="updated">Last updated: December 2026</p>
+    <p class="updated">Last updated: December 2026 • Version v2.9.0</p>
 
-    <p>By accessing or using <strong>TigaTales™</strong>, you agree to these Terms of Service on behalf of your family.</p>
+    <p>By accessing or using <strong>TigaTales™</strong> (the digital trilingual reader app, printable writing workbooks, or physical Reading &amp; Writing Tuition Programmes), you agree to these Terms of Service on behalf of your family.</p>
 
     <h2>1. Family Account &amp; 2-Device Limit</h2>
     <p>Each TigaTales™ account is intended for personal, non-commercial household use by a single family across up to <strong>2 active devices</strong> at the same time (for example, a parent's smartphone and a child's tablet). Signing in on a 3rd device automatically signs out the oldest active device.</p>
 
-    <h2>2. Free Trial &amp; Subscription</h2>
-    <p>New parent accounts receive a complimentary 7-day trial to explore available trilingual storybooks. Continued access after the trial period requires an active monthly subscription.</p>
+    <h2>2A. App-Only Digital Subscriptions</h2>
+    <p>New parent accounts receive a complimentary <strong>7-day free trial</strong> to explore available trilingual storybooks. All paid subscription periods expire at <strong>12:00 AM MYT</strong> on the day after the final day of your plan.</p>
+    <table class="plan-table">
+      <thead>
+        <tr><th>App-Only Plan</th><th>Access Period</th><th class="num">Standard Fee</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1 Month Family Pass</td><td>30 days</td><td class="num">RM 39.00</td></tr>
+        <tr><td>3 Months Family Pass</td><td>90 days</td><td class="num">RM 109.00</td></tr>
+        <tr><td>6 Months Family Pass</td><td>180 days</td><td class="num">RM 199.00</td></tr>
+        <tr><td>12 Months Family Pass</td><td>365 days</td><td class="num">RM 349.00</td></tr>
+      </tbody>
+    </table>
+    <p>Promotional voucher discounts, when validly applied before payment, reduce the net amount payable. Standard list rates may be revised for future renewals with reasonable advance notice.</p>
+
+    <h2>2B. Physical Reading &amp; Writing Tuition Programmes</h2>
+    <p>Optional small-group physical classes guide students through TigaTales™ trilingual stories (UK English, Bahasa Malaysia, and Simplified Mandarin) alongside structured handwriting practice.</p>
+    <table class="plan-table">
+      <thead>
+        <tr><th>Tuition Programme</th><th>Schedule &amp; Duration</th><th class="num">Monthly Fee</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Once-Weekly Tuition</td><td>1× / week × 90 mins (4 sessions / 6 hrs per month)</td><td class="num">RM 240.00</td></tr>
+        <tr><td>Twice-Weekly Mastery</td><td>2× / week × 90 mins (8 sessions / 12 hrs per month)</td><td class="num">RM 420.00</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>Complimentary App Access Included:</strong> While your child's physical tuition enrolment remains active and paid, your family receives <strong>free TigaTales™ App access</strong> (worth RM 39/month) plus printed A4 lesson workbooks used in class.</li>
+      <li><strong>Attendance &amp; Replacement Classes:</strong> Please notify your teacher or WhatsApp support at least <strong>24 hours in advance</strong> if your child cannot attend a scheduled session so a replacement slot (subject to availability within the same month) can be arranged. Unannounced absences are non-refundable.</li>
+      <li><strong>Ending or Pausing Tuition:</strong> Complimentary App access concludes at the end of the final paid tuition cycle (12:00 AM MYT) unless you continue on an App-Only plan or hold unused App credit days.</li>
+    </ul>
+
+    <h2 id="tuition-upgrade">2C. Upgrading from App-Only to Physical Tuition (Pro-Rata Credit Offset)</h2>
+    <p>Because families enrolled in physical tuition receive the TigaTales™ App for free, active paid App-Only subscribers (1-month, 3-month, 6-month, or 12-month plans) who switch to Once-Weekly or Twice-Weekly Tuition receive a fair <strong>pro-rata credit offset</strong> for their unused pre-paid App days.</p>
+
+    <div class="callout">
+      <strong>Pro-Rata Credit Formula (Strictly No Cash Refunds):</strong>
+      <span class="formula">Unused App Credit (RM) = (Remaining Full Unused Days ÷ Original Plan Days) × Actual Net Amount Paid (after vouchers)</span>
+      <ul>
+        <li><strong>Automatic Bill Offset:</strong> Your calculated unused credit is deducted directly from your first Tuition Programme bill. If your remaining credit (for example, from an active 6-month or 12-month App plan) exceeds Month 1's tuition fee, the remaining credit balance <strong>rolls over automatically</strong> to offset your next Tuition bill(s).</li>
+        <li><strong>No Cash Refunds:</strong> Unused App-Only balances are non-refundable and cannot be redeemed for cash or transferred to third parties.</li>
+        <li><strong>If You Stop Tuition Early:</strong> If a family discontinues physical tuition before exhausting a rolled-over App credit balance, any remaining unapplied credit converts back into pro-rata <strong>App-Only access days</strong> (snapped to 12:00 AM MYT).</li>
+        <li><strong>7-Day Free Trials &amp; Complimentary Passes:</strong> Free trials and complimentary Lifetime VIP passes have RM 0 pre-paid balance and therefore carry RM 0 pro-rata monetary credit.</li>
+        <li><strong>Verification Before Payment:</strong> Any credit estimate shown in the App is verified by our founder admin against your actual payment record before issuing your final tuition balance.</li>
+      </ul>
+    </div>
 
     <h2>3. Intellectual Property</h2>
-    <p>All TigaTales™ storybooks, trilingual text, illustrations, audio narrations, software, and the TigaTales™ name and 3-page storybook logo are original intellectual property protected by copyright and trademark law. You may not copy, download, redistribute, resell, or publicly repost any story content or audio files.</p>
+    <p>All TigaTales™ storybooks, trilingual text, illustrations, SVG animations, audio narrations, printable A4 workbooks, software, and the TigaTales™ name and 3-page storybook logo are original intellectual property created by <strong>Ph. William Chai Yee Sian</strong> and protected by copyright and trademark law. Printed tuition workbooks are for the enrolled child's personal study only. You may not copy, redistribute, resell, or publicly repost any story content, workbooks, or audio files.</p>
 
     <h2>4. Acceptable Use</h2>
-    <p>Sharing login credentials publicly or attempting to bypass streaming and device-limit controls may result in suspension of access.</p>
+    <p>Sharing login credentials publicly or attempting to bypass streaming, teacher-portal permissions, and device-limit controls may result in suspension of access.</p>
 
-    <h2>5. Changes</h2>
-    <p>We may update these terms as we add new storybooks and features to the TigaTales™ library.</p>
+    <h2>5. Changes &amp; Contact</h2>
+    <p>We may update these terms as new storybooks, grades, and tuition centres are added. For enrolment, voucher, or upgrade credit enquiries, WhatsApp us at <strong>+6011-1099 0693</strong> or email <strong>tigatales.support@gmail.com</strong>.</p>
 
     <a class="back" href="./">← Back to TigaTales™</a>
   </main>

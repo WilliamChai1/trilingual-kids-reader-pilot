@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trilingual-reader-pilot-v26';
+const CACHE_NAME = 'trilingual-reader-pilot-v27';
 
 const APP_SHELL = [
   './',
@@ -43,13 +43,17 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Only cache same-origin public PWA assets; never intercept Supabase, archive, or admin paths
+  // Only cache same-origin public PWA assets; never intercept Supabase, archive, admin, or teacher paths
   if (url.origin !== self.location.origin) return;
   if (
     url.pathname.includes('/archive/') ||
     url.pathname.includes('/supabase/') ||
     url.pathname.includes('admin.html') ||
-    url.pathname.includes('/js/admin.js')
+    url.pathname.includes('/js/admin.js') ||
+    url.pathname.includes('/css/admin.css') ||
+    url.pathname.includes('teacher.html') ||
+    url.pathname.includes('/js/teacher.js') ||
+    url.pathname.includes('/css/teacher.css')
   ) {
     return;
   }

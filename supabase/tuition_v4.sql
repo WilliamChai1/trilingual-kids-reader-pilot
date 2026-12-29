@@ -1,0 +1,1431 @@
+-- ============================================================================
+-- TigaTales™ v2.9.0 — Tuition Programmes, Pro-Rata Upgrade Credit,
+-- Synchronized Teacher Portal & Payroll System (Non-Breaking Migration)
+-- ============================================================================
+-- HOW TO RUN (One-time, ~15 seconds):
+-- 1. Open your TigaTales Supabase Dashboard (ygsfhlhsahjfvmmhpxoe) -> SQL Editor -> New Query
+-- 2. Paste this entire file and click RUN.
+-- 3. Safe & idempotent: preserves ALL existing admin_users, profiles, Lifetime VIPs,
+--    vouchers, sales_transactions, reading_progress, and device_sessions!
+--
+-- SECURITY GUARANTEE:
+-- - Every admin RPC verifies `public.is_tigatales_admin()` server-side in Postgres.
+-- - Every teacher RPC verifies `public.is_tigatales_teacher()` server-side in Postgres
+--   and restricts regular teachers strictly to their OWN assigned classes/students.
+-- - All new tables have RLS enabled with zero direct public/client SELECT policies.
+-- ============================================================================
+
+-- 1. Extend public.profiles for Tuition Programme & Pro-Rata App Credit tracking
+alter table public.profiles
+  add column if not exists child_name text,
+  add column if not exists programme_type text not null default 'app_only',
+  add column if not exists app_credit_balance_rm numeric(10, 2) not null default 0,
+  add column if not exists last_paid_plan_id text,
+  add column if not exists last_paid_amount_rm numeric(10, 2) not null default 0,
+  add column if not exists last_paid_days integer not null default 0,
+  add column if not exists last_plan_started_at timestamptz;
+
+do $$
+begin
+  alter table public.profiles
+    add constraint profiles_programme_type_check
+    check (programme_type in ('app_only', 'tuition_1x', 'tuition_2x'));
+exception when duplicate_object then null;
+end $$;
+
+-- 2. Extend public.payment_claims & public.sales_transactions
+alter table public.payment_claims
+  add column if not exists credit_applied_rm numeric(10, 2) not null default 0,
+  add column if not exists revenue_category text not null default 'app';
+
+do $$
+begin
+  alter table public.payment_claims
+    add constraint payment_claims_revenue_category_check
+    check (revenue_category in ('app', 'tuition'));
+exception when duplicate_object then null;
+end $$;
+
+alter table public.sales_transactions
+  add column if not exists credit_applied_rm numeric(10, 2) not null default 0,
+  add column if not exists revenue_category text not null default 'app';
+
+do $$
+begin
+  alter table public.sales_transactions
+    add constraint sales_transactions_revenue_category_check
+    check (revenue_category in ('app', 'tuition'));
+exception when duplicate_object then null;
+end $$;
+
+-- Allow 'direct_cash' channel alongside existing channels
+do $$
+declare
+  v_cname text;
+begin
+  for v_cname in
+    select conname
+    from pg_constraint
+    where conrelid = 'public.sales_transactions'::regclass
+      and contype = 'c'
+      and pg_get_constraintdef(oid) ilike '%payment_channel%'
+  loop
+    execute format('alter table public.sales_transactions drop constraint %I', v_cname);
+  end loop;
+end $$;
+
+alter table public.sales_transactions
+  add constraint sales_transactions_payment_channel_check
+  check (payment_channel in ('dekaixuan_fpx', 'dekaixuan_card', 'direct_duitnow', 'direct_cash'));
+
+-- 3. Seed & Adjust Starter Vouchers for RM 39/109/199/349 App + RM 240/420 Tuition
+insert into public.vouchers (code, label, discount_type, discount_value, max_discount_rm, min_spend_rm, max_uses, is_active)
+values
+  ('LAUNCH20',  '20% Launch Offer (6M/12M/Tuition)', 'percent', 20, 70,  199, null, true),
+  ('TUITION30', 'RM 30 Off Reading & Writing Tuition', 'fixed', 30, 30,  240, null, true),
+  ('TUITION40', 'RM 40 Off Twice-Weekly Tuition',      'fixed', 40, 40,  400, null, true)
+on conflict (code) do nothing;
+
+update public.vouchers
+set max_discount_rm = 105, updated_at = now()
+where upper(code) = 'FOUNDER30' and coalesce(max_discount_rm, 0) < 105;
+
+update public.vouchers
+set max_discount_rm = 42, updated_at = now()
+where upper(code) = 'LAUNCH10' and coalesce(max_discount_rm, 0) < 42;
+
+-- 4. Update Session RPCs to Return Tuition Programme & Credit Metadata
+create or replace function public.register_device_session(
+  p_device_id text,
+  p_device_label text default 'Web Browser'
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_profile public.profiles%rowtype;
+  v_kicked integer := 0;
+  v_active_count integer := 0;
+begin
+  if v_uid is null then
+    return jsonb_build_object('ok', false, 'reason', 'unauthenticated');
+  end if;
+
+  select * into v_profile from public.profiles where id = v_uid;
+
+  if not found then
+    insert into public.profiles (id, email, expires_at)
+    select id, coalesce(email, ''), public.myt_end_midnight(now(), 7)
+    from auth.users where id = v_uid
+    returning * into v_profile;
+  end if;
+
+  if v_profile.subscription_status = 'expired' or v_profile.expires_at < now() then
+    return jsonb_build_object(
+      'ok', false,
+      'reason', 'subscription_expired',
+      'subscription_status', 'expired',
+      'plan_name', v_profile.plan_name,
+      'created_at', v_profile.created_at,
+      'expires_at', v_profile.expires_at,
+      'child_name', v_profile.child_name,
+      'programme_type', v_profile.programme_type,
+      'app_credit_balance_rm', v_profile.app_credit_balance_rm,
+      'last_paid_plan_id', v_profile.last_paid_plan_id,
+      'last_paid_amount_rm', v_profile.last_paid_amount_rm,
+      'last_paid_days', v_profile.last_paid_days
+    );
+  end if;
+
+  insert into public.device_sessions (user_id, device_id, device_label, last_seen_at)
+  values (v_uid, p_device_id, left(coalesce(p_device_label, 'Web Browser'), 60), now())
+  on conflict (user_id, device_id)
+  do update set
+    device_label = excluded.device_label,
+    last_seen_at = now();
+
+  with ranked as (
+    select id, row_number() over (order by last_seen_at desc, created_at desc) as rn
+    from public.device_sessions
+    where user_id = v_uid
+  ),
+  deleted as (
+    delete from public.device_sessions
+    where id in (select id from ranked where rn > v_profile.max_devices)
+    returning id
+  )
+  select count(*) into v_kicked from deleted;
+
+  select count(*) into v_active_count from public.device_sessions where user_id = v_uid;
+
+  return jsonb_build_object(
+    'ok', true,
+    'kicked_oldest', v_kicked > 0,
+    'active_devices', v_active_count,
+    'max_devices', v_profile.max_devices,
+    'subscription_status', v_profile.subscription_status,
+    'plan_name', v_profile.plan_name,
+    'created_at', v_profile.created_at,
+    'expires_at', v_profile.expires_at,
+    'child_name', v_profile.child_name,
+    'programme_type', v_profile.programme_type,
+    'app_credit_balance_rm', v_profile.app_credit_balance_rm,
+    'last_paid_plan_id', v_profile.last_paid_plan_id,
+    'last_paid_amount_rm', v_profile.last_paid_amount_rm,
+    'last_paid_days', v_profile.last_paid_days
+  );
+end;
+$$;
+
+create or replace function public.verify_device_session(p_device_id text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_profile public.profiles%rowtype;
+  v_exists boolean := false;
+  v_active_count integer := 0;
+begin
+  if v_uid is null then
+    return jsonb_build_object('valid', false, 'reason', 'unauthenticated');
+  end if;
+
+  select * into v_profile from public.profiles where id = v_uid;
+  if not found or v_profile.subscription_status = 'expired' or v_profile.expires_at < now() then
+    return jsonb_build_object(
+      'valid', false,
+      'reason', 'subscription_expired',
+      'plan_name', coalesce(v_profile.plan_name, '7-Day Free Trial'),
+      'created_at', coalesce(v_profile.created_at, now()),
+      'expires_at', coalesce(v_profile.expires_at, now()),
+      'child_name', v_profile.child_name,
+      'programme_type', coalesce(v_profile.programme_type, 'app_only'),
+      'app_credit_balance_rm', coalesce(v_profile.app_credit_balance_rm, 0),
+      'last_paid_plan_id', v_profile.last_paid_plan_id,
+      'last_paid_amount_rm', coalesce(v_profile.last_paid_amount_rm, 0),
+      'last_paid_days', coalesce(v_profile.last_paid_days, 0)
+    );
+  end if;
+
+  update public.device_sessions
+  set last_seen_at = now()
+  where user_id = v_uid and device_id = p_device_id;
+
+  v_exists := found;
+  if not v_exists then
+    return jsonb_build_object('valid', false, 'reason', 'device_limit_kicked');
+  end if;
+
+  select count(*) into v_active_count from public.device_sessions where user_id = v_uid;
+
+  return jsonb_build_object(
+    'valid', true,
+    'active_devices', v_active_count,
+    'max_devices', v_profile.max_devices,
+    'subscription_status', v_profile.subscription_status,
+    'plan_name', v_profile.plan_name,
+    'created_at', v_profile.created_at,
+    'expires_at', v_profile.expires_at,
+    'child_name', v_profile.child_name,
+    'programme_type', v_profile.programme_type,
+    'app_credit_balance_rm', v_profile.app_credit_balance_rm,
+    'last_paid_plan_id', v_profile.last_paid_plan_id,
+    'last_paid_amount_rm', v_profile.last_paid_amount_rm,
+    'last_paid_days', v_profile.last_paid_days
+  );
+end;
+$$;
+
+-- 5. Tuition, Teacher Roster, Classes, Enrollments & Payroll Tables
+create table if not exists public.teachers (
+  id uuid primary key default gen_random_uuid(),
+  email text not null unique,
+  full_name text not null,
+  phone text,
+  pay_type text not null default 'hourly' check (pay_type in ('hourly', 'per_session')),
+  base_rate_rm numeric(10, 2) not null default 60.00 check (base_rate_rm >= 0),
+  per_student_bonus_rm numeric(10, 2) not null default 0.00 check (per_student_bonus_rm >= 0),
+  is_active boolean not null default true,
+  notes text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.tuition_classes (
+  id uuid primary key default gen_random_uuid(),
+  class_name text not null,
+  age_group text not null default '4-6',
+  programme_type text not null default 'tuition_1x' check (programme_type in ('tuition_1x', 'tuition_2x')),
+  schedule_label text not null default 'Sat 9:30–11:00 AM',
+  teacher_id uuid references public.teachers(id) on delete set null,
+  room_cost_per_session_rm numeric(10, 2) not null default 0,
+  is_active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.tuition_enrollments (
+  id uuid primary key default gen_random_uuid(),
+  student_user_id uuid references public.profiles(id) on delete set null,
+  parent_email text not null,
+  student_name text not null,
+  class_id uuid references public.tuition_classes(id) on delete set null,
+  teacher_id uuid references public.teachers(id) on delete set null,
+  programme_type text not null default 'tuition_1x' check (programme_type in ('tuition_1x', 'tuition_2x')),
+  monthly_fee_rm numeric(10, 2) not null default 240.00,
+  status text not null default 'active' check (status in ('active', 'paused', 'ended')),
+  notes text,
+  enrolled_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists idx_tuition_enrollments_lookup
+  on public.tuition_enrollments (teacher_id, class_id, status);
+
+create table if not exists public.teaching_sessions (
+  id uuid primary key default gen_random_uuid(),
+  teacher_id uuid not null references public.teachers(id) on delete cascade,
+  class_id uuid references public.tuition_classes(id) on delete set null,
+  session_date date not null default ((now() at time zone 'Asia/Kuala_Lumpur')::date),
+  duration_minutes integer not null default 90 check (duration_minutes between 15 and 480),
+  book_id text,
+  book_title text,
+  student_count integer not null default 0,
+  attendance jsonb not null default '[]'::jsonb,
+  lesson_notes text,
+  pay_type_snapshot text not null default 'hourly',
+  base_rate_snapshot_rm numeric(10, 2) not null default 0,
+  per_student_bonus_snapshot_rm numeric(10, 2) not null default 0,
+  bonus_rm numeric(10, 2) not null default 0,
+  computed_wage_rm numeric(10, 2) not null default 0,
+  wage_status text not null default 'pending' check (wage_status in ('pending', 'approved', 'paid', 'rejected')),
+  pay_month text not null,
+  approved_at timestamptz,
+  paid_at timestamptz,
+  created_by_email text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists idx_teaching_sessions_month_teacher
+  on public.teaching_sessions (pay_month, teacher_id, session_date desc);
+
+alter table public.teachers enable row level security;
+alter table public.tuition_classes enable row level security;
+alter table public.tuition_enrollments enable row level security;
+alter table public.teaching_sessions enable row level security;
+-- Zero client-side policies: all access strictly via verified SECURITY DEFINER RPCs below!
+
+-- 6. Role & Calculation Helpers
+create or replace function public.is_tigatales_teacher()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select public.is_tigatales_admin() or exists (
+    select 1
+    from public.teachers t
+    where lower(t.email) = lower(coalesce(auth.jwt() ->> 'email', ''))
+      and t.is_active = true
+  );
+$$;
+
+create or replace function public.compute_session_wage(
+  p_pay_type text,
+  p_base_rate numeric,
+  p_duration_minutes integer,
+  p_per_student_bonus numeric,
+  p_present_count integer,
+  p_bonus_rm numeric
+)
+returns numeric
+language sql
+immutable
+as $$
+  select round(
+    (
+      case
+        when p_pay_type = 'per_session' then coalesce(p_base_rate, 0)
+        else coalesce(p_base_rate, 0) * (greatest(0, coalesce(p_duration_minutes, 0))::numeric / 60.0)
+      end
+      + (coalesce(p_per_student_bonus, 0) * greatest(0, coalesce(p_present_count, 0)))
+      + coalesce(p_bonus_rm, 0)
+    )::numeric,
+    2
+  );
+$$;
+
+create or replace function public.compute_pro_rata_upgrade_credit(p_user_id uuid)
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = public
+as $$
+declare
+  v_p public.profiles%rowtype;
+  v_rem_days integer := 0;
+  v_orig_days integer := 0;
+  v_orig_paid numeric(10, 2) := 0;
+  v_unused numeric(10, 2) := 0;
+  v_existing_bal numeric(10, 2) := 0;
+  v_eligible boolean := false;
+  v_is_lifetime boolean := false;
+begin
+  if not public.is_tigatales_admin() and p_user_id is distinct from auth.uid() then
+    raise exception 'Forbidden';
+  end if;
+
+  if p_user_id is null then
+    return jsonb_build_object(
+      'eligible', false,
+      'remainingDays', 0,
+      'originalDays', 0,
+      'originalPaidRm', 0,
+      'unusedAppCreditRm', 0,
+      'existingBalanceRm', 0,
+      'totalCreditAvailableRm', 0
+    );
+  end if;
+
+  select * into v_p from public.profiles where id = p_user_id;
+  if not found then
+    return jsonb_build_object(
+      'eligible', false,
+      'remainingDays', 0,
+      'originalDays', 0,
+      'originalPaidRm', 0,
+      'unusedAppCreditRm', 0,
+      'existingBalanceRm', 0,
+      'totalCreditAvailableRm', 0
+    );
+  end if;
+
+  v_existing_bal := greatest(0, coalesce(v_p.app_credit_balance_rm, 0));
+  v_is_lifetime := (v_p.expires_at >= '2090-01-01'::timestamptz);
+
+  if not v_is_lifetime
+     and coalesce(v_p.programme_type, 'app_only') = 'app_only'
+     and v_p.subscription_status = 'active'
+     and v_p.expires_at > now() then
+
+    v_rem_days := greatest(0, floor(extract(epoch from (v_p.expires_at - now())) / 86400.0)::integer);
+    v_orig_paid := coalesce(v_p.last_paid_amount_rm, 0);
+    v_orig_days := coalesce(v_p.last_paid_days, 0);
+
+    -- Graceful fallback for existing paid App-Only subscribers activated before v2.9.0
+    if v_orig_paid <= 0 or v_orig_days <= 0 then
+      if v_p.plan_name ilike '%12 Month%' then
+        v_orig_paid := 349.00; v_orig_days := 365;
+      elsif v_p.plan_name ilike '%6 Month%' then
+        v_orig_paid := 199.00; v_orig_days := 180;
+      elsif v_p.plan_name ilike '%3 Month%' then
+        v_orig_paid := 109.00; v_orig_days := 90;
+      elsif v_p.plan_name ilike '%1 Month%' or v_p.plan_name ilike '%Monthly%' then
+        v_orig_paid := 39.00; v_orig_days := 30;
+      end if;
+    end if;
+
+    if v_orig_paid > 0 and v_orig_days > 0 and v_rem_days > 0 then
+      v_rem_days := least(v_rem_days, v_orig_days);
+      v_unused := round(((v_rem_days::numeric / v_orig_days::numeric) * v_orig_paid)::numeric, 2);
+      v_eligible := true;
+    end if;
+  end if;
+
+  return jsonb_build_object(
+    'eligible', (v_eligible or v_existing_bal > 0),
+    'remainingDays', v_rem_days,
+    'originalDays', v_orig_days,
+    'originalPaidRm', v_orig_paid,
+    'unusedAppCreditRm', v_unused,
+    'existingBalanceRm', v_existing_bal,
+    'totalCreditAvailableRm', round((v_unused + v_existing_bal)::numeric, 2),
+    'currentPlanName', v_p.plan_name,
+    'currentProgrammeType', coalesce(v_p.programme_type, 'app_only'),
+    'expiresAt', v_p.expires_at
+  );
+end;
+$$;
+
+-- 7. Upgraded & New Admin-Only RPCs
+create or replace function public.admin_preview_upgrade_credit(p_email text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_profile public.profiles%rowtype;
+begin
+  if not public.is_tigatales_admin() then
+    raise exception 'Forbidden: Admin access only';
+  end if;
+
+  select * into v_profile
+  from public.profiles
+  where lower(email) = lower(trim(coalesce(p_email, '')))
+  limit 1;
+
+  if not found then
+    return jsonb_build_object(
+      'eligible', false,
+      'found', false,
+      'totalCreditAvailableRm', 0,
+      'remainingDays', 0,
+      'unusedAppCreditRm', 0,
+      'existingBalanceRm', 0
+    );
+  end if;
+
+  return public.compute_pro_rata_upgrade_credit(v_profile.id) || jsonb_build_object('found', true, 'email', v_profile.email, 'childName', v_profile.child_name);
+end;
+$$;
+
+create or replace function public.admin_approve_claim(
+  p_claim_id uuid,
+  p_payment_channel text default 'dekaixuan_fpx',
+  p_gateway_fee_rm numeric default null,
+  p_commission_pct numeric default null,
+  p_notes text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_claim public.payment_claims%rowtype;
+  v_days integer := 30;
+  v_cat text := 'app';
+  v_after_voucher numeric(10, 2);
+  v_credit_info jsonb;
+  v_total_credit numeric(10, 2) := 0;
+  v_credit_applied numeric(10, 2) := 0;
+  v_net_paid numeric(10, 2);
+  v_gw numeric(10, 2);
+  v_comm_pct numeric(5, 2);
+  v_comm_rm numeric(10, 2);
+  v_net_creator numeric(10, 2);
+  v_month text := to_char(now() at time zone 'Asia/Kuala_Lumpur', 'YYYY-MM');
+  v_sale public.sales_transactions%rowtype;
+begin
+  if not public.is_tigatales_admin() then
+    raise exception 'Forbidden: Admin access only';
+  end if;
+
+  select * into v_claim from public.payment_claims where id = p_claim_id for update;
+  if not found then
+    raise exception 'Payment claim not found.';
+  end if;
+  if v_claim.status <> 'pending' then
+    raise exception 'Payment claim already processed (%).', v_claim.status;
+  end if;
+
+  case v_claim.plan_id
+    when '1m'         then v_days := 30;  v_cat := 'app';
+    when '3m'         then v_days := 90;  v_cat := 'app';
+    when '6m'         then v_days := 180; v_cat := 'app';
+    when '12m'        then v_days := 365; v_cat := 'app';
+    when 'tuition_1x' then v_days := 30;  v_cat := 'tuition';
+    when 'tuition_2x' then v_days := 30;  v_cat := 'tuition';
+    else v_days := 30; v_cat := coalesce(v_claim.revenue_category, 'app');
+  end case;
+
+  v_after_voucher := greatest(0, round((v_claim.original_amount_rm - coalesce(v_claim.discount_rm, 0))::numeric, 2));
+
+  if v_cat = 'tuition' then
+    v_credit_info := public.compute_pro_rata_upgrade_credit(v_claim.user_id);
+    v_total_credit := greatest(0, coalesce((v_credit_info ->> 'totalCreditAvailableRm')::numeric, 0));
+    v_credit_applied := least(v_after_voucher, v_total_credit);
+    v_net_paid := greatest(0, round((v_after_voucher - v_credit_applied)::numeric, 2));
+
+    update public.profiles
+    set
+      subscription_status = 'active',
+      programme_type = v_claim.plan_id,
+      plan_name = v_claim.plan_label || ' (App Included Free)',
+      app_credit_balance_rm = greatest(0, round((v_total_credit - v_credit_applied)::numeric, 2)),
+      last_paid_plan_id = v_claim.plan_id,
+      last_paid_amount_rm = 0,
+      last_paid_days = 0,
+      last_plan_started_at = now(),
+      expires_at = public.myt_end_midnight(now(), 30),
+      updated_at = now()
+    where id = v_claim.user_id;
+  else
+    v_net_paid := greatest(0, v_claim.final_amount_rm);
+    update public.profiles
+    set
+      subscription_status = 'active',
+      programme_type = 'app_only',
+      plan_name = v_claim.plan_label || ' Family Pass',
+      last_paid_plan_id = v_claim.plan_id,
+      last_paid_amount_rm = v_net_paid,
+      last_paid_days = v_days,
+      last_plan_started_at = now(),
+      expires_at = public.myt_end_midnight(greatest(expires_at, now()), v_days),
+      updated_at = now()
+    where id = v_claim.user_id;
+  end if;
+
+  v_gw := coalesce(p_gateway_fee_rm, case p_payment_channel
+    when 'dekaixuan_fpx'  then case when v_net_paid > 0 then 1.50 else 0.00 end
+    when 'dekaixuan_card' then round((v_net_paid * 0.025)::numeric, 2)
+    else 0.00
+  end);
+
+  v_comm_pct := coalesce(p_commission_pct, case
+    when p_payment_channel like 'dekaixuan_%' then 20.00
+    else 0.00
+  end);
+
+  v_comm_rm := round((v_net_paid * v_comm_pct / 100.0)::numeric, 2);
+  v_net_creator := greatest(0, round((v_net_paid - v_gw - v_comm_rm)::numeric, 2));
+
+  update public.payment_claims
+  set status = 'approved', credit_applied_rm = v_credit_applied, notes = coalesce(p_notes, notes)
+  where id = v_claim.id;
+
+  if v_claim.voucher_code is not null and length(trim(v_claim.voucher_code)) > 0 then
+    update public.vouchers
+    set used_count = used_count + 1, updated_at = now()
+    where upper(code) = upper(trim(v_claim.voucher_code));
+  end if;
+
+  insert into public.sales_transactions (
+    user_id, claim_id, customer_email, plan_id, plan_label, plan_days,
+    gross_amount_rm, voucher_code, discount_rm, credit_applied_rm, net_paid_rm,
+    payment_channel, gateway_fee_rm, commission_rate_pct, commission_rm,
+    net_payable_to_creator_rm, revenue_category, invoice_month, payout_status, notes
+  )
+  values (
+    v_claim.user_id, v_claim.id, v_claim.email, v_claim.plan_id, v_claim.plan_label, v_days,
+    v_claim.original_amount_rm, v_claim.voucher_code, v_claim.discount_rm, v_credit_applied, v_net_paid,
+    p_payment_channel, v_gw, v_comm_pct, v_comm_rm,
+    v_net_creator, v_cat, v_month, 'unbilled', p_notes
+  )
+  returning * into v_sale;
+
+  return to_jsonb(v_sale);
+end;
+$$;
+
+-- Replace old 7-param overload cleanly so PostgREST never hits ambiguity
+drop function if exists public.admin_record_sale(text, text, text, text, numeric, numeric, text);
+
+create or replace function public.admin_record_sale(
+  p_email text,
+  p_plan_id text,
+  p_voucher_code text default null,
+  p_payment_channel text default 'dekaixuan_fpx',
+  p_gateway_fee_rm numeric default null,
+  p_commission_pct numeric default null,
+  p_notes text default null,
+  p_apply_upgrade_credit boolean default true,
+  p_child_name text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_clean_email text := lower(trim(coalesce(p_email, '')));
+  v_profile public.profiles%rowtype;
+  v_has_profile boolean := false;
+  v_plan_label text;
+  v_days integer;
+  v_gross numeric(10, 2);
+  v_cat text := 'app';
+  v_discount numeric(10, 2) := 0;
+  v_after_voucher numeric(10, 2);
+  v_credit_info jsonb;
+  v_total_credit numeric(10, 2) := 0;
+  v_credit_applied numeric(10, 2) := 0;
+  v_net_paid numeric(10, 2);
+  v_vcheck jsonb;
+  v_used_code text := null;
+  v_gw numeric(10, 2);
+  v_comm_pct numeric(5, 2);
+  v_comm_rm numeric(10, 2);
+  v_net_creator numeric(10, 2);
+  v_month text := to_char(now() at time zone 'Asia/Kuala_Lumpur', 'YYYY-MM');
+  v_sale public.sales_transactions%rowtype;
+begin
+  if not public.is_tigatales_admin() then
+    raise exception 'Forbidden: Admin access only';
+  end if;
+
+  case p_plan_id
+    when '1m'         then v_plan_label := '1 Month';                v_days := 30;  v_gross := 39.00;  v_cat := 'app';
+    when '3m'         then v_plan_label := '3 Months';               v_days := 90;  v_gross := 109.00; v_cat := 'app';
+    when '6m'         then v_plan_label := '6 Months';               v_days := 180; v_gross := 199.00; v_cat := 'app';
+    when '12m'        then v_plan_label := '12 Months';              v_days := 365; v_gross := 349.00; v_cat := 'app';
+    when 'tuition_1x' then v_plan_label := 'Once-Weekly Tuition (90m)';  v_days := 30; v_gross := 240.00; v_cat := 'tuition';
+    when 'tuition_2x' then v_plan_label := 'Twice-Weekly Mastery (90m)'; v_days := 30; v_gross := 420.00; v_cat := 'tuition';
+    else raise exception 'Invalid plan_id (%). Use 1m, 3m, 6m, 12m, tuition_1x, or tuition_2x.', p_plan_id;
+  end case;
+
+  if p_voucher_code is not null and length(trim(p_voucher_code)) > 0 then
+    v_vcheck := public.validate_voucher_code(p_voucher_code, v_gross);
+    if coalesce((v_vcheck ->> 'valid')::boolean, false) then
+      v_discount := coalesce((v_vcheck ->> 'discountRm')::numeric, 0);
+      v_used_code := v_vcheck ->> 'code';
+      update public.vouchers
+      set used_count = used_count + 1, updated_at = now()
+      where upper(code) = upper(v_used_code);
+    end if;
+  end if;
+
+  v_after_voucher := greatest(0, round((v_gross - v_discount)::numeric, 2));
+
+  select * into v_profile from public.profiles where lower(email) = v_clean_email limit 1;
+  v_has_profile := found;
+
+  if v_cat = 'tuition' and v_has_profile and coalesce(p_apply_upgrade_credit, true) then
+    v_credit_info := public.compute_pro_rata_upgrade_credit(v_profile.id);
+    v_total_credit := greatest(0, coalesce((v_credit_info ->> 'totalCreditAvailableRm')::numeric, 0));
+    v_credit_applied := least(v_after_voucher, v_total_credit);
+  end if;
+
+  v_net_paid := greatest(0, round((v_after_voucher - v_credit_applied)::numeric, 2));
+
+  v_gw := coalesce(p_gateway_fee_rm, case p_payment_channel
+    when 'dekaixuan_fpx'  then case when v_net_paid > 0 then 1.50 else 0.00 end
+    when 'dekaixuan_card' then round((v_net_paid * 0.025)::numeric, 2)
+    else 0.00
+  end);
+
+  v_comm_pct := coalesce(p_commission_pct, case
+    when p_payment_channel like 'dekaixuan_%' then 20.00
+    else 0.00
+  end);
+
+  v_comm_rm := round((v_net_paid * v_comm_pct / 100.0)::numeric, 2);
+  v_net_creator := greatest(0, round((v_net_paid - v_gw - v_comm_rm)::numeric, 2));
+
+  if v_has_profile then
+    if v_cat = 'tuition' then
+      update public.profiles
+      set
+        subscription_status = 'active',
+        child_name = coalesce(nullif(trim(p_child_name), ''), child_name),
+        programme_type = p_plan_id,
+        plan_name = v_plan_label || ' (App Included Free)',
+        app_credit_balance_rm = case
+          when coalesce(p_apply_upgrade_credit, true) then greatest(0, round((v_total_credit - v_credit_applied)::numeric, 2))
+          else app_credit_balance_rm
+        end,
+        last_paid_plan_id = p_plan_id,
+        last_paid_amount_rm = case when coalesce(p_apply_upgrade_credit, true) then 0 else last_paid_amount_rm end,
+        last_paid_days = case when coalesce(p_apply_upgrade_credit, true) then 0 else last_paid_days end,
+        last_plan_started_at = now(),
+        expires_at = public.myt_end_midnight(now(), 30),
+        updated_at = now()
+      where id = v_profile.id;
+    else
+      update public.profiles
+      set
+        subscription_status = 'active',
+        child_name = coalesce(nullif(trim(p_child_name), ''), child_name),
+        programme_type = 'app_only',
+        plan_name = v_plan_label || ' Family Pass',
+        last_paid_plan_id = p_plan_id,
+        last_paid_amount_rm = v_net_paid,
+        last_paid_days = v_days,
+        last_plan_started_at = now(),
+        expires_at = public.myt_end_midnight(greatest(expires_at, now()), v_days),
+        updated_at = now()
+      where id = v_profile.id;
+    end if;
+  end if;
+
+  insert into public.sales_transactions (
+    user_id, customer_email, plan_id, plan_label, plan_days,
+    gross_amount_rm, voucher_code, discount_rm, credit_applied_rm, net_paid_rm,
+    payment_channel, gateway_fee_rm, commission_rate_pct, commission_rm,
+    net_payable_to_creator_rm, revenue_category, invoice_month, payout_status, notes
+  )
+  values (
+    v_profile.id, v_clean_email, p_plan_id, v_plan_label, v_days,
+    v_gross, v_used_code, v_discount, v_credit_applied, v_net_paid,
+    p_payment_channel, v_gw, v_comm_pct, v_comm_rm,
+    v_net_creator, v_cat, v_month, 'unbilled', p_notes
+  )
+  returning * into v_sale;
+
+  return to_jsonb(v_sale);
+end;
+$$;
+
+-- Upgrade Admin Dashboard payload to include Teachers, Classes, Enrollments + Progress & Sessions
+create or replace function public.admin_get_dashboard()
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if not public.is_tigatales_admin() then
+    raise exception 'Forbidden: Admin access only';
+  end if;
+
+  return jsonb_build_object(
+    'adminEmail', lower(coalesce(auth.jwt() ->> 'email', '')),
+    'vouchers', coalesce((
+      select jsonb_agg(to_jsonb(v) order by v.is_active desc, v.created_at desc)
+      from public.vouchers v
+    ), '[]'::jsonb),
+    'pendingClaims', coalesce((
+      select jsonb_agg(to_jsonb(c) order by c.submitted_at asc)
+      from public.payment_claims c
+      where c.status = 'pending'
+    ), '[]'::jsonb),
+    'sales', coalesce((
+      select jsonb_agg(to_jsonb(s) order by s.paid_at desc)
+      from public.sales_transactions s
+    ), '[]'::jsonb),
+    'profiles', coalesce((
+      select jsonb_agg(
+        jsonb_build_object(
+          'id', p.id,
+          'email', p.email,
+          'child_name', p.child_name,
+          'programme_type', coalesce(p.programme_type, 'app_only'),
+          'app_credit_balance_rm', coalesce(p.app_credit_balance_rm, 0),
+          'subscription_status', p.subscription_status,
+          'plan_name', p.plan_name,
+          'max_devices', p.max_devices,
+          'created_at', p.created_at,
+          'expires_at', p.expires_at,
+          'active_devices', (select count(*) from public.device_sessions ds where ds.user_id = p.id),
+          'books_completed', (select count(*) from public.reading_progress rp where rp.user_id = p.id and rp.completed = true)
+        )
+        order by p.created_at desc
+      )
+      from public.profiles p
+    ), '[]'::jsonb),
+    'teachers', coalesce((
+      select jsonb_agg(to_jsonb(t) order by t.is_active desc, t.full_name asc)
+      from public.teachers t
+    ), '[]'::jsonb),
+    'tuitionClasses', coalesce((
+      select jsonb_agg(
+        to_jsonb(tc) || jsonb_build_object(
+          'teacher_name', t.full_name,
+          'teacher_email', t.email,
+          'enrolled_count', (select count(*) from public.tuition_enrollments te where te.class_id = tc.id and te.status = 'active')
+        )
+        order by tc.is_active desc, tc.class_name asc
+      )
+      from public.tuition_classes tc
+      left join public.teachers t on t.id = tc.teacher_id
+    ), '[]'::jsonb),
+    'enrollments', coalesce((
+      select jsonb_agg(
+        to_jsonb(te) || jsonb_build_object(
+          'class_name', tc.class_name,
+          'teacher_name', t.full_name,
+          'books_completed', coalesce((
+            select count(*) from public.reading_progress rp
+            where rp.user_id = te.student_user_id and rp.completed = true
+          ), 0),
+          'latest_read_at', (
+            select max(rp.updated_at) from public.reading_progress rp
+            where rp.user_id = te.student_user_id
+          ),
+          'progress_books', coalesce((
+            select jsonb_agg(
+              jsonb_build_object(
+                'book_id', rp.book_id,
+                'last_page', rp.last_page,
+                'completed', rp.completed,
+                'completed_langs', rp.completed_langs,
+                'updated_at', rp.updated_at
+              )
+              order by rp.updated_at desc
+            )
+            from public.reading_progress rp
+            where rp.user_id = te.student_user_id
+          ), '[]'::jsonb)
+        )
+        order by te.status asc, te.student_name asc
+      )
+      from public.tuition_enrollments te
+      left join public.tuition_classes tc on tc.id = te.class_id
+      left join public.teachers t on t.id = te.teacher_id
+    ), '[]'::jsonb),
+    'teachingSessions', coalesce((
+      select jsonb_agg(
+        to_jsonb(ts) || jsonb_build_object(
+          'teacher_name', t.full_name,
+          'teacher_email', t.email,
+          'class_name', tc.class_name
+        )
+        order by ts.session_date desc, ts.created_at desc
+      )
+      from public.teaching_sessions ts
+      left join public.teachers t on t.id = ts.teacher_id
+      left join public.tuition_classes tc on tc.id = ts.class_id
+    ), '[]'::jsonb)
+  );
+end;
+$$;
+
+-- 8. Teacher, Class, Enrollment & Payroll CRUD RPCs (Admin-Only)
+create or replace function public.admin_upsert_teacher(
+  p_id uuid default null,
+  p_email text default '',
+  p_full_name text default '',
+  p_phone text default null,
+  p_pay_type text default 'hourly',
+  p_base_rate_rm numeric default 60,
+  p_per_student_bonus_rm numeric default 0,
+  p_is_active boolean default true,
+  p_notes text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_email text := lower(trim(coalesce(p_email, '')));
+  v_row public.teachers%rowtype;
+begin
+  if not public.is_tigatales_admin() then
+    raise exception 'Forbidden: Admin access only';
+  end if;
+  if v_email = '' or trim(coalesce(p_full_name, '')) = '' then
+    raise exception 'Teacher name and Google email are required.';
+  end if;
+  if p_pay_type not in ('hourly', 'per_session') then
+    raise exception 'Pay type must be hourly or per_session.';
+  end if;
+
+  if p_id is not null then
+    update public.teachers
+    set
+      email = v_email,
+      full_name = trim(p_full_name),
+      phone = nullif(trim(coalesce(p_phone, '')), ''),
+      pay_type = p_pay_type,
+      base_rate_rm = greatest(0, coalesce(p_base_rate_rm, 0)),
+      per_student_bonus_rm = greatest(0, coalesce(p_per_student_bonus_rm, 0)),
+      is_active = coalesce(p_is_active, true),
+      notes = nullif(trim(coalesce(p_notes, '')), ''),
+      updated_at = now()
+    where id = p_id
+    returning * into v_row;
+  else
+    insert into public.teachers (
+      email, full_name, phone, pay_type, base_rate_rm, per_student_bonus_rm, is_active, notes
+    )
+    values (
+      v_email, trim(p_full_name), nullif(trim(coalesce(p_phone, '')), ''), p_pay_type,
+      greatest(0, coalesce(p_base_rate_rm, 0)), greatest(0, coalesce(p_per_student_bonus_rm, 0)),
+      coalesce(p_is_active, true), nullif(trim(coalesce(p_notes, '')), '')
+    )
+    on conflict (email) do update set
+      full_name = excluded.full_name,
+      phone = excluded.phone,
+      pay_type = excluded.pay_type,
+      base_rate_rm = excluded.base_rate_rm,
+      per_student_bonus_rm = excluded.per_student_bonus_rm,
+      is_active = excluded.is_active,
+      notes = excluded.notes,
+      updated_at = now()
+    returning * into v_row;
+  end if;
+
+  return to_jsonb(v_row);
+end;
+$$;
+
+create or replace function public.admin_upsert_class(
+  p_id uuid default null,
+  p_class_name text default '',
+  p_age_group text default '4-6',
+  p_programme_type text default 'tuition_1x',
+  p_schedule_label text default 'Sat 9:30–11:00 AM',
+  p_teacher_id uuid default null,
+  p_room_cost_per_session_rm numeric default 0,
+  p_is_active boolean default true
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_row public.tuition_classes%rowtype;
+begin
+  if not public.is_tigatales_admin() then
+    raise exception 'Forbidden: Admin access only';
+  end if;
+  if trim(coalesce(p_class_name, '')) = '' then
+    raise exception 'Class name is required.';
+  end if;
+
+  if p_id is not null then
+    update public.tuition_classes
+    set
+      class_name = trim(p_class_name),
+      age_group = coalesce(nullif(trim(p_age_group), ''), '4-6'),
+      programme_type = case when p_programme_type in ('tuition_1x', 'tuition_2x') then p_programme_type else 'tuition_1x' end,
+      schedule_label = coalesce(nullif(trim(p_schedule_label), ''), 'TBD'),
+      teacher_id = p_teacher_id,
+      room_cost_per_session_rm = greatest(0, coalesce(p_room_cost_per_session_rm, 0)),
+      is_active = coalesce(p_is_active, true),
+      updated_at = now()
+    where id = p_id
+    returning * into v_row;
+  else
+    insert into public.tuition_classes (
+      class_name, age_group, programme_type, schedule_label, teacher_id, room_cost_per_session_rm, is_active
+    )
+    values (
+      trim(p_class_name),
+      coalesce(nullif(trim(p_age_group), ''), '4-6'),
+      case when p_programme_type in ('tuition_1x', 'tuition_2x') then p_programme_type else 'tuition_1x' end,
+      coalesce(nullif(trim(p_schedule_label), ''), 'TBD'),
+      p_teacher_id,
+      greatest(0, coalesce(p_room_cost_per_session_rm, 0)),
+      coalesce(p_is_active, true)
+    )
+    returning * into v_row;
+  end if;
+
+  return to_jsonb(v_row);
+end;
+$$;
+
+create or replace function public.admin_upsert_enrollment(
+  p_id uuid default null,
+  p_parent_email text default '',
+  p_student_name text default '',
+  p_class_id uuid default null,
+  p_teacher_id uuid default null,
+  p_programme_type text default 'tuition_1x',
+  p_monthly_fee_rm numeric default 240,
+  p_status text default 'active',
+  p_notes text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_email text := lower(trim(coalesce(p_parent_email, '')));
+  v_user_id uuid;
+  v_teacher_id uuid := p_teacher_id;
+  v_prog text := case when p_programme_type in ('tuition_1x', 'tuition_2x') then p_programme_type else 'tuition_1x' end;
+  v_row public.tuition_enrollments%rowtype;
+begin
+  if not public.is_tigatales_admin() then
+    raise exception 'Forbidden: Admin access only';
+  end if;
+  if v_email = '' or trim(coalesce(p_student_name, '')) = '' then
+    raise exception 'Parent email and child name are required.';
+  end if;
+
+  select id into v_user_id from public.profiles where lower(email) = v_email limit 1;
+
+  if v_teacher_id is null and p_class_id is not null then
+    select teacher_id into v_teacher_id from public.tuition_classes where id = p_class_id;
+  end if;
+
+  if p_id is not null then
+    update public.tuition_enrollments
+    set
+      student_user_id = v_user_id,
+      parent_email = v_email,
+      student_name = trim(p_student_name),
+      class_id = p_class_id,
+      teacher_id = v_teacher_id,
+      programme_type = v_prog,
+      monthly_fee_rm = greatest(0, coalesce(p_monthly_fee_rm, case when v_prog = 'tuition_2x' then 420 else 240 end)),
+      status = case when p_status in ('active', 'paused', 'ended') then p_status else 'active' end,
+      notes = nullif(trim(coalesce(p_notes, '')), ''),
+      updated_at = now()
+    where id = p_id
+    returning * into v_row;
+  else
+    insert into public.tuition_enrollments (
+      student_user_id, parent_email, student_name, class_id, teacher_id,
+      programme_type, monthly_fee_rm, status, notes
+    )
+    values (
+      v_user_id, v_email, trim(p_student_name), p_class_id, v_teacher_id,
+      v_prog,
+      greatest(0, coalesce(p_monthly_fee_rm, case when v_prog = 'tuition_2x' then 420 else 240 end)),
+      case when p_status in ('active', 'paused', 'ended') then p_status else 'active' end,
+      nullif(trim(coalesce(p_notes, '')), '')
+    )
+    returning * into v_row;
+  end if;
+
+  if v_user_id is not null then
+    update public.profiles
+    set
+      child_name = trim(p_student_name),
+      programme_type = case when v_row.status = 'active' then v_prog else programme_type end,
+      updated_at = now()
+    where id = v_user_id;
+  end if;
+
+  return to_jsonb(v_row);
+end;
+$$;
+
+create or replace function public.admin_review_session(
+  p_session_id uuid,
+  p_wage_status text,
+  p_duration_minutes integer default null,
+  p_bonus_rm numeric default null,
+  p_notes text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_s public.teaching_sessions%rowtype;
+  v_dur integer;
+  v_bonus numeric(10, 2);
+  v_wage numeric(10, 2);
+begin
+  if not public.is_tigatales_admin() then
+    raise exception 'Forbidden: Admin access only';
+  end if;
+  if p_wage_status not in ('pending', 'approved', 'paid', 'rejected') then
+    raise exception 'Invalid wage status.';
+  end if;
+
+  select * into v_s from public.teaching_sessions where id = p_session_id for update;
+  if not found then
+    raise exception 'Teaching session not found.';
+  end if;
+
+  v_dur := coalesce(p_duration_minutes, v_s.duration_minutes);
+  v_bonus := coalesce(p_bonus_rm, v_s.bonus_rm);
+  v_wage := public.compute_session_wage(
+    v_s.pay_type_snapshot,
+    v_s.base_rate_snapshot_rm,
+    v_dur,
+    v_s.per_student_bonus_snapshot_rm,
+    v_s.student_count,
+    v_bonus
+  );
+
+  update public.teaching_sessions
+  set
+    duration_minutes = v_dur,
+    bonus_rm = v_bonus,
+    computed_wage_rm = v_wage,
+    wage_status = p_wage_status,
+    lesson_notes = coalesce(p_notes, lesson_notes),
+    approved_at = case when p_wage_status in ('approved', 'paid') then coalesce(approved_at, now()) else approved_at end,
+    paid_at = case when p_wage_status = 'paid' then now() else paid_at end,
+    updated_at = now()
+  where id = p_session_id
+  returning * into v_s;
+
+  return to_jsonb(v_s);
+end;
+$$;
+
+create or replace function public.admin_mark_teacher_month_paid(
+  p_teacher_id uuid,
+  p_pay_month text
+)
+returns integer
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_count integer;
+begin
+  if not public.is_tigatales_admin() then
+    raise exception 'Forbidden: Admin access only';
+  end if;
+
+  update public.teaching_sessions
+  set wage_status = 'paid', paid_at = now(), approved_at = coalesce(approved_at, now()), updated_at = now()
+  where teacher_id = p_teacher_id
+    and pay_month = p_pay_month
+    and wage_status = 'approved';
+
+  get diagnostics v_count = row_count;
+  return v_count;
+end;
+$$;
+
+create or replace function public.admin_log_session(
+  p_teacher_id uuid,
+  p_class_id uuid default null,
+  p_session_date date default null,
+  p_duration_minutes integer default 90,
+  p_book_id text default null,
+  p_book_title text default null,
+  p_student_count integer default 0,
+  p_bonus_rm numeric default 0,
+  p_lesson_notes text default null,
+  p_wage_status text default 'approved'
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_t public.teachers%rowtype;
+  v_date date := coalesce(p_session_date, ((now() at time zone 'Asia/Kuala_Lumpur')::date));
+  v_dur integer := greatest(15, least(480, coalesce(p_duration_minutes, 90)));
+  v_cnt integer := greatest(0, coalesce(p_student_count, 0));
+  v_bonus numeric(10, 2) := greatest(0, coalesce(p_bonus_rm, 0));
+  v_wage numeric(10, 2);
+  v_row public.teaching_sessions%rowtype;
+begin
+  if not public.is_tigatales_admin() then
+    raise exception 'Forbidden: Admin access only';
+  end if;
+
+  select * into v_t from public.teachers where id = p_teacher_id;
+  if not found then
+    raise exception 'Teacher not found.';
+  end if;
+
+  v_wage := public.compute_session_wage(
+    v_t.pay_type, v_t.base_rate_rm, v_dur, v_t.per_student_bonus_rm, v_cnt, v_bonus
+  );
+
+  insert into public.teaching_sessions (
+    teacher_id, class_id, session_date, duration_minutes, book_id, book_title,
+    student_count, attendance, lesson_notes,
+    pay_type_snapshot, base_rate_snapshot_rm, per_student_bonus_snapshot_rm,
+    bonus_rm, computed_wage_rm, wage_status, pay_month,
+    approved_at, created_by_email
+  )
+  values (
+    v_t.id, p_class_id, v_date, v_dur, p_book_id, p_book_title,
+    v_cnt, '[]'::jsonb, p_lesson_notes,
+    v_t.pay_type, v_t.base_rate_rm, v_t.per_student_bonus_rm,
+    v_bonus, v_wage,
+    case when p_wage_status in ('pending', 'approved', 'paid') then p_wage_status else 'approved' end,
+    to_char(v_date, 'YYYY-MM'),
+    case when p_wage_status in ('approved', 'paid') then now() else null end,
+    lower(coalesce(auth.jwt() ->> 'email', ''))
+  )
+  returning * into v_row;
+
+  return to_jsonb(v_row);
+end;
+$$;
+
+-- 9. Synchronized Teacher Teaching Portal RPCs
+create or replace function public.teacher_get_portal()
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_email text := lower(coalesce(auth.jwt() ->> 'email', ''));
+  v_is_admin boolean := public.is_tigatales_admin();
+  v_teacher public.teachers%rowtype;
+  v_has_teacher boolean := false;
+begin
+  select * into v_teacher
+  from public.teachers
+  where lower(email) = v_email and is_active = true
+  limit 1;
+  v_has_teacher := found;
+
+  if not v_is_admin and not v_has_teacher then
+    raise exception 'Forbidden: Registered TigaTales teacher access only.';
+  end if;
+
+  return jsonb_build_object(
+    'isAdminPreview', v_is_admin,
+    'email', v_email,
+    'teacher', case when v_has_teacher then to_jsonb(v_teacher) else null end,
+    'teachers', case when v_is_admin then coalesce((
+      select jsonb_agg(to_jsonb(t) order by t.full_name asc) from public.teachers t where t.is_active = true
+    ), '[]'::jsonb) else '[]'::jsonb end,
+    'classes', coalesce((
+      select jsonb_agg(
+        to_jsonb(tc) || jsonb_build_object('teacher_name', t.full_name)
+        order by tc.class_name asc
+      )
+      from public.tuition_classes tc
+      left join public.teachers t on t.id = tc.teacher_id
+      where tc.is_active = true
+        and (v_is_admin or tc.teacher_id = v_teacher.id)
+    ), '[]'::jsonb),
+    'students', coalesce((
+      select jsonb_agg(
+        jsonb_build_object(
+          'id', te.id,
+          'student_user_id', te.student_user_id,
+          'parent_email', te.parent_email,
+          'student_name', te.student_name,
+          'class_id', te.class_id,
+          'class_name', tc.class_name,
+          'teacher_id', te.teacher_id,
+          'programme_type', te.programme_type,
+          'status', te.status,
+          'notes', te.notes,
+          'progress', coalesce((
+            select jsonb_agg(
+              jsonb_build_object(
+                'book_id', rp.book_id,
+                'last_page', rp.last_page,
+                'completed', rp.completed,
+                'completed_langs', rp.completed_langs,
+                'updated_at', rp.updated_at
+              )
+              order by rp.updated_at desc
+            )
+            from public.reading_progress rp
+            where rp.user_id = te.student_user_id
+          ), '[]'::jsonb)
+        )
+        order by te.student_name asc
+      )
+      from public.tuition_enrollments te
+      left join public.tuition_classes tc on tc.id = te.class_id
+      where te.status = 'active'
+        and (v_is_admin or te.teacher_id = v_teacher.id or tc.teacher_id = v_teacher.id)
+    ), '[]'::jsonb),
+    'sessions', coalesce((
+      select jsonb_agg(
+        to_jsonb(ts) || jsonb_build_object('class_name', tc.class_name, 'teacher_name', t.full_name)
+        order by ts.session_date desc, ts.created_at desc
+      )
+      from public.teaching_sessions ts
+      left join public.tuition_classes tc on tc.id = ts.class_id
+      left join public.teachers t on t.id = ts.teacher_id
+      where v_is_admin or ts.teacher_id = v_teacher.id
+    ), '[]'::jsonb)
+  );
+end;
+$$;
+
+create or replace function public.teacher_log_session(
+  p_class_id uuid,
+  p_session_date date,
+  p_duration_minutes integer,
+  p_book_id text default null,
+  p_book_title text default null,
+  p_attendance jsonb default '[]'::jsonb,
+  p_lesson_notes text default null,
+  p_teacher_id uuid default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_email text := lower(coalesce(auth.jwt() ->> 'email', ''));
+  v_is_admin boolean := public.is_tigatales_admin();
+  v_teacher public.teachers%rowtype;
+  v_class public.tuition_classes%rowtype;
+  v_dur integer := greatest(15, least(480, coalesce(p_duration_minutes, 90)));
+  v_date date := coalesce(p_session_date, ((now() at time zone 'Asia/Kuala_Lumpur')::date));
+  v_present integer := 0;
+  v_wage numeric(10, 2);
+  v_row public.teaching_sessions%rowtype;
+begin
+  if not public.is_tigatales_teacher() then
+    raise exception 'Forbidden: Registered TigaTales teacher access only.';
+  end if;
+
+  if p_class_id is not null then
+    select * into v_class from public.tuition_classes where id = p_class_id;
+  end if;
+
+  if v_is_admin then
+    if p_teacher_id is not null then
+      select * into v_teacher from public.teachers where id = p_teacher_id;
+    elsif v_class.teacher_id is not null then
+      select * into v_teacher from public.teachers where id = v_class.teacher_id;
+    else
+      select * into v_teacher from public.teachers where lower(email) = v_email limit 1;
+    end if;
+    if not found then
+      raise exception 'Please select a teacher profile for this session first in Admin -> Tuition & Teachers.';
+    end if;
+  else
+    select * into v_teacher from public.teachers where lower(email) = v_email and is_active = true limit 1;
+    if not found then
+      raise exception 'Teacher profile not found or inactive.';
+    end if;
+    if v_class.id is not null and v_class.teacher_id is distinct from v_teacher.id then
+      raise exception 'Forbidden: You are not assigned to this class.';
+    end if;
+  end if;
+
+  select count(*) into v_present
+  from jsonb_array_elements(coalesce(p_attendance, '[]'::jsonb)) as elem
+  where coalesce((elem ->> 'present')::boolean, false) = true;
+
+  v_wage := public.compute_session_wage(
+    v_teacher.pay_type,
+    v_teacher.base_rate_rm,
+    v_dur,
+    v_teacher.per_student_bonus_rm,
+    v_present,
+    0
+  );
+
+  insert into public.teaching_sessions (
+    teacher_id, class_id, session_date, duration_minutes, book_id, book_title,
+    student_count, attendance, lesson_notes,
+    pay_type_snapshot, base_rate_snapshot_rm, per_student_bonus_snapshot_rm,
+    bonus_rm, computed_wage_rm, wage_status, pay_month,
+    created_by_email
+  )
+  values (
+    v_teacher.id, p_class_id, v_date, v_dur, p_book_id, p_book_title,
+    v_present, coalesce(p_attendance, '[]'::jsonb), p_lesson_notes,
+    v_teacher.pay_type, v_teacher.base_rate_rm, v_teacher.per_student_bonus_rm,
+    0, v_wage, 'pending', to_char(v_date, 'YYYY-MM'),
+    v_email
+  )
+  returning * into v_row;
+
+  return to_jsonb(v_row);
+end;
+$$;
+
+-- 10. Strict Function Grants (authenticated only — never anon!)
+grant execute on function public.is_tigatales_teacher() to authenticated;
+grant execute on function public.compute_session_wage(text, numeric, integer, numeric, integer, numeric) to authenticated;
+revoke all on function public.compute_pro_rata_upgrade_credit(uuid) from public, anon;
+grant execute on function public.compute_pro_rata_upgrade_credit(uuid) to authenticated;
+grant execute on function public.admin_preview_upgrade_credit(text) to authenticated;
+grant execute on function public.admin_approve_claim(uuid, text, numeric, numeric, text) to authenticated;
+grant execute on function public.admin_record_sale(text, text, text, text, numeric, numeric, text, boolean, text) to authenticated;
+grant execute on function public.admin_get_dashboard() to authenticated;
+grant execute on function public.admin_upsert_teacher(uuid, text, text, text, text, numeric, numeric, boolean, text) to authenticated;
+grant execute on function public.admin_upsert_class(uuid, text, text, text, text, uuid, numeric, boolean) to authenticated;
+grant execute on function public.admin_upsert_enrollment(uuid, text, text, uuid, uuid, text, numeric, text, text) to authenticated;
+grant execute on function public.admin_review_session(uuid, text, integer, numeric, text) to authenticated;
+grant execute on function public.admin_mark_teacher_month_paid(uuid, text) to authenticated;
+grant execute on function public.admin_log_session(uuid, uuid, date, integer, text, text, integer, numeric, text, text) to authenticated;
+grant execute on function public.teacher_get_portal() to authenticated;
+grant execute on function public.teacher_log_session(uuid, date, integer, text, text, jsonb, text, uuid) to authenticated;

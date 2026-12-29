@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>TigaTales™ Teacher Portal</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/tigatales-logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/teacher.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       SERVER-VERIFIED TEACHER GATE (is_tigatales_teacher via Supabase RPC)
+       ===================================================================== -->
+  <main id="teacher-gate" class="teacher-gate">
+    <section class="gate-box">
+      <div class="brand-lockup">
+        <img src="./assets/icons/tigatales-logo.svg" alt="TigaTales™ Logo" width="42" height="42" />
+        <div>
+          <h1><span class="tiga">Tiga</span>Tales<sup>™</sup></h1>
+          <span class="sub">Teacher Teaching Portal • <span data-app-version>v2.9.0</span></span>
+        </div>
+      </div>
+
+      <p id="t-gate-status" class="gate-msg">Verifying teacher credentials…</p>
+
+      <div id="t-gate-signin" class="gate-actions hidden">
+        <button id="btn-teacher-google" class="btn btn-primary" type="button">Continue with Google</button>
+      </div>
+
+      <div id="t-gate-denied" class="gate-denied hidden">
+        <strong>Access Restricted</strong>
+        <p id="t-gate-denied-detail">This portal is exclusively for registered TigaTales™ teachers. Please ask the founder to register your Gmail in Admin → Tuition &amp; Teachers.</p>
+        <div class="gate-actions">
+          <a href="./" class="btn btn-outline">Back to TigaTales™ Library</a>
+          <button id="btn-t-denied-signout" class="btn btn-danger-outline" type="button">Sign Out &amp; Switch Account</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       SYNCHRONIZED TEACHER WORKSPACE (Populated only after server auth)
+       ===================================================================== -->
+  <div id="teacher-app" class="teacher-app hidden">
+    <header class="t-header">
+      <div class="t-header-inner">
+        <div class="brand-lockup">
+          <img src="./assets/icons/tigatales-logo.svg" alt="" width="34" height="34" />
+          <div>
+            <strong><span class="tiga">Tiga</span>Tales<sup>™</sup> Teacher</strong>
+            <span class="header-meta">
+              <span id="t-identity-badge">—</span> • <span data-app-version>v2.9.0</span>
+            </span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-t-refresh" class="btn btn-sm btn-outline" type="button">↻ Refresh</button>
+          <a id="btn-t-admin-link" href="./admin.html" class="btn btn-sm btn-outline hidden">Admin</a>
+          <a href="./" class="btn btn-sm btn-outline">← Library</a>
+          <button id="btn-t-signout" class="btn btn-sm btn-danger-outline" type="button">Sign Out</button>
+        </div>
+      </div>
+
+      <nav class="t-tabs" role="tablist" aria-label="Teacher workspace">
+        <button class="t-tab-btn" type="button" data-tab="students" aria-selected="true">
+          Students &amp; Progress <span id="t-badge-students" class="count-pill">0</span>
+        </button>
+        <button class="t-tab-btn" type="button" data-tab="books" aria-selected="false">
+          Books &amp; Workbooks
+        </button>
+        <button class="t-tab-btn" type="button" data-tab="log" aria-selected="false">
+          Log Class Session
+        </button>
+        <button class="t-tab-btn" type="button" data-tab="earnings" aria-selected="false">
+          Sessions &amp; Earnings
+        </button>
+      </nav>
+    </header>
+
+    <main class="t-main">
+      <div id="t-toast" class="t-toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- TAB 1: MY CLASSES & SYNCHRONIZED STUDENT HOME READING PROGRESS -->
+      <section id="tab-students" class="t-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Classes &amp; Home Reading Sync</h2>
+            <p class="panel-sub">Review each student's live progress across UK English, Bahasa Malaysia, and Mandarin to prepare your next 90-minute lesson.</p>
+          </div>
+          <div class="filter-toolbar">
+            <select id="t-class-filter" aria-label="Filter by class">
+              <option value="ALL">All Assigned Classes</option>
+            </select>
+            <input id="t-student-search" class="search-input" type="search" placeholder="Search student…" />
+          </div>
+        </div>
+
+        <div id="t-classes-strip" class="class-strip"></div>
+        <div id="t-students-list" class="card-stack"></div>
+      </section>
+
+      <!-- TAB 2: CLASSROOM TEACHING DECK (1-Click Launch & Workbooks) -->
+      <section id="tab-books" class="t-panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Classroom Books &amp; Workbooks</h2>
+            <p class="panel-sub">Launch any storybook directly in teacher-paced big-screen mode or open A4 printable writing practice sheets.</p>
+          </div>
+        </div>
+        <div id="t-books-grid" class="books-deck-grid"></div>
+      </section>
+
+      <!-- TAB 3: LOG CLASS SESSION, ATTENDANCE & WORKBOOK PROGRESS -->
+      <section id="tab-log" class="t-panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Log Completed Class Session</h2>
+            <p class="panel-sub">Record attendance, book covered, and handwriting progress. Submitted sessions queue for founder approval and monthly payroll.</p>
+          </div>
+        </div>
+
+        <form id="t-log-form" class="t-card form-grid">
+          <div class="grid-3">
+            <label class="field">
+              <span>Class *</span>
+              <select id="tl-class" required></select>
+            </label>
+            <label class="field">
+              <span>Session Date *</span>
+              <input id="tl-date" type="date" required />
+            </label>
+            <label class="field">
+              <span>Duration (Minutes) *</span>
+              <div class="duration-row">
+                <input id="tl-duration" type="number" min="15" max="480" step="15" value="90" required />
+                <button type="button" class="dur-chip" data-dur="60">60m</button>
+                <button type="button" class="dur-chip is-active" data-dur="90">90m</button>
+                <button type="button" class="dur-chip" data-dur="120">120m</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Book Covered in Class</span>
+              <select id="tl-book">
+                <option value="">— Optional: Select storybook —</option>
+              </select>
+            </label>
+            <label id="tl-teacher-wrap" class="field hidden">
+              <span>Teacher Profile (Admin Override)</span>
+              <select id="tl-teacher"></select>
+            </label>
+          </div>
+
+          <div class="attendance-block">
+            <div class="attendance-head">
+              <h3>Student Attendance &amp; Writing Progress</h3>
+              <span id="tl-present-count" class="pill pill-blue">0 present</span>
+            </div>
+            <div id="tl-attendance-list" class="attendance-list"></div>
+          </div>
+
+          <label class="field">
+            <span>Lesson Notes &amp; Next-Class Follow-Up</span>
+            <textarea id="tl-notes" rows="3" placeholder="e.g. Focused on BM suku kata & stroke order for 水 and 根. Homework: pages 3–4 at home."></textarea>
+          </label>
+
+          <div id="tl-wage-preview" class="wage-preview-bar"></div>
+
+          <div class="form-actions">
+            <button id="btn-tl-submit" class="btn btn-primary" type="submit">Submit Class &amp; Attendance</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 4: MY TEACHING HISTORY & MONTHLY EARNINGS -->
+      <section id="tab-earnings" class="t-panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Sessions &amp; Monthly Earnings</h2>
+            <p class="panel-sub">Track pending approvals, approved hours, and paid wages for each month.</p>
+          </div>
+          <div class="filter-toolbar">
+            <span id="t-rate-pill" class="pill pill-blue">Rate: —</span>
+            <select id="t-earnings-month" aria-label="Select month"></select>
+          </div>
+        </div>
+
+        <div class="kpi-grid-4">
+          <div class="kpi-card">
+            <span class="kpi-label">Sessions Logged</span>
+            <strong id="t-kpi-sessions" class="kpi-val">0</strong>
+            <span id="t-kpi-pending" class="kpi-sub">0 pending review</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Teaching Hours</span>
+            <strong id="t-kpi-hours" class="kpi-val">0.0 hrs</strong>
+            <span class="kpi-sub">Verified duration</span>
+          </div>
+          <div class="kpi-card kpi-highlight">
+            <span class="kpi-label">Approved Payable</span>
+            <strong id="t-kpi-approved" class="kpi-val kpi-leaf">RM 0.00</strong>
+            <span class="kpi-sub">Ready for payroll</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Already Paid</span>
+            <strong id="t-kpi-paid" class="kpi-val">RM 0.00</strong>
+            <span class="kpi-sub">Settled this month</span>
+          </div>
+        </div>
+
+        <div class="t-card table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Class</th>
+                <th>Book Covered</th>
+                <th class="num">Mins</th>
+                <th class="num">Present</th>
+                <th class="num">Bonus</th>
+                <th class="num">Total Wage</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="t-sessions-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+  <script src="./config.js" defer></script>
+  <script src="./js/auth.js" defer></script>
+  <script src="./js/teacher.js" defer></script>
+</body>
+</html>

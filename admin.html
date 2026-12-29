@@ -21,7 +21,7 @@
         <img src="./assets/icons/tigatales-logo.svg" alt="TigaTales™ Logo" width="42" height="42" />
         <div>
           <h1><span class="tiga">Tiga</span>Tales<sup>™</sup></h1>
-          <span class="sub">Founder Admin Console • <span data-app-version>v2.8.0</span></span>
+          <span class="sub">Founder Admin Console • <span data-app-version>v2.9.0</span></span>
         </div>
       </div>
 
@@ -53,11 +53,12 @@
           <div>
             <strong><span class="tiga">Tiga</span>Tales<sup>™</sup> Admin</strong>
             <span class="header-meta">
-              <span id="admin-email-badge">—</span> • <span data-app-version>v2.8.0</span>
+              <span id="admin-email-badge">—</span> • <span data-app-version>v2.9.0</span>
             </span>
           </div>
         </div>
         <div class="header-actions">
+          <a href="./teacher.html" class="btn btn-sm btn-outline">Teacher Portal</a>
           <button id="btn-refresh-admin" class="btn btn-sm btn-outline" type="button">↻ Refresh</button>
           <a href="./" class="btn btn-sm btn-outline">← App</a>
           <button id="btn-admin-signout" class="btn btn-sm btn-danger-outline" type="button">Sign Out</button>
@@ -66,16 +67,22 @@
 
       <nav class="admin-tabs" role="tablist" aria-label="Admin sections">
         <button class="tab-btn" type="button" data-tab="claims" aria-selected="true">
-          ⏳ Pending Approvals <span id="badge-claims-count" class="count-pill">0</span>
+          Pending Approvals <span id="badge-claims-count" class="count-pill">0</span>
         </button>
         <button class="tab-btn" type="button" data-tab="vouchers" aria-selected="false">
-          🎟️ Vouchers <span id="badge-vouchers-count" class="count-pill">0</span>
+          Vouchers <span id="badge-vouchers-count" class="count-pill">0</span>
         </button>
         <button class="tab-btn" type="button" data-tab="sales" aria-selected="false">
-          🧾 Sales &amp; Dekaixuan Invoice
+          Sales &amp; P&amp;L
         </button>
         <button class="tab-btn" type="button" data-tab="users" aria-selected="false">
-          👨‍👩‍👧 Subscribers <span id="badge-users-count" class="count-pill">0</span>
+          Subscribers <span id="badge-users-count" class="count-pill">0</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="tuition" aria-selected="false">
+          Tuition &amp; Teachers <span id="badge-enrollments-count" class="count-pill">0</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="payroll" aria-selected="false">
+          Teacher Payroll <span id="badge-pending-sessions" class="count-pill">0</span>
         </button>
       </nav>
     </header>
@@ -88,7 +95,7 @@
         <div class="panel-head">
           <div>
             <h2>Pending 24-Hour Payment Approvals</h2>
-            <p class="panel-sub">1-click Approve automatically activates the parent until <strong>12:00 AM MYT</strong>, counts their voucher, and records the sale for your monthly Dekaixuan invoice.</p>
+            <p class="panel-sub">1-click Approve automatically activates App or Tuition access (12:00 AM MYT), applies any pro-rata credit, counts vouchers, and records the sale.</p>
           </div>
         </div>
         <div id="claims-list" class="card-stack"></div>
@@ -99,7 +106,7 @@
         <div class="panel-head">
           <div>
             <h2>Voucher Strategy Manager</h2>
-            <p class="panel-sub">Create or pause promo codes live—parents can redeem them immediately in the app.</p>
+            <p class="panel-sub">Create or pause promo codes live for App-Only and Tuition plans—parents can redeem them immediately.</p>
           </div>
         </div>
 
@@ -108,11 +115,11 @@
           <div class="grid-3">
             <label class="field">
               <span>Voucher Code *</span>
-              <input id="vf-code" type="text" placeholder="e.g. FOUNDER30" required />
+              <input id="vf-code" type="text" placeholder="e.g. LAUNCH20" required />
             </label>
             <label class="field">
               <span>Campaign Label *</span>
-              <input id="vf-label" type="text" placeholder="e.g. 30% Founding Family Annual" required />
+              <input id="vf-label" type="text" placeholder="e.g. 20% Launch Offer" required />
             </label>
             <label class="field">
               <span>Discount Type</span>
@@ -134,7 +141,7 @@
             </label>
             <label class="field">
               <span>Min Plan Spend (RM)</span>
-              <input id="vf-min" type="number" step="0.01" min="0" value="30" />
+              <input id="vf-min" type="number" step="0.01" min="0" value="39" />
             </label>
             <label class="field">
               <span>Usage Limit (blank = ∞)</span>
@@ -163,47 +170,52 @@
         <div id="vouchers-list" class="card-stack"></div>
       </section>
 
-      <!-- TAB 3: MONTHLY SALES LEDGER & 1-CLICK DEKAIXUAN INVOICE -->
+      <!-- TAB 3: COMBINED MONTHLY SALES, P&L & 1-CLICK DEKAIXUAN INVOICE -->
       <section id="tab-sales" class="tab-panel hidden">
         <div class="panel-head">
           <div>
-            <h2>Monthly Sales &amp; Dekaixuan Settlement</h2>
-            <p class="panel-sub">Track every subscription, voucher discount, 20% Dekaixuan commission, 24% estimated tax, and generate a 1-click monthly invoice to collect your income.</p>
+            <h2>Monthly Sales, P&amp;L &amp; Dekaixuan Settlement</h2>
+            <p class="panel-sub">Combines App-Only &amp; Tuition revenue, voucher discounts, pro-rata credits, 20% Dekaixuan commission, approved teacher wages, and estimated 24% LHDN tax.</p>
           </div>
           <div class="month-toolbar">
             <label class="inline-field">
-              <span>Invoice Month:</span>
+              <span>Month:</span>
               <select id="sales-month-select"></select>
             </label>
           </div>
         </div>
 
-        <!-- Monthly Financial KPI Summary -->
-        <div class="kpi-grid">
+        <!-- Combined 6-Card Monthly Financial P&L KPI Grid -->
+        <div class="kpi-grid-6">
           <div class="kpi-card">
             <span class="kpi-label">Gross List Sales</span>
             <strong id="kpi-gross" class="kpi-val">RM 0.00</strong>
-            <span id="kpi-discounts" class="kpi-sub">Vouchers: -RM 0.00</span>
+            <span id="kpi-cat-split" class="kpi-sub">App: RM 0 • Tuition: RM 0</span>
           </div>
           <div class="kpi-card">
-            <span class="kpi-label">Net Paid by Customers</span>
+            <span class="kpi-label">Net Paid by Families</span>
             <strong id="kpi-netpaid" class="kpi-val">RM 0.00</strong>
-            <span id="kpi-txcount" class="kpi-sub">0 transactions</span>
+            <span id="kpi-discounts" class="kpi-sub">Vouchers: −RM 0 • Credits: −RM 0</span>
           </div>
           <div class="kpi-card">
             <span class="kpi-label">Dekaixuan 20% + Fees</span>
-            <strong id="kpi-deductions" class="kpi-val kpi-coral">-RM 0.00</strong>
+            <strong id="kpi-deductions" class="kpi-val kpi-coral">−RM 0.00</strong>
             <span id="kpi-fee-split" class="kpi-sub">Comm: RM 0 • Fees: RM 0</span>
           </div>
           <div class="kpi-card kpi-highlight">
             <span class="kpi-label">Invoice Collectible (Dekaixuan)</span>
             <strong id="kpi-collectible" class="kpi-val kpi-leaf">RM 0.00</strong>
-            <span id="kpi-direct" class="kpi-sub">Direct sales: RM 0.00</span>
+            <span id="kpi-direct" class="kpi-sub">Direct DuitNow/Cash: RM 0.00</span>
           </div>
           <div class="kpi-card">
-            <span class="kpi-label">Est. 24% Tax &amp; Take-Home</span>
-            <strong id="kpi-takehome" class="kpi-val">RM 0.00</strong>
-            <span id="kpi-tax" class="kpi-sub">Est. 24% LHDN: RM 0.00</span>
+            <span class="kpi-label">Teacher Wages (Payroll)</span>
+            <strong id="kpi-wages" class="kpi-val kpi-coral">−RM 0.00</strong>
+            <span id="kpi-wages-sub" class="kpi-sub">0 approved/paid • 0 pending</span>
+          </div>
+          <div class="kpi-card kpi-profit">
+            <span class="kpi-label">Est. Take-Home (After 24% Tax)</span>
+            <strong id="kpi-takehome" class="kpi-val kpi-leaf">RM 0.00</strong>
+            <span id="kpi-tax" class="kpi-sub">Pre-tax: RM 0 • Tax: RM 0</span>
           </div>
         </div>
 
@@ -215,22 +227,22 @@
               <input id="inv-company" type="text" value="Dekaixuan" />
             </label>
             <label class="field">
-              <span>Your Bank Details (Optional — printed on PDF Invoice)</span>
+              <span>Your Bank Details (Optional — printed on PDF Invoice / Payslips)</span>
               <input id="inv-bank" type="text" placeholder="e.g. Maybank / Public Bank • Acc No • William Chai Yee Sian" />
             </label>
           </div>
           <div class="action-buttons-row">
-            <button id="btn-print-invoice" class="btn btn-primary" type="button">🧾 1-Click Print / Save PDF Invoice</button>
-            <button id="btn-export-csv" class="btn btn-outline" type="button">📊 Export Monthly CSV</button>
-            <a id="btn-whatsapp-invoice" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">💬 Send Summary via WhatsApp</a>
+            <button id="btn-print-invoice" class="btn btn-primary" type="button">1-Click Dekaixuan PDF Invoice</button>
+            <button id="btn-export-csv" class="btn btn-outline" type="button">Export Monthly P&amp;L CSV</button>
+            <a id="btn-whatsapp-invoice" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Send Summary via WhatsApp</a>
             <button id="btn-mark-invoiced" class="btn btn-outline" type="button">Mark Month Invoiced</button>
-            <button id="btn-mark-paid" class="btn btn-leaf-soft" type="button">💰 Mark Month Paid</button>
+            <button id="btn-mark-paid" class="btn btn-leaf-soft" type="button">Mark Month Paid</button>
           </div>
         </div>
 
         <!-- Quick Record Sale & Auto-Activate Subscriber -->
         <details class="admin-card collapsible-card">
-          <summary class="collapsible-summary">+ Record Manual / Online Sale &amp; Auto-Activate Parent (1-Click)</summary>
+          <summary class="collapsible-summary">+ Record App / Tuition Sale &amp; Auto-Activate Parent (1-Click)</summary>
           <form id="record-sale-form" class="form-grid mt-12">
             <div class="grid-3">
               <label class="field">
@@ -238,34 +250,53 @@
                 <input id="sf-email" type="email" placeholder="parent@gmail.com" required />
               </label>
               <label class="field">
-                <span>Subscription Plan</span>
-                <select id="sf-plan">
-                  <option value="1m">1 Month (RM 30)</option>
-                  <option value="3m">3 Months (RM 85)</option>
-                  <option value="6m">6 Months (RM 160)</option>
-                  <option value="12m" selected>12 Months (RM 300)</option>
-                </select>
+                <span>Child Name (Optional)</span>
+                <input id="sf-child" type="text" placeholder="e.g. Aidan Tan" />
               </label>
               <label class="field">
-                <span>Voucher Code (optional)</span>
-                <input id="sf-voucher" type="text" placeholder="e.g. FOUNDER30" />
+                <span>Plan / Programme</span>
+                <select id="sf-plan">
+                  <optgroup label="App-Only Digital Subscriptions">
+                    <option value="1m">1 Month App (RM 39)</option>
+                    <option value="3m">3 Months App (RM 109)</option>
+                    <option value="6m">6 Months App (RM 199)</option>
+                    <option value="12m" selected>12 Months App (RM 349)</option>
+                  </optgroup>
+                  <optgroup label="Physical Tuition (90m, App Free)">
+                    <option value="tuition_1x">Once-Weekly Tuition • 90m (RM 240)</option>
+                    <option value="tuition_2x">Twice-Weekly Mastery • 90m (RM 420)</option>
+                  </optgroup>
+                </select>
               </label>
             </div>
             <div class="grid-3 align-end">
+              <label class="field">
+                <span>Voucher Code (optional)</span>
+                <input id="sf-voucher" type="text" placeholder="e.g. TUITION30" />
+              </label>
               <label class="field">
                 <span>Payment Channel</span>
                 <select id="sf-channel">
                   <option value="dekaixuan_fpx">Dekaixuan FPX (RM 1.50 fee + 20% comm)</option>
                   <option value="dekaixuan_card">Dekaixuan Card/eWallet (2.5% fee + 20% comm)</option>
                   <option value="direct_duitnow">Direct DuitNow to Me (RM 0 fee + 0% comm)</option>
+                  <option value="direct_cash">Direct Cash at Centre (RM 0 fee + 0% comm)</option>
                 </select>
               </label>
               <label class="field">
                 <span>Notes / Receipt Ref</span>
-                <input id="sf-notes" type="text" placeholder="e.g. FPX Ref #12345" />
+                <input id="sf-notes" type="text" placeholder="e.g. Receipt #1024" />
               </label>
+            </div>
+            <div class="sale-credit-row">
+              <label class="field checkbox-field">
+                <input id="sf-apply-credit" type="checkbox" checked />
+                <span>Auto-apply Pro-Rata App Credit if upgrading to Tuition</span>
+              </label>
+              <button id="btn-sf-preview-credit" class="btn btn-sm btn-outline" type="button">Check Upgrade Credit</button>
               <button id="btn-record-sale" class="btn btn-primary" type="submit">Record Sale &amp; Activate</button>
             </div>
+            <div id="sf-credit-preview" class="margin-preview-bar hidden"></div>
           </form>
         </details>
 
@@ -276,12 +307,12 @@
               <tr>
                 <th>Date (MYT)</th>
                 <th>Parent Email</th>
-                <th>Plan</th>
-                <th>Voucher</th>
-                <th>Net Paid</th>
+                <th>Plan / Type</th>
+                <th>Voucher / Credit</th>
+                <th class="num">Net Paid</th>
                 <th>Channel / Fees</th>
-                <th>20% Comm</th>
-                <th>Net to You</th>
+                <th class="num">20% Comm</th>
+                <th class="num">Net to You</th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -295,18 +326,288 @@
         <div class="panel-head">
           <div>
             <h2>Family Subscribers</h2>
-            <p class="panel-sub">Quickly grant <strong>Lifetime VIP</strong>, extend plans (snapped to 12:00 AM MYT), or pause access.</p>
+            <p class="panel-sub">Quickly grant <strong>Lifetime VIP</strong>, extend plans (12:00 AM MYT), or review tuition enrolment &amp; saved App credit.</p>
           </div>
-          <input id="users-search" class="search-input" type="search" placeholder="Search parent email…" />
+          <input id="users-search" class="search-input" type="search" placeholder="Search email or child…" />
         </div>
         <div id="users-list" class="card-stack"></div>
+      </section>
+
+      <!-- TAB 5: TUITION CLASSES, TEACHERS & ENROLMENTS -->
+      <section id="tab-tuition" class="tab-panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Tuition Programmes, Teachers &amp; Enrolments</h2>
+            <p class="panel-sub">Register teachers (Hourly or Per-Session pay), configure 90-minute classes, and assign students so home reading syncs to the Teacher Portal.</p>
+          </div>
+        </div>
+
+        <!-- A. Teachers Roster -->
+        <form id="teacher-form" class="admin-card form-grid">
+          <div class="section-head-inline">
+            <h3 class="card-title">1. Register / Edit Teacher</h3>
+            <span class="pill pill-grey">Supports Hourly OR Per-Session + Optional Bonus</span>
+          </div>
+          <input id="tf-id" type="hidden" />
+          <div class="grid-3">
+            <label class="field">
+              <span>Full Name *</span>
+              <input id="tf-name" type="text" placeholder="e.g. Ms. Mei Ling" required />
+            </label>
+            <label class="field">
+              <span>Google Email (Teacher Portal Login) *</span>
+              <input id="tf-email" type="email" placeholder="teacher@gmail.com" required />
+            </label>
+            <label class="field">
+              <span>Phone / WhatsApp</span>
+              <input id="tf-phone" type="text" placeholder="+6012-..." />
+            </label>
+          </div>
+          <div class="grid-4">
+            <label class="field">
+              <span>Pay Structure</span>
+              <select id="tf-pay-type">
+                <option value="hourly">Hourly (RM / hr)</option>
+                <option value="per_session">Per-Session (RM / class)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Base Rate (RM) *</span>
+              <input id="tf-rate" type="number" step="0.50" min="0" value="60" required />
+            </label>
+            <label class="field">
+              <span>Per-Student Incentive (RM)</span>
+              <input id="tf-bonus-student" type="number" step="0.50" min="0" value="0" />
+            </label>
+            <label class="field checkbox-field align-end-self">
+              <input id="tf-active" type="checkbox" checked />
+              <span>Active Teacher</span>
+            </label>
+          </div>
+          <div class="grid-3 align-end">
+            <label class="field span-2">
+              <span>Notes (Subjects / Availability)</span>
+              <input id="tf-notes" type="text" placeholder="e.g. Trilingual specialist, Sat/Sun mornings" />
+            </label>
+            <div class="form-btn-row">
+              <button id="btn-save-teacher" class="btn btn-primary" type="submit">Save Teacher</button>
+              <button id="btn-reset-teacher" class="btn btn-outline" type="button">Clear</button>
+            </div>
+          </div>
+        </form>
+        <div id="teachers-list" class="card-stack mb-18"></div>
+
+        <!-- B. Tuition Classes -->
+        <form id="class-form" class="admin-card form-grid">
+          <h3 class="card-title">2. Create / Edit Tuition Class</h3>
+          <input id="cf-id" type="hidden" />
+          <div class="grid-3">
+            <label class="field">
+              <span>Class Name *</span>
+              <input id="cf-name" type="text" placeholder="e.g. Sat Explorers (Ages 4–6)" required />
+            </label>
+            <label class="field">
+              <span>Age Group</span>
+              <select id="cf-age">
+                <option value="3-4">Ages 3–4</option>
+                <option value="4-6" selected>Ages 4–6</option>
+                <option value="7-9">Ages 7–9</option>
+                <option value="10-12">Ages 10–12</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Programme</span>
+              <select id="cf-prog">
+                <option value="tuition_1x">Once-Weekly (1×90m • RM 240)</option>
+                <option value="tuition_2x">Twice-Weekly (2×90m • RM 420)</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid-4 align-end">
+            <label class="field">
+              <span>Schedule Label *</span>
+              <input id="cf-schedule" type="text" placeholder="e.g. Sat 9:30–11:00 AM" required />
+            </label>
+            <label class="field">
+              <span>Assigned Teacher</span>
+              <select id="cf-teacher"></select>
+            </label>
+            <label class="field">
+              <span>Room Cost / Class (RM)</span>
+              <input id="cf-room-cost" type="number" step="0.50" min="0" value="0" />
+            </label>
+            <div class="form-btn-row">
+              <button id="btn-save-class" class="btn btn-primary" type="submit">Save Class</button>
+              <button id="btn-reset-class" class="btn btn-outline" type="button">Clear</button>
+            </div>
+          </div>
+        </form>
+        <div id="classes-list" class="card-stack mb-18"></div>
+
+        <!-- C. Student Enrolments & Pro-Rata Upgrade Credit Checker -->
+        <form id="enrollment-form" class="admin-card form-grid">
+          <h3 class="card-title">3. Enrol Tuition Student &amp; Sync Reading Progress</h3>
+          <input id="ef-id" type="hidden" />
+          <div class="grid-3">
+            <label class="field">
+              <span>Parent Google Email *</span>
+              <input id="ef-email" type="email" placeholder="parent@gmail.com" required />
+            </label>
+            <label class="field">
+              <span>Child Full Name *</span>
+              <input id="ef-student" type="text" placeholder="e.g. Chloe Lim" required />
+            </label>
+            <label class="field">
+              <span>Assign to Class</span>
+              <select id="ef-class"></select>
+            </label>
+          </div>
+          <div class="grid-4 align-end">
+            <label class="field">
+              <span>Programme</span>
+              <select id="ef-prog">
+                <option value="tuition_1x">Once-Weekly (RM 240/mo)</option>
+                <option value="tuition_2x">Twice-Weekly (RM 420/mo)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Monthly Fee (RM)</span>
+              <input id="ef-fee" type="number" step="0.50" min="0" value="240" />
+            </label>
+            <label class="field">
+              <span>Status</span>
+              <select id="ef-status">
+                <option value="active">Active</option>
+                <option value="paused">Paused</option>
+                <option value="ended">Ended</option>
+              </select>
+            </label>
+            <div class="form-btn-row">
+              <button id="btn-save-enrollment" class="btn btn-primary" type="submit">Save Student</button>
+              <button id="btn-reset-enrollment" class="btn btn-outline" type="button">Clear</button>
+            </div>
+          </div>
+          <div class="action-buttons-row">
+            <button id="btn-ef-check-credit" class="btn btn-sm btn-outline" type="button">Preview Parent's Pro-Rata App Credit</button>
+            <input id="ef-notes" class="grow-input" type="text" placeholder="Optional learning notes (e.g. Needs extra stroke guidance)" />
+          </div>
+          <div id="ef-credit-preview" class="margin-preview-bar hidden"></div>
+        </form>
+        <div id="enrollments-list" class="card-stack"></div>
+      </section>
+
+      <!-- TAB 6: TEACHER WAGES, APPROVALS & PAYSLIPS -->
+      <section id="tab-payroll" class="tab-panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Teacher Wages &amp; Monthly Payroll</h2>
+            <p class="panel-sub">Verify teacher-logged classes, adjust duration or bonuses, mark monthly payroll paid, and print A4 teacher payslips.</p>
+          </div>
+          <label class="inline-field">
+            <span>Payroll Month:</span>
+            <select id="payroll-month-select"></select>
+          </label>
+        </div>
+
+        <div class="kpi-grid-4">
+          <div class="kpi-card">
+            <span class="kpi-label">Total Teaching Hours</span>
+            <strong id="pr-kpi-hours" class="kpi-val">0.0 hrs</strong>
+            <span id="pr-kpi-sessions" class="kpi-sub">0 sessions logged</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Pending Approval</span>
+            <strong id="pr-kpi-pending" class="kpi-val">RM 0.00</strong>
+            <span id="pr-kpi-pending-cnt" class="kpi-sub">0 session(s) waiting</span>
+          </div>
+          <div class="kpi-card kpi-highlight">
+            <span class="kpi-label">Approved Payable</span>
+            <strong id="pr-kpi-approved" class="kpi-val kpi-leaf">RM 0.00</strong>
+            <span class="kpi-sub">Ready to pay teachers</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Already Paid</span>
+            <strong id="pr-kpi-paid" class="kpi-val">RM 0.00</strong>
+            <span class="kpi-sub">Settled this month</span>
+          </div>
+        </div>
+
+        <!-- Monthly Payroll Summary by Teacher -->
+        <div class="admin-card table-wrap">
+          <div class="table-title-row">
+            <h3>Monthly Payroll Summary by Teacher</h3>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Teacher</th>
+                <th>Pay Model</th>
+                <th class="num">Sessions</th>
+                <th class="num">Hours</th>
+                <th class="num">Pending</th>
+                <th class="num">Approved Unpaid</th>
+                <th class="num">Paid</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="payroll-summary-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Manual Founder Session Entry -->
+        <details class="admin-card collapsible-card">
+          <summary class="collapsible-summary">+ Record Teaching Session Manually (Founder Override)</summary>
+          <form id="admin-session-form" class="form-grid mt-12">
+            <div class="grid-4">
+              <label class="field">
+                <span>Teacher *</span>
+                <select id="asf-teacher" required></select>
+              </label>
+              <label class="field">
+                <span>Class</span>
+                <select id="asf-class"></select>
+              </label>
+              <label class="field">
+                <span>Date *</span>
+                <input id="asf-date" type="date" required />
+              </label>
+              <label class="field">
+                <span>Duration (Mins) *</span>
+                <input id="asf-duration" type="number" min="15" max="480" step="15" value="90" required />
+              </label>
+            </div>
+            <div class="grid-4 align-end">
+              <label class="field">
+                <span>Present Students</span>
+                <input id="asf-students" type="number" min="0" value="6" />
+              </label>
+              <label class="field">
+                <span>Extra Bonus (RM)</span>
+                <input id="asf-bonus" type="number" step="0.50" min="0" value="0" />
+              </label>
+              <label class="field">
+                <span>Book / Notes</span>
+                <input id="asf-notes" type="text" placeholder="e.g. How Roots Drink Rainwater" />
+              </label>
+              <button class="btn btn-primary" type="submit">Log Approved Session</button>
+            </div>
+          </form>
+        </details>
+
+        <!-- Session Verification Queue -->
+        <div class="admin-card table-wrap">
+          <div class="table-title-row">
+            <h3>Class Session Log &amp; Verification Queue</h3>
+          </div>
+          <div id="payroll-sessions-list" class="card-stack p-12"></div>
+        </div>
       </section>
     </main>
 
     <!-- ===================================================================
-         PRINT-ONLY OFFICIAL MONTHLY INVOICE TO DEKAIXUAN (1-Click Save PDF)
+         PRINT-ONLY OFFICIAL MONTHLY INVOICE (DEKAIXUAN) OR TEACHER PAYSLIP
          =================================================================== -->
-    <section id="printable-invoice" class="printable-invoice print-only" aria-label="Printable Monthly Invoice"></section>
+    <section id="printable-invoice" class="printable-invoice print-only" aria-label="Printable Document"></section>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>

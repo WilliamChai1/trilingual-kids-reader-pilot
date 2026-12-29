@@ -12,20 +12,58 @@
   const AUTH = window.READER_AUTH;
   if (!CONFIG || !AUTH) return;
 
+  const BUSINESS_CATEGORIES = [
+    { value: 'printing', label: 'Printing & Workbooks', driveFolder: 'Printing' },
+    { value: 'ai_cloud', label: 'AI Studio / Cloud / Domain', driveFolder: 'AI & Cloud' },
+    { value: 'teaching_supplies', label: 'Teaching Supplies & Stationery', driveFolder: 'Teaching Supplies' },
+    { value: 'marketing', label: 'Marketing & Ads', driveFolder: 'Marketing' },
+    { value: 'equipment', label: 'Hardware / TV / Equipment', driveFolder: 'Equipment' },
+    { value: 'venue_ops', label: 'Centre / Event Ops', driveFolder: 'Centre Ops' },
+    { value: 'misc_business', label: 'Other Business Expense', driveFolder: 'Other Business' },
+  ];
+
+  const RELIEF_CATEGORIES = [
+    { value: 'relief_lifestyle', label: 'Lifestyle (Books / Tech / Internet)', driveFolder: 'Lifestyle' },
+    { value: 'relief_sports', label: 'Sports Equipment & Gym', driveFolder: 'Sports' },
+    { value: 'relief_education', label: 'Education / Upskilling Fees', driveFolder: 'Education' },
+    { value: 'relief_medical', label: 'Medical / Dental / Vaccination', driveFolder: 'Medical' },
+    { value: 'relief_childcare_sspn', label: 'Childcare / SSPN Savings', driveFolder: 'Childcare & SSPN' },
+    { value: 'relief_insurance_epf', label: 'Life / Medical Insurance & EPF', driveFolder: 'Insurance & EPF' },
+    { value: 'relief_other', label: 'Other LHDN Relief', driveFolder: 'Other Relief' },
+  ];
+
+  const PAYMENT_METHOD_LABELS = {
+    duitnow: 'DuitNow / QR',
+    card: 'Card',
+    cash: 'Cash',
+    fpx: 'FPX',
+    ewallet: 'eWallet',
+    bank_transfer: 'Bank Transfer',
+  };
+
   const state = {
     activeTab: 'claims',
     adminEmail: '',
     vouchers: [],
     pendingClaims: [],
     sales: [],
+    expenses: [],
+    driveSettings: {
+      bridgeUrl: '',
+      bridgeSecret: '',
+      rootFolder: 'TigaTales Tax & Receipts',
+    },
     profiles: [],
     teachers: [],
     tuitionClasses: [],
     enrollments: [],
     teachingSessions: [],
     selectedMonth: currentMytMonth(),
+    expensePeriod: currentMytMonth(),
+    expenseScopeFilter: 'all',
     payrollMonth: currentMytMonth(),
     userQuery: '',
+    uploadedFileKey: '',
   };
 
   const dom = {
@@ -49,12 +87,14 @@
       claims: document.getElementById('tab-claims'),
       vouchers: document.getElementById('tab-vouchers'),
       sales: document.getElementById('tab-sales'),
+      expenses: document.getElementById('tab-expenses'),
       users: document.getElementById('tab-users'),
       tuition: document.getElementById('tab-tuition'),
       payroll: document.getElementById('tab-payroll'),
     },
     badgeClaimsCount: document.getElementById('badge-claims-count'),
     badgeVouchersCount: document.getElementById('badge-vouchers-count'),
+    badgeExpensesCount: document.getElementById('badge-expenses-count'),
     badgeUsersCount: document.getElementById('badge-users-count'),
     badgeEnrollmentsCount: document.getElementById('badge-enrollments-count'),
     badgePendingSessions: document.getElementById('badge-pending-sessions'),
@@ -86,6 +126,10 @@
     kpiDirect: document.getElementById('kpi-direct'),
     kpiWages: document.getElementById('kpi-wages'),
     kpiWagesSub: document.getElementById('kpi-wages-sub'),
+    kpiExpenses: document.getElementById('kpi-expenses'),
+    kpiExpensesSub: document.getElementById('kpi-expenses-sub'),
+    kpiPretax: document.getElementById('kpi-pretax'),
+    kpiPretaxSub: document.getElementById('kpi-pretax-sub'),
     kpiTakehome: document.getElementById('kpi-takehome'),
     kpiTax: document.getElementById('kpi-tax'),
 
@@ -93,6 +137,7 @@
     invBank: document.getElementById('inv-bank'),
     btnPrintInvoice: document.getElementById('btn-print-invoice'),
     btnExportCsv: document.getElementById('btn-export-csv'),
+    btnGotoExpenses: document.getElementById('btn-goto-expenses'),
     btnWhatsappInvoice: document.getElementById('btn-whatsapp-invoice'),
     btnMarkInvoiced: document.getElementById('btn-mark-invoiced'),
     btnMarkPaid: document.getElementById('btn-mark-paid'),
@@ -109,6 +154,55 @@
     btnSfPreviewCredit: document.getElementById('btn-sf-preview-credit'),
     sfCreditPreview: document.getElementById('sf-credit-preview'),
     salesTbody: document.getElementById('sales-tbody'),
+
+    // Expenses & Tax Relief Tab
+    expPeriodSelect: document.getElementById('exp-period-select'),
+    btnExportTaxCsv: document.getElementById('btn-export-tax-csv'),
+    expKpiBiz: document.getElementById('exp-kpi-biz'),
+    expKpiBizSub: document.getElementById('exp-kpi-biz-sub'),
+    expKpiBizTax: document.getElementById('exp-kpi-biz-tax'),
+    expKpiBizTaxSub: document.getElementById('exp-kpi-biz-tax-sub'),
+    expKpiRelief: document.getElementById('exp-kpi-relief'),
+    expKpiReliefSub: document.getElementById('exp-kpi-relief-sub'),
+    expKpiReliefTax: document.getElementById('exp-kpi-relief-tax'),
+    expKpiReliefTaxSub: document.getElementById('exp-kpi-relief-tax-sub'),
+
+    gdStatusPill: document.getElementById('gd-status-pill'),
+    gdriveSettingsForm: document.getElementById('gdrive-settings-form'),
+    gdBridgeUrl: document.getElementById('gd-bridge-url'),
+    gdRootFolder: document.getElementById('gd-root-folder'),
+    gdBridgeSecret: document.getElementById('gd-bridge-secret'),
+    btnGdGenSecret: document.getElementById('btn-gd-gen-secret'),
+    btnCopyGasCode: document.getElementById('btn-copy-gas-code'),
+    btnSaveGdSettings: document.getElementById('btn-save-gd-settings'),
+    btnTestGdBridge: document.getElementById('btn-test-gd-bridge'),
+    gdTestResult: document.getElementById('gd-test-result'),
+
+    expenseForm: document.getElementById('expense-form'),
+    exfId: document.getElementById('exf-id'),
+    exfDriveId: document.getElementById('exf-drive-id'),
+    exfFileName: document.getElementById('exf-file-name'),
+    exfFolderPath: document.getElementById('exf-folder-path'),
+    exfScope: document.getElementById('exf-scope'),
+    exfCategory: document.getElementById('exf-category'),
+    exfDate: document.getElementById('exf-date'),
+    exfAmount: document.getElementById('exf-amount'),
+    exfVendor: document.getElementById('exf-vendor'),
+    exfDesc: document.getElementById('exf-desc'),
+    exfMethod: document.getElementById('exf-method'),
+    exfFile: document.getElementById('exf-file'),
+    btnUploadReceiptNow: document.getElementById('btn-upload-receipt-now'),
+    exfUploadStatus: document.getElementById('exf-upload-status'),
+    exfReceiptUrl: document.getElementById('exf-receipt-url'),
+    exfNotes: document.getElementById('exf-notes'),
+    exfTaxDeductible: document.getElementById('exf-tax-deductible'),
+    exfTaxLabel: document.getElementById('exf-tax-label'),
+    btnSaveExpense: document.getElementById('btn-save-expense'),
+    btnResetExpense: document.getElementById('btn-reset-expense'),
+
+    expScopeButtons: Array.from(document.querySelectorAll('.exp-scope-btn')),
+    expCategorySummary: document.getElementById('exp-category-summary'),
+    expensesTbody: document.getElementById('expenses-tbody'),
 
     usersSearch: document.getElementById('users-search'),
     usersList: document.getElementById('users-list'),
@@ -272,6 +366,14 @@
       state.vouchers = Array.isArray(data.vouchers) ? data.vouchers : [];
       state.pendingClaims = Array.isArray(data.pendingClaims) ? data.pendingClaims : [];
       state.sales = Array.isArray(data.sales) ? data.sales : [];
+      state.expenses = Array.isArray(data.expenses) ? data.expenses : [];
+      if (data.driveSettings && typeof data.driveSettings === 'object') {
+        state.driveSettings = {
+          bridgeUrl: String(data.driveSettings.bridgeUrl || '').trim(),
+          bridgeSecret: String(data.driveSettings.bridgeSecret || '').trim(),
+          rootFolder: String(data.driveSettings.rootFolder || 'TigaTales Tax & Receipts').trim() || 'TigaTales Tax & Receipts',
+        };
+      }
       state.profiles = Array.isArray(data.profiles) ? data.profiles : [];
       state.teachers = Array.isArray(data.teachers) ? data.teachers : [];
       state.tuitionClasses = Array.isArray(data.tuitionClasses) ? data.tuitionClasses : [];
@@ -281,6 +383,7 @@
       if (dom.adminEmailBadge) dom.adminEmailBadge.textContent = state.adminEmail;
       if (dom.badgeClaimsCount) dom.badgeClaimsCount.textContent = String(state.pendingClaims.length);
       if (dom.badgeVouchersCount) dom.badgeVouchersCount.textContent = String(state.vouchers.length);
+      if (dom.badgeExpensesCount) dom.badgeExpensesCount.textContent = String(state.expenses.length);
       if (dom.badgeUsersCount) dom.badgeUsersCount.textContent = String(state.profiles.length);
       if (dom.badgeEnrollmentsCount) {
         dom.badgeEnrollmentsCount.textContent = String(state.enrollments.filter((e) => e.status === 'active').length);
@@ -291,10 +394,13 @@
         );
       }
 
+      syncDriveSettingsUi();
       renderClaims();
       renderVouchers();
       renderMonthOptions();
+      renderExpensePeriodOptions();
       renderSalesAndKpis();
+      renderExpensesTab();
       renderUsers();
       renderTuitionDropdowns();
       renderTeachers();
@@ -534,6 +640,7 @@
     const set = new Set([currentMytMonth()]);
     state.sales.forEach((s) => { if (s.invoice_month) set.add(s.invoice_month); });
     state.teachingSessions.forEach((s) => { if (s.pay_month) set.add(s.pay_month); });
+    state.expenses.forEach((e) => { if (e.expense_month) set.add(e.expense_month); });
     return Array.from(set).sort().reverse();
   }
 
@@ -564,7 +671,12 @@
     return state.teachingSessions.filter((s) => s.pay_month === month);
   }
 
-  function computeSummary(rows, sessionRows = []) {
+  function getExpensesForMonth(month) {
+    if (month === 'ALL') return state.expenses;
+    return state.expenses.filter((e) => e.expense_month === month);
+  }
+
+  function computeSummary(rows, sessionRows = [], expenseRows = []) {
     const sum = {
       count: rows.length,
       gross: 0,
@@ -586,6 +698,13 @@
       pendingWages: 0,
       approvedSessionCount: 0,
       pendingSessionCount: 0,
+      businessExpenses: 0,
+      businessExpenseCount: 0,
+      deductibleBusinessExpenses: 0,
+      nonDeductibleBusinessExpenses: 0,
+      personalReliefs: 0,
+      personalReliefCount: 0,
+      taxableBusinessIncome: 0,
       netProfitPreTax: 0,
       tax24: 0,
       takeHome: 0,
@@ -634,8 +753,22 @@
       }
     });
 
-    sum.netProfitPreTax = sum.totalCreatorIncome - sum.approvedWages;
-    sum.tax24 = Math.max(0, sum.netProfitPreTax) * 0.24;
+    expenseRows.forEach((e) => {
+      const amt = Number(e.amount_rm || 0);
+      if (e.expense_scope === 'personal_relief') {
+        sum.personalReliefs += amt;
+        sum.personalReliefCount += 1;
+      } else {
+        sum.businessExpenses += amt;
+        sum.businessExpenseCount += 1;
+        if (e.tax_deductible !== false) sum.deductibleBusinessExpenses += amt;
+        else sum.nonDeductibleBusinessExpenses += amt;
+      }
+    });
+
+    sum.netProfitPreTax = sum.totalCreatorIncome - sum.approvedWages - sum.businessExpenses;
+    sum.taxableBusinessIncome = Math.max(0, sum.totalCreatorIncome - sum.approvedWages - sum.deductibleBusinessExpenses);
+    sum.tax24 = sum.taxableBusinessIncome * 0.24;
     sum.takeHome = sum.netProfitPreTax - sum.tax24;
     return sum;
   }
@@ -643,7 +776,8 @@
   function renderSalesAndKpis() {
     const rows = getFilteredSales();
     const sessRows = getSessionsForMonth(state.selectedMonth);
-    const s = computeSummary(rows, sessRows);
+    const expRows = getExpensesForMonth(state.selectedMonth);
+    const s = computeSummary(rows, sessRows, expRows);
 
     dom.kpiGross.textContent = fmtRm(s.gross);
     if (dom.kpiCatSplit) dom.kpiCatSplit.textContent = `App: ${fmtRm(s.appGross)} • Tuition: ${fmtRm(s.tuitionGross)}`;
@@ -657,8 +791,20 @@
       (s.directNet > 0 ? ` • Legacy: ${fmtRm(s.directNet)}` : '');
     if (dom.kpiWages) dom.kpiWages.textContent = `−${fmtRm(s.approvedWages)}`;
     if (dom.kpiWagesSub) dom.kpiWagesSub.textContent = `${s.approvedSessionCount} approved/paid • ${s.pendingSessionCount} pending`;
+    if (dom.kpiExpenses) dom.kpiExpenses.textContent = `−${fmtRm(s.businessExpenses)}`;
+    if (dom.kpiExpensesSub) {
+      dom.kpiExpensesSub.textContent =
+        `${s.businessExpenseCount} business receipt(s)` +
+        (s.nonDeductibleBusinessExpenses > 0 ? ` • Non-ded: ${fmtRm(s.nonDeductibleBusinessExpenses)}` : '');
+    }
+    if (dom.kpiPretax) dom.kpiPretax.textContent = fmtRm(s.netProfitPreTax);
+    if (dom.kpiPretaxSub) {
+      dom.kpiPretaxSub.textContent = `Taxable: ${fmtRm(s.taxableBusinessIncome)}`;
+    }
     dom.kpiTakehome.textContent = fmtRm(s.takeHome);
-    dom.kpiTax.textContent = `Pre-tax: ${fmtRm(s.netProfitPreTax)} • Tax: ${fmtRm(s.tax24)}`;
+    dom.kpiTax.textContent =
+      `Tax (24%): ${fmtRm(s.tax24)}` +
+      (s.personalReliefs > 0 ? ` • Reliefs: ${fmtRm(s.personalReliefs)}` : '');
 
     const periodLabel = formatMonthLabel(state.selectedMonth);
     const company = (dom.invCompany && dom.invCompany.value.trim()) || 'Dekaixuan';
@@ -803,16 +949,20 @@
     const sessRows = getSessionsForMonth(state.selectedMonth).filter(
       (s) => s.wage_status === 'approved' || s.wage_status === 'paid'
     );
-    if (!rows.length && !sessRows.length) {
-      showToast('No sales or payroll rows to export for this month.', true);
+    const expRows = getExpensesForMonth(state.selectedMonth);
+    if (!rows.length && !sessRows.length && !expRows.length) {
+      showToast('No sales, payroll, or expense rows to export for this month.', true);
       return;
     }
+
+    const s = computeSummary(rows, sessRows, expRows);
+    const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
 
     const lines = [
       'SECTION,Month,DateMYT,Party,Item,GrossOrBaseRM,DiscountOrCreditRM,NetPaidOrBonusRM,ChannelOrMins,GatewayOrStudents,CommissionRM,NetToCreatorOrWageRM,Status,Notes',
     ];
     rows.forEach((r) => {
-      const cols = [
+      lines.push([
         'SALE',
         r.invoice_month,
         fmtDateMyt(r.paid_at),
@@ -827,29 +977,63 @@
         Number(r.net_payable_to_creator_rm || 0).toFixed(2),
         r.payout_status,
         r.notes || '',
-      ].map((v) => `"${String(v).replace(/"/g, '""')}"`);
-      lines.push(cols.join(','));
+      ].map(csvCell).join(','));
     });
 
-    sessRows.forEach((s) => {
-      const cols = [
+    sessRows.forEach((sr) => {
+      lines.push([
         'TEACHER_WAGE',
-        s.pay_month,
-        fmtDateMyt(s.session_date),
-        s.teacher_name || s.teacher_email || '',
-        s.class_name || s.book_title || 'Tuition Class',
-        Number(s.base_rate_snapshot_rm || 0).toFixed(2),
+        sr.pay_month,
+        fmtDateMyt(sr.session_date),
+        sr.teacher_name || sr.teacher_email || '',
+        sr.class_name || sr.book_title || 'Tuition Class',
+        Number(sr.base_rate_snapshot_rm || 0).toFixed(2),
         '0.00',
-        Number(s.bonus_rm || 0).toFixed(2),
-        `${s.duration_minutes} mins`,
-        `${s.student_count} students`,
+        Number(sr.bonus_rm || 0).toFixed(2),
+        `${sr.duration_minutes} mins`,
+        `${sr.student_count} students`,
         '0.00',
-        (-Number(s.computed_wage_rm || 0)).toFixed(2),
-        s.wage_status,
-        s.lesson_notes || '',
-      ].map((v) => `"${String(v).replace(/"/g, '""')}"`);
-      lines.push(cols.join(','));
+        (-Number(sr.computed_wage_rm || 0)).toFixed(2),
+        sr.wage_status,
+        sr.lesson_notes || '',
+      ].map(csvCell).join(','));
     });
+
+    expRows.forEach((e) => {
+      const isRelief = e.expense_scope === 'personal_relief';
+      const meta = getCategoryMeta(e.expense_scope, e.category);
+      const amt = Number(e.amount_rm || 0);
+      lines.push([
+        isRelief ? 'PERSONAL_TAX_RELIEF' : 'BUSINESS_EXPENSE',
+        e.expense_month,
+        fmtDateMyt(e.expense_date),
+        e.vendor || '—',
+        `${meta.label}: ${e.description}`,
+        amt.toFixed(2),
+        '0.00',
+        amt.toFixed(2),
+        PAYMENT_METHOD_LABELS[e.payment_method] || e.payment_method,
+        e.tax_deductible !== false ? 'Tax Deductible' : 'Non-Deductible',
+        '0.00',
+        isRelief ? '0.00' : (-amt).toFixed(2),
+        isRelief ? 'lhdn_relief_only' : 'business_pnl',
+        [e.notes || '', e.receipt_url || ''].filter(Boolean).join(' | '),
+      ].map(csvCell).join(','));
+    });
+
+    lines.push([
+      'SUMMARY', state.selectedMonth, '', 'PROJECT P&L', 'Net Profit Pre-Tax (After Wages & Business Expenses)',
+      s.gross.toFixed(2), (s.discounts + s.credits).toFixed(2), s.netPaid.toFixed(2),
+      `BizExp: ${s.businessExpenses.toFixed(2)}`, `Wages: ${s.approvedWages.toFixed(2)}`,
+      s.commission.toFixed(2), s.netProfitPreTax.toFixed(2), 'pre_tax',
+      `Taxable: ${s.taxableBusinessIncome.toFixed(2)} | ReliefsLogged: ${s.personalReliefs.toFixed(2)}`,
+    ].map(csvCell).join(','));
+
+    lines.push([
+      'SUMMARY', state.selectedMonth, '', 'PROJECT P&L', 'Est. Take-Home After 24% LHDN Tax',
+      s.netProfitPreTax.toFixed(2), '0.00', s.tax24.toFixed(2),
+      'Tax 24%', '', '0.00', s.takeHome.toFixed(2), 'after_tax', '',
+    ].map(csvCell).join(','));
 
     const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -861,6 +1045,493 @@
     a.remove();
     URL.revokeObjectURL(url);
     showToast(`Exported TigaTales-PnL-${state.selectedMonth}.csv`);
+  }
+
+  // -------------------------------------------------------------------------
+  // Tab 3B: Project Expenses, Personal Tax Relief Vault & Google Drive Upload
+  // -------------------------------------------------------------------------
+  function getCategoryList(scope) {
+    return scope === 'personal_relief' ? RELIEF_CATEGORIES : BUSINESS_CATEGORIES;
+  }
+
+  function getCategoryMeta(scope, value) {
+    const list = getCategoryList(scope);
+    return list.find((c) => c.value === value) || { value, label: value || 'Other', driveFolder: 'Other' };
+  }
+
+  function populateExpenseCategories(selectedValue = '') {
+    if (!dom.exfCategory || !dom.exfScope) return;
+    const scope = dom.exfScope.value;
+    const list = getCategoryList(scope);
+    dom.exfCategory.innerHTML = list
+      .map((c) => `<option value="${escapeHtml(c.value)}"${c.value === selectedValue ? ' selected' : ''}>${escapeHtml(c.label)}</option>`)
+      .join('');
+    if (dom.exfTaxLabel) {
+      dom.exfTaxLabel.textContent =
+        scope === 'personal_relief'
+          ? 'Eligible Personal Tax Relief (LHDN)'
+          : 'Tax-Deductible Business Expense';
+    }
+  }
+
+  function isDriveBridgeConfigured() {
+    return Boolean(
+      state.driveSettings &&
+      state.driveSettings.bridgeUrl &&
+      state.driveSettings.bridgeUrl.startsWith('https://script.google.com/') &&
+      state.driveSettings.bridgeSecret
+    );
+  }
+
+  function syncDriveSettingsUi() {
+    if (dom.gdBridgeUrl) dom.gdBridgeUrl.value = state.driveSettings.bridgeUrl || '';
+    if (dom.gdBridgeSecret) dom.gdBridgeSecret.value = state.driveSettings.bridgeSecret || '';
+    if (dom.gdRootFolder) dom.gdRootFolder.value = state.driveSettings.rootFolder || 'TigaTales Tax & Receipts';
+    if (dom.gdStatusPill) {
+      const ok = isDriveBridgeConfigured();
+      dom.gdStatusPill.textContent = ok ? 'Connected to Google Drive' : 'Not Connected — Manual Links';
+      dom.gdStatusPill.className = `pill ${ok ? 'pill-green' : 'pill-grey'}`;
+    }
+  }
+
+  function safeHttpUrl(url) {
+    const s = String(url || '').trim();
+    return /^https?:\/\//i.test(s) ? s : '';
+  }
+
+  function renderExpensePeriodOptions() {
+    if (!dom.expPeriodSelect) return;
+    const months = collectMonths();
+    const yearsSet = new Set([currentMytMonth().slice(0, 4)]);
+    state.expenses.forEach((e) => {
+      if (e.tax_year) yearsSet.add(String(e.tax_year));
+      else if (e.expense_date) yearsSet.add(String(e.expense_date).slice(0, 4));
+    });
+    const years = Array.from(yearsSet).sort().reverse();
+    const valid = new Set([...months, ...years.map((y) => `YEAR:${y}`), 'ALL']);
+    if (!valid.has(state.expensePeriod)) {
+      state.expensePeriod = months[0];
+    }
+
+    const parts = [];
+    parts.push('<optgroup label="By Month">');
+    months.forEach((m) => {
+      parts.push(`<option value="${escapeHtml(m)}"${m === state.expensePeriod ? ' selected' : ''}>${escapeHtml(formatMonthLabel(m))}</option>`);
+    });
+    parts.push('</optgroup>');
+    parts.push('<optgroup label="By Tax Year (LHDN YA)">');
+    years.forEach((y) => {
+      const val = `YEAR:${y}`;
+      parts.push(`<option value="${val}"${val === state.expensePeriod ? ' selected' : ''}>YA ${escapeHtml(y)} (Full Year)</option>`);
+    });
+    parts.push('</optgroup>');
+    parts.push(`<option value="ALL"${state.expensePeriod === 'ALL' ? ' selected' : ''}>All Records (All Years)</option>`);
+    dom.expPeriodSelect.innerHTML = parts.join('');
+  }
+
+  function getExpensesForPeriod() {
+    const p = state.expensePeriod;
+    if (p === 'ALL') return state.expenses;
+    if (String(p).startsWith('YEAR:')) {
+      const yr = String(p).slice(5);
+      return state.expenses.filter((e) => String(e.tax_year || String(e.expense_date || '').slice(0, 4)) === yr);
+    }
+    return state.expenses.filter((e) => e.expense_month === p);
+  }
+
+  function renderExpensesTab() {
+    if (!dom.expensesTbody) return;
+    const periodRows = getExpensesForPeriod();
+    let bizTotal = 0;
+    let bizDedTotal = 0;
+    let bizCount = 0;
+    let relTotal = 0;
+    let relDedTotal = 0;
+    let relCount = 0;
+
+    periodRows.forEach((e) => {
+      const amt = Number(e.amount_rm || 0);
+      if (e.expense_scope === 'personal_relief') {
+        relTotal += amt;
+        relCount += 1;
+        if (e.tax_deductible !== false) relDedTotal += amt;
+      } else {
+        bizTotal += amt;
+        bizCount += 1;
+        if (e.tax_deductible !== false) bizDedTotal += amt;
+      }
+    });
+
+    if (dom.expKpiBiz) dom.expKpiBiz.textContent = fmtRm(bizTotal);
+    if (dom.expKpiBizSub) dom.expKpiBizSub.textContent = `${bizCount} receipt(s) (in P&L)`;
+    if (dom.expKpiBizTax) dom.expKpiBizTax.textContent = fmtRm(bizDedTotal * 0.24);
+    if (dom.expKpiBizTaxSub) dom.expKpiBizTaxSub.textContent = `On ${fmtRm(bizDedTotal)} deductible`;
+    if (dom.expKpiRelief) dom.expKpiRelief.textContent = fmtRm(relTotal);
+    if (dom.expKpiReliefSub) dom.expKpiReliefSub.textContent = `${relCount} receipt(s) (out of P&L)`;
+    if (dom.expKpiReliefTax) dom.expKpiReliefTax.textContent = fmtRm(relDedTotal * 0.24);
+    if (dom.expKpiReliefTaxSub) dom.expKpiReliefTaxSub.textContent = 'Subject to LHDN yearly caps';
+
+    dom.expScopeButtons.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.expScope === state.expenseScopeFilter));
+    });
+
+    const filtered = state.expenseScopeFilter === 'all'
+      ? periodRows
+      : periodRows.filter((e) => e.expense_scope === state.expenseScopeFilter);
+
+    // Category summary pills
+    if (dom.expCategorySummary) {
+      const catTotals = new Map();
+      filtered.forEach((e) => {
+        const meta = getCategoryMeta(e.expense_scope, e.category);
+        const key = `${e.expense_scope}:${meta.label}`;
+        catTotals.set(key, {
+          scope: e.expense_scope,
+          label: meta.label,
+          total: (catTotals.get(key)?.total || 0) + Number(e.amount_rm || 0),
+        });
+      });
+      const pills = Array.from(catTotals.values())
+        .sort((a, b) => b.total - a.total)
+        .slice(0, 6)
+        .map((item) => `<span class="pill ${item.scope === 'personal_relief' ? 'pill-purple' : 'pill-grey'}">${escapeHtml(item.label)}: ${fmtRm(item.total)}</span>`);
+      dom.expCategorySummary.innerHTML = pills.join('');
+    }
+
+    if (!filtered.length) {
+      dom.expensesTbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:#685b52;">No expense or tax relief records for this selection yet.</td></tr>`;
+      return;
+    }
+
+    dom.expensesTbody.innerHTML = '';
+    filtered.forEach((e) => {
+      const isRelief = e.expense_scope === 'personal_relief';
+      const meta = getCategoryMeta(e.expense_scope, e.category);
+      const url = safeHttpUrl(e.receipt_url);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${fmtDateMyt(e.expense_date)}</td>
+        <td>
+          <span class="pill ${isRelief ? 'pill-purple' : 'pill-gold'}">${isRelief ? 'Personal Relief' : 'Business P&amp;L'}</span>
+          <div class="receipt-folder-note">${escapeHtml(meta.label)}</div>
+        </td>
+        <td>
+          <strong>${escapeHtml(e.vendor || '—')}</strong>
+          <div class="receipt-folder-note">${escapeHtml(e.description)}</div>
+          ${e.notes ? `<div class="receipt-folder-note">${escapeHtml(e.notes)}</div>` : ''}
+        </td>
+        <td>${escapeHtml(PAYMENT_METHOD_LABELS[e.payment_method] || e.payment_method)}</td>
+        <td class="num">
+          <strong>${fmtRm(e.amount_rm)}</strong>
+          <div class="receipt-folder-note">${e.tax_deductible !== false ? 'Deductible' : 'Non-ded.'}</div>
+        </td>
+        <td>
+          ${url
+            ? `<a class="receipt-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">View Receipt ↗</a>`
+            : `<span class="pill pill-amber">No receipt</span>`}
+          ${e.receipt_folder_path ? `<span class="receipt-folder-note">${escapeHtml(e.receipt_folder_path)}</span>` : ''}
+        </td>
+        <td>
+          <div class="item-actions">
+            <button class="btn btn-sm btn-outline btn-edit-exp" type="button">Edit</button>
+            <button class="btn btn-sm btn-danger-outline btn-del-exp" type="button">Delete</button>
+          </div>
+        </td>
+      `;
+
+      tr.querySelector('.btn-edit-exp').addEventListener('click', () => editExpense(e));
+      tr.querySelector('.btn-del-exp').addEventListener('click', async () => {
+        if (!window.confirm(`Delete expense "${e.description}" (${fmtRm(e.amount_rm)})?`)) return;
+        try {
+          await AUTH.callAdminRpc('admin_delete_expense', { p_id: e.id });
+          showToast('Expense deleted.');
+          await loadDashboard();
+        } catch (err) {
+          showToast((err && err.message) || 'Could not delete expense.', true);
+        }
+      });
+
+      dom.expensesTbody.appendChild(tr);
+    });
+  }
+
+  function setUploadStatus(msg, tone = '') {
+    if (!dom.exfUploadStatus) return;
+    dom.exfUploadStatus.textContent = msg;
+    dom.exfUploadStatus.className = 'receipt-upload-status' + (tone === 'ok' ? ' is-ok' : tone === 'err' ? ' is-err' : '');
+  }
+
+  function resetExpenseForm() {
+    if (!dom.expenseForm) return;
+    dom.expenseForm.reset();
+    dom.exfId.value = '';
+    dom.exfDriveId.value = '';
+    dom.exfFileName.value = '';
+    dom.exfFolderPath.value = '';
+    dom.exfScope.value = 'business';
+    dom.exfDate.value = todayMytDate();
+    dom.exfMethod.value = 'duitnow';
+    dom.exfTaxDeductible.checked = true;
+    state.uploadedFileKey = '';
+    populateExpenseCategories('printing');
+    setUploadStatus('Select a receipt photo or PDF to auto-upload to Google Drive, or paste a private Drive link below.');
+  }
+
+  function editExpense(e) {
+    if (!dom.expenseForm) return;
+    dom.exfId.value = e.id || '';
+    dom.exfScope.value = e.expense_scope || 'business';
+    populateExpenseCategories(e.category || '');
+    dom.exfDate.value = String(e.expense_date || todayMytDate()).slice(0, 10);
+    dom.exfAmount.value = Number(e.amount_rm || 0).toFixed(2);
+    dom.exfVendor.value = e.vendor || '';
+    dom.exfDesc.value = e.description || '';
+    dom.exfMethod.value = e.payment_method || 'duitnow';
+    dom.exfReceiptUrl.value = e.receipt_url || '';
+    dom.exfDriveId.value = e.receipt_drive_id || '';
+    dom.exfFileName.value = e.receipt_file_name || '';
+    dom.exfFolderPath.value = e.receipt_folder_path || '';
+    dom.exfNotes.value = e.notes || '';
+    dom.exfTaxDeductible.checked = e.tax_deductible !== false;
+    if (dom.exfFile) dom.exfFile.value = '';
+    state.uploadedFileKey = '';
+    setUploadStatus(
+      e.receipt_url
+        ? `Linked receipt: ${e.receipt_file_name || 'Google Drive file'}${e.receipt_folder_path ? ` (${e.receipt_folder_path})` : ''}`
+        : 'No receipt attached yet — choose a file or paste a Google Drive URL.',
+      e.receipt_url ? 'ok' : ''
+    );
+    dom.expenseForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function buildReceiptFilename({ expenseDate, scope, category, vendor, amount, ext }) {
+    const cleanDate = String(expenseDate || todayMytDate()).slice(0, 10);
+    const tag = scope === 'personal_relief' ? 'RELIEF' : 'BIZ';
+    const cleanVendor = String(vendor || 'Receipt').replace(/[^a-zA-Z0-9]+/g, '').slice(0, 24) || 'Receipt';
+    const cleanCat = String(category || 'other').replace(/[^a-zA-Z0-9_]+/g, '').slice(0, 24);
+    const amtStr = Number(amount || 0).toFixed(2);
+    return `${cleanDate}_${tag}_${cleanCat}_${cleanVendor}_RM${amtStr}.${ext}`;
+  }
+
+  function compressImageToBase64(file, maxWidth = 1600, quality = 0.82) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Could not read image file.'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Invalid image file.'));
+        img.onload = () => {
+          const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          resolve({ base64: dataUrl.split(',')[1], mimeType: 'image/jpeg', ext: 'jpg' });
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const maxBytes = 8 * 1024 * 1024;
+      if (file.size > maxBytes) {
+        reject(new Error('PDF exceeds 8 MB limit. Please compress the PDF or upload a photo.'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Could not read PDF file.'));
+      reader.onload = () => {
+        const res = String(reader.result || '');
+        resolve({ base64: res.split(',')[1] || '', mimeType: 'application/pdf', ext: 'pdf' });
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function uploadReceiptToDrive(file) {
+    if (!isDriveBridgeConfigured()) {
+      throw new Error('Google Drive Auto-Upload is not configured yet. Open "Google Drive Auto-Upload Setup" above, or paste a Drive URL.');
+    }
+    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+    const isImg = String(file.type || '').startsWith('image/');
+    if (!isPdf && !isImg) {
+      throw new Error('Please choose a photo (JPG/PNG/WebP) or PDF receipt.');
+    }
+
+    setUploadStatus(isPdf ? 'Preparing PDF receipt…' : 'Compressing receipt photo…');
+    const payload = isPdf ? await readFileAsBase64(file) : await compressImageToBase64(file);
+    const scope = dom.exfScope.value;
+    const category = dom.exfCategory.value;
+    const meta = getCategoryMeta(scope, category);
+    const expenseDate = dom.exfDate.value || todayMytDate();
+    const filename = buildReceiptFilename({
+      expenseDate,
+      scope,
+      category,
+      vendor: dom.exfVendor.value,
+      amount: dom.exfAmount.value,
+      ext: payload.ext,
+    });
+
+    setUploadStatus(`Uploading ${filename} to Google Drive…`);
+    const res = await fetch(state.driveSettings.bridgeUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      redirect: 'follow',
+      body: JSON.stringify({
+        action: 'upload',
+        token: state.driveSettings.bridgeSecret,
+        rootFolderName: state.driveSettings.rootFolder || 'TigaTales Tax & Receipts',
+        filename,
+        mimeType: payload.mimeType,
+        base64: payload.base64,
+        scope,
+        category,
+        categoryFolder: meta.driveFolder,
+        expenseDate,
+      }),
+    });
+    const text = await res.text();
+    let json;
+    try {
+      json = JSON.parse(text);
+    } catch {
+      throw new Error('Unexpected response from Drive Bridge. Make sure Web App access is set to "Anyone".');
+    }
+    if (!res.ok || !json || !json.ok) {
+      throw new Error((json && json.error) || 'Google Drive upload failed.');
+    }
+
+    dom.exfReceiptUrl.value = json.webViewLink || '';
+    dom.exfDriveId.value = json.fileId || '';
+    dom.exfFileName.value = json.fileName || filename;
+    dom.exfFolderPath.value = json.folderPath || '';
+    state.uploadedFileKey = `${file.name}:${file.size}:${file.lastModified}`;
+    setUploadStatus(`Uploaded to Drive: ${json.folderPath} / ${json.fileName}`, 'ok');
+    return json;
+  }
+
+  function generateSecretToken() {
+    const bytes = new Uint8Array(24);
+    if (window.crypto && window.crypto.getRandomValues) {
+      window.crypto.getRandomValues(bytes);
+    } else {
+      for (let i = 0; i < bytes.length; i += 1) bytes[i] = Math.floor(Math.random() * 256);
+    }
+    return Array.from(bytes).map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
+  }
+
+  function buildAppsScriptCode(secret, rootFolder) {
+    const esc = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    const sec = esc(secret || 'PASTE_YOUR_ADMIN_SECRET_HERE');
+    const rf = esc(rootFolder || 'TigaTales Tax & Receipts');
+    return `const UPLOAD_SECRET = '${sec}';
+const DEFAULT_ROOT_FOLDER = '${rf}';
+
+function doGet() {
+  return jsonOut({ ok: true, service: 'TigaTales Google Drive Receipt Bridge' });
+}
+
+function doPost(e) {
+  try {
+    const data = JSON.parse((e && e.postData && e.postData.contents) ? e.postData.contents : '{}');
+    if (!UPLOAD_SECRET || UPLOAD_SECRET === 'PASTE_YOUR_ADMIN_SECRET_HERE' || data.token !== UPLOAD_SECRET) {
+      return jsonOut({ ok: false, error: 'Unauthorized: invalid upload secret.' });
+    }
+    const rootName = sanitizeFolderName(data.rootFolderName || DEFAULT_ROOT_FOLDER);
+    const rootFolder = getOrCreateSubfolder(DriveApp.getRootFolder(), rootName);
+    const action = String(data.action || 'upload');
+    if (action === 'ping') {
+      return jsonOut({ ok: true, message: 'Connected to Google Drive!', rootFolderName: rootFolder.getName(), rootFolderUrl: rootFolder.getUrl() });
+    }
+    if (action !== 'upload') return jsonOut({ ok: false, error: 'Unknown action: ' + action });
+    const base64 = String(data.base64 || '');
+    if (!base64) return jsonOut({ ok: false, error: 'Missing file payload (base64).' });
+    const expenseDate = String(data.expenseDate || '');
+    const now = new Date();
+    const year = (expenseDate.match(/^(\\d{4})/) || [])[1] || Utilities.formatDate(now, 'Asia/Kuala_Lumpur', 'yyyy');
+    const yearMonth = (expenseDate.match(/^(\\d{4}-\\d{2})/) || [])[1] || Utilities.formatDate(now, 'Asia/Kuala_Lumpur', 'yyyy-MM');
+    const yearFolder = getOrCreateSubfolder(rootFolder, year);
+    let targetFolder, folderPath;
+    if (data.scope === 'personal_relief') {
+      const reliefRoot = getOrCreateSubfolder(yearFolder, 'Personal Tax Relief');
+      const catFolderName = sanitizeFolderName(data.categoryFolder || 'Other Relief');
+      targetFolder = getOrCreateSubfolder(reliefRoot, catFolderName);
+      folderPath = rootName + ' / ' + year + ' / Personal Tax Relief / ' + catFolderName;
+    } else {
+      const bizRoot = getOrCreateSubfolder(yearFolder, 'Business Expenses');
+      targetFolder = getOrCreateSubfolder(bizRoot, yearMonth);
+      folderPath = rootName + ' / ' + year + ' / Business Expenses / ' + yearMonth;
+    }
+    const blob = Utilities.newBlob(Utilities.base64Decode(base64), String(data.mimeType || 'application/octet-stream'), sanitizeFilename(data.filename || ('receipt_' + Date.now() + '.jpg')));
+    const file = targetFolder.createFile(blob);
+    return jsonOut({ ok: true, fileId: file.getId(), fileName: file.getName(), webViewLink: file.getUrl(), folderPath: folderPath });
+  } catch (err) {
+    return jsonOut({ ok: false, error: (err && err.message) ? err.message : String(err) });
+  }
+}
+
+function getOrCreateSubfolder(parent, name) {
+  const iter = parent.getFoldersByName(name);
+  return iter.hasNext() ? iter.next() : parent.createFolder(name);
+}
+function sanitizeFolderName(str) { return String(str || 'Receipts').replace(/[\\\\/:*?"<>|]/g, '-').replace(/\\s+/g, ' ').trim().slice(0, 80) || 'Receipts'; }
+function sanitizeFilename(str) { return String(str || 'receipt.jpg').replace(/[\\\\/:*?"<>|]/g, '_').replace(/\\s+/g, '_').trim().slice(0, 140) || 'receipt.jpg'; }
+function jsonOut(obj) { return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON); }`;
+  }
+
+  function exportTaxReceiptsCsv() {
+    const rows = getExpensesForPeriod();
+    if (!rows.length) {
+      showToast('No expense or tax relief records to export for this period.', true);
+      return;
+    }
+    const csvCell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const lines = [
+      'Date,TaxYear,Scope,Category,Vendor,Description,PaymentMethod,AmountRM,TaxDeductible,EstTaxSaved24RM,ReceiptFileName,DriveFolderPath,GoogleDriveURL,Notes',
+    ];
+    rows.forEach((e) => {
+      const meta = getCategoryMeta(e.expense_scope, e.category);
+      const amt = Number(e.amount_rm || 0);
+      const ded = e.tax_deductible !== false;
+      lines.push([
+        e.expense_date,
+        e.tax_year || String(e.expense_date || '').slice(0, 4),
+        e.expense_scope === 'personal_relief' ? 'Personal Tax Relief (LHDN)' : 'Project Business Expense',
+        meta.label,
+        e.vendor || '',
+        e.description || '',
+        PAYMENT_METHOD_LABELS[e.payment_method] || e.payment_method,
+        amt.toFixed(2),
+        ded ? 'Yes' : 'No',
+        (ded ? amt * 0.24 : 0).toFixed(2),
+        e.receipt_file_name || '',
+        e.receipt_folder_path || '',
+        e.receipt_url || '',
+        e.notes || '',
+      ].map(csvCell).join(','));
+    });
+
+    const slug = String(state.expensePeriod || 'ALL').replace(':', '-');
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `TigaTales-Tax-Receipts-${slug}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast(`Exported TigaTales-Tax-Receipts-${slug}.csv`);
   }
 
   async function previewCreditIntoEl(email, targetEl) {
@@ -1656,12 +2327,212 @@
         } catch (err) { showToast((err && err.message) || 'Could not log session.', true); }
       });
     }
+
+    // Expenses & Tax Relief Tab + Google Drive Receipt Bridge
+    if (dom.btnGotoExpenses) {
+      dom.btnGotoExpenses.addEventListener('click', () => {
+        switchTab('expenses');
+        if (dom.expenseForm) dom.expenseForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    if (dom.expPeriodSelect) {
+      dom.expPeriodSelect.addEventListener('change', () => {
+        state.expensePeriod = dom.expPeriodSelect.value;
+        renderExpensesTab();
+      });
+    }
+    if (dom.btnExportTaxCsv) dom.btnExportTaxCsv.addEventListener('click', exportTaxReceiptsCsv);
+    dom.expScopeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.expenseScopeFilter = btn.dataset.expScope || 'all';
+        renderExpensesTab();
+      });
+    });
+    if (dom.exfScope) {
+      dom.exfScope.addEventListener('change', () => {
+        populateExpenseCategories();
+      });
+    }
+    if (dom.exfFile) {
+      dom.exfFile.addEventListener('change', () => {
+        const f = dom.exfFile.files && dom.exfFile.files[0];
+        if (!f) return;
+        state.uploadedFileKey = '';
+        setUploadStatus(
+          isDriveBridgeConfigured()
+            ? `Ready to upload "${f.name}" — click "Upload Receipt to Drive" or just hit Save Expense.`
+            : `Selected "${f.name}". Configure Google Drive Auto-Upload above first, or paste a Drive link below.`
+        );
+      });
+    }
+    if (dom.btnUploadReceiptNow) {
+      dom.btnUploadReceiptNow.addEventListener('click', async () => {
+        const f = dom.exfFile && dom.exfFile.files && dom.exfFile.files[0];
+        if (!f) {
+          showToast('Choose a receipt photo or PDF first.', true);
+          return;
+        }
+        dom.btnUploadReceiptNow.disabled = true;
+        dom.btnUploadReceiptNow.textContent = 'Uploading…';
+        try {
+          await uploadReceiptToDrive(f);
+          showToast('Receipt uploaded privately to Google Drive!');
+        } catch (err) {
+          const msg = (err && err.message) || 'Upload failed.';
+          setUploadStatus(msg, 'err');
+          showToast(msg, true);
+        } finally {
+          dom.btnUploadReceiptNow.disabled = false;
+          dom.btnUploadReceiptNow.textContent = 'Upload Receipt to Drive';
+        }
+      });
+    }
+    if (dom.btnResetExpense) dom.btnResetExpense.addEventListener('click', resetExpenseForm);
+    if (dom.expenseForm) {
+      dom.expenseForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const saveBtn = dom.btnSaveExpense;
+        if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Saving…'; }
+        try {
+          const selectedFile = dom.exfFile && dom.exfFile.files && dom.exfFile.files[0];
+          if (selectedFile) {
+            const fileKey = `${selectedFile.name}:${selectedFile.size}:${selectedFile.lastModified}`;
+            if (state.uploadedFileKey !== fileKey) {
+              if (isDriveBridgeConfigured()) {
+                await uploadReceiptToDrive(selectedFile);
+              } else if (!dom.exfReceiptUrl.value.trim()) {
+                const msg = 'Google Drive Auto-Upload is not connected yet. Set up Drive Bridge above, or paste a Drive link (or clear the file selector to save without receipt).';
+                setUploadStatus(msg, 'err');
+                showToast(msg, true);
+                return;
+              }
+            }
+          }
+
+          await AUTH.callAdminRpc('admin_upsert_expense', {
+            p_id: dom.exfId.value || null,
+            p_expense_date: dom.exfDate.value || todayMytDate(),
+            p_expense_scope: dom.exfScope.value,
+            p_category: dom.exfCategory.value,
+            p_vendor: dom.exfVendor.value.trim(),
+            p_description: dom.exfDesc.value.trim(),
+            p_amount_rm: Number(dom.exfAmount.value || 0),
+            p_payment_method: dom.exfMethod.value,
+            p_receipt_url: dom.exfReceiptUrl.value.trim() || null,
+            p_receipt_drive_id: dom.exfDriveId.value.trim() || null,
+            p_receipt_file_name: dom.exfFileName.value.trim() || null,
+            p_receipt_folder_path: dom.exfFolderPath.value.trim() || null,
+            p_tax_deductible: Boolean(dom.exfTaxDeductible.checked),
+            p_notes: dom.exfNotes.value.trim() || null,
+          });
+          showToast(
+            dom.exfScope.value === 'personal_relief'
+              ? 'Saved Personal Tax Relief receipt!'
+              : 'Saved Project Business Expense into P&L!'
+          );
+          resetExpenseForm();
+          await loadDashboard();
+        } catch (err) {
+          showToast((err && err.message) || 'Could not save expense.', true);
+        } finally {
+          if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Save Expense'; }
+        }
+      });
+    }
+
+    if (dom.btnGdGenSecret) {
+      dom.btnGdGenSecret.addEventListener('click', () => {
+        if (dom.gdBridgeSecret) {
+          dom.gdBridgeSecret.value = generateSecretToken();
+          showToast('Generated new upload secret! Copy Apps Script & click Save Settings.');
+        }
+      });
+    }
+    if (dom.btnCopyGasCode) {
+      dom.btnCopyGasCode.addEventListener('click', async () => {
+        const secret = (dom.gdBridgeSecret && dom.gdBridgeSecret.value.trim()) || '';
+        const folder = (dom.gdRootFolder && dom.gdRootFolder.value.trim()) || 'TigaTales Tax & Receipts';
+        const code = buildAppsScriptCode(secret, folder);
+        try {
+          await navigator.clipboard.writeText(code);
+          showToast('Copied Apps Script with your secret! Paste it at script.google.com.');
+        } catch {
+          window.prompt('Copy this Google Apps Script code:', code);
+        }
+      });
+    }
+    if (dom.gdriveSettingsForm) {
+      dom.gdriveSettingsForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const saved = await AUTH.callAdminRpc('admin_save_drive_bridge_settings', {
+            p_bridge_url: dom.gdBridgeUrl.value.trim(),
+            p_bridge_secret: dom.gdBridgeSecret.value.trim(),
+            p_root_folder: dom.gdRootFolder.value.trim() || 'TigaTales Tax & Receipts',
+          });
+          state.driveSettings = {
+            bridgeUrl: String(saved.bridgeUrl || '').trim(),
+            bridgeSecret: String(saved.bridgeSecret || '').trim(),
+            rootFolder: String(saved.rootFolder || 'TigaTales Tax & Receipts').trim(),
+          };
+          syncDriveSettingsUi();
+          showToast('Saved Google Drive Bridge settings!');
+          if (dom.gdTestResult) dom.gdTestResult.textContent = 'Settings saved. Click "Test Connection" to verify your Web App URL.';
+        } catch (err) {
+          showToast((err && err.message) || 'Could not save Drive settings.', true);
+        }
+      });
+    }
+    if (dom.btnTestGdBridge) {
+      dom.btnTestGdBridge.addEventListener('click', async () => {
+        const url = (dom.gdBridgeUrl && dom.gdBridgeUrl.value.trim()) || '';
+        const secret = (dom.gdBridgeSecret && dom.gdBridgeSecret.value.trim()) || '';
+        const rootFolder = (dom.gdRootFolder && dom.gdRootFolder.value.trim()) || 'TigaTales Tax & Receipts';
+        if (!url.startsWith('https://script.google.com/') || !secret) {
+          showToast('Enter both the Apps Script Web App URL and Upload Secret first.', true);
+          return;
+        }
+        dom.btnTestGdBridge.disabled = true;
+        if (dom.gdTestResult) {
+          dom.gdTestResult.textContent = 'Testing connection to Google Drive…';
+          dom.gdTestResult.className = 'receipt-upload-status';
+        }
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            redirect: 'follow',
+            body: JSON.stringify({ action: 'ping', token: secret, rootFolderName: rootFolder }),
+          });
+          const json = JSON.parse(await res.text());
+          if (!res.ok || !json || !json.ok) {
+            throw new Error((json && json.error) || 'Connection rejected.');
+          }
+          if (dom.gdTestResult) {
+            dom.gdTestResult.textContent = `Connected! Root folder ready: "${json.rootFolderName}". Don't forget to Save Settings if you changed anything.`;
+            dom.gdTestResult.className = 'receipt-upload-status is-ok';
+          }
+          showToast('Google Drive Receipt Bridge connected!');
+        } catch (err) {
+          const msg = (err && err.message) || 'Could not reach Apps Script Web App.';
+          if (dom.gdTestResult) {
+            dom.gdTestResult.textContent = `Connection failed: ${msg}`;
+            dom.gdTestResult.className = 'receipt-upload-status is-err';
+          }
+          showToast(msg, true);
+        } finally {
+          dom.btnTestGdBridge.disabled = false;
+        }
+      });
+    }
   }
 
   async function init() {
     if (CONFIG.appVersion) {
       dom.versionBadges.forEach((el) => { el.textContent = CONFIG.appVersion; });
     }
+    if (dom.exfDate) dom.exfDate.value = todayMytDate();
+    populateExpenseCategories('printing');
     wireEvents();
     updateVoucherMarginPreview();
 

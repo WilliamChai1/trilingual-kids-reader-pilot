@@ -865,7 +865,39 @@ begin
 end;
 $$;
 
--- Upgrade Admin Dashboard payload to include Teachers, Classes, Enrollments + Progress & Sessions
+-- 7b. Admin-Only Settings (Google Drive Receipt Bridge) & Project Expenses / Tax Relief Vault
+create table if not exists public.admin_settings (
+  setting_key text primary key,
+  setting_value text not null default '',
+  updated_at timestamptz not null default now()
+);
+alter table public.admin_settings enable row level security;
+
+create table if not exists public.project_expenses (
+  id uuid primary key default gen_random_uuid(),
+  expense_date date not null default (now() at time zone 'Asia/Kuala_Lumpur')::date,
+  expense_month text not null,
+  tax_year integer not null,
+  expense_scope text not null default 'business' check (expense_scope in ('business', 'personal_relief')),
+  category text not null,
+  vendor text not null default '',
+  description text not null,
+  amount_rm numeric(10, 2) not null check (amount_rm >= 0),
+  payment_method text not null default 'duitnow' check (payment_method in ('duitnow', 'card', 'cash', 'fpx', 'ewallet', 'bank_transfer')),
+  receipt_url text,
+  receipt_drive_id text,
+  receipt_file_name text,
+  receipt_folder_path text,
+  tax_deductible boolean not null default true,
+  notes text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index if not exists idx_project_expenses_month_scope on public.project_expenses (expense_month, expense_scope);
+create index if not exists idx_project_expenses_year_scope on public.project_expenses (tax_year, expense_scope);
+alter table public.project_expenses enable row level security;
+
+-- Upgrade Admin Dashboard payload to include Teachers, Classes, Enrollments + Progress, Sessions, Expenses & Drive Settings
 create or replace function public.admin_get_dashboard()
 returns jsonb
 language plpgsql
@@ -892,6 +924,15 @@ begin
       select jsonb_agg(to_jsonb(s) order by s.paid_at desc)
       from public.sales_transactions s
     ), '[]'::jsonb),
+    'expenses', coalesce((
+      select jsonb_agg(to_jsonb(e) order by e.expense_date desc, e.created_at desc)
+      from public.project_expenses e
+    ), '[]'::jsonb),
+    'driveSettings', jsonb_build_object(
+      'bridgeUrl', coalesce((select setting_value from public.admin_settings where setting_key = 'gdrive_bridge_url'), ''),
+      'bridgeSecret', coalesce((select setting_value from public.admin_settings where setting_key = 'gdrive_bridge_secret'), ''),
+      'rootFolder', coalesce(nullif((select setting_value from public.admin_settings where setting_key = 'gdrive_root_folder'), ''), 'TigaTales Tax & Receipts')
+    ),
     'profiles', coalesce((
       select jsonb_agg(
         jsonb_build_object(
@@ -977,6 +1018,165 @@ begin
       left join public.teachers t on t.id = ts.teacher_id
       left join public.tuition_classes tc on tc.id = ts.class_id
     ), '[]'::jsonb)
+  );
+end;
+$$;
+
+-- 7c. Admin-Only Project Expenses, Personal Tax Relief & Google Drive Bridge RPCs
+create or replace function public.admin_upsert_expense(
+  p_id uuid default null,
+  p_expense_date date default null,
+  p_expense_scope text default 'business',
+  p_category text default 'printing',
+  p_vendor text default '',
+  p_description text default '',
+  p_amount_rm numeric default 0,
+  p_payment_method text default 'duitnow',
+  p_receipt_url text default null,
+  p_receipt_drive_id text default null,
+  p_receipt_file_name text default null,
+  p_receipt_folder_path text default null,
+  p_tax_deductible boolean default true,
+  p_notes text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_date date;
+  v_month text;
+  v_year integer;
+  v_scope text := lower(trim(coalesce(p_expense_scope, 'business')));
+  v_method text := lower(trim(coalesce(p_payment_method, 'duitnow')));
+  v_desc text := trim(coalesce(p_description, ''));
+  v_amt numeric(10, 2) := round(coalesce(p_amount_rm, 0)::numeric, 2);
+  v_row public.project_expenses%rowtype;
+begin
+  if not public.is_tigatales_admin() then
+    raise exception 'Forbidden: Admin access only';
+  end if;
+
+  if v_scope not in ('business', 'personal_relief') then
+    raise exception 'Invalid expense_scope (%). Use business or personal_relief.', v_scope;
+  end if;
+  if v_method not in ('duitnow', 'card', 'cash', 'fpx', 'ewallet', 'bank_transfer') then
+    raise exception 'Invalid payment_method (%).', v_method;
+  end if;
+  if v_amt < 0 then
+    raise exception 'Expense amount must be zero or positive.';
+  end if;
+  if length(v_desc) = 0 then
+    raise exception 'Description is required.';
+  end if;
+
+  v_date := coalesce(p_expense_date, (now() at time zone 'Asia/Kuala_Lumpur')::date);
+  v_month := to_char(v_date, 'YYYY-MM');
+  v_year := extract(year from v_date)::integer;
+
+  if p_id is not null then
+    update public.project_expenses
+    set
+      expense_date = v_date,
+      expense_month = v_month,
+      tax_year = v_year,
+      expense_scope = v_scope,
+      category = coalesce(nullif(trim(p_category), ''), 'misc_business'),
+      vendor = trim(coalesce(p_vendor, '')),
+      description = v_desc,
+      amount_rm = v_amt,
+      payment_method = v_method,
+      receipt_url = nullif(trim(coalesce(p_receipt_url, '')), ''),
+      receipt_drive_id = nullif(trim(coalesce(p_receipt_drive_id, '')), ''),
+      receipt_file_name = nullif(trim(coalesce(p_receipt_file_name, '')), ''),
+      receipt_folder_path = nullif(trim(coalesce(p_receipt_folder_path, '')), ''),
+      tax_deductible = coalesce(p_tax_deductible, true),
+      notes = nullif(trim(coalesce(p_notes, '')), ''),
+      updated_at = now()
+    where id = p_id
+    returning * into v_row;
+
+    if not found then
+      raise exception 'Expense record not found.';
+    end if;
+  else
+    insert into public.project_expenses (
+      expense_date, expense_month, tax_year, expense_scope, category, vendor,
+      description, amount_rm, payment_method, receipt_url, receipt_drive_id,
+      receipt_file_name, receipt_folder_path, tax_deductible, notes
+    )
+    values (
+      v_date, v_month, v_year, v_scope,
+      coalesce(nullif(trim(p_category), ''), 'misc_business'),
+      trim(coalesce(p_vendor, '')),
+      v_desc, v_amt, v_method,
+      nullif(trim(coalesce(p_receipt_url, '')), ''),
+      nullif(trim(coalesce(p_receipt_drive_id, '')), ''),
+      nullif(trim(coalesce(p_receipt_file_name, '')), ''),
+      nullif(trim(coalesce(p_receipt_folder_path, '')), ''),
+      coalesce(p_tax_deductible, true),
+      nullif(trim(coalesce(p_notes, '')), '')
+    )
+    returning * into v_row;
+  end if;
+
+  return to_jsonb(v_row);
+end;
+$$;
+
+create or replace function public.admin_delete_expense(p_id uuid)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if not public.is_tigatales_admin() then
+    raise exception 'Forbidden: Admin access only';
+  end if;
+
+  delete from public.project_expenses where id = p_id;
+  return found;
+end;
+$$;
+
+create or replace function public.admin_save_drive_bridge_settings(
+  p_bridge_url text default '',
+  p_bridge_secret text default '',
+  p_root_folder text default 'TigaTales Tax & Receipts'
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_url text := trim(coalesce(p_bridge_url, ''));
+  v_secret text := trim(coalesce(p_bridge_secret, ''));
+  v_folder text := coalesce(nullif(trim(coalesce(p_root_folder, '')), ''), 'TigaTales Tax & Receipts');
+begin
+  if not public.is_tigatales_admin() then
+    raise exception 'Forbidden: Admin access only';
+  end if;
+
+  if v_url <> '' and v_url not like 'https://script.google.com/%' then
+    raise exception 'Bridge URL must start with https://script.google.com/';
+  end if;
+
+  insert into public.admin_settings (setting_key, setting_value, updated_at)
+  values
+    ('gdrive_bridge_url', v_url, now()),
+    ('gdrive_bridge_secret', v_secret, now()),
+    ('gdrive_root_folder', v_folder, now())
+  on conflict (setting_key) do update set
+    setting_value = excluded.setting_value,
+    updated_at = now();
+
+  return jsonb_build_object(
+    'bridgeUrl', v_url,
+    'bridgeSecret', v_secret,
+    'rootFolder', v_folder
   );
 end;
 $$;
@@ -1748,3 +1948,9 @@ grant execute on function public.admin_log_session(uuid, uuid, date, integer, te
 grant execute on function public.teacher_get_portal() to authenticated;
 grant execute on function public.teacher_log_session(uuid, date, integer, text, text, jsonb, text, uuid, text[], boolean) to authenticated;
 grant execute on function public.student_get_tuition_updates() to authenticated;
+revoke all on function public.admin_upsert_expense(uuid, date, text, text, text, text, numeric, text, text, text, text, text, boolean, text) from public, anon;
+grant execute on function public.admin_upsert_expense(uuid, date, text, text, text, text, numeric, text, text, text, text, text, boolean, text) to authenticated;
+revoke all on function public.admin_delete_expense(uuid) from public, anon;
+grant execute on function public.admin_delete_expense(uuid) to authenticated;
+revoke all on function public.admin_save_drive_bridge_settings(text, text, text) from public, anon;
+grant execute on function public.admin_save_drive_bridge_settings(text, text, text) to authenticated;

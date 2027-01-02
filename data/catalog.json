@@ -184,9 +184,11 @@
         "zh-CN": "数学与生活常识"
       },
       "creator": "Ph. William Chai Yee Sian",
-      "status": "coming_soon",
-      "coverTint": "#FFF0DC",
-      "emoji": "🛒",
+      "status": "available",
+      "storyUrl": "./data/books/book-05-market-maths-rm/story.json",
+      "coverImage": "assets/books/book-05-market-maths-rm/images/cover.webp",
+      "audioBasePath": "assets/books/book-05-market-maths-rm/audio",
+      "workbookBasePath": "assets/books/book-05-market-maths-rm/workbooks",
       "pageCount": 14,
       "title": {
         "en-GB": "Smart Shoppers at the Morning Market",

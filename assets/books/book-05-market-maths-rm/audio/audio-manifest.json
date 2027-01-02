@@ -1,0 +1,23 @@
+{
+  "en-GB": {
+    "engine": "gtts",
+    "voice": "en-co.uk",
+    "quality": "uk-rp-verified",
+    "updatedAt": "2026-12-28T22:22:31Z",
+    "tld": "co.uk"
+  },
+  "ms-MY": {
+    "engine": "edge-tts",
+    "voice": "ms-MY-YasminNeural",
+    "quality": "studio-malaysian-native",
+    "updatedAt": "2026-12-28T22:24:19Z",
+    "rate": "-8%"
+  },
+  "zh-CN": {
+    "engine": "edge-tts",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "quality": "edge-tts-preview",
+    "updatedAt": "2026-12-28T22:24:41Z",
+    "rate": "-10%"
+  }
+}

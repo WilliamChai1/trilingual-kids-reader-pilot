@@ -1,0 +1,5899 @@
+{
+  "bookId": "book-05-market-maths-rm",
+  "ageGroup": "7-9",
+  "level": "Level 2B",
+  "ageRange": "7–9",
+  "subject": {
+    "en-GB": "Maths & Society",
+    "ms-MY": "Matematik & Masyarakat",
+    "zh-CN": "数学与生活常识"
+  },
+  "theme": "Hana and Grandpa visit a lively Malaysian morning market (pasar pagi), practising Ringgit and sen addition and change, comparing fruit and vegetable mass in grams and kilograms on a dial scale, checking freshness, and using polite manners.",
+  "author": "Ph. William Chai Yee Sian",
+  "creator": "Ph. William Chai Yee Sian",
+  "audioBasePath": "assets/books/book-05-market-maths-rm/audio",
+  "workbookBasePath": "assets/books/book-05-market-maths-rm/workbooks",
+  "cover": {
+    "image": "assets/books/book-05-market-maths-rm/images/cover.webp",
+    "title": {
+      "en-GB": "Smart Shoppers at the Morning Market",
+      "ms-MY": "Pembeli Bijak di Pasar Pagi",
+      "zh-CN": "早市里的数学小达人"
+    },
+    "titlePinyin": [
+      {
+        "char": "早",
+        "pinyin": "zǎo"
+      },
+      {
+        "char": "市",
+        "pinyin": "shì"
+      },
+      {
+        "char": "里",
+        "pinyin": "lǐ"
+      },
+      {
+        "char": "的",
+        "pinyin": "de"
+      },
+      {
+        "char": "数",
+        "pinyin": "shù"
+      },
+      {
+        "char": "学",
+        "pinyin": "xué"
+      },
+      {
+        "char": "小",
+        "pinyin": "xiǎo"
+      },
+      {
+        "char": "达",
+        "pinyin": "dá"
+      },
+      {
+        "char": "人",
+        "pinyin": "rén"
+      }
+    ],
+    "subtitle": {
+      "en-GB": "Level 2B • Maths & Society",
+      "ms-MY": "Tahap 2B • Matematik & Masyarakat",
+      "zh-CN": "第二级B • 数学与生活常识"
+    }
+  },
+  "vocabulary": [
+    {
+      "id": "market",
+      "en-GB": "market",
+      "ms-MY": "pasar pagi",
+      "msSyllables": [
+        "pa",
+        "sar ",
+        "pa",
+        "gi"
+      ],
+      "zh-CN": "早市",
+      "zhPinyin": "zǎo shì",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈmɑːkɪt/",
+          "syllables": [
+            "mar",
+            "ket"
+          ],
+          "phonics": "m + ar (/ɑː/ in British RP) + k + e (/ɪ/) + t",
+          "definition": "An outdoor or covered place where stalls sell fresh fruit, vegetables, fish and everyday goods.",
+          "example": "Every Saturday, Hana visits the lively morning market with Grandpa.",
+          "grammarNote": "Countable noun (a market, two markets). Often paired with 'morning market' in Malaysia."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "pa",
+            "sar ",
+            "pa",
+            "gi"
+          ],
+          "polaSukuKata": "KV + KVK • KV + KV",
+          "kataDasar": "pasar + pagi (Kata Majmuk)",
+          "penjodohBilangan": "",
+          "definition": "Tempat terbuka yang mempunyai banyak gerai untuk menjual sayur, buah-buahan, ikan, dan barang keperluan pada waktu pagi.",
+          "example": "Pada pagi Sabtu, Hana pergi ke pasar pagi bersama dengan Datuk."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "zǎo shì",
+          "definition": "早上开放、摆满摊位出售新鲜蔬果、鱼肉和日常用品的市场。",
+          "example": "星期六一早，哈娜陪爷爷去热闹的早市买菜。",
+          "collocations": [
+            "逛早市",
+            "早市摊位",
+            "去早市"
+          ],
+          "characters": [
+            {
+              "char": "早",
+              "pinyin": "zǎo",
+              "radical": "日",
+              "strokeCount": 6,
+              "structure": "上下结构",
+              "strokeNames": [
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "横",
+                "竖"
+              ]
+            },
+            {
+              "char": "市",
+              "pinyin": "shì",
+              "radical": "巾",
+              "strokeCount": 5,
+              "structure": "单一结构",
+              "strokeNames": [
+                "点",
+                "横",
+                "竖",
+                "横折钩",
+                "竖"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "list",
+      "en-GB": "list",
+      "ms-MY": "senarai",
+      "msSyllables": [
+        "se",
+        "na",
+        "rai"
+      ],
+      "zh-CN": "清单",
+      "zhPinyin": "qīng dān",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/lɪst/",
+          "syllables": [
+            "list"
+          ],
+          "phonics": "l + short vowel i (/ɪ/) + blend st",
+          "definition": "A short note of items written one after another so you remember what to buy or do.",
+          "example": "Hana checks her shopping list before stepping into the market.",
+          "grammarNote": "Countable noun (a shopping list, two lists). We tick off items on a list."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "se",
+            "na",
+            "rai"
+          ],
+          "polaSukuKata": "KV + KV + KVV",
+          "kataDasar": "senarai",
+          "penjodohBilangan": "sehelai senarai",
+          "definition": "Catatan ringkas nama barang atau perkara yang ditulis supaya mudah diingat ketika membeli-belah.",
+          "example": "Hana membawa sehelai senarai belian ke pasar pagi."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "qīng dān",
+          "definition": "把要买的东西或要做的事情一项一项写下来的单子。",
+          "example": "哈娜出门前在购物清单上写好了三种食材。",
+          "collocations": [
+            "购物清单",
+            "列清单",
+            "核对清单"
+          ],
+          "characters": [
+            {
+              "char": "清",
+              "pinyin": "qīng",
+              "radical": "氵",
+              "strokeCount": 11,
+              "structure": "左右结构",
+              "strokeNames": [
+                "点",
+                "点",
+                "提",
+                "横",
+                "横",
+                "竖",
+                "横",
+                "竖",
+                "横折钩",
+                "横",
+                "横"
+              ]
+            },
+            {
+              "char": "单",
+              "pinyin": "dān",
+              "radical": "丷",
+              "strokeCount": 8,
+              "structure": "上下结构",
+              "strokeNames": [
+                "点",
+                "撇",
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "横",
+                "竖"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "budget",
+      "en-GB": "budget",
+      "ms-MY": "bajet",
+      "msSyllables": [
+        "ba",
+        "jet"
+      ],
+      "zh-CN": "预算",
+      "zhPinyin": "yù suàn",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈbʌdʒɪt/",
+          "syllables": [
+            "bud",
+            "get"
+          ],
+          "phonics": "b + short u (/ʌ/) + dg (/dʒ/) + e (/ɪ/) + t",
+          "definition": "A planned amount of money you choose to spend on shopping or an activity.",
+          "example": "Grandpa sets a clear budget of 20 ringgit for Saturday’s trip.",
+          "grammarNote": "Countable noun (a budget, within budget). Planning a budget helps families save."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "ba",
+            "jet"
+          ],
+          "polaSukuKata": "KV + KVK",
+          "kataDasar": "bajet",
+          "penjodohBilangan": "",
+          "definition": "Jumlah wang yang dirancang dan ditetapkan untuk dibelanjakan bagi sesuatu keperluan.",
+          "example": "Datuk menetapkan bajet sebanyak 20 ringgit untuk berbelanja."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "yù suàn",
+          "definition": "买东西或办事之前，预先计划好要花多少钱。",
+          "example": "爷爷这次去早市定下了二十令吉的预算。",
+          "collocations": [
+            "控制预算",
+            "家庭预算",
+            "定预算"
+          ],
+          "characters": [
+            {
+              "char": "预",
+              "pinyin": "yù",
+              "radical": "页",
+              "strokeCount": 10,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横撇",
+                "点",
+                "横钩",
+                "竖钩",
+                "横",
+                "撇",
+                "竖",
+                "横折",
+                "撇",
+                "点"
+              ]
+            },
+            {
+              "char": "算",
+              "pinyin": "suàn",
+              "radical": "竹",
+              "strokeCount": 14,
+              "structure": "上中下结构",
+              "strokeNames": [
+                "撇",
+                "横",
+                "点",
+                "撇",
+                "横",
+                "点",
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "横",
+                "横",
+                "撇",
+                "竖"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fresh",
+      "en-GB": "fresh",
+      "ms-MY": "segar",
+      "msSyllables": [
+        "se",
+        "gar"
+      ],
+      "zh-CN": "新鲜",
+      "zhPinyin": "xīn xiān",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Adjective",
+          "ipa": "/freʃ/",
+          "syllables": [
+            "fresh"
+          ],
+          "phonics": "Blend fr + short vowel e (/e/) + digraph sh (/ʃ/)",
+          "definition": "Recently picked, bright, crisp and ready to eat, with no bruises or wilting.",
+          "example": "Hana chooses crisp, fresh leafy greens for her family’s lunch.",
+          "grammarNote": "Adjective used before nouns (fresh fruit, fresh vegetables) or after linking verbs (looks fresh)."
+        },
+        "ms-MY": {
+          "pos": "Kata Adjektif",
+          "sukuKata": [
+            "se",
+            "gar"
+          ],
+          "polaSukuKata": "KV + KVK",
+          "kataDasar": "segar",
+          "penjodohBilangan": "",
+          "definition": "Keadaan sayur atau buah yang baru dipetik, masih rangup, dan elok untuk dimakan.",
+          "example": "Daun sawi hijau yang dipilih oleh Hana sangat segar."
+        },
+        "zh-CN": {
+          "pos": "形容词",
+          "pinyin": "xīn xiān",
+          "definition": "刚采摘或刚上市、没有变质、色泽亮丽又脆嫩的样子。",
+          "example": "早市里的菜心和香蕉都非常新鲜。",
+          "collocations": [
+            "新鲜水果",
+            "新鲜蔬菜",
+            "空气新鲜"
+          ],
+          "characters": [
+            {
+              "char": "新",
+              "pinyin": "xīn",
+              "radical": "斤",
+              "strokeCount": 13,
+              "structure": "左右结构",
+              "strokeNames": [
+                "点",
+                "横",
+                "点",
+                "撇",
+                "横",
+                "横",
+                "竖钩",
+                "撇",
+                "点",
+                "撇",
+                "撇",
+                "横",
+                "竖"
+              ]
+            },
+            {
+              "char": "鲜",
+              "pinyin": "xiān",
+              "radical": "鱼",
+              "strokeCount": 14,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇",
+                "横撇",
+                "竖",
+                "横折",
+                "横",
+                "竖",
+                "横",
+                "提",
+                "点",
+                "撇",
+                "横",
+                "横",
+                "横",
+                "竖"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scale",
+      "en-GB": "scale",
+      "ms-MY": "penimbang",
+      "msSyllables": [
+        "pe",
+        "nim",
+        "bang"
+      ],
+      "zh-CN": "秤",
+      "zhPinyin": "chèng",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/skeɪl/",
+          "syllables": [
+            "scale"
+          ],
+          "phonics": "Blend sc + split digraph a_e (/eɪ/) + l",
+          "definition": "A measuring tool with a pan and a dial or screen used to find the mass of goods.",
+          "example": "Always check that the market scale points to zero first.",
+          "grammarNote": "Often used in the singular ('a market scale') or plural ('weighing scales') in British English."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "pe",
+            "nim",
+            "bang"
+          ],
+          "polaSukuKata": "KV + KVK + KVK",
+          "kataDasar": "timbang (Imbuhan awalan peN-)",
+          "penjodohBilangan": "sebuah penimbang",
+          "definition": "Alat yang digunakan untuk menyukat atau mengukur jisim sesuatu barang dalam gram dan kilogram.",
+          "example": "Jarum penimbang itu bermula tepat pada angka sifar."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "chèng",
+          "definition": "用来测量物品有多重的工具，常见的有指针盘秤和电子秤。",
+          "example": "买菜时，我们要先看看秤的指针是不是指着零。",
+          "collocations": [
+            "盘秤",
+            "电子秤",
+            "称一称"
+          ],
+          "characters": [
+            {
+              "char": "秤",
+              "pinyin": "chèng",
+              "radical": "禾",
+              "strokeCount": 10,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇",
+                "横",
+                "竖",
+                "撇",
+                "点",
+                "横",
+                "点",
+                "撇",
+                "横",
+                "竖"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gram",
+      "en-GB": "gram",
+      "ms-MY": "gram",
+      "msSyllables": [
+        "gram"
+      ],
+      "zh-CN": "克",
+      "zhPinyin": "kè",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ɡræm/",
+          "syllables": [
+            "gram"
+          ],
+          "phonics": "Blend gr + short vowel a (/æ/) + m",
+          "definition": "A small standard metric unit of mass. One thousand grams equal one kilogram.",
+          "example": "The bunch of crisp green vegetables weighs 500 grams.",
+          "grammarNote": "Countable noun (one gram, 500 grams). Its metric symbol is the lowercase letter 'g'."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "gram"
+          ],
+          "polaSukuKata": "KKVK",
+          "kataDasar": "gram",
+          "penjodohBilangan": "",
+          "definition": "Unit piawai jisim yang kecil bagi objek ringan. Seribu gram bersamaan dengan satu kilogram.",
+          "example": "Seikat sayur sawi hijau itu berjisim 500 gram."
+        },
+        "zh-CN": {
+          "pos": "量词 / 名词",
+          "pinyin": "kè",
+          "definition": "衡量较轻物体的常用质量单位，符号是 g。一千克等于一公斤。",
+          "example": "这把新鲜的菜心重五百克。",
+          "collocations": [
+            "五百克",
+            "一千克",
+            "克数"
+          ],
+          "characters": [
+            {
+              "char": "克",
+              "pinyin": "kè",
+              "radical": "十",
+              "strokeCount": 7,
+              "structure": "上中下结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "竖",
+                "横折",
+                "横",
+                "撇",
+                "竖弯钩"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "kilogram",
+      "en-GB": "kilogram",
+      "ms-MY": "kilogram",
+      "msSyllables": [
+        "ki",
+        "lo",
+        "gram"
+      ],
+      "zh-CN": "公斤",
+      "zhPinyin": "gōng jīn",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈkɪləɡræm/",
+          "syllables": [
+            "ki",
+            "lo",
+            "gram"
+          ],
+          "phonics": "ki (/kɪ/) + lo (/lə/) + gram (/ɡræm/)",
+          "definition": "A larger standard metric unit of mass used for heavier items. One kilogram equals 1,000 grams.",
+          "example": "Five hundred grams plus five hundred grams makes one kilogram.",
+          "grammarNote": "Countable noun (one kilogram, two kilograms). Its metric symbol is 'kg'."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "ki",
+            "lo",
+            "gram"
+          ],
+          "polaSukuKata": "KV + KV + KKVK",
+          "kataDasar": "kilogram",
+          "penjodohBilangan": "",
+          "definition": "Unit piawai jisim bagi objek yang lebih berat. Satu kilogram bersamaan dengan 1,000 gram.",
+          "example": "Sebiji betik masak itu berjisim satu kilogram."
+        },
+        "zh-CN": {
+          "pos": "量词 / 名词",
+          "pinyin": "gōng jīn",
+          "definition": "衡量较重物体的质量单位，也叫千克，符号是 kg。一公斤等于一千克。",
+          "example": "五百克菜心加五百克香蕉，一共是一公斤。",
+          "collocations": [
+            "一公斤",
+            "两公斤",
+            "每公斤"
+          ],
+          "characters": [
+            {
+              "char": "公",
+              "pinyin": "gōng",
+              "radical": "八",
+              "strokeCount": 4,
+              "structure": "上下结构",
+              "strokeNames": [
+                "撇",
+                "捺",
+                "撇折",
+                "点"
+              ]
+            },
+            {
+              "char": "斤",
+              "pinyin": "jīn",
+              "radical": "斤",
+              "strokeCount": 4,
+              "structure": "单一结构",
+              "strokeNames": [
+                "撇",
+                "撇",
+                "横",
+                "竖"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "price",
+      "en-GB": "price",
+      "ms-MY": "harga",
+      "msSyllables": [
+        "har",
+        "ga"
+      ],
+      "zh-CN": "价格",
+      "zhPinyin": "jià gé",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/praɪs/",
+          "syllables": [
+            "price"
+          ],
+          "phonics": "Blend pr + split digraph i_e (/aɪ/) + soft c (/s/)",
+          "definition": "The amount of money you need to pay to buy an item.",
+          "example": "The price of the fresh leafy greens is 3 ringgit.",
+          "grammarNote": "Countable noun (a fair price, price signs). Check each price before paying."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "har",
+            "ga"
+          ],
+          "polaSukuKata": "KVK + KV",
+          "kataDasar": "harga",
+          "penjodohBilangan": "",
+          "definition": "Nilai atau jumlah wang yang perlu dibayar untuk membeli sesuatu barang.",
+          "example": "Hana membaca tanda harga pada buah pisang dan betik itu."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "jià gé",
+          "definition": "买一样东西需要付出的钱数。",
+          "example": "买水果前，我们先看清楚每张价格牌。",
+          "collocations": [
+            "价格牌",
+            "公平价格",
+            "比较价格"
+          ],
+          "characters": [
+            {
+              "char": "价",
+              "pinyin": "jià",
+              "radical": "亻",
+              "strokeCount": 6,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇",
+                "竖",
+                "撇",
+                "捺",
+                "撇",
+                "竖"
+              ]
+            },
+            {
+              "char": "格",
+              "pinyin": "gé",
+              "radical": "木",
+              "strokeCount": 10,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "撇",
+                "点",
+                "撇",
+                "横撇",
+                "捺",
+                "竖",
+                "横折",
+                "横"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ringgit",
+      "en-GB": "ringgit",
+      "ms-MY": "ringgit",
+      "msSyllables": [
+        "ring",
+        "git"
+      ],
+      "zh-CN": "令吉",
+      "zhPinyin": "lìng jí",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈrɪŋɡɪt/",
+          "syllables": [
+            "ring",
+            "git"
+          ],
+          "phonics": "r + i (/ɪ/) + digraph ng (/ŋ/) + hard g (/ɡ/) + i (/ɪ/) + t",
+          "definition": "The main unit of money used in Malaysia, written with the symbol RM. One ringgit equals 100 sen.",
+          "example": "Grandpa hands Uncle a 10-ringgit note at the fruit stall.",
+          "grammarNote": "Usually stays 'ringgit' for both singular and plural in Malaysian English (1 ringgit, 10 ringgit)."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "ring",
+            "git"
+          ],
+          "polaSukuKata": "KVK + KVK",
+          "kataDasar": "ringgit",
+          "penjodohBilangan": "",
+          "definition": "Unit mata wang utama Malaysia yang menggunakan simbol RM. Satu ringgit bersamaan dengan 100 sen.",
+          "example": "Harga seikat sayur sawi itu ialah 3 ringgit."
+        },
+        "zh-CN": {
+          "pos": "名词 / 量词",
+          "pinyin": "lìng jí",
+          "definition": "马来西亚的主要货币单位，符号是 RM。一令吉等于一百仙。",
+          "example": "爷爷付了一张十令吉的钞票买水果。",
+          "collocations": [
+            "一令吉",
+            "十令吉",
+            "二十令吉"
+          ],
+          "characters": [
+            {
+              "char": "令",
+              "pinyin": "lìng",
+              "radical": "人",
+              "strokeCount": 5,
+              "structure": "上下结构",
+              "strokeNames": [
+                "撇",
+                "捺",
+                "点",
+                "横撇",
+                "点"
+              ]
+            },
+            {
+              "char": "吉",
+              "pinyin": "jí",
+              "radical": "口",
+              "strokeCount": 6,
+              "structure": "上下结构",
+              "strokeNames": [
+                "横",
+                "竖",
+                "横",
+                "竖",
+                "横折",
+                "横"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sen",
+      "en-GB": "sen",
+      "ms-MY": "sen",
+      "msSyllables": [
+        "sen"
+      ],
+      "zh-CN": "仙",
+      "zhPinyin": "xiān",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/sen/",
+          "syllables": [
+            "sen"
+          ],
+          "phonics": "s + short vowel e (/e/) + n",
+          "definition": "The smaller unit of Malaysian money used for coins. One hundred sen equal one ringgit.",
+          "example": "Two shiny 50-sen coins add up to 1 ringgit.",
+          "grammarNote": "Same form for singular and plural (50 sen, 100 sen). Common coins are 5, 10, 20 and 50 sen."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "sen"
+          ],
+          "polaSukuKata": "KVK",
+          "kataDasar": "sen",
+          "penjodohBilangan": "",
+          "definition": "Unit mata wang kecil Malaysia bagi duit syiling. Seratus sen bersamaan dengan satu ringgit.",
+          "example": "Dua keping syiling 50 sen bernilai 1 ringgit."
+        },
+        "zh-CN": {
+          "pos": "名词 / 量词",
+          "pinyin": "xiān",
+          "definition": "马来西亚货币的辅助单位，常用于硬币。一百仙等于一令吉。",
+          "example": "两枚五十仙硬币加起来等于一令吉。",
+          "collocations": [
+            "五十仙",
+            "一百仙",
+            "五十仙硬币"
+          ],
+          "characters": [
+            {
+              "char": "仙",
+              "pinyin": "xiān",
+              "radical": "亻",
+              "strokeCount": 5,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇",
+                "竖",
+                "竖",
+                "竖折",
+                "竖"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "queue",
+      "en-GB": "queue",
+      "ms-MY": "beratur",
+      "msSyllables": [
+        "be",
+        "ra",
+        "tur"
+      ],
+      "zh-CN": "排队",
+      "zhPinyin": "pái duì",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun / Verb",
+          "ipa": "/kjuː/",
+          "syllables": [
+            "queue"
+          ],
+          "phonics": "q + ueue (/juː/, with final ue silent)",
+          "definition": "A neat line of people waiting patiently for their turn at a stall or counter.",
+          "example": "Hana and Grandpa join the queue calmly behind other shoppers.",
+          "grammarNote": "Classic British English noun and verb ('join the queue' or 'queue up patiently')."
+        },
+        "ms-MY": {
+          "pos": "Kata Kerja Tak Transitif",
+          "sukuKata": [
+            "be",
+            "ra",
+            "tur"
+          ],
+          "polaSukuKata": "KV + KV + KVK",
+          "kataDasar": "atur (Imbuhan awalan ber-)",
+          "penjodohBilangan": "",
+          "definition": "Berdiri dalam barisan yang tersusun sambil menunggu giliran dengan sabar.",
+          "example": "Hana dan Datuk beratur dengan tertib di hadapan gerai sayur."
+        },
+        "zh-CN": {
+          "pos": "动词",
+          "pinyin": "pái duì",
+          "definition": "大家一个接一个地站在队伍里，按顺序耐心等待轮到自己。",
+          "example": "买菜时，我们要耐心排队，不插队。",
+          "collocations": [
+            "耐心排队",
+            "排队等候",
+            "排成一队"
+          ],
+          "characters": [
+            {
+              "char": "排",
+              "pinyin": "pái",
+              "radical": "扌",
+              "strokeCount": 11,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横",
+                "竖钩",
+                "提",
+                "竖",
+                "横",
+                "横",
+                "横",
+                "竖",
+                "横",
+                "横",
+                "横"
+              ]
+            },
+            {
+              "char": "队",
+              "pinyin": "duì",
+              "radical": "阝",
+              "strokeCount": 4,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横撇弯钩",
+                "竖",
+                "撇",
+                "捺"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "total",
+      "en-GB": "total",
+      "ms-MY": "jumlah",
+      "msSyllables": [
+        "jum",
+        "lah"
+      ],
+      "zh-CN": "总数",
+      "zhPinyin": "zǒng shù",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun",
+          "ipa": "/ˈtəʊtəl/",
+          "syllables": [
+            "to",
+            "tal"
+          ],
+          "phonics": "to (/təʊ/ in British RP) + tal (/təl/)",
+          "definition": "The complete final amount you get after adding all numbers or prices together.",
+          "example": "The total for both the bananas and papaya is 8 ringgit.",
+          "grammarNote": "Countable noun (a total, the exact total). Also used as an adjective (total cost)."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "jum",
+            "lah"
+          ],
+          "polaSukuKata": "KVK + KVK",
+          "kataDasar": "jumlah",
+          "penjodohBilangan": "",
+          "definition": "Hasil keseluruhan apabila beberapa nombor atau harga ditambah bersama.",
+          "example": "Jumlah keseluruhan belanja mereka ialah 11 ringgit."
+        },
+        "zh-CN": {
+          "pos": "名词",
+          "pinyin": "zǒng shù",
+          "definition": "把所有钱数或数量加在一起后得到的最终数目。",
+          "example": "香蕉和木瓜加起来的总数是八令吉。",
+          "collocations": [
+            "计算总数",
+            "总数是多少",
+            "金额总数"
+          ],
+          "characters": [
+            {
+              "char": "总",
+              "pinyin": "zǒng",
+              "radical": "心",
+              "strokeCount": 9,
+              "structure": "上下结构",
+              "strokeNames": [
+                "点",
+                "撇",
+                "竖",
+                "横折",
+                "横",
+                "点",
+                "卧钩",
+                "点",
+                "点"
+              ]
+            },
+            {
+              "char": "数",
+              "pinyin": "shù",
+              "radical": "攵",
+              "strokeCount": 13,
+              "structure": "左右结构",
+              "strokeNames": [
+                "点",
+                "撇",
+                "横",
+                "竖",
+                "撇",
+                "点",
+                "撇点",
+                "撇",
+                "横",
+                "撇",
+                "横",
+                "撇",
+                "捺"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "change",
+      "en-GB": "change",
+      "ms-MY": "baki",
+      "msSyllables": [
+        "ba",
+        "ki"
+      ],
+      "zh-CN": "找零",
+      "zhPinyin": "zhǎo líng",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Noun (Uncountable)",
+          "ipa": "/tʃeɪndʒ/",
+          "syllables": [
+            "change"
+          ],
+          "phonics": "digraph ch (/tʃ/) + a (/eɪ/) + n + ge (/dʒ/)",
+          "definition": "The extra money a seller gives back when you pay more than the price of an item.",
+          "example": "Uncle smiles and hands Hana 2 ringgit in change.",
+          "grammarNote": "Uncountable noun in shopping ('your change', '2 ringgit in change'). Always check your change politely."
+        },
+        "ms-MY": {
+          "pos": "Kata Nama Am",
+          "sukuKata": [
+            "ba",
+            "ki"
+          ],
+          "polaSukuKata": "KV + KV",
+          "kataDasar": "baki",
+          "penjodohBilangan": "",
+          "definition": "Lebihan wang yang dipulangkan oleh penjual apabila bayaran melebihi harga barang.",
+          "example": "Pak Cik memulangkan baki sebanyak 2 ringgit kepada Hana."
+        },
+        "zh-CN": {
+          "pos": "名词 / 动词",
+          "pinyin": "zhǎo líng",
+          "definition": "付的钱比商品价格多时，摊主退还给顾客的多余钱数（也可作动词，表示退回零钱）。",
+          "example": "爷爷付了十令吉买八令吉的水果，得到两令吉找零。",
+          "collocations": [
+            "数清找零",
+            "找零两令吉",
+            "核对找零"
+          ],
+          "characters": [
+            {
+              "char": "找",
+              "pinyin": "zhǎo",
+              "radical": "扌",
+              "strokeCount": 7,
+              "structure": "左右结构",
+              "strokeNames": [
+                "横",
+                "竖钩",
+                "提",
+                "横",
+                "斜钩",
+                "撇",
+                "点"
+              ]
+            },
+            {
+              "char": "零",
+              "pinyin": "líng",
+              "radical": "雨",
+              "strokeCount": 13,
+              "structure": "上下结构",
+              "strokeNames": [
+                "横",
+                "点",
+                "横钩",
+                "竖",
+                "点",
+                "点",
+                "点",
+                "点",
+                "撇",
+                "捺",
+                "点",
+                "横撇",
+                "点"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "polite",
+      "en-GB": "polite",
+      "ms-MY": "sopan",
+      "msSyllables": [
+        "so",
+        "pan"
+      ],
+      "zh-CN": "礼貌",
+      "zhPinyin": "lǐ mào",
+      "dictionary": {
+        "en-GB": {
+          "pos": "Adjective",
+          "ipa": "/pəˈlaɪt/",
+          "syllables": [
+            "po",
+            "lite"
+          ],
+          "phonics": "Unstressed po (/pə/) + stressed lite (split digraph i_e, /ˈlaɪt/)",
+          "definition": "Showing kindness, respect and good manners by speaking gently and saying please and thank you.",
+          "example": "Hana uses a polite voice and says thank you after paying.",
+          "grammarNote": "Adjective ('a polite voice'). Adverb form adds -ly ('speaks politely')."
+        },
+        "ms-MY": {
+          "pos": "Kata Adjektif",
+          "sukuKata": [
+            "so",
+            "pan"
+          ],
+          "polaSukuKata": "KV + KVK",
+          "kataDasar": "sopan",
+          "penjodohBilangan": "",
+          "definition": "Bersikap hormat, lemah lembut, dan berbudi bahasa ketika bergaul dengan orang lain.",
+          "example": "Hana menyapa Mak Cik penjual sayur dengan sangat sopan."
+        },
+        "zh-CN": {
+          "pos": "形容词 / 名词",
+          "pinyin": "lǐ mào",
+          "definition": "说话和做事客气、有分寸、懂得尊重别人的好习惯。",
+          "example": "对人有礼貌、常说谢谢，是大家喜欢的乖孩子。",
+          "collocations": [
+            "有礼貌",
+            "礼貌问好",
+            "礼貌待人"
+          ],
+          "characters": [
+            {
+              "char": "礼",
+              "pinyin": "lǐ",
+              "radical": "礻",
+              "strokeCount": 5,
+              "structure": "左右结构",
+              "strokeNames": [
+                "点",
+                "横撇",
+                "竖",
+                "点",
+                "竖弯钩"
+              ]
+            },
+            {
+              "char": "貌",
+              "pinyin": "mào",
+              "radical": "豸",
+              "strokeCount": 14,
+              "structure": "左右结构",
+              "strokeNames": [
+                "撇",
+                "点",
+                "点",
+                "撇",
+                "弯钩",
+                "撇",
+                "撇",
+                "撇",
+                "竖",
+                "横折",
+                "横",
+                "横",
+                "撇",
+                "竖弯钩"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "image": "assets/books/book-05-market-maths-rm/images/page_01.webp",
+      "scene": "Warm Malaysian morning watercolour scene at the sunny entrance of a bustling neighbourhood pasar pagi: Hana (8-year-old girl in butter-yellow polo shirt, denim shorts, leaf hairclip) walks beside smiling Grandpa (pale sage-green collared shirt, khaki trousers) who carries a small woven rattan basket, while Hana holds a cream woven cloth tote bag and a small shopping list notebook, colourful striped stall canopies and tropical trees softly glowing behind them.",
+      "targetIds": [
+        "market",
+        "list"
+      ],
+      "text": {
+        "en-GB": "On Saturday morning, Hana visits the lively morning market with Grandpa. She brings a reusable cloth bag and a shopping list.",
+        "ms-MY": "Pada pagi Sabtu, Hana pergi ke pasar pagi yang meriah bersama dengan Datuk. Dia membawa beg kain guna semula dan sehelai senarai belian.",
+        "zh-CN": "星期六一早，哈娜陪爷爷来到热闹的早市。她带着环保布袋，手里还拿着一张购物清单。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "On Saturday morning, Hana visits the lively morning "
+          },
+          {
+            "t": "market",
+            "target": "market"
+          },
+          {
+            "t": " with Grandpa. She brings a reusable cloth bag and a shopping "
+          },
+          {
+            "t": "list",
+            "target": "list"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Pada pagi Sabtu, Hana pergi ke "
+          },
+          {
+            "t": "pasar pagi",
+            "target": "market",
+            "syl": [
+              "pa",
+              "sar ",
+              "pa",
+              "gi"
+            ]
+          },
+          {
+            "t": " yang meriah bersama dengan Datuk. Dia membawa beg kain guna semula dan sehelai "
+          },
+          {
+            "t": "senarai",
+            "target": "list",
+            "syl": [
+              "se",
+              "na",
+              "rai"
+            ]
+          },
+          {
+            "t": " belian."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "星",
+            "py": [
+              "xīng"
+            ]
+          },
+          {
+            "t": "期",
+            "py": [
+              "qī"
+            ]
+          },
+          {
+            "t": "六",
+            "py": [
+              "liù"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yì"
+            ]
+          },
+          {
+            "t": "早",
+            "py": [
+              "zǎo"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "哈",
+            "py": [
+              "hā"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "陪",
+            "py": [
+              "péi"
+            ]
+          },
+          {
+            "t": "爷",
+            "py": [
+              "yé"
+            ]
+          },
+          {
+            "t": "爷",
+            "py": [
+              "ye"
+            ]
+          },
+          {
+            "t": "来",
+            "py": [
+              "lái"
+            ]
+          },
+          {
+            "t": "到",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "热",
+            "py": [
+              "rè"
+            ]
+          },
+          {
+            "t": "闹",
+            "py": [
+              "nao"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "早市",
+            "py": [
+              "zǎo",
+              "shì"
+            ],
+            "target": "market"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "她",
+            "py": [
+              "tā"
+            ]
+          },
+          {
+            "t": "带",
+            "py": [
+              "dài"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "环",
+            "py": [
+              "huán"
+            ]
+          },
+          {
+            "t": "保",
+            "py": [
+              "bǎo"
+            ]
+          },
+          {
+            "t": "布",
+            "py": [
+              "bù"
+            ]
+          },
+          {
+            "t": "袋",
+            "py": [
+              "dài"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "手",
+            "py": [
+              "shǒu"
+            ]
+          },
+          {
+            "t": "里",
+            "py": [
+              "lǐ"
+            ]
+          },
+          {
+            "t": "还",
+            "py": [
+              "hái"
+            ]
+          },
+          {
+            "t": "拿",
+            "py": [
+              "ná"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yì"
+            ]
+          },
+          {
+            "t": "张",
+            "py": [
+              "zhāng"
+            ]
+          },
+          {
+            "t": "购",
+            "py": [
+              "gòu"
+            ]
+          },
+          {
+            "t": "物",
+            "py": [
+              "wù"
+            ]
+          },
+          {
+            "t": "清单",
+            "py": [
+              "qīng",
+              "dān"
+            ],
+            "target": "list"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 2,
+      "image": "assets/books/book-05-market-maths-rm/images/page_02.webp",
+      "scene": "Gentle close-up watercolour scene beside a sunlit wooden bench at the market edge: Grandpa holds his leather wallet open showing colourful Malaysian banknotes (one red RM10, one green RM5, four blue RM1s and two gold 50-sen coins) totalling 20 ringgit while Hana checks her neat notepad showing small drawn icons of leafy greens, bananas and a papaya.",
+      "targetIds": [
+        "budget",
+        "ringgit",
+        "list",
+        "fresh"
+      ],
+      "text": {
+        "en-GB": "Grandpa sets a clear budget of 20 ringgit for today. Their list has three fresh items: leafy greens, bananas and papaya.",
+        "ms-MY": "Datuk menetapkan bajet sebanyak 20 ringgit pada hari ini. Senarai mereka mengandungi tiga barang segar: sawi, pisang, dan betik.",
+        "zh-CN": "爷爷定下了二十令吉的预算。清单上有三样新鲜食材：菜心、香蕉和木瓜。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Grandpa sets a clear "
+          },
+          {
+            "t": "budget",
+            "target": "budget"
+          },
+          {
+            "t": " of 20 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit"
+          },
+          {
+            "t": " for today. Their "
+          },
+          {
+            "t": "list",
+            "target": "list"
+          },
+          {
+            "t": " has three "
+          },
+          {
+            "t": "fresh",
+            "target": "fresh"
+          },
+          {
+            "t": " items: leafy greens, bananas and papaya."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Datuk menetapkan "
+          },
+          {
+            "t": "bajet",
+            "target": "budget",
+            "syl": [
+              "ba",
+              "jet"
+            ]
+          },
+          {
+            "t": " sebanyak 20 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit",
+            "syl": [
+              "ring",
+              "git"
+            ]
+          },
+          {
+            "t": " pada hari ini. "
+          },
+          {
+            "t": "Senarai",
+            "target": "list",
+            "syl": [
+              "Se",
+              "na",
+              "rai"
+            ]
+          },
+          {
+            "t": " mereka mengandungi tiga barang "
+          },
+          {
+            "t": "segar",
+            "target": "fresh",
+            "syl": [
+              "se",
+              "gar"
+            ]
+          },
+          {
+            "t": ": sawi, pisang, dan betik."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "爷",
+            "py": [
+              "yé"
+            ]
+          },
+          {
+            "t": "爷",
+            "py": [
+              "ye"
+            ]
+          },
+          {
+            "t": "定",
+            "py": [
+              "dìng"
+            ]
+          },
+          {
+            "t": "下",
+            "py": [
+              "xià"
+            ]
+          },
+          {
+            "t": "了",
+            "py": [
+              "le"
+            ]
+          },
+          {
+            "t": "二",
+            "py": [
+              "èr"
+            ]
+          },
+          {
+            "t": "十",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "令吉",
+            "py": [
+              "lìng",
+              "jí"
+            ],
+            "target": "ringgit"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "预算",
+            "py": [
+              "yù",
+              "suàn"
+            ],
+            "target": "budget"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "清单",
+            "py": [
+              "qīng",
+              "dān"
+            ],
+            "target": "list"
+          },
+          {
+            "t": "上",
+            "py": [
+              "shàng"
+            ]
+          },
+          {
+            "t": "有",
+            "py": [
+              "yǒu"
+            ]
+          },
+          {
+            "t": "三",
+            "py": [
+              "sān"
+            ]
+          },
+          {
+            "t": "样",
+            "py": [
+              "yàng"
+            ]
+          },
+          {
+            "t": "新鲜",
+            "py": [
+              "xīn",
+              "xiān"
+            ],
+            "target": "fresh"
+          },
+          {
+            "t": "食",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "材",
+            "py": [
+              "cái"
+            ]
+          },
+          {
+            "t": "：",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "菜",
+            "py": [
+              "cài"
+            ]
+          },
+          {
+            "t": "心",
+            "py": [
+              "xīn"
+            ]
+          },
+          {
+            "t": "、",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "香",
+            "py": [
+              "xiāng"
+            ]
+          },
+          {
+            "t": "蕉",
+            "py": [
+              "jiāo"
+            ]
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "木",
+            "py": [
+              "mù"
+            ]
+          },
+          {
+            "t": "瓜",
+            "py": [
+              "guā"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 3,
+      "image": "assets/books/book-05-market-maths-rm/images/page_03.webp",
+      "scene": "Clean educational watercolour close-up on a warm wooden market table in soft morning sunlight: on the left side sit two shiny gold Malaysian 50-sen coins spaced clearly apart, and on the right side sits one crisp blue RM1 Malaysian banknote. Clean open warm wood space between the coins and banknote (zero painted arrows, zero dotted lines, zero static sparkles) ready for SVG motion overlay.",
+      "targetIds": [
+        "sen",
+        "ringgit"
+      ],
+      "text": {
+        "en-GB": "Grandpa shows Hana two shiny 50-sen coins. Fifty sen plus 50 sen equals 100 sen, making 1 ringgit.",
+        "ms-MY": "Datuk menunjukkan dua keping syiling 50 sen kepada Hana. 50 sen tambah 50 sen menjadi 100 sen, iaitu 1 ringgit.",
+        "zh-CN": "爷爷给哈娜看两枚亮晶晶的五十仙硬币。五十仙加五十仙等于一百仙，也就是一令吉。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Grandpa shows Hana two shiny 50-"
+          },
+          {
+            "t": "sen",
+            "target": "sen"
+          },
+          {
+            "t": " coins. Fifty "
+          },
+          {
+            "t": "sen",
+            "target": "sen"
+          },
+          {
+            "t": " plus 50 "
+          },
+          {
+            "t": "sen",
+            "target": "sen"
+          },
+          {
+            "t": " equals 100 "
+          },
+          {
+            "t": "sen",
+            "target": "sen"
+          },
+          {
+            "t": ", making 1 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Datuk menunjukkan dua keping syiling 50 "
+          },
+          {
+            "t": "sen",
+            "target": "sen",
+            "syl": [
+              "sen"
+            ]
+          },
+          {
+            "t": " kepada Hana. 50 "
+          },
+          {
+            "t": "sen",
+            "target": "sen",
+            "syl": [
+              "sen"
+            ]
+          },
+          {
+            "t": " tambah 50 "
+          },
+          {
+            "t": "sen",
+            "target": "sen",
+            "syl": [
+              "sen"
+            ]
+          },
+          {
+            "t": " menjadi 100 "
+          },
+          {
+            "t": "sen",
+            "target": "sen",
+            "syl": [
+              "sen"
+            ]
+          },
+          {
+            "t": ", iaitu 1 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit",
+            "syl": [
+              "ring",
+              "git"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "爷",
+            "py": [
+              "yé"
+            ]
+          },
+          {
+            "t": "爷",
+            "py": [
+              "ye"
+            ]
+          },
+          {
+            "t": "给",
+            "py": [
+              "gěi"
+            ]
+          },
+          {
+            "t": "哈",
+            "py": [
+              "hā"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "看",
+            "py": [
+              "kàn"
+            ]
+          },
+          {
+            "t": "两",
+            "py": [
+              "liǎng"
+            ]
+          },
+          {
+            "t": "枚",
+            "py": [
+              "méi"
+            ]
+          },
+          {
+            "t": "亮",
+            "py": [
+              "liàng"
+            ]
+          },
+          {
+            "t": "晶",
+            "py": [
+              "jīng"
+            ]
+          },
+          {
+            "t": "晶",
+            "py": [
+              "jīng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "五",
+            "py": [
+              "wǔ"
+            ]
+          },
+          {
+            "t": "十",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "仙",
+            "py": [
+              "xiān"
+            ],
+            "target": "sen"
+          },
+          {
+            "t": "硬",
+            "py": [
+              "yìng"
+            ]
+          },
+          {
+            "t": "币",
+            "py": [
+              "bì"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "五",
+            "py": [
+              "wǔ"
+            ]
+          },
+          {
+            "t": "十",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "仙",
+            "py": [
+              "xiān"
+            ],
+            "target": "sen"
+          },
+          {
+            "t": "加",
+            "py": [
+              "jiā"
+            ]
+          },
+          {
+            "t": "五",
+            "py": [
+              "wǔ"
+            ]
+          },
+          {
+            "t": "十",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "仙",
+            "py": [
+              "xiān"
+            ],
+            "target": "sen"
+          },
+          {
+            "t": "等",
+            "py": [
+              "děng"
+            ]
+          },
+          {
+            "t": "于",
+            "py": [
+              "yú"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yì"
+            ]
+          },
+          {
+            "t": "百",
+            "py": [
+              "bǎi"
+            ]
+          },
+          {
+            "t": "仙",
+            "py": [
+              "xiān"
+            ],
+            "target": "sen"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "也",
+            "py": [
+              "yě"
+            ]
+          },
+          {
+            "t": "就",
+            "py": [
+              "jiù"
+            ]
+          },
+          {
+            "t": "是",
+            "py": [
+              "shì"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yí"
+            ]
+          },
+          {
+            "t": "令吉",
+            "py": [
+              "lìng",
+              "jí"
+            ],
+            "target": "ringgit"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      },
+      "motion": {
+        "viewBox": "0 0 1024 768",
+        "layers": [
+          {
+            "type": "sunbeam",
+            "beams": [
+              {
+                "points": "520,0 760,0 440,260 220,260",
+                "opacity": 0.16,
+                "dur": 5.2,
+                "delay": 0
+              },
+              {
+                "points": "320,0 480,0 240,220 90,220",
+                "opacity": 0.12,
+                "dur": 5.8,
+                "delay": 1.6
+              }
+            ]
+          },
+          {
+            "type": "flow",
+            "shape": "nutrient",
+            "path": "M 275 315 C 405 270 570 280 715 322",
+            "count": 4,
+            "dur": 3.4,
+            "scale": 1.05,
+            "opacity": 0.94,
+            "rotate": "0",
+            "color": "#FFD54F",
+            "trail": {
+              "color": "#FDE68A",
+              "width": 3.2,
+              "opacity": 0.48,
+              "dasharray": "10 12",
+              "speed": 1.5
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "nutrient",
+            "path": "M 288 492 C 445 485 595 430 728 362",
+            "count": 4,
+            "dur": 3.4,
+            "delay": 0.6,
+            "scale": 1.05,
+            "opacity": 0.94,
+            "rotate": "0",
+            "color": "#FFD54F",
+            "trail": {
+              "color": "#FDE68A",
+              "width": 3.2,
+              "opacity": 0.48,
+              "dasharray": "10 12",
+              "speed": 1.5
+            }
+          },
+          {
+            "type": "glow",
+            "cx": 808,
+            "cy": 345,
+            "r": 88,
+            "color": "#FFF6B3",
+            "dur": 3.2,
+            "sparkles": [
+              [
+                732,
+                265,
+                0.95,
+                0.0
+              ],
+              [
+                882,
+                285,
+                0.85,
+                0.7
+              ],
+              [
+                775,
+                425,
+                0.8,
+                1.3
+              ],
+              [
+                898,
+                412,
+                0.9,
+                1.9
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 4,
+      "image": "assets/books/book-05-market-maths-rm/images/page_04.webp",
+      "scene": "Warm bustling Malaysian pasar pagi vegetable stall: a friendly Malaysian Aunty in a patterned apron stands behind baskets of crisp green vegetables. Two shoppers wait calmly ahead in a neat line while Hana and Grandpa stand patiently behind them in the queue, Hana smiling politely as she waits her turn to greet Aunty.",
+      "targetIds": [
+        "queue",
+        "polite"
+      ],
+      "text": {
+        "en-GB": "A busy vegetable stall has shoppers ahead. Hana and Grandpa join the queue patiently and greet Aunty in a polite voice.",
+        "ms-MY": "Gerai sayur itu mempunyai beberapa pembeli di hadapan. Hana dan Datuk beratur dengan sabar lalu menyapa Mak Cik dengan sopan.",
+        "zh-CN": "热闹的蔬菜摊前有几位顾客。哈娜和爷爷耐心地排队，轮到时礼貌地向摊主阿姨问好。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "A busy vegetable stall has shoppers ahead. Hana and Grandpa join the "
+          },
+          {
+            "t": "queue",
+            "target": "queue"
+          },
+          {
+            "t": " patiently and greet Aunty in a "
+          },
+          {
+            "t": "polite",
+            "target": "polite"
+          },
+          {
+            "t": " voice."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Gerai sayur itu mempunyai beberapa pembeli di hadapan. Hana dan Datuk "
+          },
+          {
+            "t": "beratur",
+            "target": "queue",
+            "syl": [
+              "be",
+              "ra",
+              "tur"
+            ]
+          },
+          {
+            "t": " dengan sabar lalu menyapa Mak Cik dengan "
+          },
+          {
+            "t": "sopan",
+            "target": "polite",
+            "syl": [
+              "so",
+              "pan"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "热",
+            "py": [
+              "rè"
+            ]
+          },
+          {
+            "t": "闹",
+            "py": [
+              "nao"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "蔬",
+            "py": [
+              "shū"
+            ]
+          },
+          {
+            "t": "菜",
+            "py": [
+              "cài"
+            ]
+          },
+          {
+            "t": "摊",
+            "py": [
+              "tān"
+            ]
+          },
+          {
+            "t": "前",
+            "py": [
+              "qián"
+            ]
+          },
+          {
+            "t": "有",
+            "py": [
+              "yǒu"
+            ]
+          },
+          {
+            "t": "几",
+            "py": [
+              "jǐ"
+            ]
+          },
+          {
+            "t": "位",
+            "py": [
+              "wèi"
+            ]
+          },
+          {
+            "t": "顾",
+            "py": [
+              "gù"
+            ]
+          },
+          {
+            "t": "客",
+            "py": [
+              "kè"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "哈",
+            "py": [
+              "hā"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "爷",
+            "py": [
+              "yé"
+            ]
+          },
+          {
+            "t": "爷",
+            "py": [
+              "ye"
+            ]
+          },
+          {
+            "t": "耐",
+            "py": [
+              "nài"
+            ]
+          },
+          {
+            "t": "心",
+            "py": [
+              "xīn"
+            ]
+          },
+          {
+            "t": "地",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "排队",
+            "py": [
+              "pái",
+              "duì"
+            ],
+            "target": "queue"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "轮",
+            "py": [
+              "lún"
+            ]
+          },
+          {
+            "t": "到",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "时",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "礼貌",
+            "py": [
+              "lǐ",
+              "mào"
+            ],
+            "target": "polite"
+          },
+          {
+            "t": "地",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "向",
+            "py": [
+              "xiàng"
+            ]
+          },
+          {
+            "t": "摊",
+            "py": [
+              "tān"
+            ]
+          },
+          {
+            "t": "主",
+            "py": [
+              "zhǔ"
+            ]
+          },
+          {
+            "t": "阿",
+            "py": [
+              "ā"
+            ]
+          },
+          {
+            "t": "姨",
+            "py": [
+              "yí"
+            ]
+          },
+          {
+            "t": "问",
+            "py": [
+              "wèn"
+            ]
+          },
+          {
+            "t": "好",
+            "py": [
+              "hǎo"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 5,
+      "image": "assets/books/book-05-market-maths-rm/images/page_05.webp",
+      "scene": "Close-up sunlit vegetable stall scene: Hana keeps her hands neatly folded behind her back as she bends forward slightly to look carefully with her eyes at a basket of crisp green leafy sawi (choy sum), never squeezing the leaves. Smiling Aunty watches approvingly beside her.",
+      "targetIds": [
+        "fresh",
+        "polite"
+      ],
+      "text": {
+        "en-GB": "Hana checks the leafy greens with her eyes for crisp, fresh leaves. Polite shoppers never squeeze or bruise delicate produce.",
+        "ms-MY": "Hana memerhatikan sawi hijau itu untuk memilih daun yang segar dan rangup. Pembeli yang sopan tidak memicit sayur dengan kasar.",
+        "zh-CN": "哈娜仔细观察绿油油的菜心，挑选叶片脆嫩新鲜的一把。有礼貌的顾客不会用力捏坏蔬果。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Hana checks the leafy greens with her eyes for crisp, "
+          },
+          {
+            "t": "fresh",
+            "target": "fresh"
+          },
+          {
+            "t": " leaves. "
+          },
+          {
+            "t": "Polite",
+            "target": "polite"
+          },
+          {
+            "t": " shoppers never squeeze or bruise delicate produce."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Hana memerhatikan sawi hijau itu untuk memilih daun yang "
+          },
+          {
+            "t": "segar",
+            "target": "fresh",
+            "syl": [
+              "se",
+              "gar"
+            ]
+          },
+          {
+            "t": " dan rangup. Pembeli yang "
+          },
+          {
+            "t": "sopan",
+            "target": "polite",
+            "syl": [
+              "so",
+              "pan"
+            ]
+          },
+          {
+            "t": " tidak memicit sayur dengan kasar."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "哈",
+            "py": [
+              "hā"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "仔",
+            "py": [
+              "zǐ"
+            ]
+          },
+          {
+            "t": "细",
+            "py": [
+              "xì"
+            ]
+          },
+          {
+            "t": "观",
+            "py": [
+              "guān"
+            ]
+          },
+          {
+            "t": "察",
+            "py": [
+              "chá"
+            ]
+          },
+          {
+            "t": "绿",
+            "py": [
+              "lǜ"
+            ]
+          },
+          {
+            "t": "油",
+            "py": [
+              "yóu"
+            ]
+          },
+          {
+            "t": "油",
+            "py": [
+              "yóu"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "菜",
+            "py": [
+              "cài"
+            ]
+          },
+          {
+            "t": "心",
+            "py": [
+              "xīn"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "挑",
+            "py": [
+              "tiāo"
+            ]
+          },
+          {
+            "t": "选",
+            "py": [
+              "xuǎn"
+            ]
+          },
+          {
+            "t": "叶",
+            "py": [
+              "yè"
+            ]
+          },
+          {
+            "t": "片",
+            "py": [
+              "piàn"
+            ]
+          },
+          {
+            "t": "脆",
+            "py": [
+              "cuì"
+            ]
+          },
+          {
+            "t": "嫩",
+            "py": [
+              "nèn"
+            ]
+          },
+          {
+            "t": "新鲜",
+            "py": [
+              "xīn",
+              "xiān"
+            ],
+            "target": "fresh"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yì"
+            ]
+          },
+          {
+            "t": "把",
+            "py": [
+              "bǎ"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "有",
+            "py": [
+              "yǒu"
+            ]
+          },
+          {
+            "t": "礼貌",
+            "py": [
+              "lǐ",
+              "mào"
+            ],
+            "target": "polite"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "顾",
+            "py": [
+              "gù"
+            ]
+          },
+          {
+            "t": "客",
+            "py": [
+              "kè"
+            ]
+          },
+          {
+            "t": "不",
+            "py": [
+              "bú"
+            ]
+          },
+          {
+            "t": "会",
+            "py": [
+              "huì"
+            ]
+          },
+          {
+            "t": "用",
+            "py": [
+              "yòng"
+            ]
+          },
+          {
+            "t": "力",
+            "py": [
+              "lì"
+            ]
+          },
+          {
+            "t": "捏",
+            "py": [
+              "niē"
+            ]
+          },
+          {
+            "t": "坏",
+            "py": [
+              "huài"
+            ]
+          },
+          {
+            "t": "蔬",
+            "py": [
+              "shū"
+            ]
+          },
+          {
+            "t": "果",
+            "py": [
+              "guǒ"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 6,
+      "image": "assets/books/book-05-market-maths-rm/images/page_06.webp",
+      "scene": "Clean educational watercolour view of a classic Malaysian red-and-silver dial spring weighing scale (1 kg max dial) on the wooden vegetable stall counter holding a crisp bunch of green sawi in its silver pan. Large clear white circular dial shows 0 at the top (12 o'clock), 250g at right, 500g at bottom (6 o'clock) and 750g at left, with the red pointer resting accurately at 500g, zero painted arrows or motion arcs (clean dial for SVG motion overlay).",
+      "targetIds": [
+        "scale",
+        "gram"
+      ],
+      "text": {
+        "en-GB": "First, Hana checks that the scale starts at zero. When the greens rest on the pan, the pointer shows 500 grams.",
+        "ms-MY": "Mula-mula, Hana memastikan jarum penimbang bermula pada sifar. Apabila sawi diletakkan di atas piring, penimbang menunjukkan 500 gram.",
+        "zh-CN": "哈娜先确认秤的指针指着零。放上菜心后，指针稳稳地停在五百克的位置。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "First, Hana checks that the "
+          },
+          {
+            "t": "scale",
+            "target": "scale"
+          },
+          {
+            "t": " starts at zero. When the greens rest on the pan, the pointer shows 500 "
+          },
+          {
+            "t": "grams",
+            "target": "gram"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Mula-mula, Hana memastikan jarum "
+          },
+          {
+            "t": "penimbang",
+            "target": "scale",
+            "syl": [
+              "pe",
+              "nim",
+              "bang"
+            ]
+          },
+          {
+            "t": " bermula pada sifar. Apabila sawi diletakkan di atas piring, "
+          },
+          {
+            "t": "penimbang",
+            "target": "scale",
+            "syl": [
+              "pe",
+              "nim",
+              "bang"
+            ]
+          },
+          {
+            "t": " menunjukkan 500 "
+          },
+          {
+            "t": "gram",
+            "target": "gram",
+            "syl": [
+              "gram"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "哈",
+            "py": [
+              "hā"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "先",
+            "py": [
+              "xiān"
+            ]
+          },
+          {
+            "t": "确",
+            "py": [
+              "què"
+            ]
+          },
+          {
+            "t": "认",
+            "py": [
+              "rèn"
+            ]
+          },
+          {
+            "t": "秤",
+            "py": [
+              "chèng"
+            ],
+            "target": "scale"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "指",
+            "py": [
+              "zhǐ"
+            ]
+          },
+          {
+            "t": "针",
+            "py": [
+              "zhēn"
+            ]
+          },
+          {
+            "t": "指",
+            "py": [
+              "zhǐ"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "零",
+            "py": [
+              "líng"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "放",
+            "py": [
+              "fàng"
+            ]
+          },
+          {
+            "t": "上",
+            "py": [
+              "shàng"
+            ]
+          },
+          {
+            "t": "菜",
+            "py": [
+              "cài"
+            ]
+          },
+          {
+            "t": "心",
+            "py": [
+              "xīn"
+            ]
+          },
+          {
+            "t": "后",
+            "py": [
+              "hòu"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "指",
+            "py": [
+              "zhǐ"
+            ]
+          },
+          {
+            "t": "针",
+            "py": [
+              "zhēn"
+            ]
+          },
+          {
+            "t": "稳",
+            "py": [
+              "wěn"
+            ]
+          },
+          {
+            "t": "稳",
+            "py": [
+              "wěn"
+            ]
+          },
+          {
+            "t": "地",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "停",
+            "py": [
+              "tíng"
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "五",
+            "py": [
+              "wǔ"
+            ]
+          },
+          {
+            "t": "百",
+            "py": [
+              "bǎi"
+            ]
+          },
+          {
+            "t": "克",
+            "py": [
+              "kè"
+            ],
+            "target": "gram"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "位",
+            "py": [
+              "wèi"
+            ]
+          },
+          {
+            "t": "置",
+            "py": [
+              "zhi"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      },
+      "motion": {
+        "viewBox": "0 0 1024 768",
+        "layers": [
+          {
+            "type": "absorb",
+            "points": [
+              [
+                442,
+                340,
+                0.0
+              ],
+              [
+                582,
+                340,
+                0.55
+              ]
+            ],
+            "color": "#FFD54F",
+            "radius": 22,
+            "dur": 2.6
+          },
+          {
+            "type": "flow",
+            "shape": "sparkle",
+            "path": "M 512 428 C 570 428 616 474 616 533 C 616 592 570 638 512 638",
+            "count": 4,
+            "dur": 3.0,
+            "scale": 0.95,
+            "opacity": 0.94,
+            "rotate": "0",
+            "color": "#FF6B4A",
+            "trail": {
+              "color": "#FF8A65",
+              "width": 3.4,
+              "opacity": 0.55,
+              "dasharray": "9 10",
+              "speed": 1.3
+            }
+          },
+          {
+            "type": "glow",
+            "cx": 512,
+            "cy": 612,
+            "r": 56,
+            "color": "#FFF6B3",
+            "dur": 2.8,
+            "sparkles": [
+              [
+                472,
+                616,
+                0.75,
+                0.0
+              ],
+              [
+                552,
+                616,
+                0.75,
+                0.75
+              ],
+              [
+                512,
+                646,
+                0.85,
+                1.4
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 7,
+      "image": "assets/books/book-05-market-maths-rm/images/page_07.webp",
+      "scene": "Warm stall counter scene: a small cardboard sign beside the tied green sawi reads 'RM3'. Hana politely uses both hands to pass three crisp blue RM1 Malaysian banknotes to smiling Aunty while Grandpa looks on warmly beside his rattan basket.",
+      "targetIds": [
+        "price",
+        "fresh",
+        "ringgit",
+        "polite"
+      ],
+      "text": {
+        "en-GB": "The price of the fresh greens is 3 ringgit. Hana pays 3 ringgit politely and says thank you with a smile.",
+        "ms-MY": "Harga sayur segar itu ialah 3 ringgit. Hana membayar 3 ringgit dengan sopan lalu mengucapkan terima kasih sambil tersenyum.",
+        "zh-CN": "这把新鲜菜心的价格是三令吉。哈娜礼貌地付了三令吉，并微笑着向阿姨说谢谢。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "The "
+          },
+          {
+            "t": "price",
+            "target": "price"
+          },
+          {
+            "t": " of the "
+          },
+          {
+            "t": "fresh",
+            "target": "fresh"
+          },
+          {
+            "t": " greens is 3 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit"
+          },
+          {
+            "t": ". Hana pays 3 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "politely",
+            "target": "polite"
+          },
+          {
+            "t": " and says thank you with a smile."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Harga",
+            "target": "price",
+            "syl": [
+              "Har",
+              "ga"
+            ]
+          },
+          {
+            "t": " sayur "
+          },
+          {
+            "t": "segar",
+            "target": "fresh",
+            "syl": [
+              "se",
+              "gar"
+            ]
+          },
+          {
+            "t": " itu ialah 3 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit",
+            "syl": [
+              "ring",
+              "git"
+            ]
+          },
+          {
+            "t": ". Hana membayar 3 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit",
+            "syl": [
+              "ring",
+              "git"
+            ]
+          },
+          {
+            "t": " dengan "
+          },
+          {
+            "t": "sopan",
+            "target": "polite",
+            "syl": [
+              "so",
+              "pan"
+            ]
+          },
+          {
+            "t": " lalu mengucapkan terima kasih sambil tersenyum."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "这",
+            "py": [
+              "zhè"
+            ]
+          },
+          {
+            "t": "把",
+            "py": [
+              "bǎ"
+            ]
+          },
+          {
+            "t": "新鲜",
+            "py": [
+              "xīn",
+              "xiān"
+            ],
+            "target": "fresh"
+          },
+          {
+            "t": "菜",
+            "py": [
+              "cài"
+            ]
+          },
+          {
+            "t": "心",
+            "py": [
+              "xīn"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "价格",
+            "py": [
+              "jià",
+              "gé"
+            ],
+            "target": "price"
+          },
+          {
+            "t": "是",
+            "py": [
+              "shì"
+            ]
+          },
+          {
+            "t": "三",
+            "py": [
+              "sān"
+            ]
+          },
+          {
+            "t": "令吉",
+            "py": [
+              "lìng",
+              "jí"
+            ],
+            "target": "ringgit"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "哈",
+            "py": [
+              "hā"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "礼貌",
+            "py": [
+              "lǐ",
+              "mào"
+            ],
+            "target": "polite"
+          },
+          {
+            "t": "地",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "付",
+            "py": [
+              "fù"
+            ]
+          },
+          {
+            "t": "了",
+            "py": [
+              "le"
+            ]
+          },
+          {
+            "t": "三",
+            "py": [
+              "sān"
+            ]
+          },
+          {
+            "t": "令吉",
+            "py": [
+              "lìng",
+              "jí"
+            ],
+            "target": "ringgit"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "并",
+            "py": [
+              "bìng"
+            ]
+          },
+          {
+            "t": "微",
+            "py": [
+              "wēi"
+            ]
+          },
+          {
+            "t": "笑",
+            "py": [
+              "xiào"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "向",
+            "py": [
+              "xiàng"
+            ]
+          },
+          {
+            "t": "阿",
+            "py": [
+              "ā"
+            ]
+          },
+          {
+            "t": "姨",
+            "py": [
+              "yí"
+            ]
+          },
+          {
+            "t": "说",
+            "py": [
+              "shuō"
+            ]
+          },
+          {
+            "t": "谢",
+            "py": [
+              "xiè"
+            ]
+          },
+          {
+            "t": "谢",
+            "py": [
+              "xie"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 8,
+      "image": "assets/books/book-05-market-maths-rm/images/page_08.webp",
+      "scene": "Colourful Malaysian fruit stall in bright morning sunshine run by a cheerful Uncle wearing a light blue polo shirt. Neat wooden crates hold bunches of golden bananas tagged 'RM4.50' and ripe orange-red papayas tagged 'RM3.50' as Hana and Grandpa read the price signs together.",
+      "targetIds": [
+        "price",
+        "fresh"
+      ],
+      "text": {
+        "en-GB": "Next, they visit Uncle’s fruit stall and read each price sign. Both the sweet bananas and ripe papaya look fresh.",
+        "ms-MY": "Seterusnya, mereka singgah di gerai buah Pak Cik lalu membaca tanda harga. Pisang manis dan betik masak itu kelihatan sangat segar.",
+        "zh-CN": "接着，他们来到水果摊查看每张价格牌。香甜的香蕉和成熟的木瓜看起来都很新鲜。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Next, they visit Uncle’s fruit stall and read each "
+          },
+          {
+            "t": "price",
+            "target": "price"
+          },
+          {
+            "t": " sign. Both the sweet bananas and ripe papaya look "
+          },
+          {
+            "t": "fresh",
+            "target": "fresh"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Seterusnya, mereka singgah di gerai buah Pak Cik lalu membaca tanda "
+          },
+          {
+            "t": "harga",
+            "target": "price",
+            "syl": [
+              "har",
+              "ga"
+            ]
+          },
+          {
+            "t": ". Pisang manis dan betik masak itu kelihatan sangat "
+          },
+          {
+            "t": "segar",
+            "target": "fresh",
+            "syl": [
+              "se",
+              "gar"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "接",
+            "py": [
+              "jiē"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "他",
+            "py": [
+              "tā"
+            ]
+          },
+          {
+            "t": "们",
+            "py": [
+              "men"
+            ]
+          },
+          {
+            "t": "来",
+            "py": [
+              "lái"
+            ]
+          },
+          {
+            "t": "到",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "水",
+            "py": [
+              "shuǐ"
+            ]
+          },
+          {
+            "t": "果",
+            "py": [
+              "guǒ"
+            ]
+          },
+          {
+            "t": "摊",
+            "py": [
+              "tān"
+            ]
+          },
+          {
+            "t": "查",
+            "py": [
+              "chá"
+            ]
+          },
+          {
+            "t": "看",
+            "py": [
+              "kàn"
+            ]
+          },
+          {
+            "t": "每",
+            "py": [
+              "měi"
+            ]
+          },
+          {
+            "t": "张",
+            "py": [
+              "zhāng"
+            ]
+          },
+          {
+            "t": "价格",
+            "py": [
+              "jià",
+              "gé"
+            ],
+            "target": "price"
+          },
+          {
+            "t": "牌",
+            "py": [
+              "pái"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "香",
+            "py": [
+              "xiāng"
+            ]
+          },
+          {
+            "t": "甜",
+            "py": [
+              "tián"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "香",
+            "py": [
+              "xiāng"
+            ]
+          },
+          {
+            "t": "蕉",
+            "py": [
+              "jiāo"
+            ]
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "成",
+            "py": [
+              "chéng"
+            ]
+          },
+          {
+            "t": "熟",
+            "py": [
+              "shú"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "木",
+            "py": [
+              "mù"
+            ]
+          },
+          {
+            "t": "瓜",
+            "py": [
+              "guā"
+            ]
+          },
+          {
+            "t": "看",
+            "py": [
+              "kàn"
+            ]
+          },
+          {
+            "t": "起",
+            "py": [
+              "qǐ"
+            ]
+          },
+          {
+            "t": "来",
+            "py": [
+              "lai"
+            ]
+          },
+          {
+            "t": "都",
+            "py": [
+              "dōu"
+            ]
+          },
+          {
+            "t": "很",
+            "py": [
+              "hěn"
+            ]
+          },
+          {
+            "t": "新鲜",
+            "py": [
+              "xīn",
+              "xiān"
+            ],
+            "target": "fresh"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 9,
+      "image": "assets/books/book-05-market-maths-rm/images/page_09.webp",
+      "scene": "Clean educational watercolour market table comparison: on the left side rest a tied bunch of green sawi (500 g) and a hand of golden bananas (500 g) side by side; on the right side sits a classic 2 kg market dial scale (0 at top, 1 kg clearly marked at the bottom) holding a ripe orange papaya with the red pointer resting accurately at 1 kg. Clean warm sunlit wooden space separates the left items from the right scale (zero painted arrows, zero dotted lines, zero static sparkles) for SVG motion overlay.",
+      "targetIds": [
+        "gram",
+        "scale",
+        "kilogram"
+      ],
+      "text": {
+        "en-GB": "The 500-gram greens and 500-gram bananas make 1,000 grams. That is one kilogram, just like the papaya on the scale.",
+        "ms-MY": "500 gram sawi bersama dengan 500 gram pisang menjadi 1,000 gram. Jisimnya satu kilogram, sama dengan betik di atas penimbang.",
+        "zh-CN": "五百克菜心加上五百克香蕉，一共是一千克，也就是一公斤，和秤上的木瓜一样重。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "The 500-"
+          },
+          {
+            "t": "gram",
+            "target": "gram"
+          },
+          {
+            "t": " greens and 500-"
+          },
+          {
+            "t": "gram",
+            "target": "gram"
+          },
+          {
+            "t": " bananas make 1,000 "
+          },
+          {
+            "t": "grams",
+            "target": "gram"
+          },
+          {
+            "t": ". That is one "
+          },
+          {
+            "t": "kilogram",
+            "target": "kilogram"
+          },
+          {
+            "t": ", just like the papaya on the "
+          },
+          {
+            "t": "scale",
+            "target": "scale"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "500 "
+          },
+          {
+            "t": "gram",
+            "target": "gram",
+            "syl": [
+              "gram"
+            ]
+          },
+          {
+            "t": " sawi bersama dengan 500 "
+          },
+          {
+            "t": "gram",
+            "target": "gram",
+            "syl": [
+              "gram"
+            ]
+          },
+          {
+            "t": " pisang menjadi 1,000 "
+          },
+          {
+            "t": "gram",
+            "target": "gram",
+            "syl": [
+              "gram"
+            ]
+          },
+          {
+            "t": ". Jisimnya satu "
+          },
+          {
+            "t": "kilogram",
+            "target": "kilogram",
+            "syl": [
+              "ki",
+              "lo",
+              "gram"
+            ]
+          },
+          {
+            "t": ", sama dengan betik di atas "
+          },
+          {
+            "t": "penimbang",
+            "target": "scale",
+            "syl": [
+              "pe",
+              "nim",
+              "bang"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "五",
+            "py": [
+              "wǔ"
+            ]
+          },
+          {
+            "t": "百",
+            "py": [
+              "bǎi"
+            ]
+          },
+          {
+            "t": "克",
+            "py": [
+              "kè"
+            ],
+            "target": "gram"
+          },
+          {
+            "t": "菜",
+            "py": [
+              "cài"
+            ]
+          },
+          {
+            "t": "心",
+            "py": [
+              "xīn"
+            ]
+          },
+          {
+            "t": "加",
+            "py": [
+              "jiā"
+            ]
+          },
+          {
+            "t": "上",
+            "py": [
+              "shàng"
+            ]
+          },
+          {
+            "t": "五",
+            "py": [
+              "wǔ"
+            ]
+          },
+          {
+            "t": "百",
+            "py": [
+              "bǎi"
+            ]
+          },
+          {
+            "t": "克",
+            "py": [
+              "kè"
+            ],
+            "target": "gram"
+          },
+          {
+            "t": "香",
+            "py": [
+              "xiāng"
+            ]
+          },
+          {
+            "t": "蕉",
+            "py": [
+              "jiāo"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yí"
+            ]
+          },
+          {
+            "t": "共",
+            "py": [
+              "gòng"
+            ]
+          },
+          {
+            "t": "是",
+            "py": [
+              "shì"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yì"
+            ]
+          },
+          {
+            "t": "千",
+            "py": [
+              "qiān"
+            ]
+          },
+          {
+            "t": "克",
+            "py": [
+              "kè"
+            ],
+            "target": "gram"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "也",
+            "py": [
+              "yě"
+            ]
+          },
+          {
+            "t": "就",
+            "py": [
+              "jiù"
+            ]
+          },
+          {
+            "t": "是",
+            "py": [
+              "shì"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yì"
+            ]
+          },
+          {
+            "t": "公斤",
+            "py": [
+              "gōng",
+              "jīn"
+            ],
+            "target": "kilogram"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "秤",
+            "py": [
+              "chèng"
+            ],
+            "target": "scale"
+          },
+          {
+            "t": "上",
+            "py": [
+              "shàng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "木",
+            "py": [
+              "mù"
+            ]
+          },
+          {
+            "t": "瓜",
+            "py": [
+              "guā"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yí"
+            ]
+          },
+          {
+            "t": "样",
+            "py": [
+              "yàng"
+            ]
+          },
+          {
+            "t": "重",
+            "py": [
+              "zhòng"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      },
+      "motion": {
+        "viewBox": "0 0 1024 768",
+        "layers": [
+          {
+            "type": "flow",
+            "shape": "nutrient",
+            "path": "M 392 342 C 505 325 605 380 688 452",
+            "count": 4,
+            "dur": 3.4,
+            "scale": 1.0,
+            "opacity": 0.94,
+            "rotate": "0",
+            "color": "#6EE7B7",
+            "trail": {
+              "color": "#A7F3D0",
+              "width": 3.2,
+              "opacity": 0.5,
+              "dasharray": "10 12",
+              "speed": 1.5
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "nutrient",
+            "path": "M 348 532 C 470 538 585 535 685 516",
+            "count": 4,
+            "dur": 3.4,
+            "delay": 0.55,
+            "scale": 1.0,
+            "opacity": 0.94,
+            "rotate": "0",
+            "color": "#FFD54F",
+            "trail": {
+              "color": "#FDE68A",
+              "width": 3.2,
+              "opacity": 0.5,
+              "dasharray": "10 12",
+              "speed": 1.5
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "sparkle",
+            "path": "M 815 400 C 868 400 911 443 911 496 C 911 549 868 592 815 592",
+            "count": 3,
+            "dur": 3.0,
+            "scale": 0.85,
+            "opacity": 0.92,
+            "rotate": "0",
+            "color": "#FF6B4A",
+            "trail": {
+              "color": "#FF8A65",
+              "width": 2.8,
+              "opacity": 0.48,
+              "dasharray": "8 10",
+              "speed": 1.3
+            }
+          },
+          {
+            "type": "glow",
+            "cx": 815,
+            "cy": 565,
+            "r": 54,
+            "color": "#FFF6B3",
+            "dur": 2.9,
+            "sparkles": [
+              [
+                778,
+                566,
+                0.72,
+                0.0
+              ],
+              [
+                852,
+                566,
+                0.72,
+                0.7
+              ],
+              [
+                815,
+                600,
+                0.85,
+                1.35
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 10,
+      "image": "assets/books/book-05-market-maths-rm/images/page_10.webp",
+      "scene": "Clean educational watercolour fruit stall counter view: golden bananas rest on the left with a clear cardboard tag reading 'RM4.50', a ripe orange papaya rests on the right with a clear tag reading 'RM3.50', and a clean open cream wooden counter area sits in the lower centre (zero painted arrows, zero scribbles, zero text totals) ready for SVG motion overlay.",
+      "targetIds": [
+        "ringgit",
+        "sen",
+        "total"
+      ],
+      "text": {
+        "en-GB": "Bananas cost 4 ringgit 50 sen, and papaya costs 3 ringgit 50 sen. Together, their exact total is 8 ringgit.",
+        "ms-MY": "Harga pisang ialah 4 ringgit 50 sen dan harga betik ialah 3 ringgit 50 sen. Jumlah harga buah itu tepat 8 ringgit.",
+        "zh-CN": "香蕉四令吉五十仙，木瓜三令吉五十仙。两个五十仙凑成一令吉，水果总数正好是八令吉。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Bananas cost 4 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit"
+          },
+          {
+            "t": " 50 "
+          },
+          {
+            "t": "sen",
+            "target": "sen"
+          },
+          {
+            "t": ", and papaya costs 3 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit"
+          },
+          {
+            "t": " 50 "
+          },
+          {
+            "t": "sen",
+            "target": "sen"
+          },
+          {
+            "t": ". Together, their exact "
+          },
+          {
+            "t": "total",
+            "target": "total"
+          },
+          {
+            "t": " is 8 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Harga pisang ialah 4 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit",
+            "syl": [
+              "ring",
+              "git"
+            ]
+          },
+          {
+            "t": " 50 "
+          },
+          {
+            "t": "sen",
+            "target": "sen",
+            "syl": [
+              "sen"
+            ]
+          },
+          {
+            "t": " dan harga betik ialah 3 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit",
+            "syl": [
+              "ring",
+              "git"
+            ]
+          },
+          {
+            "t": " 50 "
+          },
+          {
+            "t": "sen",
+            "target": "sen",
+            "syl": [
+              "sen"
+            ]
+          },
+          {
+            "t": ". "
+          },
+          {
+            "t": "Jumlah",
+            "target": "total",
+            "syl": [
+              "Jum",
+              "lah"
+            ]
+          },
+          {
+            "t": " harga buah itu tepat 8 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit",
+            "syl": [
+              "ring",
+              "git"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "香",
+            "py": [
+              "xiāng"
+            ]
+          },
+          {
+            "t": "蕉",
+            "py": [
+              "jiāo"
+            ]
+          },
+          {
+            "t": "四",
+            "py": [
+              "sì"
+            ]
+          },
+          {
+            "t": "令吉",
+            "py": [
+              "lìng",
+              "jí"
+            ],
+            "target": "ringgit"
+          },
+          {
+            "t": "五",
+            "py": [
+              "wǔ"
+            ]
+          },
+          {
+            "t": "十",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "仙",
+            "py": [
+              "xiān"
+            ],
+            "target": "sen"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "木",
+            "py": [
+              "mù"
+            ]
+          },
+          {
+            "t": "瓜",
+            "py": [
+              "guā"
+            ]
+          },
+          {
+            "t": "三",
+            "py": [
+              "sān"
+            ]
+          },
+          {
+            "t": "令吉",
+            "py": [
+              "lìng",
+              "jí"
+            ],
+            "target": "ringgit"
+          },
+          {
+            "t": "五",
+            "py": [
+              "wǔ"
+            ]
+          },
+          {
+            "t": "十",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "仙",
+            "py": [
+              "xiān"
+            ],
+            "target": "sen"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "两",
+            "py": [
+              "liǎng"
+            ]
+          },
+          {
+            "t": "个",
+            "py": [
+              "ge"
+            ]
+          },
+          {
+            "t": "五",
+            "py": [
+              "wǔ"
+            ]
+          },
+          {
+            "t": "十",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "仙",
+            "py": [
+              "xiān"
+            ],
+            "target": "sen"
+          },
+          {
+            "t": "凑",
+            "py": [
+              "còu"
+            ]
+          },
+          {
+            "t": "成",
+            "py": [
+              "chéng"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yí"
+            ]
+          },
+          {
+            "t": "令吉",
+            "py": [
+              "lìng",
+              "jí"
+            ],
+            "target": "ringgit"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "水",
+            "py": [
+              "shuǐ"
+            ]
+          },
+          {
+            "t": "果",
+            "py": [
+              "guǒ"
+            ]
+          },
+          {
+            "t": "总数",
+            "py": [
+              "zǒng",
+              "shù"
+            ],
+            "target": "total"
+          },
+          {
+            "t": "正",
+            "py": [
+              "zhèng"
+            ]
+          },
+          {
+            "t": "好",
+            "py": [
+              "hǎo"
+            ]
+          },
+          {
+            "t": "是",
+            "py": [
+              "shì"
+            ]
+          },
+          {
+            "t": "八",
+            "py": [
+              "bā"
+            ]
+          },
+          {
+            "t": "令吉",
+            "py": [
+              "lìng",
+              "jí"
+            ],
+            "target": "ringgit"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      },
+      "motion": {
+        "viewBox": "0 0 1024 768",
+        "layers": [
+          {
+            "type": "sunbeam",
+            "beams": [
+              {
+                "points": "390,0 590,0 540,360 350,360",
+                "opacity": 0.14,
+                "dur": 5.4,
+                "delay": 0
+              }
+            ]
+          },
+          {
+            "type": "flow",
+            "shape": "nutrient",
+            "path": "M 205 492 C 305 562 405 578 492 572",
+            "count": 4,
+            "dur": 3.3,
+            "scale": 1.05,
+            "opacity": 0.94,
+            "rotate": "0",
+            "color": "#FFD54F",
+            "trail": {
+              "color": "#FDE68A",
+              "width": 3.2,
+              "opacity": 0.5,
+              "dasharray": "10 12",
+              "speed": 1.4
+            }
+          },
+          {
+            "type": "flow",
+            "shape": "nutrient",
+            "path": "M 805 486 C 708 558 612 578 532 572",
+            "count": 4,
+            "dur": 3.3,
+            "delay": 0.55,
+            "scale": 1.05,
+            "opacity": 0.94,
+            "rotate": "0",
+            "color": "#FF9E44",
+            "trail": {
+              "color": "#FED7AA",
+              "width": 3.2,
+              "opacity": 0.5,
+              "dasharray": "10 12",
+              "speed": 1.4
+            }
+          },
+          {
+            "type": "glow",
+            "cx": 512,
+            "cy": 572,
+            "r": 78,
+            "color": "#FFF6B3",
+            "dur": 3.0,
+            "sparkles": [
+              [
+                462,
+                538,
+                0.85,
+                0.0
+              ],
+              [
+                564,
+                540,
+                0.85,
+                0.6
+              ],
+              [
+                482,
+                608,
+                0.78,
+                1.2
+              ],
+              [
+                546,
+                606,
+                0.78,
+                1.8
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 11,
+      "image": "assets/books/book-05-market-maths-rm/images/page_11.webp",
+      "scene": "Clean sunlit watercolour counter exchange at Uncle's fruit stall: Grandpa stands at left extending one crisp red Malaysian RM10 banknote, smiling Uncle in the centre reaches forward holding out two crisp blue RM1 Malaysian banknotes toward Hana's open palm at lower right, with clean open golden morning air between Uncle's hand and Hana's hand (zero painted arrows or sparkles) for SVG motion overlay.",
+      "targetIds": [
+        "ringgit",
+        "change"
+      ],
+      "text": {
+        "en-GB": "Grandpa pays with 10 ringgit. Because 10 minus 8 equals 2, Uncle smiles and hands back 2 ringgit in change.",
+        "ms-MY": "Datuk membayar dengan sekeping wang kertas 10 ringgit. Oleh sebab sepuluh tolak lapan bersamaan dengan dua, Pak Cik memulangkan baki 2 ringgit.",
+        "zh-CN": "爷爷付了一张十令吉钞票。十减八等于二，叔叔笑着递回两令吉找零。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Grandpa pays with 10 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit"
+          },
+          {
+            "t": ". Because 10 minus 8 equals 2, Uncle smiles and hands back 2 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit"
+          },
+          {
+            "t": " in "
+          },
+          {
+            "t": "change",
+            "target": "change"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Datuk membayar dengan sekeping wang kertas 10 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit",
+            "syl": [
+              "ring",
+              "git"
+            ]
+          },
+          {
+            "t": ". Oleh sebab sepuluh tolak lapan bersamaan dengan dua, Pak Cik memulangkan "
+          },
+          {
+            "t": "baki",
+            "target": "change",
+            "syl": [
+              "ba",
+              "ki"
+            ]
+          },
+          {
+            "t": " 2 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit",
+            "syl": [
+              "ring",
+              "git"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "爷",
+            "py": [
+              "yé"
+            ]
+          },
+          {
+            "t": "爷",
+            "py": [
+              "ye"
+            ]
+          },
+          {
+            "t": "付",
+            "py": [
+              "fù"
+            ]
+          },
+          {
+            "t": "了",
+            "py": [
+              "le"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yì"
+            ]
+          },
+          {
+            "t": "张",
+            "py": [
+              "zhāng"
+            ]
+          },
+          {
+            "t": "十",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "令吉",
+            "py": [
+              "lìng",
+              "jí"
+            ],
+            "target": "ringgit"
+          },
+          {
+            "t": "钞",
+            "py": [
+              "chāo"
+            ]
+          },
+          {
+            "t": "票",
+            "py": [
+              "piào"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "十",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "减",
+            "py": [
+              "jiǎn"
+            ]
+          },
+          {
+            "t": "八",
+            "py": [
+              "bā"
+            ]
+          },
+          {
+            "t": "等",
+            "py": [
+              "děng"
+            ]
+          },
+          {
+            "t": "于",
+            "py": [
+              "yú"
+            ]
+          },
+          {
+            "t": "二",
+            "py": [
+              "èr"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "叔",
+            "py": [
+              "shū"
+            ]
+          },
+          {
+            "t": "叔",
+            "py": [
+              "shu"
+            ]
+          },
+          {
+            "t": "笑",
+            "py": [
+              "xiào"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "递",
+            "py": [
+              "dì"
+            ]
+          },
+          {
+            "t": "回",
+            "py": [
+              "huí"
+            ]
+          },
+          {
+            "t": "两",
+            "py": [
+              "liǎng"
+            ]
+          },
+          {
+            "t": "令吉",
+            "py": [
+              "lìng",
+              "jí"
+            ],
+            "target": "ringgit"
+          },
+          {
+            "t": "找零",
+            "py": [
+              "zhǎo",
+              "líng"
+            ],
+            "target": "change"
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      },
+      "motion": {
+        "viewBox": "0 0 1024 768",
+        "layers": [
+          {
+            "type": "sunbeam",
+            "beams": [
+              {
+                "points": "340,0 510,0 640,260 440,260",
+                "opacity": 0.14,
+                "dur": 5.2,
+                "delay": 0
+              }
+            ]
+          },
+          {
+            "type": "glow",
+            "cx": 488,
+            "cy": 516,
+            "r": 46,
+            "color": "#FFD4C4",
+            "dur": 3.4,
+            "sparkles": [
+              [
+                448,
+                495,
+                0.6,
+                0.3
+              ]
+            ]
+          },
+          {
+            "type": "flow",
+            "shape": "sparkle",
+            "path": "M 622 465 Q 642 492 652 518",
+            "count": 3,
+            "dur": 2.4,
+            "scale": 0.9,
+            "opacity": 0.95,
+            "rotate": "0",
+            "color": "#6EE7B7",
+            "trail": {
+              "color": "#A7F3D0",
+              "width": 2.8,
+              "opacity": 0.52,
+              "dasharray": "6 8",
+              "speed": 1.2
+            }
+          },
+          {
+            "type": "glow",
+            "cx": 625,
+            "cy": 456,
+            "r": 54,
+            "color": "#FFF6B3",
+            "dur": 2.8,
+            "sparkles": [
+              [
+                595,
+                424,
+                0.75,
+                0.0
+              ],
+              [
+                664,
+                434,
+                0.72,
+                0.65
+              ],
+              [
+                656,
+                514,
+                0.85,
+                1.25
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 12,
+      "image": "assets/books/book-05-market-maths-rm/images/page_12.webp",
+      "scene": "Cosy watercolour scene beside a shaded potted plant near the market exit: Hana holds her open shopping list notebook with three neat ticks beside leafy greens, bananas and papaya while Grandpa checks his wallet smiling proudly. Soft golden morning light filters through tropical foliage.",
+      "targetIds": [
+        "list",
+        "ringgit",
+        "total",
+        "budget"
+      ],
+      "text": {
+        "en-GB": "Hana ticks off her list: 3 ringgit plus 8 ringgit makes a total of 11 ringgit, well within their 20-ringgit budget.",
+        "ms-MY": "Hana menanda senarainya: 3 ringgit tambah 8 ringgit menjadikan jumlahnya 11 ringgit, masih jauh di bawah bajet 20 ringgit mereka.",
+        "zh-CN": "哈娜勾完清单：三令吉加八令吉，总数花了十一令吉，稳稳地在二十令吉的预算内。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Hana ticks off her "
+          },
+          {
+            "t": "list",
+            "target": "list"
+          },
+          {
+            "t": ": 3 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit"
+          },
+          {
+            "t": " plus 8 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit"
+          },
+          {
+            "t": " makes a "
+          },
+          {
+            "t": "total",
+            "target": "total"
+          },
+          {
+            "t": " of 11 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit"
+          },
+          {
+            "t": ", well within their 20-"
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit"
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "budget",
+            "target": "budget"
+          },
+          {
+            "t": "."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Hana menanda "
+          },
+          {
+            "t": "senarai",
+            "target": "list",
+            "syl": [
+              "se",
+              "na",
+              "rai"
+            ]
+          },
+          {
+            "t": "nya: 3 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit",
+            "syl": [
+              "ring",
+              "git"
+            ]
+          },
+          {
+            "t": " tambah 8 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit",
+            "syl": [
+              "ring",
+              "git"
+            ]
+          },
+          {
+            "t": " menjadikan "
+          },
+          {
+            "t": "jumlah",
+            "target": "total",
+            "syl": [
+              "jum",
+              "lah"
+            ]
+          },
+          {
+            "t": "nya 11 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit",
+            "syl": [
+              "ring",
+              "git"
+            ]
+          },
+          {
+            "t": ", masih jauh di bawah "
+          },
+          {
+            "t": "bajet",
+            "target": "budget",
+            "syl": [
+              "ba",
+              "jet"
+            ]
+          },
+          {
+            "t": " 20 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit",
+            "syl": [
+              "ring",
+              "git"
+            ]
+          },
+          {
+            "t": " mereka."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "哈",
+            "py": [
+              "hā"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "勾",
+            "py": [
+              "gōu"
+            ]
+          },
+          {
+            "t": "完",
+            "py": [
+              "wán"
+            ]
+          },
+          {
+            "t": "清单",
+            "py": [
+              "qīng",
+              "dān"
+            ],
+            "target": "list"
+          },
+          {
+            "t": "：",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "三",
+            "py": [
+              "sān"
+            ]
+          },
+          {
+            "t": "令吉",
+            "py": [
+              "lìng",
+              "jí"
+            ],
+            "target": "ringgit"
+          },
+          {
+            "t": "加",
+            "py": [
+              "jiā"
+            ]
+          },
+          {
+            "t": "八",
+            "py": [
+              "bā"
+            ]
+          },
+          {
+            "t": "令吉",
+            "py": [
+              "lìng",
+              "jí"
+            ],
+            "target": "ringgit"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "总数",
+            "py": [
+              "zǒng",
+              "shù"
+            ],
+            "target": "total"
+          },
+          {
+            "t": "花",
+            "py": [
+              "huā"
+            ]
+          },
+          {
+            "t": "了",
+            "py": [
+              "le"
+            ]
+          },
+          {
+            "t": "十",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yī"
+            ]
+          },
+          {
+            "t": "令吉",
+            "py": [
+              "lìng",
+              "jí"
+            ],
+            "target": "ringgit"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "稳",
+            "py": [
+              "wěn"
+            ]
+          },
+          {
+            "t": "稳",
+            "py": [
+              "wěn"
+            ]
+          },
+          {
+            "t": "地",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "在",
+            "py": [
+              "zài"
+            ]
+          },
+          {
+            "t": "二",
+            "py": [
+              "èr"
+            ]
+          },
+          {
+            "t": "十",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "令吉",
+            "py": [
+              "lìng",
+              "jí"
+            ],
+            "target": "ringgit"
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "预算",
+            "py": [
+              "yù",
+              "suàn"
+            ],
+            "target": "budget"
+          },
+          {
+            "t": "内",
+            "py": [
+              "nèi"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 13,
+      "image": "assets/books/book-05-market-maths-rm/images/page_13.webp",
+      "scene": "Cheerful sunny Malaysian footpath walking home from the morning market: Hana happily carries the cream woven cloth tote bag holding the crisp green sawi and golden bananas (1 kg total) while Grandpa holds the remaining green RM5 note, three blue RM1 notes, and two gold 50-sen coins tucked safely away and carries the ripe papaya in his rattan basket.",
+      "targetIds": [
+        "ringgit",
+        "kilogram"
+      ],
+      "text": {
+        "en-GB": "They still have 9 ringgit left to save! Hana carries one kilogram of greens and bananas. Grandpa carries the papaya.",
+        "ms-MY": "Wang mereka masih berbaki 9 ringgit untuk disimpan! Hana gembira membawa satu kilogram sayur dan pisang manakala Datuk membawa betik.",
+        "zh-CN": "预算还剩下九令吉可以存起来！哈娜开心地提着一公斤菜心和香蕉，爷爷提着木瓜回家。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "They still have 9 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit"
+          },
+          {
+            "t": " left to save! Hana carries one "
+          },
+          {
+            "t": "kilogram",
+            "target": "kilogram"
+          },
+          {
+            "t": " of greens and bananas. Grandpa carries the papaya."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Wang mereka masih berbaki 9 "
+          },
+          {
+            "t": "ringgit",
+            "target": "ringgit",
+            "syl": [
+              "ring",
+              "git"
+            ]
+          },
+          {
+            "t": " untuk disimpan! Hana gembira membawa satu "
+          },
+          {
+            "t": "kilogram",
+            "target": "kilogram",
+            "syl": [
+              "ki",
+              "lo",
+              "gram"
+            ]
+          },
+          {
+            "t": " sayur dan pisang manakala Datuk membawa betik."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "预",
+            "py": [
+              "yù"
+            ]
+          },
+          {
+            "t": "算",
+            "py": [
+              "suàn"
+            ]
+          },
+          {
+            "t": "还",
+            "py": [
+              "hái"
+            ]
+          },
+          {
+            "t": "剩",
+            "py": [
+              "shèng"
+            ]
+          },
+          {
+            "t": "下",
+            "py": [
+              "xià"
+            ]
+          },
+          {
+            "t": "九",
+            "py": [
+              "jiǔ"
+            ]
+          },
+          {
+            "t": "令吉",
+            "py": [
+              "lìng",
+              "jí"
+            ],
+            "target": "ringgit"
+          },
+          {
+            "t": "可",
+            "py": [
+              "kě"
+            ]
+          },
+          {
+            "t": "以",
+            "py": [
+              "yǐ"
+            ]
+          },
+          {
+            "t": "存",
+            "py": [
+              "cún"
+            ]
+          },
+          {
+            "t": "起",
+            "py": [
+              "qǐ"
+            ]
+          },
+          {
+            "t": "来",
+            "py": [
+              "lai"
+            ]
+          },
+          {
+            "t": "！",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "哈",
+            "py": [
+              "hā"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "开",
+            "py": [
+              "kāi"
+            ]
+          },
+          {
+            "t": "心",
+            "py": [
+              "xīn"
+            ]
+          },
+          {
+            "t": "地",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "提",
+            "py": [
+              "tí"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "一",
+            "py": [
+              "yì"
+            ]
+          },
+          {
+            "t": "公斤",
+            "py": [
+              "gōng",
+              "jīn"
+            ],
+            "target": "kilogram"
+          },
+          {
+            "t": "菜",
+            "py": [
+              "cài"
+            ]
+          },
+          {
+            "t": "心",
+            "py": [
+              "xīn"
+            ]
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "香",
+            "py": [
+              "xiāng"
+            ]
+          },
+          {
+            "t": "蕉",
+            "py": [
+              "jiāo"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "爷",
+            "py": [
+              "yé"
+            ]
+          },
+          {
+            "t": "爷",
+            "py": [
+              "ye"
+            ]
+          },
+          {
+            "t": "提",
+            "py": [
+              "tí"
+            ]
+          },
+          {
+            "t": "着",
+            "py": [
+              "zhe"
+            ]
+          },
+          {
+            "t": "木",
+            "py": [
+              "mù"
+            ]
+          },
+          {
+            "t": "瓜",
+            "py": [
+              "guā"
+            ]
+          },
+          {
+            "t": "回",
+            "py": [
+              "huí"
+            ]
+          },
+          {
+            "t": "家",
+            "py": [
+              "jiā"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "page": 14,
+      "image": "assets/books/book-05-market-maths-rm/images/page_14.webp",
+      "scene": "Warm closing watercolour scene inside a bright sunlit Malaysian home kitchen: Hana proudly drops leftover coins and banknotes into a cheerful ceramic coin bank beside the wooden table displaying the crisp green sawi, golden bananas and ripe orange papaya. Grandpa smiles warmly behind her resting a gentle hand on her shoulder.",
+      "targetIds": [
+        "market",
+        "polite"
+      ],
+      "text": {
+        "en-GB": "Back home, Hana feels proud. Every morning market visit blends clever maths, careful weighing and polite manners with everyone.",
+        "ms-MY": "Setibanya di rumah, Hana berasa sangat bangga. Setiap kunjungan ke pasar pagi melatih kemahiran matematik, kemahiran menimbang dengan teliti, dan sikap sopan.",
+        "zh-CN": "回到家，哈娜既自豪又开心。每次逛早市，都能练习实用的数学、认真称重和礼貌待人。"
+      },
+      "tokens": {
+        "en-GB": [
+          {
+            "t": "Back home, Hana feels proud. Every morning "
+          },
+          {
+            "t": "market",
+            "target": "market"
+          },
+          {
+            "t": " visit blends clever maths, careful weighing and "
+          },
+          {
+            "t": "polite",
+            "target": "polite"
+          },
+          {
+            "t": " manners with everyone."
+          }
+        ],
+        "ms-MY": [
+          {
+            "t": "Setibanya di rumah, Hana berasa sangat bangga. Setiap kunjungan ke "
+          },
+          {
+            "t": "pasar pagi",
+            "target": "market",
+            "syl": [
+              "pa",
+              "sar ",
+              "pa",
+              "gi"
+            ]
+          },
+          {
+            "t": " melatih kemahiran matematik, kemahiran menimbang dengan teliti, dan sikap "
+          },
+          {
+            "t": "sopan",
+            "target": "polite",
+            "syl": [
+              "so",
+              "pan"
+            ]
+          },
+          {
+            "t": "."
+          }
+        ],
+        "zh-CN": [
+          {
+            "t": "回",
+            "py": [
+              "huí"
+            ]
+          },
+          {
+            "t": "到",
+            "py": [
+              "dào"
+            ]
+          },
+          {
+            "t": "家",
+            "py": [
+              "jiā"
+            ]
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "哈",
+            "py": [
+              "hā"
+            ]
+          },
+          {
+            "t": "娜",
+            "py": [
+              "nà"
+            ]
+          },
+          {
+            "t": "既",
+            "py": [
+              "jì"
+            ]
+          },
+          {
+            "t": "自",
+            "py": [
+              "zì"
+            ]
+          },
+          {
+            "t": "豪",
+            "py": [
+              "háo"
+            ]
+          },
+          {
+            "t": "又",
+            "py": [
+              "yòu"
+            ]
+          },
+          {
+            "t": "开",
+            "py": [
+              "kāi"
+            ]
+          },
+          {
+            "t": "心",
+            "py": [
+              "xīn"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "每",
+            "py": [
+              "měi"
+            ]
+          },
+          {
+            "t": "次",
+            "py": [
+              "cì"
+            ]
+          },
+          {
+            "t": "逛",
+            "py": [
+              "guàng"
+            ]
+          },
+          {
+            "t": "早市",
+            "py": [
+              "zǎo",
+              "shì"
+            ],
+            "target": "market"
+          },
+          {
+            "t": "，",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "都",
+            "py": [
+              "dōu"
+            ]
+          },
+          {
+            "t": "能",
+            "py": [
+              "néng"
+            ]
+          },
+          {
+            "t": "练",
+            "py": [
+              "liàn"
+            ]
+          },
+          {
+            "t": "习",
+            "py": [
+              "xí"
+            ]
+          },
+          {
+            "t": "实",
+            "py": [
+              "shí"
+            ]
+          },
+          {
+            "t": "用",
+            "py": [
+              "yòng"
+            ]
+          },
+          {
+            "t": "的",
+            "py": [
+              "de"
+            ]
+          },
+          {
+            "t": "数",
+            "py": [
+              "shù"
+            ]
+          },
+          {
+            "t": "学",
+            "py": [
+              "xué"
+            ]
+          },
+          {
+            "t": "、",
+            "py": [
+              ""
+            ]
+          },
+          {
+            "t": "认",
+            "py": [
+              "rèn"
+            ]
+          },
+          {
+            "t": "真",
+            "py": [
+              "zhēn"
+            ]
+          },
+          {
+            "t": "称",
+            "py": [
+              "chēng"
+            ]
+          },
+          {
+            "t": "重",
+            "py": [
+              "zhòng"
+            ]
+          },
+          {
+            "t": "和",
+            "py": [
+              "hé"
+            ]
+          },
+          {
+            "t": "礼貌",
+            "py": [
+              "lǐ",
+              "mào"
+            ],
+            "target": "polite"
+          },
+          {
+            "t": "待",
+            "py": [
+              "dài"
+            ]
+          },
+          {
+            "t": "人",
+            "py": [
+              "rén"
+            ]
+          },
+          {
+            "t": "。",
+            "py": [
+              ""
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "reviewPage": {
+    "title": {
+      "en-GB": "Words We Learnt",
+      "ms-MY": "Perkataan yang Kita Pelajari",
+      "zh-CN": "我们学会的词语"
+    },
+    "subtitle": {
+      "en-GB": "Tap any word to explore meanings, pronunciation, stroke order & writing practice.",
+      "ms-MY": "Ketik perkataan untuk lihat maksud, suku kata, sebutan & latihan menulis.",
+      "zh-CN": "点击任意词语查看释义、发音、笔顺动画与练字本。"
+    },
+    "celebration": {
+      "en-GB": "Well done! You mastered ringgit, sen, grams, kilograms and polite market manners!",
+      "ms-MY": "Syabas! Adik telah mahir mengira ringgit, sen, gram, kilogram dan adab sopan!",
+      "zh-CN": "真棒！你学会了令吉与仙、克与公斤的计算和礼貌购物！"
+    }
+  }
+}

@@ -1,10 +1,12 @@
 {
   "en-GB": {
-    "engine": "gtts",
-    "voice": "en-co.uk",
-    "quality": "uk-rp-verified",
-    "updatedAt": "2026-12-25T16:43:22Z",
-    "tld": "co.uk"
+    "engine": "kokoro-82m-onnx",
+    "model": "hexgrad/Kokoro-82M",
+    "license": "Apache-2.0",
+    "voice": "bf_emma",
+    "speed": 0.88,
+    "quality": "studio-gpu",
+    "updatedAt": "2027-01-02T17:54:52Z"
   },
   "zh-CN": {
     "engine": "qwen3-tts-gpu",

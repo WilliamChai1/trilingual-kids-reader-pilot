@@ -23,11 +23,13 @@ from __future__ import annotations
 import argparse
 import asyncio
 import gc
+import importlib
 import json
 import re
 import shutil
 import subprocess
 import tempfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -50,30 +52,35 @@ DEFAULT_ZH_WORD_INSTRUCT = (
 BALL_WORD_RE = re.compile(r"\bballs?\b", re.IGNORECASE)
 
 
+def _probe_duration(path: Path) -> float:
+    """Return audio duration in seconds via ffprobe, or 0.0 on failure."""
+    if not shutil.which("ffprobe") or not path.exists():
+        return 0.0
+    try:
+        return float(
+            subprocess.check_output(
+                [
+                    "ffprobe",
+                    "-v",
+                    "error",
+                    "-show_entries",
+                    "format=duration",
+                    "-of",
+                    "default=nw=1:nk=1",
+                    str(path),
+                ],
+                text=True,
+            ).strip()
+        )
+    except Exception:
+        return 0.0
+
+
 def _safe_master_mp3_in_place(mp3_path: Path) -> None:
     """Avoid single-pass dynamic loudnorm on clips shorter than 3.0s to prevent onset distortion."""
     if not shutil.which("ffmpeg") or not mp3_path.exists() or mp3_path.stat().st_size <= 500:
         return
-    dur = 0.0
-    if shutil.which("ffprobe"):
-        try:
-            dur = float(
-                subprocess.check_output(
-                    [
-                        "ffprobe",
-                        "-v",
-                        "error",
-                        "-show_entries",
-                        "format=duration",
-                        "-of",
-                        "default=nw=1:nk=1",
-                        str(mp3_path),
-                    ],
-                    text=True,
-                ).strip()
-            )
-        except Exception:
-            dur = 0.0
+    dur = _probe_duration(mp3_path)
     af_chain = (
         "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11"
         if dur >= 3.0
@@ -105,17 +112,29 @@ def _safe_master_mp3_in_place(mp3_path: Path) -> None:
 
 
 def synthesize_gtts_uk_mastered(text: str, mp3_path: Path) -> None:
-    """Synthesize clean UK British RP audio via gTTS (tld='co.uk') with short-clip-safe mastering."""
+    """Synthesize clean UK British RP audio via gTTS (tld='co.uk') with retry and short-clip-safe mastering."""
     from gtts import gTTS
 
     mp3_path.parent.mkdir(parents=True, exist_ok=True)
-    tts = gTTS(text=text, lang="en", tld="co.uk", slow=False)
-    tts.save(str(mp3_path))
+    last_err: Exception | None = None
+    for attempt in range(1, 4):
+        try:
+            tts = gTTS(text=text, lang="en", tld="co.uk", slow=False)
+            tts.save(str(mp3_path))
+            last_err = None
+            break
+        except Exception as err:
+            last_err = err
+            if attempt < 3:
+                print(f"    ↻ [gTTS retry {attempt}/3] {mp3_path.name}: {err}")
+                time.sleep(1.5 * attempt)
+    if last_err is not None:
+        raise last_err
     _safe_master_mp3_in_place(mp3_path)
 
 
 def synthesize_edge_tts_mastered(text: str, voice: str, rate: str, mp3_path: Path) -> None:
-    """Synthesize a clip via edge-tts with short-clip-safe mastering."""
+    """Synthesize a clip via edge-tts with retry and short-clip-safe mastering."""
     import edge_tts
 
     mp3_path.parent.mkdir(parents=True, exist_ok=True)
@@ -124,7 +143,19 @@ def synthesize_edge_tts_mastered(text: str, voice: str, rate: str, mp3_path: Pat
         comm = edge_tts.Communicate(text=text, voice=voice, rate=rate)
         await comm.save(str(mp3_path))
 
-    asyncio.run(_run())
+    last_err: Exception | None = None
+    for attempt in range(1, 4):
+        try:
+            asyncio.run(_run())
+            last_err = None
+            break
+        except Exception as err:
+            last_err = err
+            if attempt < 3:
+                print(f"    ↻ [edge-tts retry {attempt}/3] {mp3_path.name}: {err}")
+                time.sleep(1.5 * attempt)
+    if last_err is not None:
+        raise last_err
     _safe_master_mp3_in_place(mp3_path)
 
 
@@ -206,17 +237,20 @@ def master_wav_to_mp3(wav_path: Path, mp3_path: Path) -> None:
     """
     Studio-master WAV -> crisp MP3:
     - Gentle high-pass (70 Hz) removes rumble
-    - EBU R128 loudnorm (-16 LUFS) matches level cleanly above bedtime lullaby
+    - Clips >= 3.0s: EBU R128 loudnorm (-16 LUFS) matches level cleanly above bedtime lullaby
+    - Clips < 3.0s: limiter only (avoids single-pass loudnorm onset distortion on short words)
     - 80ms lead-in + 160ms tail padding prevents clipped consonants
     - 44.1 kHz mono 96 kbps MP3 (lightweight for mobile PWA & Cloudflare R2)
     """
     mp3_path.parent.mkdir(parents=True, exist_ok=True)
+    dur = _probe_duration(wav_path)
+    dyn_filter = "loudnorm=I=-16:TP=-1.5:LRA=11" if dur >= 3.0 else "alimiter=limit=0.95"
     af_chain = (
         "highpass=f=70,"
         "silenceremove=start_periods=1:start_silence=0.06:start_threshold=-48dB,"
         "areverse,silenceremove=start_periods=1:start_silence=0.12:start_threshold=-48dB,areverse,"
         "adelay=80|80,apad=pad_dur=0.16,"
-        "loudnorm=I=-16:TP=-1.5:LRA=11"
+        f"{dyn_filter}"
     )
     cmd = [
         "ffmpeg",
@@ -238,6 +272,11 @@ def master_wav_to_mp3(wav_path: Path, mp3_path: Path) -> None:
     res = subprocess.run(cmd, capture_output=True, text=True)
     if res.returncode != 0:
         # Safe fallback encode without silenceremove in case a single-word clip is very short
+        fallback_af = (
+            "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11"
+            if dur >= 3.0
+            else "highpass=f=70,adelay=50|50,apad=pad_dur=0.10,alimiter=limit=0.95"
+        )
         fallback_cmd = [
             "ffmpeg",
             "-y",
@@ -246,7 +285,7 @@ def master_wav_to_mp3(wav_path: Path, mp3_path: Path) -> None:
             "-i",
             str(wav_path),
             "-af",
-            "loudnorm=I=-16:TP=-1.5:LRA=11",
+            fallback_af,
             "-ac",
             "1",
             "-ar",
@@ -454,12 +493,15 @@ def synthesize_zh_cn_gpu(
                 out_dir = book["audio_dir"] / "zh-CN"
                 out_dir.mkdir(parents=True, exist_ok=True)
 
-                print(f"  🎙️  [zh-CN] {bid} ({len(items)} clips via {chosen_model_id} / {speaker})...")
+                n_story = sum(1 for _, _, k in items if k == "story")
+                n_wd = len(items) - n_story
+                print(
+                    f"  🎙️  [zh-CN] {bid} ({n_story} story clips via {chosen_model_id} / {speaker}"
+                    f" + {n_wd} word/dict clips via zh-CN-XiaoxiaoNeural)..."
+                )
                 for fname, text, kind in items:
-                    is_word = kind == "word"
-                    # Single/two-character flashcards stop much more cleanly when ended with '。'
                     clean_text = text.strip()
-                    if is_word and len(clean_text) == 1:
+                    if kind != "story":
                         synthesize_edge_tts_mastered(
                             clean_text,
                             voice="zh-CN-XiaoxiaoNeural",
@@ -467,16 +509,8 @@ def synthesize_zh_cn_gpu(
                             mp3_path=out_dir / fname,
                         )
                         continue
-                    prompt_text = (
-                        clean_text + "。"
-                        if (is_word and clean_text and clean_text[-1] not in "。！？.!?")
-                        else clean_text
-                    )
-                    max_sec = (
-                        max(3.2, len(clean_text) * 0.9 + 1.4)
-                        if is_word
-                        else max(12.0, len(clean_text) * 0.55 + 4.0)
-                    )
+                    prompt_text = clean_text
+                    max_sec = max(12.0, len(clean_text) * 0.55 + 4.0)
 
                     best_wav = None
                     best_sr = 24000
@@ -488,9 +522,9 @@ def synthesize_zh_cn_gpu(
                             "language": "Chinese",
                             "speaker": speaker,
                         }
-                        # On retry 2+, omit long style instruct so EOS triggers crisply on short words
+                        # On retry 2+, omit long style instruct so EOS triggers crisply
                         if is_17b and attempt == 1:
-                            kwargs["instruct"] = word_instruct if is_word else instruct
+                            kwargs["instruct"] = instruct
                         wavs, sr = model.generate_custom_voice(**kwargs)
                         wav_arr = wavs[0] if isinstance(wavs, (list, tuple)) else wavs
                         if hasattr(wav_arr, "detach"):
@@ -609,9 +643,66 @@ def save_manifests_and_rebuild_epubs(
             )
 
 
+def is_lang_upgraded(book: dict[str, Any], lang: str) -> bool:
+    """Return True if audio-manifest.json already records quality='studio-gpu' for lang."""
+    mf = book["audio_dir"] / "audio-manifest.json"
+    if not mf.exists():
+        return False
+    try:
+        data = json.loads(mf.read_text(encoding="utf-8"))
+        return data.get(lang, {}).get("quality") == "studio-gpu"
+    except Exception:
+        return False
+
+
+def preflight_dependencies(need_en: bool, need_zh: bool) -> None:
+    """Fail fast before downloading model weights if any required package or binary is missing."""
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError(
+            "ffmpeg is required for studio audio mastering. Install it with: apt-get install -y ffmpeg"
+        )
+    missing_pip: list[str] = []
+    for mod, pkg in [
+        ("gtts", "gTTS"),
+        ("edge_tts", "edge-tts"),
+        ("soundfile", "soundfile"),
+        ("numpy", "numpy"),
+    ]:
+        try:
+            importlib.import_module(mod)
+        except ImportError:
+            missing_pip.append(pkg)
+
+    if need_en:
+        has_kokoro = False
+        for mod in ("kokoro_onnx", "kokoro"):
+            try:
+                importlib.import_module(mod)
+                has_kokoro = True
+                break
+            except ImportError:
+                continue
+        if not has_kokoro:
+            missing_pip.append("kokoro-onnx")
+
+    if need_zh:
+        for mod, pkg in [("torch", "torch"), ("qwen_tts", "qwen-tts")]:
+            try:
+                importlib.import_module(mod)
+            except ImportError:
+                missing_pip.append(pkg)
+
+    if missing_pip:
+        pkgs = " ".join(missing_pip)
+        raise RuntimeError(
+            f"Missing required Python package(s): {', '.join(missing_pip)}. "
+            f"Re-run Step 3 or install manually with: pip install -q {pkgs}"
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="TigaTales™ Studio GPU Voice Upgrader (en-GB Kokoro-82M + zh-CN Qwen3-TTS; ms-MY locked to YasminNeural)"
+        description="TigaTales™ Studio GPU Voice Upgrader (en-GB Kokoro-82M + gTTS UK RP; zh-CN Qwen3-TTS + XiaoxiaoNeural; ms-MY locked to YasminNeural)"
     )
     parser.add_argument("--book", default="ALL", help="Book ID from data/catalog.json or 'ALL'")
     parser.add_argument("--en-voice", default="bf_emma", help="Kokoro British English voice (bf_emma, bf_isabella, bf_alice, bf_lily, bm_george)")
@@ -621,7 +712,7 @@ def main() -> None:
     parser.add_argument("--zh-speaker", default="Serena", help="Qwen3-TTS Mandarin speaker (Serena, Vivian, Uncle_Fu)")
     parser.add_argument("--zh-instruct", default=DEFAULT_ZH_INSTRUCT, help="Qwen3-TTS Mandarin story style prompt")
     parser.add_argument("--ensure-ms-my", action="store_true", help="Fill missing ms-MY clips via edge-tts YasminNeural (never overwrites existing BM)")
-    parser.add_argument("--skip-upgraded", action="store_true", help="Skip books whose audio-manifest.json already shows studio-gpu for en-GB & zh-CN")
+    parser.add_argument("--skip-upgraded", action="store_true", help="Per-language skip when audio-manifest.json already shows studio-gpu for that language")
     parser.add_argument("--no-epub", action="store_true", help="Skip rebuilding private archival EPUB3")
     parser.add_argument("--dry-run", action="store_true", help="Print plan without running GPU models")
     args = parser.parse_args()
@@ -629,65 +720,85 @@ def main() -> None:
     repo_root = Path.cwd()
     books = discover_books(repo_root, args.book)
 
-    if args.skip_upgraded:
-        filtered = []
-        for b in books:
-            mf = b["audio_dir"] / "audio-manifest.json"
-            if mf.exists():
-                try:
-                    data = json.loads(mf.read_text(encoding="utf-8"))
-                    if (
-                        data.get("en-GB", {}).get("quality") == "studio-gpu"
-                        and data.get("zh-CN", {}).get("quality") == "studio-gpu"
-                    ):
-                        print(f"  [SKIP] {b['id']} already has studio-gpu voices for en-GB & zh-CN.")
-                        continue
-                except Exception:
-                    pass
-            filtered.append(b)
-        books = filtered
+    en_books: list[dict[str, Any]] = []
+    zh_books: list[dict[str, Any]] = []
+    touched_books: list[dict[str, Any]] = []
 
-    if not books:
+    for b in books:
+        skip_en = args.skip_upgraded and is_lang_upgraded(b, "en-GB")
+        skip_zh = args.skip_upgraded and is_lang_upgraded(b, "zh-CN")
+        if skip_en and skip_zh:
+            print(f"  [SKIP] {b['id']} already has studio-gpu voices for en-GB & zh-CN.")
+            continue
+        if skip_en:
+            print(f"  [SKIP] {b['id']} en-GB already studio-gpu; queueing zh-CN.")
+        else:
+            en_books.append(b)
+        if skip_zh:
+            print(f"  [SKIP] {b['id']} zh-CN already studio-gpu; queueing en-GB.")
+        else:
+            zh_books.append(b)
+        touched_books.append(b)
+
+    if not touched_books:
         print("All matching books are already upgraded to Studio GPU voices!")
         return
 
+    en_ids = {b["id"] for b in en_books}
+    zh_ids = {b["id"] for b in zh_books}
+
     print("=================================================================")
     print("TigaTales™ Hybrid Studio Voice Pipeline")
-    print("  🇬🇧 UK English (en-GB):          Kokoro-82M (Apache-2.0) ->", args.en_voice)
-    print("  🇨🇳 Simplified Mandarin (zh-CN):", args.zh_engine, "(Apache-2.0) ->", args.zh_speaker)
+    print("  🇬🇧 UK English (en-GB):          Kokoro-82M (Apache-2.0) ->", args.en_voice, "+ gTTS(co.uk) on word_*/ball")
+    print("  🇨🇳 Simplified Mandarin (zh-CN):", args.zh_engine, "(Apache-2.0) ->", args.zh_speaker, "+ XiaoxiaoNeural on word_*/dict")
     print("  🇲🇾 Bahasa Malaysia (ms-MY):     LOCKED to edge-tts ms-MY-YasminNeural")
-    print(f"  📚 Target books ({len(books)}):", ", ".join(b["id"] for b in books))
+    print(f"  📚 Target books ({len(touched_books)}):", ", ".join(b["id"] for b in touched_books))
+    print(f"  🎯 Queued en-GB ({len(en_books)}):", ", ".join(b["id"] for b in en_books) if en_books else "none")
+    print(f"  🎯 Queued zh-CN ({len(zh_books)}):", ", ".join(b["id"] for b in zh_books) if zh_books else "none")
     print("=================================================================")
 
     if args.dry_run:
-        for b in books:
-            en_n = len(collect_items(b["story"], "en-GB"))
-            zh_n = len(collect_items(b["story"], "zh-CN"))
-            print(f"  [DRY-RUN] {b['id']} (Age {b['ageGroup']}): {en_n} en-GB + {zh_n} zh-CN clips -> {b['audio_dir']}")
-        protect_and_verify_ms_my(books, ensure_missing=False)
+        for b in touched_books:
+            bid = b["id"]
+            en_items = collect_items(b["story"], "en-GB") if bid in en_ids else []
+            zh_items = collect_items(b["story"], "zh-CN") if bid in zh_ids else []
+            en_desc = f"{len(en_items)} en-GB" if bid in en_ids else "en-GB SKIP"
+            if bid in zh_ids:
+                zh_story = sum(1 for _, _, k in zh_items if k == "story")
+                zh_wd = len(zh_items) - zh_story
+                zh_desc = f"{len(zh_items)} zh-CN ({zh_story} story GPU + {zh_wd} word/dict edge-tts)"
+            else:
+                zh_desc = "zh-CN SKIP"
+            print(f"  [DRY-RUN] {bid} (Age {b['ageGroup']}): {en_desc} | {zh_desc} -> {b['audio_dir']}")
+        protect_and_verify_ms_my(touched_books, ensure_missing=False)
         print("\nDry run completed cleanly!")
         return
 
-    if not shutil.which("ffmpeg"):
-        raise RuntimeError("ffmpeg is required for studio loudness mastering (-16 LUFS).")
+    preflight_dependencies(need_en=bool(en_books), need_zh=bool(zh_books))
 
-    en_meta = synthesize_en_gb_kokoro(
-        books,
-        voice=args.en_voice,
-        speed_override=args.en_speed,
-        auto_age_pacing=not args.no_auto_age_pacing,
-    )
-    zh_meta = synthesize_zh_cn_gpu(
-        books,
-        engine=args.zh_engine,
-        speaker=args.zh_speaker,
-        instruct=args.zh_instruct,
-        word_instruct=DEFAULT_ZH_WORD_INSTRUCT,
-    )
-    protect_and_verify_ms_my(books, ensure_missing=args.ensure_ms_my)
+    en_meta: dict[str, dict[str, Any]] = {}
+    if en_books:
+        en_meta = synthesize_en_gb_kokoro(
+            en_books,
+            voice=args.en_voice,
+            speed_override=args.en_speed,
+            auto_age_pacing=not args.no_auto_age_pacing,
+        )
+
+    zh_meta: dict[str, dict[str, Any]] = {}
+    if zh_books:
+        zh_meta = synthesize_zh_cn_gpu(
+            zh_books,
+            engine=args.zh_engine,
+            speaker=args.zh_speaker,
+            instruct=args.zh_instruct,
+            word_instruct=DEFAULT_ZH_WORD_INSTRUCT,
+        )
+
+    protect_and_verify_ms_my(touched_books, ensure_missing=args.ensure_ms_my)
     save_manifests_and_rebuild_epubs(
         repo_root,
-        books,
+        touched_books,
         en_meta,
         zh_meta,
         rebuild_epub=not args.no_epub,
